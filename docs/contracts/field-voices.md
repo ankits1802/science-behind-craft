@@ -1026,7 +1026,8 @@ every reading until its own decision shows it:
   once: its segments, chunks, `Source`, craft links, citations, the image copy, its object and its
   `MediaRef` are deleted, and a claim that cites only it is erased (decision 0294): its row and
   review history stay, its `text` becomes "Withdrawn with its recording.", its status `WITHDRAWN`,
-  its value, level reason, embedding and `createdById` are cleared, and one `ReviewEvent` is added
+  its translations and candidate checks are deleted, its value, level reason,
+  `differsOn`, embedding and `createdById` are cleared, and one `ReviewEvent` is added
   (`SYSTEM` actor `field_voices_withdrawal`). A claim with another source keeps standing on it; knowledge pieces and stored explainers that hold
   it are rebuilt without it, and a saved explainer that quoted it says a quote was withdrawn. For
   `REPLACED` and `MERGED` nothing else changes: the successor arrives as its own live change.

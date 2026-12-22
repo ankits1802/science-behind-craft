@@ -860,9 +860,9 @@ Indexes: (`status`, `createdAt`), (`craftId`, `status`), (`userId`, `createdAt`)
   claim is erased. The row keeps its status and dates as a tombstone.
 - **Erasing a claim** (`testimony_claims.erase_claim`). `ReviewEvent` is append-only (a trigger
   refuses every update and delete, and a claim's events go with it by cascade), so an erased claim
-  is redacted rather than deleted: its citations are deleted, its `text` becomes "Withdrawn by its
-  speaker.", its status `WITHDRAWN`, and its value, level reason, embedding and `createdById` are
-  cleared. A withdrawn field recording erases the claims that rest only on it the same way
+  is redacted rather than deleted: its citations, translations and candidate checks are deleted, its `text` becomes "Withdrawn by its
+  speaker.", its status `WITHDRAWN`, and its value, level reason, `differsOn`, embedding and
+  `createdById` are cleared. A withdrawn field recording erases the claims that rest only on it the same way
   (`erase_claims`, with its own text and actor, `field-voices.md`). One `ReviewEvent` per version is appended (to `WITHDRAWN`, `SYSTEM` actor
   `testimony_erasure`); earlier events are never altered and hold no testimony text.
 

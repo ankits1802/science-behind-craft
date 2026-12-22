@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
+    CandidateCheck,
     Chunk,
     Claim,
     ClaimSource,
@@ -283,6 +284,11 @@ async def test_a_withdrawn_recording_erases_the_words_of_a_reviewed_fact_and_kee
         claim = await reviewed_claim(session, craft, recording.sourceId, GROUND)
         source_id = recording.sourceId
         session.add(ClaimTranslation(claimId=claim, language="hi", sourceSha256="0" * 64, text=GROUND))
+        session.add(
+            CandidateCheck(
+                claimId=claim, gate="QUOTES", passed=True, reasons=[GROUND], checkedAt=datetime.now(UTC)
+            )
+        )
         await session.flush()
         for _ in range(2):
             await withdrawn(session)
@@ -290,6 +296,7 @@ async def test_a_withdrawn_recording_erases_the_words_of_a_reviewed_fact_and_kee
             assert (stored.status, stored.text) == ("WITHDRAWN", "Withdrawn with its recording.")
             assert await citations(session, claim) == []
             assert await count(session, ClaimTranslation, ClaimTranslation.claimId == claim) == 0
+            assert await count(session, CandidateCheck, CandidateCheck.claimId == claim) == 0
             assert await events(session, claim) == 2
             assert await count(session, Source, Source.id == source_id) == 0
 

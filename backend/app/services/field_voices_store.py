@@ -123,8 +123,9 @@ async def apply_transcript(
     if not isinstance(item, TranscriptItem):
         raise TypeError(f"transcript change {change.id} carries an image")
     recording_id = field_recording_id(portal, item.id)
-    existing = await session.get(FieldRecording, recording_id, populate_existing=True)
-    if existing is not None and existing.revision == change.revision:
+    existing = await session.get(FieldRecording, recording_id)
+    revision = await session.scalar(select(FieldRecording.revision).where(FieldRecording.id == recording_id))
+    if existing is not None and revision == change.revision:
         existing.seenAt = context.now
         existing.hiddenAt = None
         return None
