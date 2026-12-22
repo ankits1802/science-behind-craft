@@ -5,16 +5,17 @@ import { filmMoment, type FilmMoment } from "@/components/landing/moments/resolv
 import type { CraftPage } from "@/lib/craftPageContract";
 import { indiaDay } from "@/lib/momentDay";
 
-export type HeroMoments = { day: number; slots: MomentSlot<FilmMoment>[] };
+export type HeroMoments = { day: number; asked: string | null; slots: MomentSlot<FilmMoment>[] };
 
 export type HeroMomentsRequest = {
   content: LandingContent;
   at: Date;
+  asked?: string | null;
   readPage: (slug: string) => Promise<CraftPage | null>;
   definitions?: readonly MomentDefinition[];
 };
 
-export async function heroMoments({ content, at, readPage, definitions = MOMENTS }: HeroMomentsRequest): Promise<HeroMoments> {
+export async function heroMoments({ content, at, asked = null, readPage, definitions = MOMENTS }: HeroMomentsRequest): Promise<HeroMoments> {
   const slots = await Promise.all(
     definitions.map(async (definition): Promise<MomentSlot<FilmMoment>> => {
       const { slug, name } = definition;
@@ -23,5 +24,5 @@ export async function heroMoments({ content, at, readPage, definitions = MOMENTS
       return { slug, name, whole: moment !== null, moment };
     })
   );
-  return { day: indiaDay(at), slots };
+  return { day: indiaDay(at), asked, slots };
 }

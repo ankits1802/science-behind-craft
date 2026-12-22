@@ -1,7 +1,7 @@
 export type FilmShape = "desktop" | "phone";
 
 export const FILM_FOLDER = "/landing/film";
-export const PHONE_FILM_MEDIA = "(max-width: 1023px)";
+export const PHONE_FILM_MEDIA = "(max-width: 1023px) and (orientation: portrait)";
 export const STILL_SIZE: Record<FilmShape, readonly [number, number]> = { desktop: [1920, 1080], phone: [720, 1440] };
 export const FILM_FORMATS = [
   { extension: "webm", type: 'video/webm; codecs="vp9"' },

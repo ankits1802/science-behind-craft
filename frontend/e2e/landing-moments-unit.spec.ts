@@ -5,11 +5,12 @@ import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { generateStaticParams } from "@/app/moment/[slug]/page";
 import { AuthProvider } from "@/components/AuthProvider";
 import { curatedClaimId } from "@/components/landing/curatedClaim";
 import { Landing } from "@/components/landing/Landing";
 import { LANDING_CRAFT_SLUG, emptyLanding, landingContent } from "@/components/landing/landingContent";
-import { heroMoments } from "@/components/landing/moments/heroMoment";
+import { heroMoments, type HeroMoments } from "@/components/landing/moments/heroMoment";
 import { momentView } from "@/components/landing/moments/momentLinks";
 import { FILM_FORMATS, filmFile, stillFile, type FilmShape } from "@/components/landing/moments/filmFiles";
 import { stepAt } from "@/components/landing/moments/filmSteps";
@@ -124,11 +125,15 @@ test("every moment is read for the day in India, and a broken one is not whole",
   expect(none.slots.some((entry) => entry.whole)).toBe(false);
 });
 
+const drawn = (hero: HeroMoments) => {
+  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content: AJRAKH, collection: null, fields: null, hero })));
+  return { markup, section: markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0] };
+};
+
 const shownOn = async (index: number) => {
   const day = 20809 - (20809 % MOMENTS.length) + index;
   const hero = await heroMoments({ content: AJRAKH, at: new Date(day * 86_400_000), readPage: reading() });
-  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content: AJRAKH, collection: null, fields: null, hero })));
-  return { markup, section: markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0] };
+  return drawn(hero);
 };
 
 test("a film moment is drawn at rest with its cited sentence, one picture and the way to other days", async () => {
@@ -138,13 +143,22 @@ test("a film moment is drawn at rest with its cited sentence, one picture and th
   expect(section).toContain("kv-cite");
   expect(section.match(/<img/g)).toHaveLength(1);
   expect(section).toMatch(/aria-current="step"[^>]*>(?:(?!<\/li>)[\s\S])*Deep black/);
-  expect(section).toContain(`href="/?moment=${FILMS[0].slug}"`);
-  expect(section).toContain("Previous moment");
-  expect(section).toContain("Next moment");
+  expect(section).toContain(`href="/moment/${FILMS[0].slug}"`);
+  expect(section).toContain('aria-label="Previous moment"');
+  expect(section).toContain('aria-label="Next moment"');
   expect(section).not.toContain("vat-tint");
   expect(section).not.toContain("<video");
-  expect(section).toContain(FILMS[0].film.source);
+  expect(section).toContain(FILMS[0].film.credit);
+  expect(section).toContain("Registered geographical indication");
   expect(markup.match(/<h1/g)).toHaveLength(1);
+});
+
+test("a moment's own address draws that moment on any day, before any script runs", async () => {
+  expect(generateStaticParams()).toEqual(MOMENTS.map(({ slug }) => ({ slug })));
+  for (const { slug } of FILMS) {
+    const { section } = drawn(await heroMoments({ content: AJRAKH, at: new Date("2026-12-22T12:00:00Z"), asked: slug, readPage: reading() }));
+    expect(section).toContain(`data-moment="${slug}"`);
+  }
 });
 
 test("the vat moment keeps its citations among the other days", async () => {
@@ -158,6 +172,7 @@ test("every moment is whole from the stored facts the smoke run serves", () => {
   for (const definition of PREPARED) {
     const moment = filmMoment(momentPage(definition.slug), definition);
     expect(moment?.sentences.map((sentence) => sentence.id), definition.slug).toEqual(claimIdsOf(definition));
+    expect(moment?.gi?.text, definition.slug).toContain("Registered geographical indication");
   }
   const ajrakh = landingContent(momentPage(LANDING_CRAFT_SLUG), (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
   expect(ajrakh.vat).not.toBeNull();

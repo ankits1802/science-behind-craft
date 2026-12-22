@@ -309,10 +309,13 @@
   }
 
   .kv-moment-days {
-    display: grid;
+    display: flex;
     width: 100%;
-    gap: 6px;
-    padding: 8px 8px 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 14px;
+    padding: 6px 8px;
     border-radius: var(--radius-card);
     background-color: color-mix(in srgb, var(--photo-focus-ring) 72%, transparent);
   }
@@ -325,7 +328,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 20px;
+    gap: 4px 14px;
     margin: 0;
     color: var(--photo-ink-1);
   }
@@ -437,7 +440,28 @@
     }
 
     .kv-hero[data-moment] .kv-hero-grid {
-      padding-bottom: 24px;
+      padding-bottom: 16px;
+    }
+
+    .kv-hero[data-moment] .kv-hero-side {
+      gap: 8px;
+    }
+
+    .kv-hero[data-moment] .kv-hero-label {
+      padding-block: 12px 10px;
+    }
+
+    .kv-hero[data-moment] .kv-hero-label .kv-label-meta {
+      gap: 2px;
+      margin-top: 8px;
+      padding-top: 6px;
+    }
+  }
+
+  @media (max-width: 1023px) and (orientation: landscape) {
+    .kv-moment-still img,
+    .kv-moment-reel {
+      object-position: 70% 30%;
     }
   }
 

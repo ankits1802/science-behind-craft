@@ -8,10 +8,10 @@ import { useShownMoment, type ShownMoment } from "@/components/landing/moments/u
 
 const ShownMomentContext = createContext<ShownMoment<FilmMoment> | null>(null);
 
-const NO_MOMENTS: HeroMoments = { day: 0, slots: [] };
+const NO_MOMENTS: HeroMoments = { day: 0, asked: null, slots: [] };
 
 export function ShownMomentProvider({ hero = NO_MOMENTS, children }: { hero?: HeroMoments; children: ReactNode }) {
-  const shown = useShownMoment(hero.slots, hero.day);
+  const shown = useShownMoment(hero);
   return (
     <ShownMomentContext.Provider value={shown}>
       {children}

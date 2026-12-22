@@ -28,6 +28,7 @@ export type MomentFilm = {
   at: number;
   phase: FilmPhase;
   src: string | null;
+  stills: readonly number[];
   uncovered: boolean;
   playing: boolean;
   events: VideoEvents;
@@ -38,6 +39,10 @@ export type MomentFilm = {
 function savesData(): boolean {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return connection?.saveData === true || window.matchMedia("(prefers-reduced-data: reduce)").matches;
+}
+
+function mayPlay(): boolean {
+  return motionAllowedNow() && !savesData();
 }
 
 function playableFilm(folder: string): string | null {
@@ -69,11 +74,18 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
   const rest = steps.length - 1;
   const wanted = useRef(true);
   const resting = useRef(false);
+  const opening = useRef<number | null>(null);
   const [at, setAt] = useState(rest);
   const [phase, setPhase] = useState<FilmPhase>("waiting");
+  const [stills, setStills] = useState<readonly number[]>([rest]);
   const [src, setSrc] = useState<string | null>(null);
   const [uncovered, setUncovered] = useState(false);
   const [playing, setPlaying] = useState(false);
+
+  const lay = useCallback((step: number) => {
+    setAt(step);
+    setStills((laid) => [...laid.filter((other) => other !== step), step]);
+  }, []);
 
   const restOnStill = useCallback((step: number) => {
     wanted.current = false;
@@ -81,8 +93,8 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
     video.current?.pause();
     setUncovered(false);
     setPlaying(false);
-    setAt(step);
-  }, [video]);
+    lay(step);
+  }, [video, lay]);
 
   const start = useCallback(() => {
     resting.current = false;
@@ -97,8 +109,9 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
     let live = true;
     void Promise.all([arrived(frame.current?.querySelector("img")), pageLoaded()]).then(() => {
       if (!live) return;
-      const film = motionAllowedNow() && !savesData() ? playableFilm(folder) : null;
+      const film = mayPlay() ? playableFilm(folder) : null;
       setSrc(film);
+      if (!film) setPlaying(false);
       setPhase((current) => (current === "waiting" && film ? "film" : "still"));
     });
     return () => {
@@ -109,6 +122,9 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
   useEffect(() => {
     const node = frame.current;
     if (phase !== "film" || !node) return;
+    const first = opening.current;
+    opening.current = null;
+    if (first !== null && video.current) seek(video.current, wanted.current ? steps[first].from : steps[first].still);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && wanted.current && motionAllowedNow()) start();
@@ -118,7 +134,7 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [phase, frame, video, start]);
+  }, [phase, frame, video, steps, start]);
 
   useEffect(() => {
     const finished = () => restOnStill(rest);
@@ -156,19 +172,26 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
   const show = (step: number) => {
     const film = video.current;
     resting.current = false;
-    setAt(step);
     if (phase !== "film" || !film) {
-      setPhase("still");
+      lay(step);
+      opening.current = step;
+      if (!playing) wanted.current = false;
       return;
     }
+    setAt(step);
     seek(film, playing ? steps[step].from : steps[step].still);
   };
 
   const toggle = () => {
     const film = video.current;
-    if (phase !== "film" || !film || !motionAllowedNow()) {
+    if (phase === "still" || !mayPlay()) {
       restOnStill(nextStop(at, steps.length));
       setPhase("still");
+      return;
+    }
+    if (!film) {
+      wanted.current = !playing;
+      setPlaying(!playing);
       return;
     }
     if (playing) {
@@ -181,5 +204,5 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { fra
     start();
   };
 
-  return { at, phase, src, uncovered, playing, events, show, toggle };
+  return { at, phase, src, stills, uncovered, playing, events, show, toggle };
 }

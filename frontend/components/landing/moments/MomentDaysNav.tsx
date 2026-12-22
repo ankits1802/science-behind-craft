@@ -22,11 +22,11 @@ export function MomentDaysNav<T>({ shown }: { shown: ShownMoment<T> }) {
   return (
     <nav className="kv-moment-days kv-on-photo" aria-label="Another day’s moment" data-testid="moment-days">
       <ActionGroup>
-        <button ref={previous} type="button" onClick={() => shown.step(-1)} {...look}>
-          Previous moment
+        <button ref={previous} type="button" aria-label="Previous moment" onClick={() => shown.step(-1)} {...look}>
+          Previous
         </button>
-        <button ref={next} type="button" onClick={() => shown.step(1)} {...look}>
-          Next moment
+        <button ref={next} type="button" aria-label="Next moment" onClick={() => shown.step(1)} {...look}>
+          Next
         </button>
       </ActionGroup>
       <p className="kv-moment-links font-ui text-label">
@@ -35,7 +35,7 @@ export function MomentDaysNav<T>({ shown }: { shown: ShownMoment<T> }) {
         </a>
         {shown.isToday ? null : (
           <TextLink onClick={shown.today} className="text-inherit">
-            Today’s moment
+            Today<span className="sr-only">’s moment</span>
           </TextLink>
         )}
       </p>

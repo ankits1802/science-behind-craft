@@ -7,6 +7,8 @@ import { indiaDay, nextWhole } from "@/lib/momentDay";
 
 export type MomentControl = "previous" | "next";
 
+export type AskedMoments<T> = { slots: readonly MomentSlot<T>[]; day: number; asked: string | null };
+
 export type ShownMoment<T> = {
   slot: MomentSlot<T> | null;
   isToday: boolean;
@@ -17,8 +19,8 @@ export type ShownMoment<T> = {
   today: () => void;
 };
 
-export function useShownMoment<T>(slots: readonly MomentSlot<T>[], day: number): ShownMoment<T> {
-  const [view, setView] = useState(() => momentView(slots, day));
+export function useShownMoment<T>({ slots, day, asked }: AskedMoments<T>): ShownMoment<T> {
+  const [view, setView] = useState(() => momentView(slots, day, asked));
   const [announcement, setAnnouncement] = useState("");
   const pressed = useRef<MomentControl | null>(null);
 
@@ -29,8 +31,8 @@ export function useShownMoment<T>(slots: readonly MomentSlot<T>[], day: number):
   }, []);
 
   useEffect(() => {
-    setView(momentView(slots, indiaDay(new Date()), new URLSearchParams(window.location.search).get("moment")));
-  }, [slots]);
+    setView(momentView(slots, indiaDay(new Date()), asked));
+  }, [slots, asked]);
 
   const show = (index: number, control: MomentControl) => {
     pressed.current = control;

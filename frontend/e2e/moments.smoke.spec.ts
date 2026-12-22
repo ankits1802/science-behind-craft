@@ -1,10 +1,11 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 
+import { momentHref } from "../components/landing/moments/momentLinks";
 import { MOMENTS } from "../components/landing/moments/momentList";
 import { REVALIDATE_ROUTE, REVALIDATE_SECRET_HEADER } from "../lib/server/revalidation";
 
 import { SMOKE_REVALIDATE_SECRET } from "./momentFixtures";
-import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
+import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Scheme, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
 
 const SLUGS = MOMENTS.map((moment) => moment.slug);
@@ -12,6 +13,9 @@ const FILMS = MOMENTS.filter((moment) => moment.kind === "film");
 const FILM_SLUGS = FILMS.map((moment) => moment.slug);
 const CARD = "specimen-label";
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
+const LANDSCAPE_TABLET: Width = { key: "landscape-tablet", label: "Tablet 1194", device: "Desktop Chrome", viewport: { width: 1194, height: 834 } };
+const LANDSCAPE_PHONE: Width = { key: "landscape-phone", label: "Phone 844", device: "Desktop Chrome", viewport: { width: 844, height: 390 } };
+const VIEWS: readonly (readonly [Width, Scheme])[] = [...WIDTHS.flatMap((width) => SCHEMES.map((scheme) => [width, scheme] as const)), [TABLET, "light"], [LANDSCAPE_TABLET, "light"], [LANDSCAPE_PHONE, "light"]];
 
 test.describe.configure({ mode: "default", timeout: 180_000 });
 
@@ -35,24 +39,30 @@ const hero = (page: Page) => page.getByTestId("landing-hero");
 
 async function openMoment(page: Page, slug: string): Promise<void> {
   await expect(async () => {
-    await page.goto(`/?moment=${slug}`);
+    await page.goto(momentHref(slug));
     await expect(hero(page)).toHaveAttribute("data-moment", slug, { timeout: 3_000 });
   }).toPass();
   await expect(hero(page)).not.toHaveAttribute("data-play", "loading");
 }
 
-const rail = (page: Page, width: Width) => hero(page).getByTestId(width === DESKTOP ? CARD : "moment-strip");
+const rail = (page: Page, width: Width) => hero(page).getByTestId(width.viewport.width >= 1024 ? CARD : "moment-strip");
 const stepsOf = (page: Page, width: Width) => rail(page, width).getByRole("list").getByRole("button");
 const reel = (page: Page) => hero(page).locator("video");
+
+async function landed(page: Page, at: number): Promise<void> {
+  await expect.poll(() => reel(page).evaluate((video: HTMLVideoElement, time) => !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - time) < 0.1, at)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(800);
+}
+
+const photographed = (page: Page) => expect.poll(() => hero(page).getByRole("img").first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
 
 async function hold(page: Page, at: number): Promise<void> {
   await reel(page).evaluate((video: HTMLVideoElement, time) => {
     video.pause();
     video.currentTime = time;
   }, at);
-  await expect.poll(() => reel(page).evaluate((video: HTMLVideoElement) => !video.seeking && video.readyState >= 2)).toBe(true);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(800);
+  await landed(page, at);
 }
 
 test("each film plays once on its own, without sound, and rests on its last step", async ({ browser }) => {
@@ -69,36 +79,39 @@ test("each film plays once on its own, without sound, and rests on its last step
   }
 });
 
+for (const [width, scheme] of VIEWS) {
+  test(`pictures of every film moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
+    const page = await opened(browser, width, scheme);
+    for (const { slug, steps } of FILMS) {
+      await openMoment(page, slug);
+      await expect(reel(page)).toHaveAttribute("data-uncovered", "");
+      const name = `${slug}-${width.viewport.width}-${scheme}`;
+      const moments = { start: 0.4, middle: steps[1].still, end: steps[2].still };
+      for (const [part, at] of Object.entries(moments)) {
+        await hold(page, at);
+        await keep(page, testInfo, `${name}-${part}`);
+      }
+      await expect(stepsOf(page, width).last()).toHaveAttribute("aria-pressed", "true");
+      await stepsOf(page, width).first().click();
+      await expect(stepsOf(page, width).first()).toHaveAttribute("aria-pressed", "true");
+      await landed(page, steps[0].still);
+      if (width.viewport.height > 500) await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
+      if (width.viewport.width >= 1024) await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
+      await hero(page).screenshot({ path: testInfo.outputPath(`${name}-whole.png`) });
+    }
+    await page.context().close();
+  });
+}
+
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    test(`pictures of every film moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
-      const page = await opened(browser, width, scheme);
-      for (const { slug, steps } of FILMS) {
-        await openMoment(page, slug);
-        await expect(reel(page)).toHaveAttribute("data-uncovered", "");
-        const name = `${slug}-${width.viewport.width}-${scheme}`;
-        const moments = { start: 0.4, middle: steps[1].still, end: steps[2].still };
-        for (const [part, at] of Object.entries(moments)) {
-          await hold(page, at);
-          await keep(page, testInfo, `${name}-${part}`);
-        }
-        await expect(stepsOf(page, width).last()).toHaveAttribute("aria-pressed", "true");
-        await stepsOf(page, width).first().click();
-        await expect(stepsOf(page, width).first()).toHaveAttribute("aria-pressed", "true");
-        await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
-        if (width === DESKTOP) await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
-        await hero(page).screenshot({ path: testInfo.outputPath(`${name}-whole.png`) });
-      }
-      await page.context().close();
-    });
-
     test(`pictures of the vat moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
       const page = await opened(browser, width, scheme, { reducedMotion: "reduce" });
       await expect(async () => {
-        await page.goto("/?moment=Kutch-Ajrakh");
+        await page.goto(momentHref("Kutch-Ajrakh"));
         await expect(hero(page)).toHaveAttribute("data-vat-phase", "rest", { timeout: 3_000 });
       }).toPass();
-      await expect.poll(() => hero(page).getByRole("img").first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+      await photographed(page);
       const play = hero(page).getByRole("button", { name: "Play again" });
       for (const phase of ["in", "lifted", "air", "rest"]) {
         await play.click();
@@ -119,14 +132,21 @@ for (const width of WIDTHS) {
       await expect(reel(still)).toHaveCount(0);
       await expect(stepsOf(still, width).last()).toHaveAttribute("aria-pressed", "true");
       await keep(still, testInfo, `${slug}-${width.viewport.width}-reduced-motion`);
-      const markup = await still.content();
-      await bare.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: markup }), { times: 1 });
-      await bare.goto("/", { waitUntil: "networkidle" });
+      await bare.goto(momentHref(slug), { waitUntil: "networkidle" });
+      await expect(hero(bare)).toHaveAttribute("data-moment", slug);
+      await expect(bare.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https?:\/\/[^/]+\/?$/);
       for (const sentence of await hero(bare).locator(".kv-moment-sentence").all()) await expect(sentence).toBeVisible();
       await keep(bare, testInfo, `${slug}-${width.viewport.width}-no-script`);
+      const pictures = hero(still).getByTestId("moment-film").locator("img");
+      await expect(pictures).toHaveCount(1);
       await stepsOf(still, width).first().click();
+      await expect(pictures).toHaveCount(2);
       await expect(hero(still).getByTestId("moment-film").getByRole("img")).toHaveCount(1);
     }
+    await bare.goto(momentHref("Kutch-Ajrakh"), { waitUntil: "networkidle" });
+    await expect(hero(bare)).toHaveAttribute("data-vat-phase", /./);
+    await photographed(bare);
+    await keep(bare, testInfo, `Kutch-Ajrakh-${width.viewport.width}-no-script`);
     await still.context().close();
     const printed = await opened(browser, width, "light");
     await openMoment(printed, FILM_SLUGS[0]);
@@ -149,6 +169,32 @@ for (const width of WIDTHS) {
     await today.context().close();
   });
 }
+
+test("a press before the page has loaded is kept: the step stands, and Play starts the film from it", async ({ browser }) => {
+  const page = await opened(browser, DESKTOP, "light");
+  const { slug, steps } = FILMS[0];
+  await openMoment(page, slug);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/desktop-3.webp", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(momentHref(slug), { waitUntil: "commit" });
+  await expect(async () => {
+    await stepsOf(page, DESKTOP).first().click();
+    await expect(stepsOf(page, DESKTOP).first()).toHaveAttribute("aria-pressed", "true", { timeout: 1_000 });
+  }).toPass();
+  await expect(hero(page)).toHaveAttribute("data-play", "loading");
+  release();
+  await expect(reel(page)).toHaveAttribute("data-uncovered", "");
+  await landed(page, steps[0].still);
+  await hero(page).getByRole("button", { name: "Play" }).click();
+  await expect(hero(page)).toHaveAttribute("data-play", "playing");
+  await page.context().close();
+});
 
 test("previous and next keep focus on the pressed control and announce the moment", async ({ browser }) => {
   const page = await opened(browser, DESKTOP, "light");
@@ -193,7 +239,7 @@ test("a film day's first screen paints its largest element about as soon as the 
     const source = await opened(browser, SMALL_PHONE, "light", { reducedMotion: "reduce" });
     if (FILM_SLUGS.includes(slug)) await openMoment(source, slug);
     else {
-      await source.goto(`/?moment=${slug}`);
+      await source.goto(momentHref(slug));
       await expect(hero(source).locator("#landing-specimen")).toHaveText(slug.replaceAll("-", " "));
     }
     const markup = (await source.content()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");

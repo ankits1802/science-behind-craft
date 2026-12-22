@@ -3,7 +3,7 @@ import type { FilmTimes } from "@/components/landing/moments/filmSteps";
 
 export type VatDefinition = { kind: "vat"; slug: string; name: string };
 
-export type FilmCredit = { credit: string; source: string };
+export type FilmCredit = { credit: string; source?: string };
 
 export type StepDefinition = FilmTimes & { label: string; shows: string; claimId?: string };
 
@@ -19,8 +19,8 @@ export type FilmDefinition = {
 
 export type MomentDefinition = VatDefinition | FilmDefinition;
 
-const WORKSHOP = "the Centre's 2026 workshop, IIT Kharagpur";
-const EPICTETUS = "the Centre's workshop, IIT Kharagpur; filmed by Epictetus Photography";
+const WORKSHOP = "Films: made at the Centre’s 2026 workshop, IIT Kharagpur";
+const EPICTETUS = "Film: made at the Centre’s workshop, IIT Kharagpur, by Epictetus Photography";
 
 export const MOMENTS: readonly MomentDefinition[] = [
   { kind: "vat", slug: LANDING_CRAFT_SLUG, name: LANDING_CRAFT_NAME },
@@ -30,11 +30,11 @@ export const MOMENTS: readonly MomentDefinition[] = [
     name: "Nizamabad Black Pottery",
     claimId: "cca7886a-0407-4502-9b65-927ea3b594f0",
     folder: "nizamabad-black-pottery",
-    film: { credit: WORKSHOP, source: "https://drive.google.com/file/d/1E08vBcdwkqcZaGMxrRnA5hv0BVtnL3Qm/view" },
+    film: { credit: WORKSHOP },
     steps: [
       { from: 0, still: 2.6, label: "Into the clay pot", shows: "A hand sets a brown engraved pot among others inside a large clay pot" },
-      { from: 4.02, still: 6, label: "Dung cakes and smoke", shows: "At night a stick pushes goat dung cakes into the glowing mouth of the large clay pot" },
-      { from: 7.82, still: 10.24, label: "Deep black", shows: "A hand lifts a deep black dish out of the opened clay pot, over more black pottery" }
+      { from: 4.02, still: 5.2, label: "Dung cakes and smoke", shows: "A hand lays a dung cake on the lid of the sealed clay pot as smoke rises beside it; brown pots wait on a board behind" },
+      { from: 5.98, still: 8.35, label: "Deep black", shows: "A hand lifts a deep black dish out of the opened clay pot, over more black pottery" }
     ]
   },
   {
@@ -45,9 +45,9 @@ export const MOMENTS: readonly MomentDefinition[] = [
     folder: "konark-stone-carving",
     film: { credit: EPICTETUS, source: "https://drive.google.com/file/d/1DaIKjJVNqSk5wD_zI1d4BfxH9n_jp68e/view" },
     steps: [
-      { from: 0, still: 1.5, label: "Outline incised", shows: "A chisel cuts the drawn outline of a figure into a block of pink stone" },
-      { from: 3.12, still: 4.4, label: "Stone removed", shows: "A hammer drives a chisel and pink chips of stone come away" },
-      { from: 5.46, still: 7.54, label: "Figure brought out", shows: "The figure stands out in relief from the pink block" }
+      { from: 0, still: 0.9, label: "Outline incised", shows: "A chisel cuts the drawn outline of a figure into a block of pink stone" },
+      { from: 1.54, still: 2.9, label: "Stone removed", shows: "A hammer drives a chisel and pink chips of stone come away" },
+      { from: 3.88, still: 5.9, label: "Figure brought out", shows: "The figure stands out in relief from the pink block" }
     ]
   },
   {
@@ -56,11 +56,11 @@ export const MOMENTS: readonly MomentDefinition[] = [
     name: "Agra Marble Inlay",
     claimId: "fbe2f6dc-2458-5bd5-b474-356e5fc299e5",
     folder: "agra-marble-inlay",
-    film: { credit: EPICTETUS, source: "https://drive.google.com/file/d/1rHmeAkFjhAib3c7XX8K7m0oaUVCplYAk/view" },
+    film: { credit: EPICTETUS },
     steps: [
       { from: 0, still: 1.5, label: "Outline marked", claimId: "fd8c4422-fbab-4daf-b6af-071eb21b8189", shows: "A hand marks an outline with a pointed tool on a marble plate coloured pink" },
       { from: 2.71, still: 4.4, label: "Grooves cut", claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", shows: "A chisel cuts a white recess into the pink face of a marble plate" },
-      { from: 5.62, still: 8, label: "Filled with stone", shows: "Another plate, finished: flowers of blue stone set level in white marble" }
+      { from: 5.62, still: 8.5, label: "Filled with stone", shows: "Pieces of stone sit in the recesses of a pink marble plate while a hand works pale paste round them" }
     ]
   }
 ];

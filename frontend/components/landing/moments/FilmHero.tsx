@@ -8,12 +8,22 @@ import { HERO_SPECIMEN } from "@/components/landing/heroPicture";
 import { MomentPicture, MomentRail } from "@/components/landing/moments/MomentPlayer";
 import type { FilmMoment } from "@/components/landing/moments/resolveMoment";
 import { useMomentFilm, type MomentFilm } from "@/components/landing/moments/useMomentFilm";
+import type { FilmCredit } from "@/components/landing/moments/momentList";
 import { TextLink } from "@/components/ui/TextLink";
 
 function playState({ phase, playing, uncovered }: MomentFilm): string {
-  if (phase === "still") return "still";
+  if (phase !== "film") return phase === "still" ? "still" : "loading";
   if (playing) return "playing";
   return uncovered ? "ready" : "loading";
+}
+
+function CreditLine({ film: { credit, source } }: { film: FilmCredit }) {
+  if (!source) return credit;
+  return (
+    <TextLink href={source} external className="font-normal text-inherit">
+      {credit}
+    </TextLink>
+  );
 }
 
 export function FilmHero({ titleId, moment, lead, days }: { titleId: string; moment: FilmMoment; lead: (rail: ReactNode) => ReactNode; days: ReactNode }) {
@@ -52,15 +62,9 @@ export function FilmHero({ titleId, moment, lead, days }: { titleId: string; mom
               </span>
             }
             steps={<div className="kv-moment-rail">{rail}</div>}
+            gi={moment.gi ? <CitedText sentence={moment.gi} cite={cite} /> : undefined}
             place={moment.place ?? undefined}
-            credit={
-              <>
-                Film:{" "}
-                <TextLink href={moment.film.source} external className="font-normal text-inherit">
-                  {moment.film.credit}
-                </TextLink>
-              </>
-            }
+            credit={<CreditLine film={moment.film} />}
             className="kv-hero-label"
           />
           {days}

@@ -19,10 +19,10 @@ function Still({ folder, step, alt, first, shown }: { folder: string; step: numb
 
 export function MomentPicture({ folder, steps, film, frame, video }: FilmParts & { folder: string; steps: readonly MomentStep[]; film: MomentFilm }) {
   const rest = steps.length - 1;
-  const shown = film.phase === "still" ? film.at : rest;
+  const shown = film.stills.at(-1);
   return (
     <div ref={frame} className="kv-moment-film" data-testid="moment-film">
-      {steps.map((step, index) => (index === rest || film.phase === "still" ? <Still key={step.label} folder={folder} step={index} alt={step.shows} first={index === rest} shown={index === shown} /> : null))}
+      {steps.map((step, index) => (film.stills.includes(index) ? <Still key={step.label} folder={folder} step={index} alt={step.shows} first={index === rest} shown={index === shown} /> : null))}
       {film.phase === "film" && film.src ? <video ref={video} className="kv-moment-reel" data-uncovered={film.uncovered ? "" : undefined} src={film.src} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden {...film.events} /> : null}
     </div>
   );
