@@ -62,8 +62,8 @@ export function stillLayers(files: StillFiles): StillLayers {
   return { relief: [india, ...bands], rivers, lakes, homes, centres, states, stateLines, neighbours, minerals: mineralKeyRows(files.minerals, mineralSites(files.minerals)), credits };
 }
 
-export function stillCut(frame: MapBox): StillCut {
-  const step = frame.width / STILL_GRID;
+export function stillCut(frame: MapBox, grid: number = STILL_GRID): StillCut {
+  const step = frame.width / grid;
   const margin = STILL_MARGIN * step;
   const clip = { x: frame.x - margin, y: frame.y - margin, width: frame.width + 2 * margin, height: frame.height + 2 * margin };
   return { box: frame, clip, units: 1 / step, tolerance: STILL_TOLERANCE * step, speck: STILL_SPECK };
@@ -103,12 +103,12 @@ function baseParts(layers: StillLayers, names: LayerNames, cut: StillCut, held: 
   };
 }
 
-export function cutStill(layers: StillLayers, frame: MapBox, names: LayerNames, held: HeldWaters = NO_WATERS): StillGeometry {
-  const cut = stillCut(frame);
+export function cutStill(layers: StillLayers, frame: MapBox, names: LayerNames, held: HeldWaters = NO_WATERS, grid: number = STILL_GRID): StillGeometry {
+  const cut = stillCut(frame, grid);
   const named = (id: string) => names.physical.includes(id);
   return {
     box: frame,
-    grid: STILL_GRID,
+    grid,
     relief: named("relief") ? layers.relief.map((rings) => cutRings(rings, cut)) : null,
     rivers: named("rivers") ? riverPaths(layers, cut) : null,
     lakes: named("rivers") ? cutRings(layers.lakes, cut) || null : null,
