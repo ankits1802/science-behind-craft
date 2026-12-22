@@ -1,9 +1,11 @@
+import { heroCredit } from "@/components/crafts/PhotoCard";
 import { sourceRefShape } from "@/lib/answerShapes";
-import type { CatalogueHero } from "@/lib/craftCatalogueContract";
 import { mediaRefShape } from "@/lib/explainerBlockBase";
+import { pageFieldPhotoShape } from "@/lib/fieldVoicesContract";
 import { reactionPlayerBlockShape, type ReactionPlayerBlock } from "@/lib/explainerMatter";
 import { indigoVatBlockShape, type IndigoVatBlock } from "@/lib/explainerSignature";
 import { blockSourceIds } from "@/lib/explainerView";
+import type { SciencePhotograph } from "@/lib/scienceView";
 import type { IdeaFigure } from "@/lib/scienceViewIdeas";
 import { list, parseShape, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
@@ -16,15 +18,26 @@ const SHAPES: Readonly<Record<IdeaFigure["kind"], Shape<ScienceBlock>>> = {
   reaction_player: reactionPlayerBlockShape
 };
 
-type CraftPageBody = { chapters?: { items?: { block?: { kind?: string } }[] }[]; pictures?: { media: { id: string } }[]; sources?: unknown };
+type CraftPageBody = {
+  chapters?: { items?: { block?: { kind?: string } }[] }[];
+  pictures?: { media: { id: string } }[];
+  fieldPhotos?: { itemId: string }[];
+  sources?: unknown;
+};
 
-export function pagePhotograph(body: unknown, mediaId: string): CatalogueHero | null {
-  const found = (body as CraftPageBody).pictures?.find((picture) => picture.media.id === mediaId);
+export function pagePhotograph(body: unknown, id: string): SciencePhotograph | null {
+  const page = body as CraftPageBody;
+  const taken = page.fieldPhotos?.find((photo) => photo.itemId === id);
+  if (taken) {
+    const { imageUrl: url, width, height, alt, credit } = parseShape(pageFieldPhotoShape, taken, "ignore");
+    return { url, width, height, alt, credit: `Photo: ${credit}` };
+  }
+  const found = page.pictures?.find((picture) => picture.media.id === id);
   if (!found) return null;
   const media = parseShape(mediaRefShape, found.media, "ignore");
   if (media.display !== "INLINE" || !media.author || !media.licence) return null;
-  const { imageUrl: url, width, height, alt, author, licence, licenceUrl, site, pageUrl } = media;
-  return { url, width, height, alt, author, licence, licenceUrl, site, pageUrl };
+  const { imageUrl: url, width, height, alt, author, licence, site } = media;
+  return { url, width, height, alt, credit: heroCredit({ url, width, height, alt, author, licence, licenceUrl: media.licenceUrl, site, pageUrl: media.pageUrl }) };
 }
 
 export function scienceFigure(body: unknown, figure: IdeaFigure): ScienceFigure | null {

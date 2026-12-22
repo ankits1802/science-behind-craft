@@ -1,5 +1,4 @@
 import { UUID, sourceRefShape } from "@/lib/answerShapes";
-import type { CatalogueHero } from "@/lib/craftCatalogueContract";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
 import type { PlateMaterial } from "@/components/editorial/TypographicPlate";
 import type { IdeaFigure, IdeaRow, ScienceIdea } from "@/lib/scienceViewIdeas";
@@ -29,7 +28,8 @@ export const scienceFactsShape: Shape<ScienceFacts> = object<ScienceFacts>({
   sources: list(sourceRefShape)
 });
 
-export type ScienceCraft = { slug: string; name: string; hero: CatalogueHero | null; material: PlateMaterial };
+export type SciencePhotograph = { url: string; width: number | null; height: number | null; alt: string; credit: string };
+export type ScienceCraft = { slug: string; name: string; photograph: SciencePhotograph | null; material: PlateMaterial };
 export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>> };
 export type IdeaView = {
   slug: string;
@@ -70,7 +70,7 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
   const lede = sentences.get(idea.lede) ?? crafts[0].cells[states.get(crafts[0].slug)!]![0];
   const listed = (slug: string) => crafts.find((craft) => craft.slug === slug);
   const chosen = listed(idea.picture);
-  const picture = chosen?.hero ? chosen : (crafts.find((craft) => craft.hero) ?? crafts[0]);
+  const picture = chosen?.photograph ? chosen : (crafts.find((craft) => craft.photograph) ?? crafts[0]);
   const cited = citedSourceIdsOf([lede, ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []))]);
   return {
     slug: idea.slug,

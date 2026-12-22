@@ -2,7 +2,7 @@ export type IdeaRow = "in" | "done" | "out" | "differs";
 export type IdeaCells = Partial<Record<IdeaRow, readonly string[]>>;
 export type IdeaCraft = { slug: string; states: IdeaRow; cells: IdeaCells };
 export type IdeaFigure = { craft: string; kind: "indigo_vat" | "reaction_player"; steps?: string };
-export const SCIENCE_PHOTOGRAPHS: Readonly<Record<string, string>> = { Bidriware: "cf9210d7-f290-5a0f-904a-c67b2f7102a6" };
+export const SCIENCE_PHOTOGRAPHS: Readonly<Record<string, string>> = { Bidriware: "cf9210d7-f290-5a0f-904a-c67b2f7102a6", "Sanganeri-Hand-Block-Printing": "FIELD_REPOSITORY:cmqlwol7s0065ejb8gppy1gz4", "Bareilly-Cane-Bamboo-Craft": "FIELD_REPOSITORY:cmqkgp890006q124h867y49x1" };
 export type ScienceIdea = { slug: string; title: string; lede: string; picture: string; figure?: IdeaFigure; crafts: readonly IdeaCraft[] };
 
 export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
@@ -24,7 +24,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     picture: "Dabu-Hand-Block-Printing",
     figure: { craft: "Dabu-Hand-Block-Printing", kind: "indigo_vat" },
     crafts: [
-      { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["76afc587-a525-5dff-963a-7fb33ee50252"], out: ["8b628467-f530-5780-a7f3-c1661ca25abc"], differs: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"] } },
+      { slug: "Kutch-Ajrakh", states: "out", cells: { out: ["8b628467-f530-5780-a7f3-c1661ca25abc"], differs: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"] } },
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { done: ["03e5459b-9432-59b3-88c1-e581710c7900"], out: ["07d5f632-a10c-5b24-9104-be86f63d0b98"] } },
       { slug: "Dabu-Hand-Block-Printing", states: "done", cells: { done: ["789c7a7a-f670-5a69-9739-c25d4711784a"], differs: ["8718b8f3-d1d3-5a12-adbb-11b82931ab90"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { done: ["7d40a328-3302-5222-9efd-7f4c8f9b8f4d"], out: ["11b0e788-dd1f-5e48-8d15-dab89883092b"] } }

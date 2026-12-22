@@ -1,5 +1,6 @@
 import { cache } from "react";
 
+import { heroCredit } from "@/components/crafts/PhotoCard";
 import { atlasPlate } from "@/lib/atlasCollection";
 import { CRAFT_PAGE_PATH } from "@/lib/craftPageContract";
 import { SCIENCE_FACTS_PATH, ideaFactIds, ideaView, scienceFactsShape, settledIdeas, type IdeaView, type ScienceCraft } from "@/lib/scienceView";
@@ -29,13 +30,15 @@ const scienceCrafts = cache(async (): Promise<ReadonlyMap<string, ScienceCraft>>
     crafts.map((craft) => {
       const category = categories.find((one) => one.id === craft.categoryId || one.subCategories.some((sub) => sub.id === craft.subCategoryId));
       const material = category ? atlasPlate(category, craft).material : "misc";
-      return [craft.slug, { slug: craft.slug, name: craft.displayName, hero: craft.hero, material }];
+      const hero = craft.hero;
+      const photograph = hero ? { url: hero.url, width: hero.width, height: hero.height, alt: hero.alt, credit: heroCredit(hero) } : null;
+      return [craft.slug, { slug: craft.slug, name: craft.displayName, photograph, material }];
     })
   );
   await Promise.all(
-    Object.entries(SCIENCE_PHOTOGRAPHS).map(async ([slug, mediaId]) => {
+    Object.entries(SCIENCE_PHOTOGRAPHS).map(async ([slug, id]) => {
       const craft = known.get(slug);
-      if (craft) known.set(slug, { ...craft, hero: await fromCraftPage(slug, (body) => pagePhotograph(body, mediaId)) });
+      if (craft) known.set(slug, { ...craft, photograph: await fromCraftPage(slug, (body) => pagePhotograph(body, id)) });
     })
   );
   return known;

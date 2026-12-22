@@ -16,6 +16,7 @@ export type ScienceFixture = {
 };
 
 export const UNREADABLE_IDEA = "heat-softens-before-shaping";
+export const SMOKE_READABLE_PATH = "/science-smoke/readable";
 
 export function scienceFixture(): ScienceFixture {
   return JSON.parse(gunzipSync(readFileSync(join(__dirname, "scienceFixture.json.gz"))).toString("utf8"));
@@ -27,14 +28,20 @@ type Route = (query: URLSearchParams) => Answer;
 export function scienceRoutes(): [string, Route][] {
   const fixture = scienceFixture();
   const unreadable = SCIENCE_IDEAS.find((idea) => idea.slug === UNREADABLE_IDEA)?.lede;
+  let readable = false;
   const facts: Route = (query) => {
     const asked = query.getAll("id");
-    if (asked.includes(unreadable ?? "")) return { status: 500, body: JSON.stringify({ detail: "Unavailable" }) };
+    if (!readable && asked.includes(unreadable ?? "")) return { status: 500, body: JSON.stringify({ detail: "Unavailable" }) };
     const found = asked.flatMap((claimId) => (fixture.facts[claimId] ? [{ claimId, sentence: fixture.facts[claimId] }] : []));
     return { status: 200, body: JSON.stringify({ schemaVersion: 1, facts: found, sources: fixture.sources }) };
   };
   const stored = (body: unknown): Route => () => ({ status: 200, body: JSON.stringify(body) });
+  const switched: Route = (query) => {
+    readable = query.get("readable") === "true";
+    return { status: 200, body: JSON.stringify({ readable }) };
+  };
   return [
+    [SMOKE_READABLE_PATH, switched],
     ["/api/science/facts", facts],
     [`/api${CRAFT_CATALOGUE_PATH}`, stored(fixture.catalogue)],
     ...Object.entries(fixture.pages).map(([slug, page]): [string, Route] => [`/api${CRAFT_PAGE_PATH(slug)}`, stored(page)])

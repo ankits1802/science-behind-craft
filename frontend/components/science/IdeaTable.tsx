@@ -38,7 +38,7 @@ export function IdeaTable({ title, crafts, all }: { title: string; crafts: reado
                     <p key={sentence.id}>
                       <ExplainerSentence sentence={sentence} />
                     </p>
-                  )) ?? <span className="font-ui text-label font-normal text-ink-3">Not stated</span>}
+                  )) ?? <span className="font-ui text-label font-normal text-ink-3">No separate fact</span>}
                 </td>
               ))}
             </tr>

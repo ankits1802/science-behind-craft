@@ -41,7 +41,7 @@ const IDEA: ScienceIdea = {
   ]
 };
 
-const KNOWN = new Map<string, ScienceCraft>(["A", "B", "C", "D"].map((slug) => [slug, { slug, name: `Craft ${slug}`, hero: null, material: "misc" }]));
+const KNOWN = new Map<string, ScienceCraft>(["A", "B", "C", "D"].map((slug) => [slug, { slug, name: `Craft ${slug}`, photograph: null, material: "misc" }]));
 
 function read(ids: readonly string[]): ScienceFacts {
   return {
@@ -125,11 +125,13 @@ test("each idea's figure is read from its craft page, keeping only the steps abo
   expect(scienceFigure({}, { craft: "A", kind: "indigo_vat" })).toBeNull();
 });
 
-test("a photograph chosen from a craft page is the page's own, and goes when the page drops it", () => {
+test("a photograph chosen from a craft page is the page's own, credited, and goes when the page drops it", () => {
   const { pages } = scienceFixture();
-  for (const [slug, mediaId] of Object.entries(SCIENCE_PHOTOGRAPHS)) {
-    expect(pagePhotograph(pages[slug], mediaId)?.url, slug).toContain("upload.wikimedia.org");
-    expect(pagePhotograph({ pictures: [] }, mediaId), slug).toBeNull();
+  for (const [slug, id] of Object.entries(SCIENCE_PHOTOGRAPHS)) {
+    const photograph = pagePhotograph(pages[slug], id);
+    expect(photograph?.url, slug).toMatch(/^https:\/\//);
+    expect(photograph?.credit, slug).toMatch(/^Photo: /);
+    expect(pagePhotograph({ pictures: [], fieldPhotos: [] }, id), slug).toBeNull();
   }
 });
 

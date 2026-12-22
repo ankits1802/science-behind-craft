@@ -4,12 +4,12 @@ import { scienceHref } from "../lib/scienceView";
 import { SCIENCE_IDEAS } from "../lib/scienceViewIdeas";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
-import { UNREADABLE_IDEA } from "./scienceSmokeApi";
+import { SMOKE_READABLE_PATH, UNREADABLE_IDEA } from "./scienceSmokeApi";
 import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 15_000;
-const SCROLL_PAUSE_MS = 60;
+const SIDEWAYS_PX = 420;
 const AIR = "air-turns-the-dye-blue";
 const COMPARED = `${scienceHref(AIR)}?compare=Kutch-Ajrakh,Dabu-Hand-Block-Printing`;
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
@@ -23,7 +23,11 @@ const LIGHT_ONLY: readonly { name: string; path: string }[] = [
   { name: "rubbing", path: scienceHref("rubbing-makes-a-surface-smooth") },
   { name: "mordant", path: scienceHref("the-mordant-decides-the-colour") },
   { name: "iron", path: scienceHref("iron-and-tannin-make-black") },
-  { name: "metal", path: scienceHref("melted-metal-takes-the-mould") }
+  { name: "metal", path: scienceHref("melted-metal-takes-the-mould") },
+  { name: "resist", path: scienceHref("keeping-colour-out") },
+  { name: "ferment", path: scienceHref("ferment-before-use") },
+  { name: "dung", path: scienceHref("dung-and-sun-whiten-cloth") },
+  { name: "soften", path: scienceHref(UNREADABLE_IDEA) }
 ];
 
 test.beforeAll(() => {
@@ -31,16 +35,15 @@ test.beforeAll(() => {
 });
 
 async function settled(page: Page): Promise<void> {
-  await page.evaluate(async (pause) => {
-    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, pause));
-    }
+  for (const image of await page.locator("main img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.soft(image).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
+    expect.soft(await image.evaluate((node) => (node as HTMLImageElement).naturalWidth), "a picture that did not load").toBeGreaterThan(0);
+  }
+  await page.evaluate(() => {
+    for (const region of document.querySelectorAll('[data-testid="science-table"]')) region.scrollLeft = 0;
     window.scrollTo(0, 0);
-  }, SCROLL_PAUSE_MS);
-  await expect
-    .soft(async () => expect(await page.locator("main img").evaluateAll((images) => images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)).toBe(0))
-    .toPass({ timeout: PICTURE_TIMEOUT_MS });
+  });
 }
 
 async function visit(browser: Browser, options: BrowserContextOptions, path: string): Promise<{ page: Page; errors: string[] }> {
@@ -65,6 +68,27 @@ async function captured(browser: Browser, name: string, path: string, width: Wid
   await page.context().close();
 }
 
+test.describe.configure({ mode: "default" });
+
+async function makeReadable(readable: boolean): Promise<void> {
+  const answer = await fetch(new URL(`${SMOKE_READABLE_PATH}?readable=${readable}`, smokeApiAddress()!));
+  expect(answer.ok).toBe(true);
+}
+
+test("one idea that cannot be read leaves the others listed, and returns once it can", async ({ browser }) => {
+  await makeReadable(false);
+  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/science");
+  await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length - 1);
+  await expect(page.locator(`a[href="${scienceHref(UNREADABLE_IDEA)}"]`)).toHaveCount(0);
+  await page.goto(scienceHref(UNREADABLE_IDEA), { waitUntil: "networkidle" });
+  await expect(page.locator('[data-testid^="error-"]').first()).toBeVisible();
+  await expect(page.getByTestId("error-not-found")).toHaveCount(0);
+  await makeReadable(true);
+  await page.goto("/science", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length);
+  await page.context().close();
+});
+
 for (const width of WIDTHS) {
   for (const { name, path } of EVERY_SCHEME) {
     for (const scheme of SCHEMES) {
@@ -76,21 +100,16 @@ for (const width of WIDTHS) {
   }
 }
 
-test("one idea that cannot be read leaves the others listed", async ({ browser }) => {
-  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/science");
-  await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length - 1);
-  await expect(page.locator(`a[href="${scienceHref(UNREADABLE_IDEA)}"]`)).toHaveCount(0);
-  await page.context().close();
-});
-
 test("an idea that does not exist is not found", async ({ browser }) => {
-  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), scienceHref("alum"));
+  const page = await (await browser.newContext(contextOptions(DESKTOP, "light"))).newPage();
+  const response = await page.goto(scienceHref("alum"), { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(404);
   await expect(page.getByTestId("science-table")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Go back" })).toBeVisible();
+  await expect(page.getByTestId("error-not-found")).toBeVisible();
   await page.context().close();
 });
 
-test("two crafts are chosen with the keyboard and a citation opens", async ({ browser }) => {
+test("two crafts are chosen with the keyboard", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref(AIR));
   const columns = page.locator('[data-testid="science-table"] thead th');
   const all = await columns.count();
@@ -100,8 +119,29 @@ test("two crafts are chosen with the keyboard and a citation opens", async ({ br
   await expect(page.getByRole("status").filter({ hasText: "Choose one more." })).toBeVisible();
   await chips.nth(1).press("Enter");
   await expect(columns).toHaveCount(2);
+  await page.context().close();
+});
+
+test("a citation opens on a phone", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref("heat-changes-colour"));
   await page.locator('[data-testid="science-table"] td button').first().click();
   await page.screenshot({ path: test.info().outputPath("science-citation-small-phone-light.png") });
+  await page.context().close();
+});
+
+test("the row names stay in view when the crafts are swiped on a phone", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref(AIR));
+  await settled(page);
+  const table = page.getByTestId("science-table");
+  await table.scrollIntoViewIfNeeded();
+  const swiped = await table.evaluate((region, by) => (region.scrollLeft = by), SIDEWAYS_PX);
+  expect(swiped).toBeGreaterThan(0);
+  expect(await table.evaluate((region) => region.scrollLeft)).toBeGreaterThan(SIDEWAYS_PX / 2);
+  for (const label of await table.locator('th[scope="rowgroup"] span').all()) {
+    const box = await label.boundingBox();
+    expect(box && box.x >= 0 && box.x + box.width <= SMALL_PHONE.viewport.width).toBe(true);
+  }
+  await still(page, "science-air-swiped-small-phone");
   await page.context().close();
 });
 
@@ -113,6 +153,7 @@ test("an idea is complete with reduced motion, without script and in print", asy
 
   const plain = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, scienceHref(AIR));
   await expect(plain.page.getByTestId("science-table")).toBeVisible();
+  await settled(plain.page);
   await still(plain.page, "science-air-no-script");
   await plain.page.context().close();
 
