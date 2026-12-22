@@ -47,7 +47,7 @@ async function openedMaking(browser: Browser, width: Width, scheme: Scheme): Pro
   return page;
 }
 
-async function halfWayTo(page: Page, stop: string): Promise<void> {
+async function partWayTo(page: Page, stop: string, share = 0.5): Promise<void> {
   const place = await page.evaluate((id) => {
     const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-step] > span[id]"));
     const at = anchors.findIndex((anchor) => anchor.id === id);
@@ -57,7 +57,7 @@ async function halfWayTo(page: Page, stop: string): Promise<void> {
   }, stop);
   const [before, next] = place.tops;
   const span = Math.min(next - before, makingRun(place.viewport, place.line, place.held));
-  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), next - place.line - 1 - span / 2);
+  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), next - place.line - 1 - span * (1 - share));
   await page.waitForTimeout(900);
 }
 
@@ -90,7 +90,7 @@ test("half-way between any two stages the cloth is whole, and its caption names 
   for (const [width, stops] of [[SMALL_PHONE, STOPS.slice(1)], [DESKTOP, ["bare", "drying", "gach"]]] as const) {
     const page = await openedMaking(browser, width, "light");
     for (const stop of stops) {
-      await halfWayTo(page, stop);
+      await partWayTo(page, stop);
       const left = STOPS[STOPS.findIndex((id) => id === stop) - 1];
       await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", left);
       await expect(page.locator(`[data-chapter-rail] a[href="#${left}"]`)).toHaveAttribute("aria-current", "location");
@@ -98,6 +98,18 @@ test("half-way between any two stages the cloth is whole, and its caption names 
     }
     await page.context().close();
   }
+});
+
+test("a quarter and three quarters of the way the cloth is whole too, where it comes apart, is printed and is turned", async ({ browser }) => {
+  test.setTimeout(90_000);
+  const page = await openedMaking(browser, SMALL_PHONE, "light");
+  for (const stop of ["bare", "outline", "drying"]) {
+    for (const share of [0.25, 0.75]) {
+      await partWayTo(page, stop, share);
+      await page.screenshot(shot(`part-${stop}-${share * 100}`));
+    }
+  }
+  await page.context().close();
 });
 
 test("on a phone held sideways the cloth stands beside the words", async ({ browser }) => {
@@ -148,7 +160,7 @@ test("the site's own reduced-motion switch shows the stills at once, and turning
   const context = await browser.newContext(contextOptions(SMALL_PHONE, "dark"));
   const page = await context.newPage();
   await page.goto(MADE);
-  await expect(page.getByTestId("making-object")).toBeVisible();
+  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
   await page.evaluate(() => document.documentElement.setAttribute("data-reduced-motion", "true"));
   await expect(page.getByTestId("making-object")).toBeHidden();
   const stills = page.getByTestId("making-still");

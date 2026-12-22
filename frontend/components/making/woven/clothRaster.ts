@@ -191,16 +191,19 @@ export function partLookUp(frame: RasterFrame): LookUp {
   return { colour, relief };
 }
 
+const byte = (value: number): number => (value > 255 ? 255 : value + 0.5);
+
 export function paintCloth(out: Uint8ClampedArray, maps: RasterMaps, frame: RasterFrame): void {
   const { colour, relief } = partLookUp(frame);
   const field = maps.fields["field" in frame.spread ? frame.spread.field : "soak"];
-  for (let at = 0; at < maps.part.length; at += 1) {
-    const key = maps.part[at] * LEVELS + field[at];
-    const light = maps.shade[at] / FULL_SHADE + (relief[key] * maps.relief[at]) / 255;
-    const pixel = at * 4;
-    out[pixel] = colour[key * 3] * light;
-    out[pixel + 1] = colour[key * 3 + 1] * light;
-    out[pixel + 2] = colour[key * 3 + 2] * light;
-    out[pixel + 3] = maps.alpha[at];
+  const { part, shade, alpha, relief: slope } = maps;
+  const pixels = new Uint32Array(out.buffer, out.byteOffset, part.length);
+  for (let at = 0; at < part.length; at += 1) {
+    const key = part[at] * LEVELS + field[at];
+    const light = shade[at] / FULL_SHADE + (relief[key] * slope[at]) / 255;
+    const red = byte(colour[key * 3] * light);
+    const green = byte(colour[key * 3 + 1] * light);
+    const blue = byte(colour[key * 3 + 2] * light);
+    pixels[at] = (alpha[at] << 24) | (blue << 16) | (green << 8) | red;
   }
 }

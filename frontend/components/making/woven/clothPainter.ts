@@ -94,13 +94,24 @@ function painterOf(cloth: WovenCloth, parts: readonly string[], maps: RasterMaps
   let block = blockPicture(blockSide, colourOf(WOOD));
   const coloured = (surface: MakingSurface): PartColour[] => parts.map((part) => ({ rgb: colourOf(surface[part].token), raised: surface[part].raised }));
   const spreadOf = (move: string): Spread => (move === UNMAKING ? { fades: cloth.fades } : { field: FIELD_OF_MOVE[move] ?? "soak" });
+  let painted = "";
+  const paint = ({ from, to, move, share }: SceneFrame) => {
+    const same = parts.every((part) => from.surface[part].token === to.surface[part].token && from.surface[part].raised === to.surface[part].raised);
+    const shares = same ? 0 : share;
+    const wanted = JSON.stringify([from.surface, to.surface, move, shares]);
+    if (wanted === painted) return;
+    paintCloth(image.data, maps, { from: coloured(from.surface), to: coloured(to.surface), spread: spreadOf(move), share: shares });
+    painted = wanted;
+  };
   return {
     recolour() {
+      painted = "";
       colourOf = colourReader(probe);
       block = blockPicture(blockSide, colourOf(WOOD));
     },
-    draw({ from, to, move, share }: SceneFrame) {
-      paintCloth(image.data, maps, { from: coloured(from.surface), to: coloured(to.surface), spread: spreadOf(move), share });
+    draw(frame: SceneFrame) {
+      const { move, share } = frame;
+      paint(frame);
       shown.putImageData(image, 0, 0);
       const between = share > 0 && share < 1;
       shown.canvas.style.transform = between && move === "turn" ? turnedPose(share, shown.canvas.clientWidth) : "";
