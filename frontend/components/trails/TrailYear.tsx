@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { CitationChips } from "@/components/answer/CitationContext";
 import { WHOLE_MAP } from "@/components/map/layout";
 import { LABEL_FONT, LABEL_HALO } from "@/components/map/MapLabelLayer";
 import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
@@ -9,7 +10,7 @@ import { TrailMap } from "@/components/trails/TrailMap";
 import { Button } from "@/components/ui/button";
 import { DatasetCredit } from "@/components/DatasetCredit";
 import { MONTHS, MONTH_NAMES, monthInitial, monthsText, rainText } from "@/lib/seasonsView";
-import { frameFor } from "@/lib/trailsMap";
+import { frameFor, withHeadroom } from "@/lib/trailsMap";
 import { HEAT_LABELS, climateStops, heatStep, mostRain, readingText, wettestOnTrail, yearFinding, type ClimateStop } from "@/lib/trailsYear";
 import type { TrailView } from "@/lib/trailsView";
 import { cn } from "@/lib/utils";
@@ -69,8 +70,8 @@ function useYearClock(start: number) {
 export function TrailYear({ view }: { view: TrailView }) {
   const stops = useMemo(() => climateStops(view.stops), [view.stops]);
   const { host, month, moving, wanted, playing, choose, toggle } = useYearClock(stops.length ? wettestOnTrail(stops) : 0);
-  const mapStops = useMemo(() => stops.map((stop) => ({ key: stop.craft.slug, name: stop.place, latitude: stop.latitude, longitude: stop.longitude })), [stops]);
-  const frame = useMemo(() => (mapStops.length ? frameFor(mapStops, YEAR_SHARE, WHOLE_MAP.width, 1) : WHOLE_MAP), [mapStops]);
+  const mapStops = useMemo(() => stops.map((stop) => ({ key: stop.craft.slug, name: stop.districtName, latitude: stop.latitude, longitude: stop.longitude })), [stops]);
+  const frame = useMemo(() => (mapStops.length ? withHeadroom(frameFor(mapStops, YEAR_SHARE, WHOLE_MAP.width, 1)) : WHOLE_MAP), [mapStops]);
   if (stops.length === 0) return null;
   const most = mostRain(stops);
   const finding = yearFinding(stops);
@@ -115,7 +116,7 @@ export function TrailYear({ view }: { view: TrailView }) {
               <li key={stop.craft.slug} className="grid gap-2" data-testid="trail-row">
                 <p className="flex flex-wrap items-baseline justify-between gap-x-4 font-ui text-ui text-ink-1">
                   <span className="font-semibold">
-                    {view.stops.indexOf(stop) + 1} · {stop.place}
+                    {view.stops.indexOf(stop) + 1} · {stop.districtName}
                   </span>
                   <span className="text-ink-2 [font-variant-numeric:lining-nums_tabular-nums]">
                     {MONTH_NAMES[month].slice(0, 3)} · {readingText(stop, month)}
@@ -128,13 +129,14 @@ export function TrailYear({ view }: { view: TrailView }) {
                       <span className="kv-trail-rain">
                         <span style={{ blockSize: `${(stop.climate.rain[number - 1] / most) * 100}%` }} />
                       </span>
-                      <span className={cn("kv-trail-mark", stop.season?.months.includes(number) && "kv-trail-mark-on")} />
+                      <span className={cn("kv-trail-mark", stop.season?.inYear && stop.season.months.includes(number) && "kv-trail-mark-on")} />
                     </span>
                   ))}
                 </div>
-                {stop.season ? (
-                  <p className="font-ui text-label text-ink-2">
+                {stop.season?.inYear ? (
+                  <p className="font-ui text-label text-ink-2" data-cite-host="">
                     <span className="font-semibold text-ink-1">{stop.season.tag}</span>
+                    <CitationChips citations={stop.season.claim.citations} />
                     {stop.season.months.length ? ` (${monthsText(stop.season.months)}, underlined)` : ""}
                   </p>
                 ) : null}
@@ -163,7 +165,7 @@ export function TrailYear({ view }: { view: TrailView }) {
                   <tr>
                     <th scope="col" className="pe-3 text-start">Month</th>
                     {stops.map((stop) => (
-                      <th key={stop.craft.slug} scope="col" className="pe-3 text-start">{stop.place}</th>
+                      <th key={stop.craft.slug} scope="col" className="pe-3 text-start">{stop.districtName}</th>
                     ))}
                   </tr>
                 </thead>

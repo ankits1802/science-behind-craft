@@ -1,10 +1,12 @@
+import { PlatePicture } from "@/components/editorial/Plate";
 import type { TrailPicture } from "@/lib/trailsView";
-import { cn } from "@/lib/utils";
 
 export const rightsAnchor = (key: string) => `rights-${key}`;
 
 export function TrailImage({ picture, sizes, priority = false, className }: { picture: TrailPicture; sizes: string; priority?: boolean; className?: string }) {
-  return <img src={picture.src} srcSet={picture.srcSet} sizes={picture.srcSet ? sizes : undefined} alt={picture.alt} width={picture.width ?? undefined} height={picture.height ?? undefined} loading={priority ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className={cn("block h-full w-full object-cover", className)} />;
+  const sources = { src: picture.src, srcSet: picture.srcSet, sizes: picture.srcSet ? sizes : undefined, largest: picture.src };
+  const size = picture.width && picture.height ? { width: picture.width, height: picture.height } : undefined;
+  return <PlatePicture alt={picture.alt} sources={sources} size={size} priority={priority} className={className} />;
 }
 
 export function PictureCredit({ picture, anchor }: { picture: TrailPicture; anchor: string }) {

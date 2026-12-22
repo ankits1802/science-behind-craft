@@ -6,17 +6,15 @@ import { OVERVIEW_SHARE, frameFor } from "@/lib/trailsMap";
 import { kmText, trailHref, type TrailView } from "@/lib/trailsView";
 
 function TrailCard({ view, priority }: { view: TrailView; priority: boolean }) {
-  const mapStops = view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.place, latitude: stop.latitude, longitude: stop.longitude }));
+  const mapStops = view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.districtName, latitude: stop.latitude, longitude: stop.longitude }));
   return (
     <li className="grid min-w-0 grid-rows-[auto_1fr_auto] gap-3 border-t border-ink-1 pt-4" data-testid="trail-card">
       <div className="grid min-w-0 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-stretch gap-2">
         {view.cover ? (
-          <div className="kv-trail-cover overflow-hidden rounded-plate border border-rule">
-            <TrailImage picture={view.cover} sizes="(min-width: 1024px) 28vw, 60vw" priority={priority} />
-          </div>
+          <TrailImage picture={view.cover} sizes="(min-width: 1024px) 28vw, 60vw" priority={priority} className="kv-trail-cover border border-rule" />
         ) : null}
         <div className="kv-trail-cardmap overflow-hidden rounded-plate border border-rule" aria-hidden="true">
-          <TrailMap stops={mapStops} frame={frameFor(mapStops, OVERVIEW_SHARE, WHOLE_MAP.width, 1.75)} gapPx={24} widthPx={220} />
+          <TrailMap stops={mapStops} frame={frameFor(mapStops, OVERVIEW_SHARE, WHOLE_MAP.width, 1.75)} gapPx={22} widthPx={130} />
         </div>
       </div>
       <div className="grid content-start gap-2">
@@ -26,7 +24,7 @@ function TrailCard({ view, priority }: { view: TrailView; priority: boolean }) {
           </SiteLink>
         </h2>
         <p className="font-reading text-body text-ink-2">{view.idea}</p>
-        <p className="font-ui text-ui text-ink-1">{view.stops.map((stop) => stop.place).join(" → ")}</p>
+        <p className="font-ui text-ui text-ink-1">{view.stops.map((stop) => stop.districtName).join(" → ")}</p>
         <p className="font-ui text-label text-ink-3">
           {view.stops.length} stops · {kmText(view.totalKm)} in straight lines
         </p>

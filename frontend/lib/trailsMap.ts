@@ -5,6 +5,8 @@ export const MAP_ASPECT = 0.9;
 export const NOMINAL_PX = 420;
 export const OVERVIEW_SHARE = 0.2;
 export const LEG_SHARE = 0.14;
+export const STOP_SHARE = 0.1;
+export const GAUGE_ROOM = 0.16;
 const PADDING = 0.2;
 const PASSES = 40;
 
@@ -22,9 +24,8 @@ export function frameFor(points: readonly Ground[], minShare: number, whole: num
 }
 
 export function legPoints<T>(stops: readonly T[], current: number): readonly T[] {
-  if (current < 0 || stops.length < 2) return stops;
-  const from = Math.max(0, current - 1);
-  return stops.slice(from, Math.max(current + 1, from + 2));
+  if (current < 0) return stops;
+  return stops.slice(Math.max(0, current - 1), current + 1);
 }
 
 export function spreadSpots(spots: readonly Projected[], frame: MapBox, gapPx: number, widthPx: number = NOMINAL_PX): Projected[] {
@@ -73,4 +74,8 @@ export function labelSides(spots: readonly Projected[], frame: MapBox): LabelSid
     const nearest = others.reduce((best, one) => (Math.hypot(one.x - spot.x, one.y - spot.y) < Math.hypot(best.x - spot.x, best.y - spot.y) ? one : best));
     return nearest.x > spot.x ? "end" : "start";
   });
+}
+
+export function withHeadroom(frame: MapBox, share: number = GAUGE_ROOM): MapBox {
+  return { x: frame.x, y: frame.y - frame.height * share, width: frame.width, height: frame.height * (1 + share) };
 }

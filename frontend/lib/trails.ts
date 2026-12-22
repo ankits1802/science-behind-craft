@@ -1,4 +1,4 @@
-export type TrailSeason = { claim: string; tag: string; months?: readonly number[] };
+export type TrailSeason = { claim: string; tag: string; months?: readonly number[]; inYear?: false };
 export type TrailStop = {
   craft: string;
   district: number;
@@ -7,14 +7,15 @@ export type TrailStop = {
   season?: TrailSeason;
   photo: { id: string; caption: string };
 };
-export type Trail = { slug: string; title: string; idea: string; cover: string; stops: readonly TrailStop[] };
+export type Trail = { slug: string; title: string; idea: string; cover: string; needsSeason?: true; stops: readonly TrailStop[] };
 
 export const TRAILS: readonly Trail[] = [
   {
     slug: "printing-and-the-rains",
     title: "When the rains stop the printing",
-    idea: "Four places print cloth with carved blocks. In each, the monsoon stops or slows the work.",
+    idea: "Cloth printed with carved blocks, and what the monsoon does to the work.",
     cover: "Bagh-Prints-Of-Madhya-Pradesh",
+    needsSeason: true,
     stops: [
       {
         craft: "Kutch-Ajrakh",
@@ -53,8 +54,9 @@ export const TRAILS: readonly Trail[] = [
   {
     slug: "working-round-the-monsoon",
     title: "Working round the monsoon",
-    idea: "Clay, stone, painted cloth and cast metal, and what the rains ask of each.",
+    idea: "What the rains ask of the people who make things, one workshop craft at a time.",
     cover: "Orissa-Pattachitra",
+    needsSeason: true,
     stops: [
       {
         craft: "Ghurni-Clay-Doll-Craft",
@@ -93,7 +95,7 @@ export const TRAILS: readonly Trail[] = [
   {
     slug: "hard-things-give-way",
     title: "Where hard things give way",
-    idea: "Stone ground to fit, glass softened by fire, cane bent with a flame, clay cut and filled with silver, stone pierced into lattice.",
+    idea: "Each craft here takes something hard and makes it give way.",
     cover: "Firozabad-Glass",
     stops: [
       {
@@ -138,7 +140,7 @@ export const TRAILS: readonly Trail[] = [
   {
     slug: "polished-until-it-shines",
     title: "Polished until it shines",
-    idea: "Granite, wood, dark stone and metal, each rubbed until the surface answers the light.",
+    idea: "Work that is finished by rubbing, until the surface answers the light.",
     cover: "Aranmula-Kannadi",
     stops: [
       {
@@ -154,7 +156,7 @@ export const TRAILS: readonly Trail[] = [
         district: 631,
         place: "Channapatna",
         see: ["6a5493ef-6d03-50d0-8397-53ea5234b862"],
-        season: { claim: "6d053b71-5a03-548d-9e52-d71f6d4a0abe", tag: "Wood is seasoned away from heat and sun" },
+        season: { claim: "6d053b71-5a03-548d-9e52-d71f6d4a0abe", tag: "Wood is seasoned away from heat and sun", inYear: false },
         photo: { id: "d0aed7e6-3b26-5c59-8d9d-661fe7d07291", caption: "A turner holds a tool to wood spinning on a power lathe, lacquered beads beside it." }
       },
       {

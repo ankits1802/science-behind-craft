@@ -11,7 +11,7 @@ import { useTrailStop } from "@/components/trails/useTrailStop";
 import { useTween } from "@/components/trails/useTween";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
-import { LEG_SHARE, OVERVIEW_SHARE, frameFor, legPoints } from "@/lib/trailsMap";
+import { LEG_SHARE, OVERVIEW_SHARE, STOP_SHARE, frameFor, legPoints } from "@/lib/trailsMap";
 import { kmText, type TrailStopView, type TrailView } from "@/lib/trailsView";
 import { WHOLE_MAP } from "@/components/map/layout";
 
@@ -24,7 +24,7 @@ function StopStep({ stop, index, stops }: { stop: TrailStopView; index: number; 
     <div className="grid min-w-0 content-center gap-4">
       <p className="kicker">
         Stop {index + 1} of {stops.length}
-        {stop.legKm === null ? "" : ` · ${kmText(stop.legKm)} in a straight line from ${stops[index - 1].place}`}
+        {stop.legKm === null ? "" : ` · ${kmText(stop.legKm)} in a straight line from ${stops[index - 1].districtName}`}
       </p>
       <div>
         <h2 className="font-headline text-h2 text-ink-1">{stop.craft.name}</h2>
@@ -32,9 +32,7 @@ function StopStep({ stop, index, stops }: { stop: TrailStopView; index: number; 
       </div>
       {stop.picture ? (
         <figure className="grid gap-2">
-          <div className="kv-trail-photo overflow-hidden rounded-plate border border-rule">
-            <TrailImage picture={stop.picture} sizes="(min-width: 1024px) 40vw, 100vw" priority={index === 0} />
-          </div>
+          <TrailImage picture={stop.picture} sizes="(min-width: 1024px) 40vw, 100vw" priority={index === 0} className="kv-trail-photo border border-rule" />
           <figcaption className="font-reading text-figcaption italic text-ink-2">
             {stop.picture.caption}{" "}
             <span className="font-ui text-caption not-italic text-ink-3">
@@ -61,7 +59,7 @@ function StopStep({ stop, index, stops }: { stop: TrailStopView; index: number; 
         </SiteLink>
         <span className="kv-trail-onward">
           <TextLink href={next ? `#${stopAnchor(index + 1)}` : "#trail-year"} standalone>
-            {next ? `Next: ${next.place}` : "The year on this trail"}
+            {next ? `Next: ${next.districtName}` : "The year on this trail"}
           </TextLink>
         </span>
       </p>
@@ -74,8 +72,8 @@ export function TrailWalk({ view }: { view: TrailView }) {
   const { hold, current } = useTrailStop(map);
   const moving = useMotionAllowed();
   const shown = moving ? current : -1;
-  const mapStops = useMemo(() => view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.place, latitude: stop.latitude, longitude: stop.longitude })), [view.stops]);
-  const target = useMemo(() => frameFor(legPoints(mapStops, shown), shown < 0 ? OVERVIEW_SHARE : LEG_SHARE, WHOLE_MAP.width), [mapStops, shown]);
+  const mapStops = useMemo(() => view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.districtName, latitude: stop.latitude, longitude: stop.longitude })), [view.stops]);
+  const target = useMemo(() => frameFor(legPoints(mapStops, shown), shown < 0 ? OVERVIEW_SHARE : shown === 0 ? STOP_SHARE : LEG_SHARE, WHOLE_MAP.width), [mapStops, shown]);
   const frame = useTween(target, moving);
 
   return (
@@ -87,7 +85,7 @@ export function TrailWalk({ view }: { view: TrailView }) {
             {view.stops.map((stop, index) => (
               <a key={stop.craft.slug} href={`#${stopAnchor(index)}`} className="kv-trail-jump" aria-current={index === shown ? "step" : undefined}>
                 <span aria-hidden="true">{index + 1}</span>
-                <span className="kv-trail-jump-name">{stop.place}</span>
+                <span className="kv-trail-jump-name">{stop.districtName}</span>
                 <span className="sr-only">, stop {index + 1}</span>
               </a>
             ))}

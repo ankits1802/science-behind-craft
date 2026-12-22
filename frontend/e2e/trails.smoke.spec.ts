@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 
-import { TRAILS } from "../lib/trails";
+import { TRAILS, type Trail } from "../lib/trails";
 import { trailHref } from "../lib/trailsView";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
@@ -9,6 +9,7 @@ import { smokeApiAddress } from "./smokeApi";
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 20_000;
 const WALKED = TRAILS[0];
+const CROWDED = TRAILS.find((trail) => trail.slug === "hard-things-give-way") ?? TRAILS[0];
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const SETTLE_MS = 1_200;
 
@@ -62,17 +63,20 @@ async function toStop(page: Page, index: number): Promise<void> {
   await page.waitForTimeout(SETTLE_MS);
 }
 
-async function walked(browser: Browser, width: Width, scheme: Scheme): Promise<void> {
-  const { page, errors } = await visit(browser, contextOptions(width, scheme), trailHref(WALKED.slug));
+async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Trail): Promise<void> {
+  const { page, errors } = await visit(browser, contextOptions(width, scheme), trailHref(trail.slug));
   await picturesDrawn(page);
-  const name = `trail-${width.key}-${scheme}`;
+  const name = `trail-${trail.slug}-${width.key}-${scheme}`;
   await page.waitForTimeout(SETTLE_MS);
   await noSidewaysScroll(page);
   await shot(page, `${name}-0-top`);
-  for (let index = 0; index < WALKED.stops.length; index += 1) {
+  for (let index = 0; index < trail.stops.length; index += 1) {
     await toStop(page, index);
     await shot(page, `${name}-${index + 1}-stop`);
   }
+  await page.getByRole("navigation", { name: "Stops" }).getByRole("link").nth(2).press("Enter");
+  await page.waitForTimeout(SETTLE_MS);
+  await shot(page, `${name}-jumped-3`);
   await page.getByTestId("trail-year").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.getByTestId("trail-year").getByRole("button", { name: "July" }).click();
   await page.waitForTimeout(SETTLE_MS);
@@ -87,7 +91,9 @@ async function walked(browser: Browser, width: Width, scheme: Scheme): Promise<v
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    test(`a whole trail, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme));
+    for (const trail of [WALKED, CROWDED]) {
+      test(`${trail.slug}, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme, trail));
+    }
 
     test(`the index and every trail at ${width.key} in ${scheme}`, async ({ browser }) => {
       for (const [name, path] of [["index", "/trails"], ...TRAILS.map((trail) => [trail.slug, trailHref(trail.slug)])]) {

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
 import { frameFor, labelSides, legPoints, spreadSpots } from "@/lib/trailsMap";
 import { TRAILS, type Trail } from "@/lib/trails";
-import { MIN_STOPS, kmText, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
+import { MIN_STOPS, kmText, shownKm, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
 import { heatStep, readingText, climateStops, yearFinding } from "@/lib/trailsYear";
 
 import { trailsFixture, type TrailsFixture } from "./trailsSmokeApi";
@@ -56,11 +56,17 @@ test("a stop whose sentences are all withdrawn drops by itself and the rest stay
   expect(crafts(printing, fixture)).toEqual(["Kutch-Ajrakh", "Dabu-Hand-Block-Printing", "Bagh-Prints-Of-Madhya-Pradesh"]);
 });
 
-test("a withdrawn season fact leaves the stop and takes only its season", () => {
+test("on a trail joined by the rains, a withdrawn season fact takes its stop", () => {
   const fixture = withdraw(trailsFixture(), "Kutch-Ajrakh", [printing.stops[0].season!.claim]);
-  const view = trailView(printing, reads(fixture))!;
+  expect(crafts(printing, fixture)).toEqual(["Bagru-Hand-Block-Print", "Dabu-Hand-Block-Printing", "Bagh-Prints-Of-Madhya-Pradesh"]);
+});
+
+test("on any other trail, a withdrawn season fact leaves the stop and takes only its season", () => {
+  const polished = TRAILS.find((trail) => trail.slug === "polished-until-it-shines")!;
+  const fixture = withdraw(trailsFixture(), "Mahabalipuram-Stone-Sculpture", [polished.stops[0].season!.claim]);
+  const view = trailView(polished, reads(fixture))!;
   expect(view.stops[0].season).toBeNull();
-  expect(view.stops).toHaveLength(4);
+  expect(view.stops).toHaveLength(polished.stops.length);
 });
 
 test("a craft that leaves its district on the map drops its stop", () => {
@@ -100,8 +106,10 @@ test("a craft page that is gone drops the stop, and a read that fails is not tak
 test("distance is the straight line between the district points", () => {
   expect(straightKm({ latitude: 0, longitude: 0 }, { latitude: 0, longitude: 1 })).toBeCloseTo(111.19, 1);
   expect(straightKm({ latitude: 10, longitude: 75 }, { latitude: 11, longitude: 75 })).toBeCloseTo(111.19, 1);
-  expect(kmText(111.19)).toBe("110 km");
-  expect(kmText(42)).toBe("40 km");
+  expect(kmText(shownKm(111.19))).toBe("110 km");
+  expect(kmText(shownKm(42))).toBe("40 km");
+  const view = trailView(printing, reads(trailsFixture()))!;
+  expect(view.totalKm).toBe(view.stops.reduce((total, stop) => total + (stop.legKm ?? 0), 0));
 });
 
 test("the year is the twelve stored months, and is left out when a month is missing", () => {
@@ -123,7 +131,7 @@ test("heat falls into six steps and the month reads in degrees and millimetres",
 
 test("the camera holds the leg being walked and marks never sit on one another", () => {
   expect(legPoints(["a", "b", "c", "d"], -1)).toEqual(["a", "b", "c", "d"]);
-  expect(legPoints(["a", "b", "c", "d"], 0)).toEqual(["a", "b"]);
+  expect(legPoints(["a", "b", "c", "d"], 0)).toEqual(["a"]);
   expect(legPoints(["a", "b", "c", "d"], 2)).toEqual(["b", "c"]);
   const frame = frameFor([{ latitude: 20, longitude: 75 }, { latitude: 22, longitude: 80 }], 0.1, 1000);
   expect(frame.height).toBeCloseTo(frame.width * 0.9, 5);

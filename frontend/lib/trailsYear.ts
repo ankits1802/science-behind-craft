@@ -1,6 +1,7 @@
 import { MONTH_NAMES, rainText } from "@/lib/seasonsView";
 import type { TrailStopView } from "@/lib/trailsView";
 
+export const FINDING_FLOOR = 60;
 export const HEAT_STEPS = [18, 22, 26, 29, 32] as const;
 export const HEAT_LABELS = ["under 18", "18–22", "22–26", "26–29", "29–32", "32 and over"] as const;
 
@@ -32,5 +33,5 @@ export function yearFinding(stops: readonly ClimateStop[]): string | null {
   const shares = stops.flatMap((stop) => stop.climate.monsoonShare ?? []);
   if (shares.length !== stops.length || shares.length === 0) return null;
   const low = Math.floor(Math.min(...shares) * 100);
-  return `At ${stops.length === 1 ? "this stop" : "every stop"}, at least ${low}% of the year's rain falls between June and September`;
+  return low < FINDING_FLOOR ? null : `At ${stops.length === 1 ? "this stop" : "every stop"}, at least ${low}% of the year's rain falls between June and September`;
 }

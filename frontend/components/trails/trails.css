@@ -201,7 +201,7 @@
       align-content: center;
       min-height: 62svh;
       padding-block: 2rem;
-      scroll-margin-top: 58svh;
+      scroll-margin-top: calc(36svh + 4.5rem);
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-onward {

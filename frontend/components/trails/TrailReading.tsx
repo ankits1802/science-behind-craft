@@ -28,7 +28,7 @@ export function TrailReading({ view }: { view: TrailView }) {
           <p className="max-w-[54ch] font-reading text-lede text-ink-2">{view.idea}</p>
           <p className="flex flex-wrap gap-x-6 gap-y-1 font-ui text-ui print:hidden">
             <a href={`#${stopAnchor(0)}`} className="kv-link pointer-coarse:min-h-11">
-              Start at {view.stops[0].place}
+              Start in {view.stops[0].districtName}
             </a>
             <a href="#trail-year" className="kv-link pointer-coarse:min-h-11">
               See the year
