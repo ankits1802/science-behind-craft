@@ -1,18 +1,20 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 
+import { MOMENTS } from "../components/landing/moments/momentList";
 import { REVALIDATE_ROUTE, REVALIDATE_SECRET_HEADER } from "../lib/server/revalidation";
 
-import { momentPages, SMOKE_REVALIDATE_SECRET } from "./momentFixtures";
+import { SMOKE_REVALIDATE_SECRET } from "./momentFixtures";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
+import { smokeApiAddress } from "./smokeApi";
 
-const SLUGS = Object.keys(momentPages());
-const PHOTOS = SLUGS.filter((slug) => slug !== "Kutch-Ajrakh");
+const SLUGS = MOMENTS.map((moment) => moment.slug);
+const PHOTOS = MOMENTS.filter((moment) => moment.kind === "photos").map((moment) => moment.slug);
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 
 test.describe.configure({ mode: "default", timeout: 180_000 });
 
 test.beforeEach(async ({ request }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "the widths are set here");
+  test.skip(testInfo.project.name !== "desktop" || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
   const tags = SLUGS.map((slug) => `craft-page:${slug}`);
   const response = await request.post(REVALIDATE_ROUTE, { headers: { [REVALIDATE_SECRET_HEADER]: SMOKE_REVALIDATE_SECRET }, data: { paths: [], tags } });
   expect(response.status()).toBe(200);
@@ -64,6 +66,13 @@ for (const width of WIDTHS) {
           await page.waitForTimeout(1_700);
           await keep(page, testInfo, `${slug}-${width.viewport.width}-${scheme}-step-${index + 1}`);
         }
+        if (width === DESKTOP) {
+          await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
+          await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
+        } else {
+          await expect(page.getByTestId("moment-caption")).toBeInViewport({ ratio: 1 });
+        }
+        await hero(page).screenshot({ path: testInfo.outputPath(`${slug}-${width.viewport.width}-${scheme}-whole.png`) });
       }
       await page.context().close();
     });
@@ -94,8 +103,21 @@ for (const width of WIDTHS) {
       await keep(still, testInfo, `${slug}-${width.viewport.width}-reduced-motion`);
     }
     await still.context().close();
+    const printed = await opened(browser, width, "light");
+    await openMoment(printed, PHOTOS[0]);
+    await printed.emulateMedia({ media: "print" });
+    await keep(printed, testInfo, `${PHOTOS[0]}-${width.viewport.width}-print`);
+    await printed.context().close();
     const bare = await opened(browser, width, "light", { javaScriptEnabled: false });
+    const pictures: string[] = [];
+    bare.on("request", (request) => {
+      if (request.resourceType() === "image") pictures.push(new URL(request.url()).pathname);
+    });
     await bare.goto("/");
+    if (await hero(bare).getAttribute("data-moment")) {
+      expect(pictures.filter((path) => path.startsWith("/monographs/"))).toHaveLength(1);
+      expect(pictures.filter((path) => path.startsWith("/landing/"))).toEqual([]);
+    }
     await keep(bare, testInfo, `${(await hero(bare).getAttribute("data-moment")) ?? "Kutch-Ajrakh"}-${width.viewport.width}-no-script`);
     await bare.context().close();
   });

@@ -226,6 +226,14 @@
     color: var(--ink-1);
   }
 
+  .kv-moment-caption {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0 12px 10px;
+    color: var(--ink-2);
+  }
+
   .kv-moment-rail {
     padding: 4px 12px 8px;
   }
@@ -393,6 +401,12 @@
     }
   }
 
+  @media (max-width: 1023px) {
+    .kv-moment-label-credit {
+      display: none;
+    }
+  }
+
   @media (max-width: 639px) {
     .kv-hero[data-moment] .kv-hero-grid {
       padding-top: calc(3.5rem + var(--target) + 16px);
@@ -417,7 +431,26 @@
     .kv-moment-card {
       display: flex;
       width: 100%;
+      max-width: min(600px, max(420px, calc((100svh - 540px) * var(--kv-ratio))));
       flex-direction: column;
+    }
+
+    .kv-moment-caption {
+      display: none;
+    }
+
+    .kv-hero[data-moment] .kv-hero-grid {
+      padding-bottom: 24px;
+    }
+
+    .kv-hero[data-moment] .kv-moment-days {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      column-gap: 16px;
+      padding-top: 4px;
+      padding-bottom: 4px;
     }
 
     .kv-hero[data-moment] .kv-hero-label {

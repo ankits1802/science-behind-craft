@@ -62,8 +62,8 @@ export const MOMENTS: readonly MomentDefinition[] = [
     credits: agraCredits.pictures,
     steps: [
       { label: "Outlines scratched", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "22d69abc-98b9-55b1-bc0b-87f3113e71ce", focus: { x: 26, y: 49, width: 17, height: 11 } },
-      { label: "Stones shaped to fit", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", focus: { x: 41, y: 44, width: 15, height: 14 } },
-      { label: "Joins almost invisible", picture: "agra-artisan-setting-stones", size: [960, 640], focus: { x: 39, y: 68, width: 14, height: 13 } }
+      { label: "Shapes at the tool", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", focus: { x: 41, y: 44, width: 15, height: 14 } },
+      { label: "Filled with polished pieces", picture: "agra-artisan-setting-stones", size: [960, 640], focus: { x: 39, y: 68, width: 14, height: 13 } }
     ]
   }
 ];

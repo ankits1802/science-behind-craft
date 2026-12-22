@@ -28,10 +28,11 @@ export function MomentPicture({ steps, player, watched }: { steps: readonly Mome
   const rest = steps[steps.length - 1];
   const pictures = [...new Map(steps.map((step) => [step.src, step])).values()];
   const { ratio, width } = frameOf(steps);
+  const visible = player.ready ? current.src : rest.src;
   return (
     <div ref={watched} dir="ltr" className="kv-moment-frame" style={{ aspectRatio: ratio, maxInlineSize: width }}>
       {pictures.map((step) => {
-        const shown = step.src === current.src;
+        const shown = step.src === visible;
         if (!player.armed && step.src !== rest.src) return null;
         return (
           <div key={step.src} className="kv-moment-layer" data-shown={shown ? "" : undefined} aria-hidden={shown ? undefined : true}>
@@ -44,7 +45,7 @@ export function MomentPicture({ steps, player, watched }: { steps: readonly Mome
           <span className="kv-moment-light" style={lightAt(current.focus)} aria-hidden>
             <b>{player.at + 1}</b>
           </span>
-          <Loupe step={current} focus={current.focus} />
+          {player.armed ? <Loupe step={current} focus={current.focus} /> : null}
         </>
       ) : null}
     </div>
