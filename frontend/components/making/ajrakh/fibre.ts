@@ -35,7 +35,7 @@ const COATS = 20;
 const OXYGENS = 7;
 const STAGGER = 0.7;
 const COPIES: Readonly<Record<FibreMark, number>> = { black: PAIRED, tannin: PAIRED, iron: PAIRED, alum: PAIRED, alizarin: PAIRED, ring: PAIRED, leuco: DYES, indigo: DYES, oxygen: OXYGENS, lime: COATS, clay: COATS };
-const OFFSETS: Partial<Record<FibreMark, Point>> = { iron: [5, -2.6], alum: [5, -2.6], alizarin: [4.4, 5.4], ring: [4.7, 1.4], black: [2.4, -1.2] };
+const OFFSETS: Partial<Record<FibreMark, Point>> = { iron: [5, -2.6], alum: [5, -2.6], alizarin: [4.8, 7.6], ring: [4.9, 2.6], black: [2.4, -1.2] };
 const GROWS_IN_PLACE: readonly FibreMark[] = ["black", "ring"];
 const TURNED_FROM: Partial<Record<FibreMark, FibreMark>> = { indigo: "leuco" };
 

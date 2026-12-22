@@ -7,8 +7,8 @@
   --making-columns: minmax(0, 1fr);
   --making-under: var(--ground);
   --making-last: 56svh;
-  --making-window: 56%;
-  --making-window-large: 64%;
+  --making-window: 54%;
+  --making-window-large: 60%;
 }
 
 @media (min-width: 1024px) {
@@ -162,7 +162,7 @@
   border: 1px solid var(--ink-1);
   border-radius: var(--radius-card);
   outline: 2px solid var(--raised);
-  background-color: var(--sunk);
+  background-color: color-mix(in srgb, var(--dye-kut) 9%, var(--dye-cloth));
   color: var(--ink-1);
   transform-origin: 100% 100%;
   forced-color-adjust: none;
@@ -172,6 +172,7 @@
   position: absolute;
   inset-block-end: -2%;
   inset-inline-end: -1%;
+  will-change: transform, opacity;
   inline-size: var(--making-window);
 }
 

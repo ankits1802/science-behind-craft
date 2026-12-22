@@ -202,6 +202,7 @@ test("the window rests on a stage's finished thread, carries on in the same thre
   const inner = (id: string) => beat(ajrakh(), id).inner;
   const [vat, air, washing] = [inner("indigo-vat"), inner("indigo-air"), inner("washing")];
   expect(lensPose(vat, air, 0)).toEqual({ inner: vat, at: 1, open: 1 });
+  expect(lensPose(vat, air, 0.01)).toEqual({ inner: vat, at: 1, open: 1 });
   expect(lensPose(vat, air, 0.5).open).toBe(1);
   expect(lensPose(air, washing, 0.13).open).toBe(0);
   expect(lensPose(air, washing, 0.99)).toEqual({ inner: washing, at: 0, open: 1 });

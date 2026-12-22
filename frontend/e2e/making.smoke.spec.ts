@@ -42,6 +42,7 @@ async function sidewaysRoom(page: Page): Promise<number> {
 const shot = (name: string): { path: string } => ({ path: test.info().outputPath(`made-${name}.png`) });
 
 async function wholePage(page: Page, name: string): Promise<void> {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   const { width, height } = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   for (let y = 0, part = 1; y < height; y += SHEET_PX, part += 1) {
     const clip = { x: 0, y, width, height: Math.min(SHEET_PX, height - y) };

@@ -11,6 +11,7 @@ const BOTTOM = FIBRE.y + FIBRE.down;
 const BODY = `M-2 ${TOP}H${FIBRE.x}A${FIBRE.across} ${FIBRE.down} 0 0 0 ${FIBRE.x} ${BOTTOM}H-2Z`;
 const TWISTS = [2, 13, 24] as const;
 const CLOSED: CSSProperties = { opacity: 0 };
+const HIDDEN: CSSProperties = { display: "none" };
 
 function MarkShape({ mark }: { mark: FibreMark }) {
   const look = { fill: `var(${FIBRE_MARKS[mark].token})`, stroke: "var(--dye-kut)", strokeWidth: 0.6 };
@@ -32,16 +33,16 @@ function MarkShape({ mark }: { mark: FibreMark }) {
   return <circle r="3.1" {...look} />;
 }
 
-function Thread() {
+function Thread({ colour }: { colour: string }) {
   return (
-    <>
+    <g data-thread="" style={{ "--thread": colour } as CSSProperties}>
       <path d={BODY} fill="var(--thread)" stroke="var(--dye-kut)" strokeWidth="0.8" />
       {TWISTS.map((x) => (
         <path key={x} d={`M${x} ${TOP}C${x + 14} ${TOP + 18} ${x - 6} ${BOTTOM - 18} ${x + 8} ${BOTTOM}`} fill="none" stroke="var(--dye-kut)" strokeWidth="0.7" strokeOpacity="0.45" />
       ))}
       <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across} ry={FIBRE.down} fill="var(--thread)" stroke="var(--dye-kut)" strokeWidth="0.8" />
       <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across - 2.6} ry={FIBRE.down - 2.6} fill="color-mix(in srgb, var(--thread) 24%, var(--dye-cloth))" />
-    </>
+    </g>
   );
 }
 
@@ -54,14 +55,13 @@ function leader(mark: FibreMark): string {
 export function FibreLens({ inner, surface }: { inner: MakingInner | null; surface: MakingSurface }) {
   const acts = inner?.acts ?? [];
   const named = new Set(shownMarks(acts.at(-1) ?? {}));
-  const shownStyle = (mark: FibreMark): CSSProperties => ({ opacity: named.has(mark) ? 1 : 0 });
-  const root = { "--thread": `var(--${surface[inner?.part ?? "ground"].token})`, ...(inner ? {} : CLOSED) } as CSSProperties;
+  const shownStyle = (mark: FibreMark): CSSProperties => (named.has(mark) ? {} : HIDDEN);
   return (
-    <div className="kv-making-window" data-inner="" data-large={inner?.large ?? false} style={root}>
+    <div className="kv-making-window" data-inner="" data-large={inner?.large ?? false} style={inner ? undefined : CLOSED}>
       <svg viewBox={`0 0 ${FIBRE_VIEW} ${FIBRE_VIEW}`} aria-hidden focusable="false">
-        <Thread />
+        <Thread colour={`var(--${surface[inner?.part ?? "ground"].token})`} />
         {placedMarks(acts, acts.length - 1).map((placed) => (
-          <g key={placed.key} data-mark={placed.key} style={{ transform: `translate(${placed.x}px, ${placed.y}px)`, opacity: placed.shown }}>
+          <g key={placed.key} data-mark={placed.key} style={{ transform: `translate(${placed.x}px, ${placed.y}px)`, ...(placed.shown > 0 ? {} : HIDDEN) }}>
             <MarkShape mark={placed.mark} />
           </g>
         ))}

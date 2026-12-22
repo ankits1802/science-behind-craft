@@ -7,7 +7,7 @@ import type { BeatView } from "@/lib/making";
 import { beatPosition } from "@/lib/makingScroll";
 
 const LARGEST = 760;
-const LARGEST_ON_PHONE = 560;
+const LARGEST_ON_PHONE = 480;
 const PHONE_WIDTH = 640;
 const THEME_ATTRIBUTES = ["data-theme", "data-high-contrast"];
 
