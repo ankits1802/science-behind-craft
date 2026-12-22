@@ -1,7 +1,8 @@
 export type IdeaRow = "in" | "done" | "out" | "differs";
 export type IdeaCells = Partial<Record<IdeaRow, readonly string[]>>;
 export type IdeaCraft = { slug: string; states: IdeaRow; cells: IdeaCells };
-export type IdeaFigure = { craft: string; kind: "indigo_vat" | "reaction_player" | "lost_wax"; steps?: string };
+export type IdeaFigure = { craft: string; kind: "indigo_vat" | "reaction_player"; steps?: string };
+export const SCIENCE_PHOTOGRAPHS: Readonly<Record<string, string>> = { Bidriware: "cf9210d7-f290-5a0f-904a-c67b2f7102a6" };
 export type ScienceIdea = { slug: string; title: string; lede: string; picture: string; figure?: IdeaFigure; crafts: readonly IdeaCraft[] };
 
 export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
@@ -9,7 +10,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     slug: "heat-changes-colour",
     title: "Heat changes a colour",
     lede: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8",
-    picture: "Agates-Of-Cambay",
+    picture: "Blue-Pottery-Of-Jaipur",
     crafts: [
       { slug: "Agates-Of-Cambay", states: "done", cells: { in: ["ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8"], done: ["06917dd6-df48-59f2-9fe3-d1d9fd121cc1", "a22b71fe-f819-5b86-b288-9b56a9d588f9"], out: ["5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713"], differs: ["3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"] } },
       { slug: "Blue-Pottery-Of-Jaipur", states: "out", cells: { in: ["37b8d58a-7a2d-5c8e-975c-8bc250a8bb04"], done: ["58c49cfa-ce54-5ba3-8331-b618ac7e586b"], out: ["ab3382a7-8c28-5bfc-b1fa-75d6f812cb18"], differs: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04"] } },
@@ -23,7 +24,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     picture: "Dabu-Hand-Block-Printing",
     figure: { craft: "Dabu-Hand-Block-Printing", kind: "indigo_vat" },
     crafts: [
-      { slug: "Kutch-Ajrakh", states: "done", cells: { in: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"], done: ["76afc587-a525-5dff-963a-7fb33ee50252"], out: ["8b628467-f530-5780-a7f3-c1661ca25abc"] } },
+      { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["76afc587-a525-5dff-963a-7fb33ee50252"], out: ["8b628467-f530-5780-a7f3-c1661ca25abc"], differs: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"] } },
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { done: ["03e5459b-9432-59b3-88c1-e581710c7900"], out: ["07d5f632-a10c-5b24-9104-be86f63d0b98"] } },
       { slug: "Dabu-Hand-Block-Printing", states: "done", cells: { done: ["789c7a7a-f670-5a69-9739-c25d4711784a"], differs: ["8718b8f3-d1d3-5a12-adbb-11b82931ab90"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { done: ["7d40a328-3302-5222-9efd-7f4c8f9b8f4d"], out: ["11b0e788-dd1f-5e48-8d15-dab89883092b"] } }
@@ -38,7 +39,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     crafts: [
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { in: ["a8df033b-2141-5320-9f74-bde6c83c680d"], done: ["eccaa4c2-afd6-5b72-a70f-5f86ae230f81"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { in: ["aec30ec0-95ca-597b-8d8e-63cc2584a861"], done: ["0b36a8d4-5545-537c-9ca1-dd48cd01266e"] } },
-      { slug: "Bagh-Prints-Of-Madhya-Pradesh", states: "out", cells: { in: ["91fe9607-261d-5f70-8e5e-40a68b4b3bcd"], done: ["6b0e39c7-3a1e-5bff-9966-c11826f26c3b"], out: ["2e2b3372-3842-56da-b4eb-378e2f0ef6bd"], differs: ["c2ccf809-b5be-5450-84e4-f1bb1e63206f"] } },
+      { slug: "Bagh-Prints-Of-Madhya-Pradesh", states: "done", cells: { in: ["91fe9607-261d-5f70-8e5e-40a68b4b3bcd"], done: ["2e2b3372-3842-56da-b4eb-378e2f0ef6bd", "6b0e39c7-3a1e-5bff-9966-c11826f26c3b"], differs: ["c2ccf809-b5be-5450-84e4-f1bb1e63206f"] } },
       { slug: "Machilipatnam-Kalamkari", states: "done", cells: { done: ["278fbf07-3721-50c9-95e1-8eae1778e016"] } }
     ]
   },
@@ -52,7 +53,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
       { slug: "Kutch-Ajrakh", states: "done", cells: { in: ["c8153b0c-45e7-57ce-b149-0990640dacaf"], done: ["76c28e36-98a9-52a3-b09f-80250bab237c"], differs: ["f6c7ddb3-483f-5014-bf9f-46c0ccf456d1"] } },
       { slug: "Bagru-Hand-Block-Print", states: "out", cells: { in: ["a2e81cf7-d679-5c4a-ac29-e1b4858e1d15"], done: ["b135b1a6-fa18-5f34-b5ab-1863721c079b"], out: ["5ea651be-c85b-5599-9538-6fd3d5846cba"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "out", cells: { in: ["37a66d9a-afa2-5d43-b0ff-13ddce4b7195"], out: ["7f178718-25ec-5c64-a54c-caa0a3ab9973"] } },
-      { slug: "Machilipatnam-Kalamkari", states: "done", cells: { done: ["5562efad-db82-5737-ab60-f91f14490f96"] } }
+      { slug: "Machilipatnam-Kalamkari", states: "done", cells: { in: ["e4413868-86a8-52e3-890f-9cf385188518"], done: ["5562efad-db82-5737-ab60-f91f14490f96"] } }
     ]
   },
   {
@@ -96,7 +97,6 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     title: "Melted metal is cast in a mould",
     lede: "ce27e50f-2373-58f5-9667-fa0ce474ef29",
     picture: "Bastar-Dhokra",
-    figure: { craft: "Bastar-Dhokra", kind: "lost_wax" },
     crafts: [
       { slug: "Bastar-Dhokra", states: "done", cells: { in: ["9d8fc3fd-ace6-563e-a17c-f357f3165ef3"], done: ["ce27e50f-2373-58f5-9667-fa0ce474ef29"], out: ["cdcfbd45-cc3d-54c2-9c66-8f1a21a05655"] } },
       { slug: "Aranmula-Kannadi", states: "done", cells: { in: ["8d54edd7-8170-5e19-aa33-b3941d030c54"], done: ["870094da-5060-52b2-abeb-d58bd313a9b2"], out: ["9fca79cb-8843-5945-be07-5da9920667d5"], differs: ["bb96a385-a46a-5ecb-a08e-fd7df719fb0b"] } },

@@ -1,5 +1,5 @@
 import { ReactionPlayer } from "@/components/answer/matter/ReactionPlayer";
-import { SignatureFigure } from "@/components/answer/SignatureFigure";
+import { VatFigure } from "@/components/answer/VatFigure";
 import { CraftPhoto, photoLine } from "@/components/science/CraftPhoto";
 import { TextLink } from "@/components/ui/TextLink";
 import { craftHref } from "@/lib/atlasCollection";
@@ -11,12 +11,9 @@ export function IdeaLead({ idea, figure }: { idea: IdeaView; figure: ScienceFigu
   if (figure && drawn) {
     return (
       <div className="grid min-w-0 gap-2" data-testid="science-figure">
-        {figure.block.kind === "reaction_player" ? <ReactionPlayer block={figure.block} /> : <SignatureFigure block={figure.block} number={1} />}
+        {figure.block.kind === "reaction_player" ? <ReactionPlayer block={figure.block} /> : <VatFigure block={figure.block} number={1} />}
         <p className="font-ui text-caption text-ink-3">
-          As practised in{" "}
-          <TextLink href={craftHref(drawn)}>
-            {drawn.name}
-          </TextLink>
+          Drawn for <TextLink href={craftHref(drawn)}>{drawn.name}</TextLink>
         </p>
       </div>
     );
@@ -25,6 +22,7 @@ export function IdeaLead({ idea, figure }: { idea: IdeaView; figure: ScienceFigu
     <figure className="grid max-w-3xl min-w-0 gap-2" data-testid="science-photograph">
       <CraftPhoto craft={idea.picture} role="masthead" priority className="aspect-[16/9]" />
       <figcaption className="font-ui text-caption text-ink-3">
+        {idea.picture.hero ? `${idea.picture.hero.alt}. ` : null}
         {idea.picture.name}. {photoLine(idea.picture)}
       </figcaption>
     </figure>

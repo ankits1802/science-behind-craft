@@ -1,21 +1,31 @@
 import { sourceRefShape } from "@/lib/answerShapes";
+import type { CatalogueHero } from "@/lib/craftCatalogueContract";
+import { mediaRefShape } from "@/lib/explainerBlockBase";
 import { reactionPlayerBlockShape, type ReactionPlayerBlock } from "@/lib/explainerMatter";
-import { indigoVatBlockShape, lostWaxBlockShape, type IndigoVatBlock, type LostWaxBlock } from "@/lib/explainerSignature";
+import { indigoVatBlockShape, type IndigoVatBlock } from "@/lib/explainerSignature";
 import { blockSourceIds } from "@/lib/explainerView";
 import type { IdeaFigure } from "@/lib/scienceViewIdeas";
 import { list, parseShape, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
 
-export type ScienceBlock = IndigoVatBlock | LostWaxBlock | ReactionPlayerBlock;
+export type ScienceBlock = IndigoVatBlock | ReactionPlayerBlock;
 export type ScienceFigure = { block: ScienceBlock; sources: SourceRef[] };
 
 const SHAPES: Readonly<Record<IdeaFigure["kind"], Shape<ScienceBlock>>> = {
   indigo_vat: indigoVatBlockShape,
-  lost_wax: lostWaxBlockShape,
   reaction_player: reactionPlayerBlockShape
 };
 
-type CraftPageBody = { chapters?: { items?: { block?: { kind?: string } }[] }[]; sources?: unknown };
+type CraftPageBody = { chapters?: { items?: { block?: { kind?: string } }[] }[]; pictures?: { media: { id: string } }[]; sources?: unknown };
+
+export function pagePhotograph(body: unknown, mediaId: string): CatalogueHero | null {
+  const found = (body as CraftPageBody).pictures?.find((picture) => picture.media.id === mediaId);
+  if (!found) return null;
+  const media = parseShape(mediaRefShape, found.media, "ignore");
+  if (media.display !== "INLINE" || !media.author || !media.licence) return null;
+  const { imageUrl: url, width, height, alt, author, licence, licenceUrl, site, pageUrl } = media;
+  return { url, width, height, alt, author, licence, licenceUrl, site, pageUrl };
+}
 
 export function scienceFigure(body: unknown, figure: IdeaFigure): ScienceFigure | null {
   const page = body as CraftPageBody;
@@ -25,6 +35,7 @@ export function scienceFigure(body: unknown, figure: IdeaFigure): ScienceFigure 
     .find((block) => block?.kind === figure.kind);
   if (!found) return null;
   let block = parseShape(SHAPES[figure.kind], found);
+  if (block.kind === "indigo_vat") block = { ...block, contents: [] };
   if (block.kind === "reaction_player" && figure.steps) {
     const wanted = new RegExp(figure.steps, "i");
     const steps = block.steps.filter((step) => wanted.test(step.label));

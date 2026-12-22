@@ -19,8 +19,8 @@ import {
   type ScienceCraft,
   type ScienceFacts
 } from "@/lib/scienceView";
-import { scienceFigure } from "@/lib/scienceViewFigure";
-import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
+import { pagePhotograph, scienceFigure } from "@/lib/scienceViewFigure";
+import { SCIENCE_IDEAS, SCIENCE_PHOTOGRAPHS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
 
 import { scienceFixture } from "./scienceSmokeApi";
@@ -122,7 +122,15 @@ test("each idea's figure is read from its craft page, keeping only the steps abo
     expect(figure?.sources.length, idea.slug).toBeGreaterThan(0);
     if (figure?.block.kind === "reaction_player") expect(figure.block.steps.length, idea.slug).toBe(2);
   }
-  expect(scienceFigure({}, { craft: "A", kind: "lost_wax" })).toBeNull();
+  expect(scienceFigure({}, { craft: "A", kind: "indigo_vat" })).toBeNull();
+});
+
+test("a photograph chosen from a craft page is the page's own, and goes when the page drops it", () => {
+  const { pages } = scienceFixture();
+  for (const [slug, mediaId] of Object.entries(SCIENCE_PHOTOGRAPHS)) {
+    expect(pagePhotograph(pages[slug], mediaId)?.url, slug).toContain("upload.wikimedia.org");
+    expect(pagePhotograph({ pictures: [] }, mediaId), slug).toBeNull();
+  }
 });
 
 test("the facts of an idea are asked for by id", () => {

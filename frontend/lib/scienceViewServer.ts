@@ -3,8 +3,8 @@ import { cache } from "react";
 import { atlasPlate } from "@/lib/atlasCollection";
 import { CRAFT_PAGE_PATH } from "@/lib/craftPageContract";
 import { SCIENCE_FACTS_PATH, ideaFactIds, ideaView, scienceFactsShape, settledIdeas, type IdeaView, type ScienceCraft } from "@/lib/scienceView";
-import { scienceFigure, type ScienceFigure } from "@/lib/scienceViewFigure";
-import { SCIENCE_IDEAS, type IdeaFigure, type ScienceIdea } from "@/lib/scienceViewIdeas";
+import { pagePhotograph, scienceFigure, type ScienceFigure } from "@/lib/scienceViewFigure";
+import { SCIENCE_IDEAS, SCIENCE_PHOTOGRAPHS, type IdeaFigure, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { STATIC_FETCH_TIMEOUT_MS, craftPageTag, requiredCraftCatalogue } from "@/lib/server/readingPages";
 import { publicFetch } from "@/lib/server/serverFetch";
 import { parseShape } from "@/lib/shape";
@@ -13,15 +13,32 @@ import { STATIC_PAGE_REVALIDATE_SECONDS } from "@/lib/sitePagesContract";
 export const SCIENCE_TAG = "science";
 export const SCIENCE_UNAVAILABLE = "The science pages could not be read";
 
+async function fromCraftPage<T>(slug: string, read: (body: unknown) => T): Promise<T | null> {
+  const result = await publicFetch(CRAFT_PAGE_PATH(slug), {
+    parse: read,
+    tags: [craftPageTag(slug)],
+    revalidateSeconds: STATIC_PAGE_REVALIDATE_SECONDS,
+    deps: { timeoutMs: STATIC_FETCH_TIMEOUT_MS }
+  });
+  return result.ok ? result.body : null;
+}
+
 const scienceCrafts = cache(async (): Promise<ReadonlyMap<string, ScienceCraft>> => {
   const { categories, crafts } = await requiredCraftCatalogue();
-  return new Map(
+  const known = new Map(
     crafts.map((craft) => {
       const category = categories.find((one) => one.id === craft.categoryId || one.subCategories.some((sub) => sub.id === craft.subCategoryId));
       const material = category ? atlasPlate(category, craft).material : "misc";
       return [craft.slug, { slug: craft.slug, name: craft.displayName, hero: craft.hero, material }];
     })
   );
+  await Promise.all(
+    Object.entries(SCIENCE_PHOTOGRAPHS).map(async ([slug, mediaId]) => {
+      const craft = known.get(slug);
+      if (craft) known.set(slug, { ...craft, hero: await fromCraftPage(slug, (body) => pagePhotograph(body, mediaId)) });
+    })
+  );
+  return known;
 });
 
 async function readIdea(idea: ScienceIdea, crafts: ReadonlyMap<string, ScienceCraft>): Promise<IdeaView | null> {
@@ -43,12 +60,6 @@ export async function serverIdeas(): Promise<IdeaView[]> {
   return settledIdeas(await Promise.allSettled(SCIENCE_IDEAS.map((idea) => readIdea(idea, crafts))));
 }
 
-export async function serverFigure(figure: IdeaFigure): Promise<ScienceFigure | null> {
-  const result = await publicFetch(CRAFT_PAGE_PATH(figure.craft), {
-    parse: (body) => scienceFigure(body, figure),
-    tags: [craftPageTag(figure.craft)],
-    revalidateSeconds: STATIC_PAGE_REVALIDATE_SECONDS,
-    deps: { timeoutMs: STATIC_FETCH_TIMEOUT_MS }
-  });
-  return result.ok ? result.body : null;
+export function serverFigure(figure: IdeaFigure): Promise<ScienceFigure | null> {
+  return fromCraftPage(figure.craft, (body) => scienceFigure(body, figure));
 }
