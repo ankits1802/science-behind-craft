@@ -33,6 +33,12 @@
     scroll-margin-top: 1rem;
   }
 
+  .kv-trail-walk [data-testid="map-salt"] path,
+  .kv-trail-yearmap [data-testid="map-salt"] path,
+  .kv-trail-cardmap [data-testid="map-salt"] path {
+    fill: var(--map-salt);
+  }
+
   .kv-trail-photo {
     aspect-ratio: 4 / 3;
   }
@@ -273,7 +279,7 @@
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
-      width: min(100%, calc((100svh - 20rem) / 0.9));
+      width: min(100%, calc((100svh - 22rem) / 0.9));
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-step {

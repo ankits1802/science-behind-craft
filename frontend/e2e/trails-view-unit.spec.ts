@@ -158,7 +158,7 @@ test("distance is the straight line between the towns", () => {
 
 test("a local map is drawn close and the land is cut to cover every frame the camera holds", () => {
   const stops = jaipur.stops.map((stop) => TOWNS[stop.town]);
-  expect(walkFrame(stops, -1, "local").width).toBeLessThan(WHOLE_MAP.width * 0.03);
+  expect(walkFrame(stops, -1, "local").width).toBeLessThan(WHOLE_MAP.width * 0.06);
   const box = cameraBox(stops, "local");
   for (const current of [-1, 0, 1, 2]) {
     const frame = walkFrame(stops, current, "local");

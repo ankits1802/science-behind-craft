@@ -109,7 +109,7 @@ export function spreadBoxes(spots: readonly Projected[], frame: MapBox, boxPx: {
 }
 
 export const WALK_SHARES = {
-  local: { overview: 0.022, leg: 0.016, stop: 0.016 },
+  local: { overview: 0.04, leg: 0.03, stop: 0.03 },
   ideas: { overview: OVERVIEW_SHARE, leg: LEG_SHARE, stop: STOP_SHARE }
 } as const;
 export const YEAR_SHARE = 0.3;

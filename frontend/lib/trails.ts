@@ -78,7 +78,7 @@ export const TRAILS: readonly Trail[] = [
     idea: "Block-printed cloth, and what the monsoon does to the work.",
     cover: "Bagh-Prints-Of-Madhya-Pradesh",
     kind: "ideas",
-    cities: ["ahmedabad", "udaipur", "indore"],
+    cities: ["ahmedabad", "indore"],
     needsSeason: true,
     stops: [
       {
