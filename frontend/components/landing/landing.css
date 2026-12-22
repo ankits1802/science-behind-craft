@@ -340,6 +340,7 @@
     .kv-hero[data-moment] {
       --kv-film-h: max(100svh, 640px);
       --kv-strip-at: calc(var(--appbar-h) + 200px);
+      background-image: linear-gradient(var(--scrim-deep), var(--scrim-deep));
     }
 
     .kv-moment-film {

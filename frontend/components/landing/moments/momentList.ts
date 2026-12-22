@@ -62,7 +62,10 @@ export const MOMENTS: readonly MomentDefinition[] = [
       { from: 2.71, still: 4.4, label: "Grooves cut", claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", shows: "A chisel cuts a white recess into the pink face of a marble plate" },
       { from: 5.62, still: 8, label: "Filled with stone", shows: "Another plate, finished: flowers of blue stone set level in white marble" }
     ]
-  },
+  }
+];
+
+export const WAITING_MOMENTS: readonly FilmDefinition[] = [
   {
     kind: "film",
     slug: "Mahabalipuram-Stone-Sculpture",
@@ -77,5 +80,3 @@ export const MOMENTS: readonly MomentDefinition[] = [
     ]
   }
 ];
-
-export const WAITING_MOMENTS: readonly FilmDefinition[] = [];

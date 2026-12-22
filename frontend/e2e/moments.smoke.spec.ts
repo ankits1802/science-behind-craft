@@ -112,12 +112,18 @@ for (const width of WIDTHS) {
 
   test(`pictures at rest under reduced motion and with no script at ${width.viewport.width}`, async ({ browser }, testInfo) => {
     const still = await opened(browser, width, "light", { reducedMotion: "reduce" });
+    const bare = await opened(browser, width, "light", { javaScriptEnabled: false });
     for (const slug of FILM_SLUGS) {
       await openMoment(still, slug);
       await expect(hero(still)).toHaveAttribute("data-play", "still");
       await expect(reel(still)).toHaveCount(0);
       await expect(stepsOf(still, width).last()).toHaveAttribute("aria-pressed", "true");
       await keep(still, testInfo, `${slug}-${width.viewport.width}-reduced-motion`);
+      const markup = await still.content();
+      await bare.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: markup }), { times: 1 });
+      await bare.goto("/", { waitUntil: "networkidle" });
+      for (const sentence of await hero(bare).locator(".kv-moment-sentence").all()) await expect(sentence).toBeVisible();
+      await keep(bare, testInfo, `${slug}-${width.viewport.width}-no-script`);
       await stepsOf(still, width).first().click();
       await expect(hero(still).getByTestId("moment-film").getByRole("img")).toHaveCount(1);
     }
@@ -129,16 +135,15 @@ for (const width of WIDTHS) {
     await expect(hero(printed).locator(".kv-hero-label .kv-moment-step").last()).toHaveAttribute("aria-pressed", "true");
     await keep(printed, testInfo, `${FILM_SLUGS[0]}-${width.viewport.width}-print`);
     await printed.context().close();
-    const bare = await opened(browser, width, "light", { javaScriptEnabled: false });
     const pictures: string[] = [];
     bare.on("request", (request) => {
       if (request.resourceType() === "image") pictures.push(decodeURIComponent(request.url()));
     });
-    await bare.goto("/");
+    await bare.goto("/", { waitUntil: "networkidle" });
     if (await hero(bare).getAttribute("data-moment")) {
       expect(pictures.filter((path) => path.includes("/landing/"))).toEqual([expect.stringMatching(/\/landing\/film\/.+-3\.webp$/)]);
     }
-    await keep(bare, testInfo, `${(await hero(bare).getAttribute("data-moment")) ?? "Kutch-Ajrakh"}-${width.viewport.width}-no-script`);
+    await keep(bare, testInfo, `today-${width.viewport.width}-no-script`);
     await bare.context().close();
   });
 }
