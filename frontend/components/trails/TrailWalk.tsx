@@ -94,7 +94,7 @@ export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) 
                 </a>
               ))}
             </nav>
-            <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} className="kv-trail-locator" />
+            <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} className="w-14 shrink-0" />
           </div>
           <TrailKey view={view} land={land} className="kv-trail-key-beside" />
         </div>
