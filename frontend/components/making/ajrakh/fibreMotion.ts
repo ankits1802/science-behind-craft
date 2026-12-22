@@ -42,7 +42,7 @@ function skinColour({ from, to, share }: InnerFrame, part: string): string {
 
 function showNode(drawn: Drawn | undefined, shown: number): void {
   if (!drawn || drawn.shown === shown) return;
-  if ((drawn.shown === 0) !== (shown === 0)) drawn.node.style.display = shown === 0 ? "none" : "";
+  if (drawn.shown <= 0 || shown === 0) drawn.node.style.display = shown === 0 ? "none" : "";
   drawn.node.style.opacity = shown === 1 ? "" : String(shown);
   drawn.shown = shown;
 }

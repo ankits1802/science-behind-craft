@@ -20,7 +20,7 @@ const SHEET: Width = { key: "print", label: "A4 sheet", device: "Desktop Chrome"
 const LOOKS: readonly { width: Width; scheme: Scheme; stops: readonly string[] }[] = [
   { width: SMALL_PHONE, scheme: "light", stops: STOPS },
   { width: DESKTOP, scheme: "light", stops: STOPS },
-  { width: DESKTOP, scheme: "dark", stops: ["finished", "bare", "second-round"] }
+  { width: DESKTOP, scheme: "dark", stops: ["finished", "bare", "scouring", "second-round"] }
 ];
 
 test.beforeAll(() => {
@@ -33,6 +33,28 @@ async function drawnAt(page: Page, stop: string): Promise<void> {
   await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", stop);
   await expect(page.locator(`[data-chapter-rail] a[href="#${stop}"]`)).toHaveAttribute("aria-current", "location");
   await page.waitForTimeout(900);
+}
+
+async function threadShown(page: Page, stop: string): Promise<{ live: string[]; still: string[]; smallest: number }> {
+  return page.evaluate((id) => {
+    const named = (root: Element | null | undefined) => {
+      if (!root || getComputedStyle(root).opacity === "0") return [];
+      const parts = Array.from(root.querySelectorAll("[data-mark], [data-label]"));
+      const seen = parts.filter((part) => getComputedStyle(part).display !== "none" && getComputedStyle(part).opacity === "1");
+      return seen.map((part) => part.getAttribute("data-mark") ?? `label ${part.getAttribute("data-label")}`).sort();
+    };
+    const live = document.querySelector('[data-testid="making-object"] [data-inner]');
+    const still = document.getElementById(id)?.closest("[data-step]")?.querySelector('[data-testid="making-still"] [data-inner]');
+    const sizes = Array.from(live?.querySelectorAll(".kv-making-label") ?? []).map((label) => parseFloat(getComputedStyle(label).fontSize));
+    return { live: named(live), still: named(still), smallest: Math.min(...sizes) };
+  }, stop);
+}
+
+async function expectThreadFinished(page: Page, stop: string): Promise<void> {
+  const { live, still, smallest } = await threadShown(page, stop);
+  expect(live, `${stop}'s thread rests as its still shows it`).toEqual(still);
+  if (stop === "red") expect(live).toEqual(expect.arrayContaining(["label alizarin", "label alum", "label tannin"]));
+  expect(smallest).toBeGreaterThanOrEqual(12);
 }
 
 async function sidewaysRoom(page: Page): Promise<number> {
@@ -87,6 +109,7 @@ for (const { width, scheme, stops } of LOOKS) {
     await page.screenshot(shot(`${width.key}-${scheme}-top`));
     for (const stop of stops) {
       await drawnAt(page, stop);
+      await expectThreadFinished(page, stop);
       const heading = await page.locator(`#${stop}-h`).boundingBox();
       const cloth = await page.getByTestId("making-object").boundingBox();
       expect(heading && heading.y >= 0 && heading.y + heading.height <= width.viewport.height, `${stop}'s heading is on the screen`).toBe(true);
@@ -131,6 +154,7 @@ test("on a phone held sideways the cloth stands beside the words", async ({ brow
   const page = await openedMaking(browser, LANDSCAPE_PHONE, "light");
   for (const stop of ["outline", "red"]) {
     await drawnAt(page, stop);
+    await expectThreadFinished(page, stop);
     const heading = await page.locator(`#${stop}-h`).boundingBox();
     const cloth = await page.getByTestId("making-object").boundingBox();
     expect(heading?.x ?? 0).toBeGreaterThanOrEqual((cloth?.x ?? 0) + (cloth?.width ?? 0));
@@ -240,6 +264,8 @@ test("a stage's own link opens on that stage, by keyboard too, and the first loa
   });
   await page.goto(`${MADE}#washing`, { waitUntil: "networkidle" });
   await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", "washing");
+  await page.waitForTimeout(900);
+  await expectThreadFinished(page, "washing");
   expect(bytes).toBeGreaterThan(0);
   expect(bytes).toBeLessThan(FIRST_LOAD_LIMIT);
   await page.locator('[data-chapter-rail] a[href="#red"]').focus();
