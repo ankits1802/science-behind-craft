@@ -1,0 +1,62 @@
+import type { MapBox } from "@/components/map/basemap";
+import { project, type Projected } from "@/components/map/projection";
+
+export const MAP_ASPECT = 0.9;
+export const NOMINAL_PX = 420;
+export const OVERVIEW_SHARE = 0.2;
+export const LEG_SHARE = 0.14;
+const PADDING = 0.2;
+const PASSES = 40;
+
+export type Ground = { latitude: number; longitude: number };
+
+export function frameFor(points: readonly Ground[], minShare: number, whole: number, aspect: number = MAP_ASPECT): MapBox {
+  const spots = points.map((point) => project(point.longitude, point.latitude));
+  const xs = spots.map((spot) => spot.x);
+  const ys = spots.map((spot) => spot.y);
+  const spanX = Math.max(...xs) - Math.min(...xs);
+  const spanY = Math.max(...ys) - Math.min(...ys);
+  const width = Math.max(Math.max(spanX, spanY / aspect) * (1 + 2 * PADDING), whole * minShare);
+  const height = width * aspect;
+  return { x: (Math.max(...xs) + Math.min(...xs) - width) / 2, y: (Math.max(...ys) + Math.min(...ys) - height) / 2, width, height };
+}
+
+export function legPoints<T>(stops: readonly T[], current: number): readonly T[] {
+  if (current < 0 || stops.length < 2) return stops;
+  const from = Math.max(0, current - 1);
+  return stops.slice(from, Math.max(current + 1, from + 2));
+}
+
+export function spreadSpots(spots: readonly Projected[], frame: MapBox, gapPx: number, widthPx: number = NOMINAL_PX): Projected[] {
+  const gap = (gapPx * frame.width) / widthPx;
+  const placed = spots.map((spot) => ({ x: spot.x, y: spot.y }));
+  for (let pass = 0; pass < PASSES; pass += 1) {
+    let moved = false;
+    for (let first = 0; first < placed.length; first += 1) {
+      for (let second = first + 1; second < placed.length; second += 1) {
+        const a = placed[first];
+        const b = placed[second];
+        const distance = Math.hypot(b.x - a.x, b.y - a.y);
+        if (distance >= gap - 0.01) continue;
+        const [ux, uy] = distance > 0 ? [(b.x - a.x) / distance, (b.y - a.y) / distance] : [1, 0];
+        const push = (gap - distance) / 2;
+        a.x -= ux * push;
+        a.y -= uy * push;
+        b.x += ux * push;
+        b.y += uy * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return placed;
+}
+
+export function eased(progress: number): number {
+  return progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+}
+
+export function between(from: MapBox, to: MapBox, share: number): MapBox {
+  const at = (a: number, b: number) => a + (b - a) * share;
+  return { x: at(from.x, to.x), y: at(from.y, to.y), width: at(from.width, to.width), height: at(from.height, to.height) };
+}

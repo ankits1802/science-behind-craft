@@ -11,6 +11,7 @@ import { fragmentDocumentText, goldenText } from "./monographNative";
 import { nativeDocumentPath } from "./monographNativeBrowser";
 import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
 import { templateDocument } from "./templateMonographFixture";
+import { trailsRoutes } from "./trailsSmokeApi";
 import { withUnknownFields } from "./unknownFields";
 
 export const FRAGMENT_VERSION = 2;
@@ -50,6 +51,7 @@ function answers(): Map<string, Route> {
   const template = JSON.stringify(templateDocument());
   const phone = JSON.stringify(phoneFixtureDocument());
   return new Map<string, Route>([
+    ...trailsRoutes(),
     [nativeDocumentPath(), (query) => ({ status: 200, body: query.get("version") === String(FRAGMENT_VERSION) ? fragments : native })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 404, body: JSON.stringify({ detail: "No monograph" }) })],
     [`/api${CRAFT_PAGE_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 200, body: laterPage })],
