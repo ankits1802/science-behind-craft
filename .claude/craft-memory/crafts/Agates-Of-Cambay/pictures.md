@@ -27,6 +27,8 @@ So chapters 5 to 8 have no photograph of work. The remedy is the owner's: see th
 | Author, licence | © Victoria and Albert Museum, London; W. H. Cope Bequest. Non-commercial use online at up to 768 px, for up to 5 years |
 | Pixels | Held at 2500 × 1667; **use 768 × 512** |
 | **Second** | V&A 01380(IS), moss agate cup and saucer, about 1850, walls 1.3 to 2.0 mm. <https://collections.vam.ac.uk/item/O472609/>. Same terms; 768 × 512 |
+| **For the fallback of Fig. 2** | V&A 01388(IS), footed bloodstone cup, 19th century, Cambay; rim 1.1 to 2.0 mm, 68.2 to 68.6 mm across, 62.6 to 63.1 mm high. <https://collections.vam.ac.uk/item/O450844/>. Its record was read on 23 December; its picture was not opened, so check that one exists and its size before you plan on it |
+| **Also read** | V&A cup and cover, mounts hallmarked London 1815 to 1816. <https://collections.vam.ac.uk/item/O7771/>. The record says the agate was "probably" carved in the Cambay district, or perhaps carved in England. Say so if it is used. Picture not opened |
 
 ### 2. The banded dish · Fig. 3 (`fig-stone-decides`), and the first lens of Fig. 9 (`fig-band-lens`)
 

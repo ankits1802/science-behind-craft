@@ -948,12 +948,12 @@ About 620 new accepted facts are wanted. A lane may send 100 proposals a wave, s
 
 ## The settle: published facts beside each target
 
-Read from the site on 2026-12-23, by script, over every lane. **390 facts are published, from 64 works** (the seven chapters of Roux's *Cornaline de l'Inde* counted as one). "Wanted" is the storyboard's count of facts at home plus facts to find. The target's sentences may rest on a dataset, a dispute or a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter. Every shortfall is named in `research-gaps.md`.
+Read from the site on 2026-12-23, by script, over every lane. **392 facts are published, from 64 works** (the seven chapters of Roux's *Cornaline de l'Inde* counted as one). "Wanted" is the storyboard's count of facts at home plus facts to find. The target's sentences may rest on a dataset, a dispute or a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter. Every shortfall is named in `research-gaps.md`.
 
 | # | Chapter | Target, sentences / works | Facts wanted | Published | Works | Waiting |
 |---|---|---|---|---|---|---|
 | 1 | The answer | 6 / 10 | 8 | 3 | 1 | 1 |
-| 2 | The work | 34 / 18 | 34 | 19 | 10 | 1 |
+| 2 | The work | 34 / 18 | 34 | 20 | 11 | 1 |
 | 3 | Akik | 58 / 21 | 58 | 24 | 13 | 1 |
 | 4 | Inside an agate | 40 / 14 | 40 | 7 | 3 | 1 |
 | 5 | The fire | 66 / 24 | 66 | 36 | 14 | 3 |
@@ -963,7 +963,7 @@ Read from the site on 2026-12-23, by script, over every lane. **390 facts are pu
 | 9 | Out of old rivers | 60 / 18 | 60 | 24 | 10 | 1 |
 | 10 | A year with the pits shut | 62 / 27 | 62 | 27 | 15 | 2 |
 | 11 | The same steps, since Lothal | 80 / 30 | 80 | 69 | 24 | 1 |
-| 12 | Made for every shore | 44 / 24 | 44 | 31 | 17 | 2 |
+| 12 | Made for every shore | 44 / 24 | 44 | 32 | 18 | 3 |
 | 13 | What a bead is worth | 50 / 20 | 50 | 15 | 7 | 1 |
 | 14 | The dust | 52 / 22 | 52 | 20 | 10 | 0 |
 | 15 | Many hands | 52 / 18 | 52 | 37 | 9 | 5 |
@@ -971,14 +971,14 @@ Read from the site on 2026-12-23, by script, over every lane. **390 facts are pu
 | 17 | Kin | 34 / 30 | 34 | 0 | 0 | 0 |
 | 18 | Reading tools | 90 / 25 | reuses | 0 | 0 | 0 |
 | 19 | Sources | 44 / 44 | reuses | 0 | 0 | 0 |
-| | **The page** | **916 / 140** | **770** | **390** | **64** | **35** |
+| | **The page** | **916 / 140** | **770** | **392** | **64** | **36** |
 
 Published facts by chapter and home figure (first eight characters; `get_facts` gives each whole). "S" is a sentence with no figure.
 
 | # | Figure: facts |
 |---|---|
 | 1 | Fig. 1: 5cb3ac8b, 756e5819, a22b71fe. |
-| 2 | S: d2159fa2, 1ae2cee7, 4f200f9a. Fig. 2: 6b454d26, b395ff6d, 84f2f07e. Fig. 3: a28db6f4, b6dfdfbd, 2e8b41cc, 9127b304, 5cb04545. Fig. 4: 070ee600, 87b02be3, 1cd273ec, 65ed3d98. Fig. 5: 9f38fab3, 47c71c0c, 28957064, e504103f. |
+| 2 | S: d2159fa2, 1ae2cee7, 4f200f9a. Fig. 2: 6b454d26, b395ff6d, 84f2f07e. Fig. 3: a28db6f4, b6dfdfbd, 2e8b41cc, 9127b304, 5cb04545. Fig. 4: 070ee600, 87b02be3, 1cd273ec, 65ed3d98, df4d6642. Fig. 5: 9f38fab3, 47c71c0c, 28957064, e504103f. |
 | 3 | Fig. 6: 2f644b43, 52067847, 800b3e59, 4e435d2c. Fig. 7: 895e9dcb, 03c62aec, 008f51b9, f9418dcd, 0f6ff475, f2e2b393, c64d34ea, 5347b5c0, 1d8c7185, f4ee9f30, e31881d7, 1b65d698, 366d23df, 57c981a8. Fig. 8: 7078e844, f7d2aa18, 31e4033d, ec4c38e5, c001b2f3, c8f5d657. |
 | 4 | Fig. 9: cd75d92d, 9ad91338, d4b0100b. Fig. 10: 4fa9cb7e, e8e4c32d, 3faa0b16, 7c028da7. |
 | 5 | Fig. 11: fff2bb73, 3f62ff44, ba422cd7. Fig. 12: 0ef37749, 531f311c, d6619603, 8d9f5233, 4c6581bb, 30918216, 64d1a449, a9367fd8, 61aa5d9e. Fig. 13: f0f244d1, 34be870d, b388c926, 948871c7, 4ca2f4d1, 2b4998fe, 8e5eec32, 76f367f1, ee54ca4f, d8f26f78, 1ec84279, 4bdc1004, b82e04e3. Fig. 14: 2da7f93a, 9fb71b5f, ee989117, ece9948a, 26418d6f, 334a825e, 3622ceb6. Fig. 15: 06917dd6, aa3e2474, 2aa3d876, 891fc445. |
@@ -988,7 +988,7 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 | 9 | S: 1a71a7f2. Fig. 31: 0280a7f1, a6b16848, ef7b120c, fc4a8c04, b32b5889, 81f6440a, 881a6e35, 1728626f, 0d6af966, 8086ba86. Fig. 32: 322a490d, d2e0a84f, 3f066a3e, c5c8fb60, 3b7a98e9, b7270962, a374b880. Fig. 33: 46696e94, 58657c72, 2e60b9e1, d4dadb72, 78caddda, e2f63294. |
 | 10 | Fig. 34: 1ddbc795, 02a3d62a, cc32f9d2, 32ffbe2e, f40446a4, d9045f20, cdbd241c, a23a494e. Fig. 35: 9a9a19e3, 672e0d10, 3f6737aa, ba5c7e6d, 4bb6b20f, 5d2e5aed, 71cb1c2f, 13f4d333, 8c39d244, f53d7c1e. Fig. 36: 62b00ce0, 614c254f, a65a33d1, f90ff1c6, a878dad3, 0d24cd55, 6795ddc1. Fig. 37: a6433845, 88a928f6. |
 | 11 | S: c78c26fa. Fig. 38: dcb2f93c, 17fcc267, a799f2de, 0db9f6ca, dc551e6c, 339a9ade, dfa5e295, 0765a9ae, 1e4445e8, 645f44c8, 95b3e515, d76c434f, 4400caf6, 842afdc9. Fig. 39: abc577e1, b14bd4d9. Fig. 40: 0b1e8350, a03bcfd3, ab2e1b2a, 345bfd70, c906dd73, 20702d12, 704e8010, 66e642d3, 8b151715, 29d1d7fb, 1a9f5632, 52bd447e, d283c3d6, 373565fc, a6c7f9e5, c44de0b8, fba9341f, 340bc956, a16ee564. Fig. 41: c94423da, 10b77439, 36e9d8e6, 07f45232, 2b82fd85, 783d4072, 2067f9d7, a5ac6584, e28b8181, 1b73daca, efa5af06, 4f1b7673, f58c9795, 828476db, f66a9bbd. Fig. 42: 7764ea19. Fig. 43: 9858bbcb, e9f99b31, 30ec5342, 279064b3, 594878fa, e48b1081, a2ab0ec3, d2edbbf9, c06f1624, d47a77fa, 7d51dc03, ea786046, c32b10d7, 1f6d6ada, 1c60f352, c97b592d, 97ddf938. |
-| 12 | Fig. 44: 14f0939f, ac25c021, c5f0c30d, 62563183, ce62499d, 64ec41b2, b32382d9, f19add5a, 6fe88880, 30fb4a2a, 9bdc5092, 4ff36c23, a31abb30, 9f5b5490, 05a3cf30, 3e8c1b6c, 7abad214, 82f04015, 8a325e67, a4c11c1e. Fig. 45: 6a14fb8d. Fig. 46: 67208168, ab89ffcd. Fig. 47: 863e1fbb, db488d19, 83e04283, dc6ba649, a52c0650, 4d6f065c, 3164ee0f, cbdc8832. |
+| 12 | Fig. 44: 14f0939f, ac25c021, c5f0c30d, 62563183, ce62499d, 64ec41b2, b32382d9, f19add5a, 6fe88880, 30fb4a2a, 9bdc5092, 4ff36c23, a31abb30, 9f5b5490, 05a3cf30, 3e8c1b6c, 7abad214, 82f04015, 8a325e67, a4c11c1e, bebab2bc. Fig. 45: 6a14fb8d. Fig. 46: 67208168, ab89ffcd. Fig. 47: 863e1fbb, db488d19, 83e04283, dc6ba649, a52c0650, 4d6f065c, 3164ee0f, cbdc8832. |
 | 13 | Fig. 48: ec09cc93, dcdd7d2f. Fig. 49: a56ebae8, 81296d2d. Fig. 50: 3689a960, 604146b1. Fig. 51: 864b39c4, cfe45b81, 98100968, c55e38c3, b71d4f2c, fccd5b86, b6394abc, 2fe92220, 122c6710. |
 | 14 | S: da282d39. Fig. 52: 1dec33f8, 1adb5322, 31fc6ef9, 17956ae8, 40d7f263, 8f297235. Fig. 53: 2dea006c. Fig. 54: 8560c880, b836f494, 35c5820f, 5bc37818. Fig. 55: 40136dd6, 1c447d81, 23d7cbcd, e1580823, cff4dfc1, fdfa50eb, 95318d31, 97a76962. |
 | 15 | S: 97432e7e, 8e1b26bc. Fig. 56: 4f584456, 39bc529a, 4c4e59c8, 1507528d, 49396b75, 7f325b8d, 060a9207, 51dcdfd1, c1d6fc09. Fig. 57: 9d33b1de, 22740326, 9fe1035e, 12843d6a, b3e6e791, 29c620b5, 9448da08, 65c034e1, 3badc795. Fig. 58: e70899a8, a1447321, a57e6519. Fig. 59: 4dcdb16b, 26a38030, d5ad5cfd, 3d76b0b0, 89c6dc67, bd6145e0, a5ed72fc, 621ab1e2, 1c80fad0, cdb353a9, 272bc173, 247ea644, 4048b7e1, c6013b3e. |
@@ -999,14 +999,14 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 
 ## The figures after the research
 
-Written 2026-12-23, after the settle and the second wave. "Facts" counts the published facts whose first home is the figure; a figure also reuses facts told elsewhere, by link. **One figure is folded and one waits for the lead.** Fig. 37 becomes two labels in Fig. 33 and its number stays empty. Fig. 42 is kept only in the reduced form given here, if the lead agrees. That leaves 60 or 61 of the craft's own figures and links, and 71 numbered at most. A fallback is the one its own entry above names, unless the note says otherwise.
+Written 2026-12-23, after the settle and the second wave. "Facts" counts the published facts whose first home is the figure; a figure also reuses facts told elsewhere, by link. **One figure is folded and one is reduced.** Fig. 37 becomes two labels in Fig. 33 and its number stays empty. Fig. 42 is built in the reduced form given here, as the lead settled. That leaves 61 of the craft's own figures and links, and 71 numbered at most. A fallback is the one its own entry above names, unless the note says otherwise.
 
 | Fig. | Facts | Standing | What arrived, and what the builder must not claim |
 |---|---|---|---|
 | 1 | 3 | Stands | All six stops rest on published facts. Fuel for low and high heat (3622ceb6) and seven to ten firings (26418d6f) arrived. That repeated firing deepens the red is published only as "before they reach the deep red": say that. No degrees here |
 | 2 | 3 | Fallback | The cup in the picture has no published measurements: they wait (b300da20). Do not print 1.3 mm beside it. The footed bloodstone cup's rim, 1.1 to 2.0 mm, is published (84f2f07e): use that object's own photograph (V&A O450844), draw only its wall at true size, and retitle the figure "A stone cup under two millimetres thick" |
 | 3 | 5 | Stands | Landscapes, forests and crescents arrived (b6dfdfbd, 2e8b41cc), and moss and veined agate as worked up (5cb04545, 9127b304). The picture is V&A 702-1903; the stained dish (e8e4c32d) is another object and belongs to Fig. 10 |
-| 4 | 4 | Fallback | Modan, dudhia and the *giloda* bead (65ed3d98). The drum and the winnowing fan are not published. A three-bead figure, with no sizes |
+| 4 | 5 | Fallback | Modan, dudhia and the *giloda* bead (65ed3d98). The drum and the winnowing fan are not published. A three-bead figure, with no sizes |
 | 5 | 4 | Fallback | The museum lists the stones and does not say which is which: no outlines and no sorting on the photograph. The list stands beside it, with the blue composition from China sold as Cambay stone (e504103f). The sorting step may use names, never the picture |
 | 6 | 4 | Stands, stronger | Four accounts are published: the Gazetteer bakes all but three; the monograph says all but those three need no heat (52067847) and also that only Rajpipla carnelian is fired (4e435d2c); the GI journal agrees with the last. So the monograph contradicts itself in its own text. Its Table XII is not a published fact: do not cite it |
 | 7 | 14 | Stands | Strings for Ratanpur, Tankara, Mardak Beyt, inland India and the Deccan. Kapadvanj's river balls wait (c030fcd9): its string carries only what b6dfdfbd says. Limbodara has no coordinates: do not place it by guess |
@@ -1044,9 +1044,9 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 39 | 2 | Fallback | The guess and one published answer (b14bd4d9), with no threads and no counts by site: Law's chapter was too large for the reader |
 | 40 | 19 | Stands | Nineteen facts, several of them oral history. Each teller keeps their own words; the HYPOTHESIS facts are labelled |
 | 41 | 15 | Stands, stronger | Six travellers in their own books. A century is given only where a fact gives it |
-| 42 | 1 | Lead decides | Its gaps stayed open: only the monograph's own extract from the Gazetteer is published (7764ea19). Reduced form: three pairs of published facts side by side, each with its own quote (the trench 8e5eec32 and 948871c7; the bag 0504688c and b05f8731; the copper and wood discs 786e34ae and c8d0e598), and no thread that claims one copied the other |
+| 42 | 1 | Reduced | The lead settled this on 23 December: build the reduced form. Its gaps stayed open: only the monograph's own extract from the Gazetteer is published (7764ea19). Reduced form: three pairs of published facts side by side, each with its own quote (the trench 8e5eec32 and 948871c7; the bag 0504688c and b05f8731; the copper and wood discs 786e34ae and c8d0e598), and no thread that claims one copied the other |
 | 43 | 17 | Stands | Region or town, with the Greek and Roman texts beside them (a2ab0ec3, 30ec5342, 279064b3, c97b592d) |
-| 44 | 20 | Stands, stronger | Nigeria, East Africa, Mali, Sudan, Arabia, Madagascar, China, Europe and the Naga hills. The shapes of 1787 wait (597afae8): no octagon and no pistol ball |
+| 44 | 21 | Stands, stronger | Nigeria, East Africa, Mali, Sudan, Arabia, Madagascar, China, Europe and the Naga hills. The shapes of 1787 wait (597afae8): no octagon and no pistol ball |
 | 45 | 1 | Fallback | The credited picture and one fact (6a14fb8d), which is about etched beads. The caption does not say that a long plain bead in the picture is Indian unless its record does |
 | 46 | 2 | Stands | Pottery copies with a red slip (67208168) and etched beads copied in steatite (ab89ffcd) |
 | 47 | 8 | Stands, stronger | The word from Arabic to Portuguese, and Columbus's collar (a52c0650). Agate, carnelian or bloodstone: translators disagree (cbdc8832), and the string says so |

@@ -1,6 +1,6 @@
 # Agates of Cambay (Khambhat, Gujarat): state
 
-**Phase:** RESEARCH SETTLED, ready for the build (2026-12-23). 390 facts published against 770 wanted, 64 works against 140, 35 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
+**Phase:** RESEARCH SETTLED, ready for the build (2026-12-23). 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
 
 ## Held at start
 
@@ -18,16 +18,16 @@ Settled 2026-12-23. Each chapter and each file has one owner. Lanes build at the
 
 | Lane | Chapters | Sentences | Figures | Facts at home | Owns for all |
 |---|---|---|---|---|---|
-| **1. Stone, fire and land** | 1 to 5, 9, 10 | 326 | 21: 1 to 15, 31 to 36 | 140 | the stone tokens (`--dye-akik-…`); the nodule cut open (Figs. 1, 9, 12, 13, 18, 19) |
+| **1. Stone, fire and land** | 1 to 5, 9, 10 | 326 | 21: 1 to 15, 31 to 36 | 141 | the stone tokens (`--dye-akik-…`); the nodule cut open (Figs. 1, 9, 12, 13, 18, 19) |
 | **2. The bench and the body** | 6, 7, 8, 14, 15 | 234 | 23: 16 to 30, 52 to 59 | 135 | the bead cut along its bore (Figs. 21 to 24, 28, 29) |
-| **3. Time, trade and the reader** | 11, 12, 13, 16 to 19 | 356 | 27: 38 to 51, 60 to 72 | 115 | the page's tools and boards (Figs. 60 to 72) |
+| **3. Time, trade and the reader** | 11, 12, 13, 16 to 19 | 356 | 27: 38 to 51, 60 to 72 | 116 | the page's tools and boards (Figs. 60 to 72) |
 
 Even by work, not by count: lane 2 has the most new drawings and the fewest sentences. Lane 3's last eleven figures are the site's own tools and reuse the others' facts. Fig. 37 is folded into Fig. 33; its number stays empty.
 
 - **Tokens first.** Lane 1 sets the stone tokens, each with its `-line` partner, and pushes them before any figure. Then lanes 1 and 2 push their shared piece. Until those land, the others write prose and build figures that need neither.
-- **Read before building:** in `storyboard.md` "The figures after the research" (what each figure may claim, and which fell back), then the settle table (its facts); `waiting.md` (what must not be used); `people-rule.md`; `source-titles.json`.
+- **Read before building:** in `storyboard.md` "The figures after the research" (what each figure may claim, and which fell back), then the settle table (its facts); `waiting.md` (what must not be used, and the last batch, some of it still in the queue at the close); `people-rule.md`; `source-titles.json`.
 - **Chapters 1, 16, 17, 18 and 19 come last.** They reuse the others' sentences. Lane 1 finishes chapter 1 after its fire figures stand.
-- **The lead decides Fig. 42** before lane 3 reaches it: the reduced form in "The figures after the research", or nothing. Recommended: the reduced form.
+- **Fig. 42 is built in its reduced form**, as the lead settled on 23 December: three pairs of quotes side by side, and no claim that one copied the other. Its note is in "The figures after the research".
 - **No bench photograph is open.** Chapters 6 to 8 stand on drawings that say they are drawings, with museum objects beside them, unless the owner sends pictures.
 - **Dates on every present tense.** Roux and Kenoyer saw the bench of about 1990; the monograph saw 1961; the Gazetteer printed in 1880 what earlier reports said. The page never writes "today" for these.
 - **People:** named makers may be named and quoted. A person who may be young, with no recorded age, is hands and work only. The Gazetteer's and Roux's lines about children at work are not illustrated.
@@ -42,4 +42,4 @@ Even by work, not by count: lane 2 has the most new drawings and the fewest sent
 | 2026-12-22 to 23 | RESEARCH lane C, wave 1 | not metered | about 200, most of it waiting for the read allowance | 100 facts sent: 81 published, 6 waiting for a reviewer, 13 refused; 30 works cited. Datasets D1 to D5 read, except a point for Limbodara. 507 source reads, no web searches; 185 reads fell in the first hour, over the lane's 120. C03 open, C05 nearly so. Log and outcomes in `research-c.md` |
 | 2026-12-22 | RESEARCH A | not metered | not metered | 69 facts sent (aoc-a-), each STATED in the reader first; 15 outcomes opened: 12 published, 1 waiting, 2 refused; 8 new works; no web searches |
 | 2026-12-22 to 23 | RESEARCH B | not metered | not metered | 100 facts sent (aoc-b-); 23 wait for a reviewer and about 22 were refused. MDPI, EMU Notes and two Springer hosts refuse the reader, so B02 to B06 are open. Log in `research-b.md` |
-| 2026-12-23 | SETTLE and wave 2 | not metered | open | first pass; closed below when the last batch ends |
+| 2026-12-23 | SETTLE and wave 2 | not metered | about 105, half of it waiting for the read allowance | 60 facts sent (aoc-d-): 36 published, 5 waiting for a reviewer, 10 refused, 9 in the queue at the close (`waiting.md`, "Sent last"). Every fact has one chapter and one home figure. 315 source reads fell in 20 minutes from 08:21 UTC, over the 200 an hour allowed; no web searches |

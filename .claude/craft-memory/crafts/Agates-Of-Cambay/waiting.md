@@ -41,3 +41,25 @@ They wait because the support check found a phrase that their quotes do not carr
 | aoc-d-035 | `c030fcd9` | 3, Fig. 7 | The Bombay Gazetteer, printed in 1880, says Kapadvanj agate is found on the banks and in the beds of rivers in round, kidney and almond shaped balls, and is picked up by Bhils. |
 | aoc-d-037 | `597afae8` | 12, Fig. 44 | In 1787 seal-shaped Cambay stones went to Europe and Arabia, pearl-shaped stones as big as a pistol ball to China, and octagons to the Guinea Coast and Mozambique. |
 | aoc-d-028 | `b546003b` | 15, Fig. 58 | A proverb of Cambay's agate shapers says that the person who can cut and shape stones properly into the small beads of a rosary becomes a really skilled craftsman. |
+| aoc-d-086 | `aba8b2c3` | 12, Fig. 44 | Large white agate beads called loī, first made at Cambay for Nigeria in the fifties, were later sold to Nepalese buyers for the Tibetans, a market that began in the early eighties. |
+
+## Sent last: check these before you build the figure
+
+Twelve facts went to the gates at 09:33 UTC on 23 December, each tested in the reader first. The state below is the one at the close of this run. `get_proposal` with the id gives the outcome. **Use one only when it is published**, by its fact id from `get_page`.
+
+| Key | Proposal | State at close | Chapter, figure | Statement | What it feeds |
+|---|---|---|---|---|---|
+| aoc-d-083 | `3cc035c8-2497-48ca-b2d4-dcc00233ba2e` | published, `df4d6642` | 2, Fig. 4 | The faceted bead called chasāī, made at Cambay in the early 1990s, is an elongated truncated ellipsoid 6 to 11 cm long. | the longest bead's length; the figure still shows no other sizes |
+| aoc-d-085 | `701e9131-ab1a-4317-ae58-b09b78a01903` | published, `bebab2bc` | 12, Fig. 44 | In 1990 Assam and Nagaland were the traditional market par excellence for Cambay, and the carnelian beads for it were made by the rules of the art that earned Cambay's craftsmen their international reputation. | the Naga hills and Assam as a shore, with a year |
+| aoc-d-086 | `10fa631f-8ff4-4570-8ad8-be0c55f4c2f9` | waits for a reviewer, `aba8b2c3` | 12, Fig. 44 | Large white agate beads called loī, first made at Cambay for Nigeria in the fifties, were later sold to Nepalese buyers for the Tibetans, a market that began in the early eighties. | one bead, two markets: Nigeria, then Tibet |
+| aoc-d-087 | `beae0241-ddfc-408e-b114-f32db08ca366` | in the queue | 2, Fig. 2 | In the eighties Cambay made small bowls of moss agate or black agate for Japan, to be sold there as sake bowls. | a late order beside the old cups |
+| aoc-d-088 | `63889220-8924-4dcb-8d7c-531020db8eab` | in the queue | 13, Fig. 50 | In 1970 Nigeria brought in exchange controls that caused enormous delays in payment, and Cambay's workshops then abandoned the Nigerian market as unreliable. | why the Nigerian gate closed, beside the duty of 1955 and 1962 |
+| aoc-d-089 | `876e10e0-787d-4e84-9285-de4be7cb3119` | in the queue | 13, Fig. 50 | In the seventies Saudi Arabia succeeded the African market for Cambay's beads and became the main intermediary supplying carnelian beads to East Africa. | where the trade turned next |
+| aoc-d-090 | `22654bb2-349a-48f5-b02a-c61fdb744c3b` | in the queue | 13, Fig. 50 | What saved Cambay's carnelian industry was a market for costume necklaces that grew in the seventies in Hong Kong, Singapore and the countries of Europe. | what the trade lives on after that |
+| aoc-d-098 | `a5c378f6-52bc-472f-a68a-73eecbe435fd` | in the queue | 17, Fig. 61 | Carnelian flakes sorted from the chipping waste of Khambhat's workshops are sold to firms that recycle them as inlay, for example in Agra. | the link to Agra Marble Inlay, in a source's words |
+| aoc-d-099 | `322d6636-e83d-4063-beb2-8c6e59208f4f` | in the queue | 8, Fig. 28 | Experimental studies show that grinding a single large biconical bead by hand without a vise takes four days, against about four hours with the bead held in a wooden vise. | the first two of its three times: with 100 it stands and is no fallback |
+| aoc-d-100 | `46cf7753-e83d-4f61-98e2-f4b1710c19ea` | in the queue | 8, Fig. 28 | Electrically powered emery wheels shape in four or five minutes a large biconical bead that takes about four hours to grind in a wooden vise. | the third of its three times |
+| aoc-d-101 | `0014f2d9-da8f-4233-aa7e-c30f9d6b432c` | in the queue | 6, Fig. 19 | Cutting through a small nodule by hand with a saw takes three to four hours; electric circular blades are much faster, but their vibration causes considerable breakage. | the saw, by hand and by motor |
+| aoc-d-103 | `378bce34-2b41-4d3a-bff9-8d39b3f13b73` | in the queue | 15, Fig. 56 | In Khambhat the nodules sent out for chipping are weighed, and an artisan whose returned waste and bead blanks depart from the normal ratio is dismissed or paid a lower rate. | how the merchant checks the chipper: by weight |
+
+Drafts not sent, with their quotes, stay in `research-d.md`.
