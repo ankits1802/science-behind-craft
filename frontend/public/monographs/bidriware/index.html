@@ -2650,6 +2650,9 @@ a[data-fig-ref] { white-space: nowrap; }
 #fig-two-clocks .gapb { fill: none; stroke: var(--dye-bdr-cuprite); stroke-width: 2.2; stroke-dasharray: 5 4; }
 #fig-two-clocks .v-w { display: none; }
 #fig-two-clocks.bare .told { visibility: hidden; }
+@media (max-width: 639px) {
+#fig-two-clocks.bare .tf .told { display: none; }
+}
 #fig-two-clocks .tf { display: grid; gap: var(--space-5) var(--space-6); }
 #fig-two-clocks .tf-h { padding-bottom: 6px; border-bottom: 1px solid var(--ink-1); font: 480 var(--text-h4)/1.25 var(--font-headline); color: var(--ink-1); }
 #fig-two-clocks dl > div { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
