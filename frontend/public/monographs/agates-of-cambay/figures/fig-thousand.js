@@ -25,10 +25,13 @@ BP.figure('fig-thousand', function (fig, kit) {
   var bar = fig.querySelector('[role="toolbar"]');
   var ask = fig.querySelector('.ask');
   if (!stage || !bar || !ask) return;
+  var answer = fig.querySelector('[data-ans]');
   stage.classList.add('cov');
+  answer.hidden = true;
   ask.hidden = false;
   pick(bar, function (key) {
     stage.classList.remove('cov');
+    answer.hidden = false;
     kit.say((key === 'drill' ? 'Yes. ' : 'No: the driller. ') + 'Five rupees a hundred to drill, four to grind, two to shape.');
   });
 });
