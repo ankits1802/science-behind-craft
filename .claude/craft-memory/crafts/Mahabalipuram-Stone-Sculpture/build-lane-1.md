@@ -36,3 +36,9 @@
 ## Shared files this lane touched
 
 - `frame.html`, `chapters/README.md`, `chapters/data-credits.html`, and `source-classes.json`: the Centre's field recordings and interviews had no class and showed as "peer-reviewed article". They now carry the class Konark gives them.
+- Full run 51283147790 on b8112ae6 (with Kutch Ajrakh and the best page beside it) passes every gate. Its one finding, a hidden 1 px stroke in `fig-coast-map`, is mended in the commit after it.
+
+## Open for the integration lane
+
+- Two pressed states were redrawn after the probe renders and have not been seen: "The district before 2019" in `fig-coast-map` (the inner border is now covered) and "The tsunami" in `fig-guarding-the-shore` (a lower crest).
+- The page has not been judged by eye beside Agra Marble Inlay and Bamboo Root Carving.
