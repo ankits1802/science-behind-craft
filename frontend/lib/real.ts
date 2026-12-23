@@ -136,9 +136,10 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
         pin: [0.12, 0.93]
       }
     ],
-    copies: [{ hand: "1bbc056a-390f-5467-8d1b-cdfa1a4e33cd", copy: "d5f95c25-4057-4802-be13-153d83b4c3d5", other: "Screen printing" }],
+    copies: [{ hand: "0be170f7-5bef-4dac-893d-0cf1e207d792", copy: "d5f95c25-4057-4802-be13-153d83b4c3d5", other: "Screen printing" }],
     limits: [
-      { text: "Sharp cuts and an even black speak of workmanship. They do not by themselves show who made a piece." }
+      { text: "Sharp cuts and an even black speak of workmanship. They do not by themselves show who made a piece." },
+      { text: "These marks describe fine work. Visible joins or softer lines do not by themselves mean a piece is not hand work." }
     ],
     shop: [
       { text: "A maker quoted in 2019 says some artisans now screen print: ask whether the silver is inlaid.", fact: "d5f95c25-4057-4802-be13-153d83b4c3d5" },
@@ -160,7 +161,7 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
     },
     marks: [
       {
-        title: "Joins that are almost invisible",
+        title: "Close joins",
         facts: ["fbe2f6dc-2458-5bd5-b474-356e5fc299e5"],
         area: [0.39, 0.6, 0.09, 0.085],
         pin: [0.46, 0.91]
@@ -180,7 +181,8 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
     ],
     copies: [],
     limits: [
-      { text: "Tight joins speak of fine work. They do not by themselves show that a piece was inlaid by hand." }
+      { text: "Tight joins speak of fine work. They do not by themselves show that a piece was inlaid by hand." },
+      { text: "These marks describe fine work. Visible joins or softer lines do not by themselves mean a piece is not hand work." }
     ],
     shop: [
       { text: "AIACA's CraftKatha says real marble is heavy and cool to the touch.", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" },
