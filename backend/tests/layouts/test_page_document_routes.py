@@ -61,6 +61,11 @@ def languages(monkeypatch: pytest.MonkeyPatch) -> AskedLanguages:
     return asked
 
 
+def note_rebuild(state: dict[str, Any], kind: str, slug: str) -> None:
+    state["queued"].append((kind, slug))
+    state["session"].ended.append("rebuild started")
+
+
 @pytest.fixture
 def held(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, languages: AskedLanguages) -> dict[str, Any]:
     state: dict[str, Any] = {
@@ -84,7 +89,7 @@ def held(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, languages: AskedLangua
         return GeneratedRead(SimpleNamespace(kind=kind, slug=slug), held, rebuild=state["rebuild"])  # type: ignore[arg-type]
 
     async def queued(kind: str, slug: str) -> None:
-        state["queued"].append((kind, slug))
+        note_rebuild(state, kind, slug)
 
     async def layout(session: Any, kind: str, slug: str) -> PageLayout | None:
         await subject(session, kind, slug)
@@ -148,6 +153,7 @@ def test_a_stale_stored_document_is_served_and_its_rebuild_queued_after_the_answ
     assert answer.status_code == 200
     assert answer.json()["subjectSlug"] == "Bagh-Print"
     assert held["queued"] == [("family", "Other-Textiles")]
+    assert held["session"].ended == ["commit", "rebuild started"]
 
 
 def test_a_document_read_in_parts_gives_the_whole_document_back_and_no_part_beyond(
