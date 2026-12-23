@@ -1,28 +1,31 @@
 import { cache } from "react";
 
 import { CRAFT_PAGE_PATH } from "@/lib/craftPageContract";
-import { REAL_CRAFTS, type RealCraft } from "@/lib/real";
-import { realPageShape, realView, type RealView } from "@/lib/realView";
+import { REAL_CRAFTS } from "@/lib/real";
+import { REAL_GUIDE } from "@/lib/realGuide";
+import { guideSlugs, realGuideView, type RealGuideView } from "@/lib/realGuideView";
+import type { RealCraft } from "@/lib/realTypes";
+import { realPageShape, realView, type RealPageRead, type RealView } from "@/lib/realView";
 import { STATIC_FETCH_TIMEOUT_MS, craftPageTag } from "@/lib/server/readingPages";
-import { bodyOrAbsent, publicFetch, type ServerFetchDeps } from "@/lib/server/serverFetch";
+import { bodyOrAbsent, publicFetch } from "@/lib/server/serverFetch";
 import { parseShape } from "@/lib/shape";
 import { STATIC_PAGE_REVALIDATE_SECONDS } from "@/lib/sitePagesContract";
 
 export const REAL_UNAVAILABLE = "The marks of hand work could not be read";
 
-export async function readReal(craft: RealCraft, deps?: Partial<ServerFetchDeps>): Promise<RealView | null> {
-  const result = await publicFetch(CRAFT_PAGE_PATH(craft.slug), {
+const serverRealPage = cache(async (slug: string): Promise<RealPageRead | null> => {
+  const result = await publicFetch(CRAFT_PAGE_PATH(slug), {
     parse: (body) => parseShape(realPageShape, body, "ignore"),
-    tags: [craftPageTag(craft.slug)],
+    tags: [craftPageTag(slug)],
     revalidateSeconds: STATIC_PAGE_REVALIDATE_SECONDS,
-    deps: { timeoutMs: STATIC_FETCH_TIMEOUT_MS, ...deps }
+    deps: { timeoutMs: STATIC_FETCH_TIMEOUT_MS }
   });
-  return realView(craft, bodyOrAbsent(result, REAL_UNAVAILABLE) ?? null);
-}
+  return bodyOrAbsent(result, REAL_UNAVAILABLE) ?? null;
+});
 
 export const serverReal = cache(async (slug: string): Promise<RealView | null> => {
   const craft = REAL_CRAFTS.find((one) => one.slug === slug);
-  return craft ? readReal(craft) : null;
+  return craft ? realView(craft, await serverRealPage(slug)) : null;
 });
 
 export async function listedReal(read: (craft: RealCraft) => Promise<RealView | null>): Promise<RealView[]> {
@@ -33,4 +36,18 @@ export async function listedReal(read: (craft: RealCraft) => Promise<RealView | 
   return settled.flatMap((one) => (one.status === "fulfilled" && one.value ? [one.value] : []));
 }
 
-export const serverReals = () => listedReal((craft) => serverReal(craft.slug));
+export async function readPages(slugs: readonly string[], read: (slug: string) => Promise<RealPageRead | null>): Promise<Map<string, RealPageRead>> {
+  const settled = await Promise.allSettled(slugs.map(async (slug) => [slug, await read(slug)] as const));
+  return new Map(
+    settled.flatMap((one) => {
+      if (one.status === "rejected") return [];
+      const [slug, page] = one.value;
+      return page ? [[slug, page] as const] : [];
+    })
+  );
+}
+
+export async function serverRealIndex(): Promise<{ crafts: RealView[]; guide: RealGuideView }> {
+  const crafts = await listedReal((craft) => serverReal(craft.slug));
+  return { crafts, guide: realGuideView(REAL_GUIDE, await readPages(guideSlugs(REAL_GUIDE), serverRealPage), crafts) };
+}
