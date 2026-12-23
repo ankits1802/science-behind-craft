@@ -22,7 +22,7 @@ const ARGS = [
 test.use({ launchOptions: { args: ARGS } });
 
 async function kitPage(page: Page): Promise<void> {
-  await page.route(`${ORIGIN}/**`, (route) => {
+  await page.route(ORIGIN + "/**", (route) => {
     const path = decodeURIComponent(new URL(route.request().url()).pathname);
     if (path === "/")
       return route.fulfill({ contentType: "text/html", body: "<!doctype html><body></body>" });

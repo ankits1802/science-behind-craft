@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const scan = scanByPiece((await params).piece);
   if (!scan) return {};
-  return { title: scan.name, description: `${scan.alt} ${sizeSentence(scan.size)}.` };
+  return { title: scan.name, description: `${scan.alt} ${sizeSentence(scan.size, scan.side)}.` };
 }
 
 export default async function Page({ params }: Props) {
