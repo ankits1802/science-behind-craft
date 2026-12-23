@@ -1,4 +1,5 @@
 const CRAFT_ADDRESS = /^\/crafts\/([^/]+)\/?$/;
+const SCAN_ADDRESS = /^\/scans(\/|$)/;
 const SITE = "https://site.invalid";
 
 export function builtMonographFolder(slug: string): string {
@@ -15,6 +16,8 @@ export function hasBuiltMonograph(slug: string, built: string = process.env.NEXT
 
 export function opensAsDocument(href: string, built: string = process.env.NEXT_PUBLIC_BUILT_MONOGRAPHS ?? ""): boolean {
   if (!href.startsWith("/") || href.startsWith("//")) return false;
-  const craft = CRAFT_ADDRESS.exec(new URL(href, SITE).pathname);
+  const path = new URL(href, SITE).pathname;
+  if (SCAN_ADDRESS.test(path)) return true;
+  const craft = CRAFT_ADDRESS.exec(path);
   return craft !== null && hasBuiltMonograph(decodeURIComponent(craft[1]), built);
 }
