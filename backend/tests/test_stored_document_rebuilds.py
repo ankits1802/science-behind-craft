@@ -23,6 +23,7 @@ class Seen:
     rebuilt: list[str] = field(default_factory=list)
     refreshed: list[PageOwners] = field(default_factory=list)
     dropped: list[tuple[str, str, datetime]] = field(default_factory=list)
+    waited: list[float] = field(default_factory=list)
 
     async def rebuild(self, session: Any, subject: Any, *, now: Any) -> Rebuilt:
         self.rebuilt.append(f"{subject.kind}:{subject.slug}")
@@ -31,6 +32,9 @@ class Seen:
     async def refresh(self, owners: PageOwners) -> bool:
         self.refreshed.append(owners)
         return self.confirmed
+
+    async def sleep(self, seconds: float) -> None:
+        self.waited.append(seconds)
 
     async def drop_withheld(self, session: Any, kind: str, slug: str, *, before: datetime) -> None:
         self.dropped.append((kind, slug, before))
@@ -41,11 +45,13 @@ def patched(
     *,
     here: bool = True,
     locked: bool = True,
+    busy_tries: int = 0,
     outcome: Any = Rebuilt.CHANGED,
     confirmed: bool = True,
 ) -> Seen:
     seen = Seen(outcome=outcome, confirmed=confirmed)
     clock = iter([REBUILT_AT, SENT_AT])
+    tries = iter([False] * busy_tries)
 
     @asynccontextmanager
     async def scope() -> AsyncIterator[object]:
@@ -55,7 +61,7 @@ def patched(
         return here
 
     async def lock(session: Any) -> bool:
-        return locked
+        return next(tries, locked)
 
     async def subject(session: Any, kind: str, slug: str) -> Any:
         if slug == "No-Such-Craft":
@@ -69,6 +75,7 @@ def patched(
     monkeypatch.setattr(rebuilds, "rebuild_document", seen.rebuild)
     monkeypatch.setattr(rebuilds, "refresh_pages", seen.refresh)
     monkeypatch.setattr(rebuilds, "drop_withheld", seen.drop_withheld)
+    monkeypatch.setattr(rebuilds.asyncio, "sleep", seen.sleep)
     monkeypatch.setattr(rebuilds, "utc_now", lambda: next(clock))
     return seen
 
@@ -100,6 +107,27 @@ async def test_another_release_or_a_running_rebuild_leaves_the_read_s_request_fo
     seen = patched(monkeypatch, here=here, locked=locked)
     await rebuilds.rebuild_wanted("craft", "Bagh-Print")
     assert (seen.rebuilt, seen.refreshed) == ([], [])
+
+
+async def test_a_rebuild_that_finds_another_running_tries_again_within_seconds_and_refreshes_its_page(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen = patched(monkeypatch, busy_tries=2)
+    await rebuilds.rebuild_wanted("craft", "Bagh-Print")
+    assert seen.waited == [2, 5]
+    assert seen.rebuilt == ["craft:Bagh-Print"]
+    assert seen.refreshed == [PageOwners(crafts=("Bagh-Print",))]
+
+
+async def test_a_rebuild_waits_for_a_lock_no_longer_than_its_steps_and_never_for_another_release(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    busy = patched(monkeypatch, locked=False)
+    await rebuilds.rebuild_wanted("craft", "Bagh-Print")
+    assert (busy.waited, busy.rebuilt) == ([2, 5, 10, 20, 40, 60, 60], [])
+    older = patched(monkeypatch, here=False)
+    await rebuilds.rebuild_wanted("craft", "Bagh-Print")
+    assert (older.waited, older.rebuilt) == ([], [])
 
 
 async def test_a_subject_gone_since_the_read_is_logged_and_nothing_is_refreshed(
