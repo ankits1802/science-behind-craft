@@ -189,17 +189,17 @@ C03 (mine leases): nothing sent. C05 (what mining leaves around Jhagadia): only 
 
 ## Leads
 
-- Held fact `7270d4f5-2c9f-49d1-b517-aa41f48ff40c` publishes a stray registry row with a named person's personal address: for the lead.
+- Held fact `cf417239-dbb4-43a6-b836-416e85732f06` (BOTANY; its id was 7270d4f5... on 22 December, which the server no longer knows) publishes a stray registry row with a named person's personal address: for the lead.
 - Pictures: 10.1017/s0001972025101216 is CC BY and may hold figures; its pictures and their own credits are not checked. Nothing added to pictures.md.
 - Unread: Patel and Rangiya 2018 (te100125) lines 241-299 and 430-589; Jeychandran lines 583 on; Ras Mala; Mai Misra's Khicari (core.ac.uk 10691854); Graves 2021 (10.6082/uchicago.3019); Failaka beads (10.7264/x80v8x40); Jhagadia soils (10.9734/acri/2024/v24i10934); tides of the Gulf (10.1016/s0272-7714(02)00349-9); Lothal animal remains (dli.zoological.occpapers.222).
 
 ## Outcomes (looked up 02:24 to 02:27 UTC, 23 December)
 
-100 sent: 81 published, 6 waiting for a reviewer, 13 refused. 30 works cited, 27 of them by a published fact. Two were held before this lane: 10.37867/te100125 and the registry's application 508. I did not check the other 28 one by one against the 22 sources held at the start.
+100 sent: 81 published, 6 waiting for a reviewer, 13 refused. 30 works cited, 27 of them by a published fact. Three were marked held at my first reading of them (10.37867/te100125, the registry's application 508, Watt 1903), so 27 are new and 24 of the new ones carry a published fact.
 
-- **Waiting (SUPPORT):** c-006, c-011, c-012: Rousselet's scan prints the place as "Ilatanpore" or "liatanpore", so the gate does not read it as Ratanpur. c-024: the same doubt over the mines. c-104, c-105: the quotes do not say that the forest or Ratanpur is in Rajpipla. I am not to approve my own facts: a reviewer decides. My own check had passed c-104 and c-105, so the judge can differ between two runs.
-- **Refused (NOVELTY):** c-007, c-008, c-031, c-038, c-044, c-052, c-055, c-061, c-079, c-095, c-099. The gate found their matter already held.
-- **Refused (QUOTES):** c-101 and its one resend c-113 (Arkell's 1936 argument). `read_source` finds the quote each time and the gate does not, at the same DOI. Not sent a third time.
+- **Waiting (SUPPORT):** c-006, c-011, c-012: Rousselet's scan prints the place as "Ilatanpore" or "liatanpore", so the gate does not read it as Ratanpur. c-024: the same doubt over the mines. c-104, c-105: the quotes do not say that the forest or Ratanpur is in Rajpipla. I have approved none of my own: a reviewer decides. **c-009 is published and rests on the same "Ilatanpore" line, so decide it with c-006, c-011 and c-012.** My own check had passed c-104 and c-105, so the judge can differ between two runs.
+- **Refused (NOVELTY):** c-007, c-008, c-031, c-038, c-044, c-052, c-055, c-061, c-079, c-095, c-099. The gate found their matter already held. `read_source` tests quotes and support only, never novelty: before wave 2 is drafted, read the page's brief, which costs no source reads.
+- **Refused (QUOTES):** c-101 and its one resend c-113 (Arkell's 1936 argument). `read_source` finds the quote each time and the gate does not, at the same DOI. Not sent a third time. c-100 and c-102, from the same DOI, passed, so the fault lies with this quote and not the source.
 - c-070 went in under CHEMISTRY; the draft had it under SOCIETY.
 - BOTANY and ECOLOGY are still one fact short each until c-104 and c-105 are decided. One of BOTANY's two held facts is the stray registry row below, so its true count is one.
 
