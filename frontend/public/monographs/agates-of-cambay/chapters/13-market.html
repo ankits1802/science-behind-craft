@@ -49,7 +49,7 @@
 #fig-million .mk li { display: flex; align-items: center; gap: var(--space-2); } #fig-million .mk .dim { color: var(--ink-3); }
 #fig-million .sw { flex: none; width: 18px; height: 18px; border: 2px solid var(--ink-1); border-radius: 50%; } #fig-million .sw.raw { background: var(--dye-akik-raw-light); } #fig-million .sw.lab { background: var(--dye-akik-red); } #fig-million .sw.rest { background: var(--dye-akik-milk); }
 #fig-thousand .pay { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-#fig-thousand .pay svg { max-width: 260px; margin-inline: auto; }
+#fig-thousand .hd { display: grid; grid-template-columns: 156px minmax(0, 1fr); column-gap: var(--space-4); align-content: center; } #fig-thousand .hd .sheet { grid-row: 1 / span 2; } #fig-thousand .hd h4 { align-self: end; } #fig-thousand .pay svg { max-width: 260px; margin-inline: auto; }
 #fig-thousand .cov .cn, #fig-thousand .cov .rs { visibility: hidden; }
 #fig-tariff .mb { fill: var(--dye-akik-red); stroke: var(--dye-akik-ink); stroke-width: 1.4; }
 #fig-gi .nm { fill: var(--dye-akik-red); stroke: var(--dye-akik-ink); stroke-width: 1.4; } #fig-gi .lg { fill: var(--dye-akik-maize); stroke: var(--dye-akik-ink); stroke-width: 1.4; } #fig-gi .pend { fill: var(--dye-akik-card); stroke: var(--dye-akik-ink); stroke-width: 1.4; stroke-dasharray: 4 3; }
@@ -59,7 +59,7 @@
 #fig-gi .ctl label { font: 600 var(--text-ui)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-gi .ctl input { width: 100%; height: var(--target); margin: 0; accent-color: var(--indigo); }
 #fig-gi .out { min-height: 2.8em; font: 500 var(--text-body)/1.4 var(--font-reading); color: var(--ink-1); }
-@media (min-width: 640px) { #fig-million .mk { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-thousand .pay { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) { #fig-million .mk { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-thousand .pay { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-thousand .hd { display: block; } }
 @media (min-width: 1024px) { #market .sheet svg.w { display: block; } #market .sheet svg.n { display: none; } }
 @media print { #fig-gi .ctl { display: none; } }
 </style>
