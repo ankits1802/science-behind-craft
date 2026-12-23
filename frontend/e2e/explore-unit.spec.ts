@@ -1,14 +1,17 @@
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { PassThrough } from "node:stream";
+import { text } from "node:stream/consumers";
 import { createElement } from "react";
 
 import { expect, test } from "@playwright/test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 
 import { COVER_READS } from "@/app/(reading)/explore/doorCovers";
 import { CraftWaysList } from "@/components/explore/CraftWays";
 import { ExplorePage } from "@/components/explore/ExplorePage";
+import { keptDoor } from "@/components/explore/keptDoor";
 import { MAKING_SCRIPTS } from "@/components/making/scripts";
 import { publicLinks } from "@/components/nav/PublicNav";
 import { craftWays } from "@/lib/craftWays";
@@ -113,4 +116,13 @@ test("each door's own client code is asked for as the door comes near, never by 
   expect(reached.has("components/explore/nearDoors.tsx")).toBe(true);
   expect(heavy.filter((module) => reached.has(module))).toEqual([]);
   expect(dynamicImports("components/explore/nearDoors.tsx").sort()).toEqual([...heavy].sort());
+});
+
+test("the server writes a door in its place however long the page is, so a reader without script has it", async () => {
+  const Long = keptDoor<{ words: string }>(async () => ({ words }) => createElement("p", null, words), "worked");
+  const written = new PassThrough();
+  const drawn = renderToPipeableStream(createElement("main", null, createElement("p", null, "x".repeat(40_000)), createElement(Long, { words: "y".repeat(40_000) })), { onAllReady: () => drawn.pipe(written) });
+  const page = await text(written);
+  expect(page).toMatch(/y{40000}<\/p><\/div><\/div><\/main>/);
+  expect(page).not.toContain("hidden");
 });

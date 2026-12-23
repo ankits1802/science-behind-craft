@@ -122,6 +122,8 @@ test("the page works without script, holds still under either switch, and prints
   await expect(plain.page.getByTestId("door-link")).toHaveCount(DOORS.length);
   await expect(plain.page.getByTestId("explore-play")).toBeHidden();
   await expect(plain.page.locator("audio")).toBeVisible();
+  await expect(plain.page.getByTestId("science-change")).toBeVisible();
+  await expect(plain.page.locator(".kv-trail-cardmap")).toBeVisible();
   await whole(plain.page, "explore-no-script");
   await plain.page.context().close();
   const system = await opened(browser, { ...phone, reducedMotion: "reduce" }, EXPLORE_PATH);
@@ -152,8 +154,9 @@ test("the science corner and the sound answer the keyboard", async ({ browser })
   }).toPass();
   const play = page.getByTestId("explore-play");
   await expect(play).toHaveAccessibleDescription("Recorded");
-  await play.focus();
+  await play.scrollIntoViewIfNeeded();
   await expect(async () => {
+    await play.focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("explore-sound").getByRole("status")).toHaveText(/^Playing /, { timeout: 1000 });
   }).toPass();
