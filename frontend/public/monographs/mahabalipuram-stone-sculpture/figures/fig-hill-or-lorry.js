@@ -18,8 +18,8 @@ BP.figure('fig-hill-or-lorry', function (fig, kit) {
     }
     return set;
   }
-  var drawing = fig.querySelector('[data-from]').closest('svg');
-  var SAID = { siv: 'By this account the block travels.', gi: 'By this account the block is from the same district.', dsr: 'By this account the block is from Siruthamur.' };
+  var drawing = fig.querySelector('.from');
+  var SAID = { siv: 'By this account the block travels.', gi: 'By this account the black stone is from the region itself.', dsr: 'By this account idol makers seek out the rock of Siruthamur.' };
   pick(Array.prototype.slice.call(fig.querySelectorAll('.kv-pick button')), function (value) {
     drawing.setAttribute('data-v', value);
     kit.say(SAID[value]);
