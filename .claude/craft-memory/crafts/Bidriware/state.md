@@ -83,7 +83,7 @@ The page follows three facts corrected in `backend/app/data/curation/Bidriware.j
 
 The page follows the facts corrected by the release of merge f328b192 and the quote re-check that followed it. A fresh reviewer checks the changes and writes the verdict and the `Page:` line.
 
-- Changed on the page: Fig. 26 (`2dcb2e84`: "Quadri explains in a news report"), and in `fig-differ` the credit of "The shape and size of the particles", now p. 190.
+- Changed on the page: Fig. 26 (`2dcb2e84`: "a Bidri maker explains in a news report"; a bare surname was refused by the review, since the page names the maker in full only later), and in `fig-differ` the credit of "The shape and size of the particles", now p. 190.
 - `--fetch` was taken whole. In the citation data, `2dcb2e84`, `ed275586`, `a6519d3a` and `1bbc056a` each gain a quote; La Niece's quotes give a page instead of "line 1"; three facts list the same quotes in another order. `28ff8d15` has its corrected text, `c5a838de` says 1813, and `abba2c7f`, on no figure, is retired. The duplicate records of La Niece and of the V&A huqqa base are merged.
 - `reading-differ.mjs` reads quotes by position, so three positions follow the new order: `a6519d3a` 2, `49b157d5` 0, `5704d0a9` 5. The readings are the same as before.
 - `source-classes.json` is new. It keeps La Niece's chapter at grade B, which the page took from the merged record; the record that is left would print it as "general web".
