@@ -49,13 +49,18 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 
 **Checks.** In the full render every hard gate passes and all eight measured checks are clear, with 1440 dark kept. First load 1.57 MB.
 
-**Pressed states.** The runner shows figures at rest. Three throwaway branches, `craft-mss-press-0` to `-2`, added a script that pressed every button, moved every slider and kept a copy of each state, a third of the chapters each; none was merged. No script error; every control changes something or was already in that state; arrow keys work, with one tab stop per toolbar. Every state was looked at in light at 1440 and in dark at 360: the masthead slider, Strike and Fresh face, the sound buttons, marks 1 to 7 of the 1808 map, "The district before 2019", "The tsunami", and all of lanes 2 and 3. Chapter 18 was looked at there too, in its four filters, since the workflow takes no picture of it. In those runs the copied figures trip the weight limit, and a rail link the script adds trips accessibility; neither is on the page.
+**Pressed states.** The runner shows figures at rest. Three throwaway branches, `craft-mss-press-0` to `-2`, added a script that pressed every button, moved every slider and kept a copy of each state, a third of the chapters each; none was merged. No script error; every control changes something or was already in that state; arrow keys work, with one tab stop per toolbar. The states were looked at in light at 1440 in the pressed run made from 2f9e8e41, and in dark at 360 in the one made from ebbdf613; of the last run, made from 049b0ea4, the log was read and only the three changed figures were looked at: the masthead slider, Strike and Fresh face, the sound buttons, marks 1 to 7 of the 1808 map, "The district before 2019", "The tsunami", and all of lanes 2 and 3. Chapter 18 was looked at there too, in its four filters, since the workflow takes no picture of it. In those runs the copied figures trip the weight limit, and a rail link the script adds trips accessibility; neither is on the page.
 
 **Sounds.** The two sounds of Fig. 13 are generated and say so. Nobody has listened to them. The runner refused to play them, as it takes no real click, so playing them is not proven either; the figure then says the browser would not play the sound.
 
 **Chapters below their sentence target:** 1 (4 of 6), 2 (28 of 33), 3 (23 of 58), 4 (20 of 40), 5 (12 of 24), 7 (14 of 20), 8 (50 of 66), 10 (35 of 60), 11 (38 of 62), 12 (48 of 80), 13 (48 of 50), 14 (40 of 51), 15 (0 of 15), 16 (13 of 35). Chapter 17 is over its target, but has 62 translated sentences of 80. Nothing was added to reach a count. Chapter 15 cites nothing: it names each ending and links its home figure.
 
 **Weakest by eye, beside Agra and Bamboo:**
+- Fig. 1 is about a workshop statue, and its note “A rock that polishes” brings in charnockite, the rock of the old temples. The note names it as the temples’ rock but does not say it is not the carver’s block, as Fig. 10 does. Mend this first.
+- The opening tells the bell as plain fact, though it is one carver’s saying at a meeting. It also says “carving gods”, where the source says “ancient stone carving”.
+- Fig. 3 draws all six rings at rest, and they overlap on the face.
+- Fig. 2 says “the same interview” of two sentences that come from two different recordings (6b658968 and 281fbe26). A wrong attribution: mend it with Fig. 1.
+- Fig. 48 at 360: with “Only what people say” pressed, the GI slab leaves empty grey blocks between the voices.
 - Chapter 16, two figures and few facts, where Agra sets five kin pages side by side.
 - Chapters 4 and 5, short on measured science: the page has no hardness, strength or density for either stone, where Agra and Bamboo plot theirs.
 - Chapter 15, one slab in seven states, with no fact of its own.
