@@ -38,7 +38,16 @@
       "silent-sentinel",
       "mud-ganesha",
       "twin-clay-ganeshas",
-      "horse-figurine",
+      "horse-figurine"
+    ]
+  },
+  {
+    "way": "bankura",
+    "title": "Bankura: the other of Bengal’s two clay potteries",
+    "facts": [
+      "Krishnanagar-Terracotta#47e01b8b-b88e-5988-abb1-37aa1c807b5a"
+    ],
+    "pieces": [
       "bankura-horse"
     ]
   },

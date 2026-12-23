@@ -39,6 +39,7 @@ test("every fact a reading names is published, cited and shown with its source",
 
 const CRAFT_SOURCE = /craft|journal|geographical indication|cutlery|science behind/i;
 const SHAPED_HOW = /\b(wheels?|thrown|coils?|armature|frame|made by hand|moulds?)\b/i;
+const MADE_HOW = /\b(wheels?|thrown|coils?|armature|frame|made|moulds?|dough|paste|worked|slip|fired|firing|polished)\b/i;
 
 test("a general heading over an unnamed piece never rests on one craft’s own method", () => {
   const unnamed = SCANS.filter(isUnnamed).map((scan) => pieceReading(scan.piece));
@@ -60,6 +61,13 @@ test("a way in never tells the shaping of a piece whose page says no account doe
     if (silent.length === 0) continue;
     for (const line of [way.title, ...way.facts.map((fact) => fact.text)]) expect(line, silent.join()).not.toMatch(SHAPED_HOW);
   }
+});
+
+test("a way in tells nothing of the making of a piece whose page holds no fact on it", () => {
+  const untold = PIECE_READINGS.filter((reading) => /itself is made|tell no making/.test(reading.gap ?? "")).map((reading) => reading.piece);
+  expect(untold).toEqual(expect.arrayContaining(["bankura-horse", "harvest-guardian"]));
+  for (const way of citedWays(PAGES).ways.filter((one) => one.pieces.some((piece) => untold.includes(piece))))
+    for (const line of [way.title, ...way.facts.map((fact) => fact.text)]) expect(line, way.way).not.toMatch(MADE_HOW);
 });
 
 test("only facts whose sources differ stand under the accounts that differ", () => {
