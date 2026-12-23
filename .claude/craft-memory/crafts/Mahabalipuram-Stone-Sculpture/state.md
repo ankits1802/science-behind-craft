@@ -1,6 +1,6 @@
 # Mahabalipuram Stone Sculpture (Tamil Nadu): state
 
-**Phase:** RESEARCH SETTLED, ready for the build (2026-12-23). 463 facts published against 590 wanted, from 72 works against 140; every shortfall is named in `research-gaps.md`, and 58 facts wait for a reviewer (`waiting.md`). Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly". Built alongside Agates-Of-Cambay and Bidriware. **Branch:** `craft/Mahabalipuram-Stone-Sculpture`. Worktree `C:/dev/IIT/kv-mss`.
+**Phase:** BUILT, ready for its first review (2026-12-23). The three lanes are one page: 18 chapters, 61 numbered figures, 646 cited sentences against 844 wanted, 93 sources, nine of them from the kin pages. No reviewer has seen it. Pull request: #380, a draft. 58 facts wait for a reviewer (`waiting.md`) and none is used. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly". Built alongside Agates-Of-Cambay and Bidriware. **Branch:** `craft/Mahabalipuram-Stone-Sculpture`. Worktree `C:/dev/IIT/kv-mss`.
 
 ## Held at start
 
@@ -40,3 +40,32 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 | 2026-12-22 | STORYBOARD | not measured | not measured (one session, resumed once) | 18 chapters, 56 figures. Wrote `storyboard.md`, `research-gaps.md`, `research-brief.md`, `pictures.md`. Used 17 of 30 web searches and about 27 of 40 source reads. No fact proposed, nothing downloaded into the repository, no build or test run. Next: lanes A, B and C, 440 facts and about 125 works to find |
 | 2026-12-22 | RESEARCH, first wave | not measured | not measured | Lanes A, B, C and D. Logs: `research-a.md` to `research-d.md` |
 | 2026-12-23 | RESEARCH, settle and second wave | not measured | about 120 | One agent. Log: `research-e.md`. Page at 463 facts. Figures, shortfalls and build lanes written. No web search, build or test run. Next: the three build lanes |
+| 2026-12-23 | BUILD, three lanes | not counted | not counted | Notes: `build-lane-1.md` to `build-lane-3.md` |
+| 2026-12-23 | INTEGRATION | not counted | not counted | One agent. Renders: full 51297341991; pressed 51297400071, 51297417861 and 51297435237. Next: the lead's fresh reviewer |
+
+## Integration, 2026-12-23
+
+**What it did.** Merged the lanes and numbered their links; gave each fact one home; read the page through and cut the words that said a thing twice; put real photographs where drawings of objects stood (Fig. 54 and others); kept every note whole in its column; mended labels that met lines or each other, at 1440 and at 360.
+
+**Checks.** In the full render every hard gate passes and all eight measured checks are clear, with 1440 dark kept. First load 1.57 MB.
+
+**Pressed states.** The runner shows figures at rest. Three throwaway branches, `craft-mss-press-0` to `-2`, added a script that pressed every button, moved every slider and kept a copy of each state, a third of the chapters each; none was merged. No script error; every control changes something or was already in that state; arrow keys work, with one tab stop per toolbar. Every state was looked at in light at 1440 and in dark at 360: the masthead slider, Strike and Fresh face, the sound buttons, marks 1 to 7 of the 1808 map, "The district before 2019", "The tsunami", and all of lanes 2 and 3. Chapter 18 was looked at there too, in its four filters, since the workflow takes no picture of it. In those runs the copied figures trip the weight limit, and a rail link the script adds trips accessibility; neither is on the page.
+
+**Sounds.** The two sounds of Fig. 13 are generated and say so. Nobody has listened to them. The runner refused to play them, as it takes no real click, so playing them is not proven either; the figure then says the browser would not play the sound.
+
+**Chapters below their sentence target:** 1 (4 of 6), 2 (28 of 33), 3 (23 of 58), 4 (20 of 40), 5 (12 of 24), 7 (14 of 20), 8 (50 of 66), 10 (35 of 60), 11 (38 of 62), 12 (48 of 80), 13 (48 of 50), 14 (40 of 51), 15 (0 of 15), 16 (13 of 35). Chapter 17 is over its target, but has 62 translated sentences of 80. Nothing was added to reach a count. Chapter 15 cites nothing: it names each ending and links its home figure.
+
+**Weakest by eye, beside Agra and Bamboo:**
+- Chapter 16, two figures and few facts, where Agra sets five kin pages side by side.
+- Chapters 4 and 5, short on measured science: the page has no hardness, strength or density for either stone, where Agra and Bamboo plot theirs.
+- Chapter 15, one slab in seven states, with no fact of its own.
+- Drawings nearest to stock: Fig. 14 (plain shapes and a bell), Fig. 27 (bars), Fig. 40 (the pit's crew), Fig. 41 (temple and trees), Fig. 51 (sheds). Fig. 24's six patches are plain.
+- Fig. 3 and Fig. 21 enlarge one photograph of a goddess, and she is soft. In Fig. 21 the crown line at 1.6 faces lies on the picture's edge; in Fig. 47 the ring of the modern slab does.
+
+It is stronger than both in labelled photographs, and its notes are shorter.
+
+**Read by eye, not measured by a source.** The crowns and nine parts (Figs. 20, 21), the chisel lengths (Fig. 28) and the pairing of figures between the two reliefs (Fig. 18). Each says so. Mark 1 of the 1808 map is a guess and is worded as one. Kaaranai and Echur are named beside Fig. 38 and have no dot. One hamlet is spelt Pooncheri, Puncherri and Poonjeri, as each source spells it.
+
+**People.** All 76 pictures were opened whole. The men in `sculptors-small-dark-pieces`, `workshop-floor-2010` and `sculptor-ganesha` were judged plainly adult and kept; a reviewer should look again, above all at the man in the cap on the 2010 floor, whose face is hidden. The people on the sand in `beach-and-tree-belt` are specks nobody could know. The son is nowhere on the page.
+
+**Not verified.** The Tamil is machine translation, and no Tamil reader has read it; the page says so. The page was not tried on a real phone or with a screen reader. Pressed states were not looked at in dark at 1440 or in light at 360.
