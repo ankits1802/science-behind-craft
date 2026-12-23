@@ -370,12 +370,12 @@
       "file": "Bidriware.json",
       "version": 2,
       "coverage": "FULL",
-      "curatedAt": "2026-12-23T13:40:00Z",
+      "curatedAt": "2026-12-23T13:56:00Z",
       "counts": {
-        "sources": 18,
+        "sources": 19,
         "claims": 150,
         "hypotheses": 7,
-        "corroborated": 49,
+        "corroborated": 52,
         "places": 12,
         "communities": 10,
         "stages": 10,
@@ -404,14 +404,14 @@
       },
       "sourcesByReliability": {
         "A": 11,
-        "B": 5,
+        "B": 6,
         "C": 2,
         "D": 0
       },
       "check": {
         "status": "PASS",
         "problems": 0,
-        "verifiedAt": "2026-12-23T13:49:58.929170Z"
+        "verifiedAt": "2026-12-23T14:02:38.825276Z"
       }
     },
     {

@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "craftSlug": "Bidriware",
  "version": 2,
- "curatedAt": "2026-12-23T13:40:00+00:00",
+ "curatedAt": "2026-12-23T13:56:00+00:00",
  "curator": "claude-code",
  "coverage": "FULL",
  "searched": [
@@ -368,6 +368,22 @@
    "licence": "Public domain",
    "access": "OPEN",
    "reliability": "A",
+   "retrievedAt": "2026-12-23"
+  },
+  {
+   "id": "S19",
+   "kind": "BOOK_CHAPTER",
+   "title": "Bidri ware and its black patina",
+   "authors": [
+    "Susan La Niece"
+   ],
+   "publisher": "National Institute of Advanced Studies, Bangalore",
+   "year": 2015,
+   "url": "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
+   "archivedUrl": "https://web.archive.org/web/20230522181058/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
+   "language": "en",
+   "access": "OPEN",
+   "reliability": "B",
    "retrievedAt": "2026-12-23"
   }
  ],
@@ -2017,8 +2033,18 @@
     "type": "MATERIAL",
     "ref": "M06"
    },
-   "text": "An IIT Madras thesis says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
+   "text": "La Niece (2015) says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
    "quotes": [
+    {
+     "sourceId": "S19",
+     "locator": "p. 187",
+     "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients."
+    },
+    {
+     "sourceId": "S19",
+     "locator": "imprint page of the volume",
+     "quote": "© National Institute of Advanced Studies 2015"
+    },
     {
      "sourceId": "S07",
      "locator": "lines 308-309",
@@ -2572,8 +2598,18 @@
     "type": "MATERIAL",
     "ref": "M09"
    },
-   "text": "An IIT Madras thesis says the fort soil matters because it is saturated with salts and rich in nitrate, the walls being commonly used as a latrine.",
+   "text": "La Niece (2015) says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
    "quotes": [
+    {
+     "sourceId": "S19",
+     "locator": "p. 188",
+     "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine."
+    },
+    {
+     "sourceId": "S19",
+     "locator": "imprint page of the volume",
+     "quote": "© National Institute of Advanced Studies 2015"
+    },
     {
      "sourceId": "S07",
      "locator": "lines 331-332",
@@ -2898,8 +2934,18 @@
    "subject": {
     "type": "CRAFT"
    },
-   "text": "An experimental patina on a specially prepared zinc alloy with about 4% copper measured only about three to ten micrometres thick in cross-section.",
+   "text": "An experimental patina of the kind made on bidri measured only three to ten micrometres thick in cross-section under the electron microscope.",
    "quotes": [
+    {
+     "sourceId": "S19",
+     "locator": "p. 188",
+     "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick."
+    },
+    {
+     "sourceId": "S19",
+     "locator": "p. 188",
+     "quote": "To provide more information, the experimental patina was examined using FE SEM-EDX."
+    },
     {
      "sourceId": "S07",
      "locator": "lines 344-345",
