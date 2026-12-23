@@ -46,6 +46,17 @@ Even by work, not by count: lane 2 has the most new drawings and the fewest sent
 | 2026-12-22 to 23 | RESEARCH B | not metered | not metered | 100 facts sent (aoc-b-); 23 wait for a reviewer and about 22 were refused. MDPI, EMU Notes and two Springer hosts refuse the reader, so B02 to B06 are open. Log in `research-b.md` |
 | 2026-12-23 | SETTLE and wave 2 | not metered | about 105, half of it waiting for the read allowance | 60 facts sent (aoc-d-): 36 published, 5 waiting for a reviewer, 10 refused, 9 in the queue at the close (`waiting.md`, "Sent last"). Every fact has one chapter and one home figure. 315 source reads fell in 20 minutes from 08:21 UTC, over the 200 an hour allowed; no web searches |
 
+## Review 1, 2026-12-23: FAIL (19 of 21), mended
+
+`review.md` is the reviewer's, unchanged. Main (725874fb) merged in first.
+
+- **Women, children, the young (D1).** Figs. 57 and 60, chapters 14, 15 and 16 give the quotes whole: "women and children do not help" (1880), "generally young" (Possehl, 1981), "707 males, 32 females and 134 children" (monograph of 1961). 707 and 32 make the 739 workers, so the 134 children are counted on top.
+- **For the lead, not on the page.** The same census book, lines 3384 to 3390, reckons 873 earners (739 + 134), then "799 persons are in the age group 15 to 59 as against 32 below 15 years and 42 over 60". So 32 are under 15 where 134 are called children. No published fact holds this. Facts 34c913f4 and 77d58493 still wait and are not used.
+- **Two accounts of the red (D2).** Fig. 13 sets lost water and joined oxygen side by side, each with its own source.
+- **Citations (D3).** The reviewer's six and the rest of the page swept: cited, marked "by our sum" or as our reading, or cut.
+- **Kin (D11).** Chanhu-daro is out; Bagh's block maker, who drills wood with a bow, is in. No other living craft that drills stone beads or fires agate was found in the published facts.
+- **Left (D16).** The panorama in Fig. 33 stays a short strip: its four columns join as one picture.
+
 ## Integration, 2026-12-23
 
 Three lanes merged at 69957b97, main merged again before the last render. **The page:** 19 chapters, 68 numbered figures, 52 scripts, 600 cited sentences, 81 sources (71 its own, 10 of the kin pages). Fig. 69, the comic, is not built: only the team makes comics.

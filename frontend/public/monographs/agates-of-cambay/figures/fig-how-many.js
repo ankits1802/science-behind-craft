@@ -24,7 +24,7 @@ BP.figure('fig-how-many', function (fig, kit) {
     all: 'Three pairs of strings, three units.',
     fam: 'The 1961 monograph counted 446 families, and took the 600 of 1878 from the Gazetteer.',
     deal: 'The Gazetteer printed in 1880 took the dealers from returns: a hundred, then fifty.',
-    ppl: 'The 1961 monograph counted 2,903 people depending on the trade, 739 of them workers.'
+    ppl: 'The 1961 monograph counted 2,903 people depending on the trade: 739 workers, men and women, and 134 children on top.'
   };
   toolbar('who', function (at) {
     groups.forEach(function (group) { group.classList.toggle('dim', at !== 'all' && !group.classList.contains('g-' + at)); });
