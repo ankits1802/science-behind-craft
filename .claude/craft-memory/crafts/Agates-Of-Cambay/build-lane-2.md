@@ -17,8 +17,8 @@ Chapters 6, 7, 8, 14 and 15, built 2026-12-23 on `craft-aoc-lane-2`.
 - **Fig. 53** is retitled "Thirty-two in a hundred". It shows the paper's three groups of 1,927 people. The 123 and 85 of the storyboard are not published and are not printed.
 - **Fig. 54** draws no path through the body and only the two grain sizes the source gives. The haze over the street is the page's and is said to be unmeasured.
 - **Fig. 55** has no gauge for output, because no source gives one.
-- **Fig. 56** shows tools and the bead, not hands: no open bench photograph exists to draw from.
-- **Fig. 57** gives no sum for wheel workers and drillers, and no verdict on who could afford what.
+- **Fig. 56** shows tools and the bead, not seven pairs of hands: no open photograph of the seven at work was found. Elsewhere a hand is a plain outline and the figure says it is a drawing.
+- **Fig. 57** gives no sum for wheel workers and drillers, draws the stone polishers' £19 as undivided pounds, and no verdict on who could afford what.
 - **Fig. 58** is three lines of 1961 without names. The published facts do not carry the names.
 - **Fig. 59** prints no figure of 50,000, 2,000 or 20 million, and not the monograph's count of children.
 
@@ -34,8 +34,12 @@ Chapters 6, 7, 8, 14 and 15, built 2026-12-23 on `craft-aoc-lane-2`.
 - **Lane 3:** the Nawab's portrait is placed in chapter 15 beside Fig. 57. Do not place it again. Fig. 50 is in chapter 13 and is not built here.
 - **All:** these notes use the storyboard's numbers. On the page, figures after Fig. 37 print one lower, because Fig. 37 is folded.
 
+- **Lane 1:** the fact record dates the cost-benefit paper 1995; `source-titles.json` says 2008. The prose follows the titles file. Please settle it.
+
 ## Checks
 
 Drawings were first looked at as single SVG files turned to pictures by `sharp` from the main checkout. No browser, build or test ran on this machine.
 
-RUNS
+- **51304215549, 51305710709, 51306830707, 51307521497**: quick renders after each chapter. They cleared a clipped label on Fig. 24, a blank column on Fig. 57, a clipped label on Fig. 58 and the faint dark-mode strokes and fills.
+- **51307513922, 51309002240, 51310284222**: every control of the seventeen scripted figures pressed by a real pointer on the throwaway branch `craft-aoc-press-2`, at 1440 with motion and at 360 dark without. No console error. The screens were looked at. They led to four changes: the guess in Fig. 16 now hides its answer, the handle in Fig. 17 bends as a curve, the hood in Fig. 55 takes its labels away with it, and Fig. 21's bands are white. The branch is deleted here and on `deploy`.
+- **Left standing**: `darkStrokes` on Fig. 26. The label lines lie on the museum's white photograph in both modes, and the fourteen chips it lists sit in hidden layers over the same photograph. The checker compares both with the panel, which is not behind them.
