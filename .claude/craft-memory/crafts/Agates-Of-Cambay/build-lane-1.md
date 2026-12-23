@@ -38,4 +38,4 @@ Built 2026-12-23 on `craft-aoc-lane-1`. All seven chapters stand, with the masth
 
 ## Runs
 
-`Craft page`, quick: 51302432463 (scaffold), 51303151966, 51304247404, 51305927897, 51307555131, 51308510677, 51309826884, 51310812331 (no finding but toldTwice). Controls pressed on `craft-aoc-press-1`, since deleted: 51309052655, 51309927659, and the first picture's question with the arrow keys in 51310869087.
+`Craft page`, quick: 51302432463 (scaffold), 51303151966, 51304247404, 51305927897, 51307555131, 51308510677, 51309826884, 51310812331, 51312052940 (the last two: no finding but toldTwice). Controls pressed on `craft-aoc-press-1`, since deleted: 51309052655, 51309927659, and the first picture's question with the arrow keys in 51310869087 and 51312150056.
