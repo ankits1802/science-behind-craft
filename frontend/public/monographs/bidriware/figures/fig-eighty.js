@@ -26,7 +26,7 @@ BP.figure('fig-eighty', function (fig, kit) {
   var grid = fig.querySelector('.ei-g');
   var key = fig.querySelector('[data-key]');
   if (!box || !grid || !key) return;
-  var sets = {"gum":[["a",75,"sore or bleeding gums, moderate to severe"],["c",5,"not"]],"bone":[["a",25,"moderate to severe periodontitis"],["c",55,"not"]],"wear":[["a",47,"abrasion"],["c",33,"not"]],"grind":[["a",29,"attrition"],["c",51,"not"]],"tob":[["a",43,"use tobacco"],["c",37,"do not"]],"cig":[["a",17,"smoke cigarettes"],["c",63,"do not"]],"clean":[["a",28,"poor"],["b",49,"fair"],["c",3,"good"]],"who":[["a",68,"men"],["c",12,"women"]]};
+  var sets = {"gum":[["a",75,"gum disease (gingivitis), moderate to severe"],["c",5,"not"]],"bone":[["a",25,"moderate to severe periodontitis"],["c",55,"not"]],"wear":[["a",47,"abrasion"],["c",33,"not"]],"grind":[["a",29,"attrition"],["c",51,"not"]],"tob":[["a",43,"use tobacco"],["c",37,"do not"]],"cig":[["a",17,"smoke cigarettes"],["c",63,"do not"]],"clean":[["a",28,"poor"],["b",49,"fair"],["c",3,"good"]],"who":[["a",68,"men"],["c",12,"women"]]};
   pick(box.querySelector('[role="toolbar"]'), function (choice) {
     var set = sets[choice];
     var teeth = [];
