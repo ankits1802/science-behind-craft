@@ -4,7 +4,7 @@ import { decodeRing } from "@/components/map/shapeGeometry";
 import { WHOLE_MAP } from "@/components/map/layout";
 import { indiaRings, type Polygon } from "@/components/map/indiaGeometry";
 import { project } from "@/components/map/projection";
-import { trailLand } from "@/lib/server/trailsLand";
+import { trailLandLabels } from "@/lib/server/trailsLand";
 import { listedTrails, readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
 import { GROUND_DATASETS, groundBox, groundFor, groundSteps } from "@/lib/trailsGround";
 import { crosses, overlap, placeLabels, type Rect } from "@/lib/trailsLabels";
@@ -257,18 +257,18 @@ test("each local trail's ground lies where the map puts the land it shows", () =
 
 const MAP_WIDTHS = [300, 320, 390, 560, 620];
 
-test("no label on a walking map touches another, a mark or the edge at any stop", async () => {
+test("no label on a walking map touches another, a mark or the edge at any stop", () => {
   const fixture = trailsFixture();
   const faults: string[] = [];
   for (const trail of TRAILS) {
     const view = trailView(trail, reads(fixture))!;
-    const land = await trailLand(view);
+    const labels = trailLandLabels(view);
     const stops = view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.town, latitude: stop.latitude, longitude: stop.longitude }));
     const names = { states: view.states, cities: view.cities };
     for (const widthPx of MAP_WIDTHS) {
       for (let current = -1; current < stops.length; current += 1) {
         const frame = walkFrame(stops, current, view.kind);
-        const { placements, spots } = trailScene({ stops, frame, widthPx, current, gapPx: 26, named: true, names, labels: land.labels });
+        const { placements, spots } = trailScene({ stops, frame, widthPx, current, gapPx: 26, named: true, names, labels });
         const boxes = [...placements].map(([key, placement]) => ({ key, box: placement.box }));
         const height = widthPx * (frame.height / frame.width);
         const at = (label: string) => `${trail.slug} ${widthPx}px stop ${current + 1}: ${label}`;

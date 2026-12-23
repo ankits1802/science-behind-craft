@@ -29,6 +29,11 @@ async function keptLand<T>(key: string, cut: () => Promise<T>): Promise<T> {
 
 const landKey = (part: string, view: TrailView) => [part, view.slug, ...view.stops.map((stop) => stop.craft.slug)].join("|");
 
+export function trailLandLabels(view: TrailView) {
+  const box = cameraBox(view.stops, view.kind);
+  return [...rangeLabels(relief, box), ...riverLabels(rivers, box, [])];
+}
+
 export const trailLand = (view: TrailView): Promise<TrailLand> => keptLand(landKey("trail", view), () => cutTrailLand(view));
 
 async function cutTrailLand(view: TrailView): Promise<TrailLand> {
@@ -39,7 +44,7 @@ async function cutTrailLand(view: TrailView): Promise<TrailLand> {
   return {
     ground,
     still: { ...geometry, valued: null, district: null },
-    labels: [...rangeLabels(relief, box), ...riverLabels(rivers, box, [])],
+    labels: trailLandLabels(view),
     salt: decodeRings(RANN_RINGS).some((ring) => ring.some(([longitude, latitude]) => inFrame(box, project(longitude, latitude)))),
     shapes: shapes.districts
       .filter((district) => districts.has(district.lgd))
