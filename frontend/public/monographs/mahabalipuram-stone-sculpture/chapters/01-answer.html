@@ -36,8 +36,8 @@
 #fig-two-colours .tc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 #fig-two-colours .tc > *, #fig-two-colours .tc-r > * { min-width: 0; }
 #fig-two-colours .tc-r .plate { margin-top: var(--space-5); }
-#fig-two-colours [data-lit] [data-k] { opacity: 0.25; }
-#fig-two-colours [data-lit="polish"] [data-k="polish"], #fig-two-colours [data-lit="strike"] [data-k="strike"] { opacity: 1; }
+#fig-two-colours [data-lit] [data-k] { visibility: hidden; }
+#fig-two-colours [data-lit="polish"] [data-k="polish"], #fig-two-colours [data-lit="strike"] [data-k="strike"] { visibility: visible; }
 @media (min-width: 768px) { #fig-two-colours .tc { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
 .kv-mast:has(+ #answer) .plate .ph img { width: 100%; height: auto; }
 .kv-mast:has(+ #answer) .mast-tint { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; visibility: hidden; clip-path: inset(100% 0 0 0); pointer-events: none; }
