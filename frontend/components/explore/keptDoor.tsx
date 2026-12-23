@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, use, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
+import { createElement, use, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
 
 import { BLOCK_FAILED } from "@/components/answer/lazyBlock";
 import { whenNear } from "@/components/answer/nearBlock";
@@ -49,10 +49,10 @@ export function keptDoor<P extends object>(load: () => Promise<ComponentType<P>>
       });
     }, []);
     useEffect(() => (served && purpose === "worked" ? whenNear(holder.current, open, undefined, DOOR_MARGIN) : undefined), [served, open]);
-    useEffect(() => {
+    useLayoutEffect(() => {
       if (!live || focused.current < 0) return;
       const parts = workedParts(holder.current);
-      parts[Math.min(focused.current, parts.length - 1)]?.focus({ preventScroll: true });
+      (parts[focused.current] ?? parts[0])?.focus({ preventScroll: true });
     }, [live]);
     return (
       <div ref={holder} className="min-h-64 min-w-0" data-live={View ? "" : undefined}>

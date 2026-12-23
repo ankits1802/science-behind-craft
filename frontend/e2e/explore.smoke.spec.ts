@@ -257,7 +257,7 @@ test("a door whose code does not arrive stays as served, says so, and keeps the 
   await again.press("Enter");
   await expect(sounds.locator("[data-live]")).toHaveCount(1);
   await expect(again).toHaveCount(0);
-  expect(await sounds.evaluate((door) => door.contains(document.activeElement)), "the keyboard's place is in the door").toBe(true);
+  await expect(sounds.getByTestId("explore-play")).toBeFocused();
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.context().close();
 });
