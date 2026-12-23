@@ -101,6 +101,8 @@
 #reading:has(#reading-lang-ta:checked) .tr > .l-en { display: none; }
 #reading:has(#reading-lang-ta:checked) .tr > .l-ta { display: inline; }
 #reading .rt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-7); margin-top: var(--space-5); }
+#fig-quiz .qz-opts button { min-height: var(--target); min-width: var(--target); }
+#reading .rt > section:last-child { grid-column: 1 / -1; }
 #reading .rt > section { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
 #reading .rt h4 { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 #reading .rt p { margin-top: var(--space-2); font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
