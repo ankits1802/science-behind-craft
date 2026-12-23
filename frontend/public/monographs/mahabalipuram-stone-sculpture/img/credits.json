@@ -1073,6 +1073,34 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": "cropped; resized"
+    },
+    "chisel-tip-close": {
+      "files": [
+        "chisel-tip-close-400.jpg",
+        "chisel-tip-close-660.jpg"
+      ],
+      "shows": "One pointed chisel of the hard-stone kit, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e92e8d2c-696a-5dab-a6f0-abcdcb6607f2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "cutter-blade-close": {
+      "files": [
+        "cutter-blade-close-400.jpg",
+        "cutter-blade-close-720.jpg"
+      ],
+      "shows": "The notched blade of the dry cutter, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/52a5b85e-b80f-5a91-bd20-ae7e6917e1d0",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
     }
   }
 }
