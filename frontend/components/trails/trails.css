@@ -43,6 +43,11 @@
     fill: var(--map-salt);
   }
 
+  .kv-trail-walk [data-testid="trail-ground"] ~ [data-testid="map-salt"] path {
+    fill-opacity: 0.5;
+    stroke: none;
+  }
+
   .kv-trail-photo {
     aspect-ratio: 4 / 3;
   }
@@ -193,13 +198,15 @@
 
     .kv-trail-map {
       grid-column: 1;
-      grid-row: 1 / span 2;
+      grid-row: 1;
       align-self: start;
     }
 
     .kv-trail-steps {
-      grid-column: 2;
+      grid-column: 1 / -1;
       grid-row: 2;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
     }
 
     .kv-trail-map-inner {
@@ -282,7 +289,13 @@
       column-gap: 2.5rem;
     }
 
+    html:not([data-reduced-motion="true"]) .kv-trail-steps {
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     html:not([data-reduced-motion="true"]) .kv-trail-map {
+      grid-row: 1 / span 2;
       top: 1rem;
       background-color: transparent;
       border-block-end: 0;

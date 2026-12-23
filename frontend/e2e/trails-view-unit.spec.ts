@@ -234,10 +234,14 @@ test("each local trail's ground lies where the map puts the land it shows", () =
   for (const trail of TRAILS.filter((one) => one.kind === "local")) {
     const picture = groundFor(trail.slug)!;
     const box = groundBox(picture);
+    const { peak } = picture;
+    const summit = { x: box.x + ((peak.column + 0.5) / peak.columns) * box.width, y: box.y + ((peak.row + 0.5) / peak.rows) * box.height };
+    const known = project(peak.longitude, peak.latitude);
+    expect(Math.hypot(summit.x - known.x, summit.y - known.y), peak.name).toBeLessThan(1 * UNITS_PER_KM);
     for (const point of picture.coast) {
       const drawn = box.y + (point.row / point.rows) * box.height;
-      const known = project(point.longitude, southShore(point.longitude, picture.south)).y;
-      expect(Math.abs(drawn - known), `coast at ${point.longitude}`).toBeLessThan(2 * UNITS_PER_KM);
+      const shore = project(point.longitude, southShore(point.longitude, picture.south)).y;
+      expect(Math.abs(drawn - shore), `coast at ${point.longitude}`).toBeLessThan(2 * UNITS_PER_KM);
     }
     const camera = cameraBox(trail.stops.map((stop) => TOWNS[stop.town]), "local");
     expect(camera.x).toBeGreaterThanOrEqual(box.x);

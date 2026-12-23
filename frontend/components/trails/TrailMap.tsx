@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { viewBoxOf, type MapBox } from "@/components/map/basemap";
 import { IndiaMapBase } from "@/components/map/IndiaMap";
 import { LABEL_FONT, LABEL_HALO, LabelScale, MapAt, MapLabelLayer, PlacedLabels } from "@/components/map/MapLabelLayer";
-import { StillLines, StillNeighbours, StillRelief, StillRivers, StillStates } from "@/components/map/MapStillLayers";
+import { StillLines, StillNeighbours, StillRelief, StillRivers, StillStates, StillWatersLines } from "@/components/map/MapStillLayers";
 import type { MapLabel } from "@/components/map/placesMapLabels";
 import { TrailGround } from "@/components/trails/TrailGround";
 import { CURRENT_PIN_PX, CURRENT_RING_PX, NARROWEST_PX, PIN_PX, type Placement } from "@/lib/trailsLabels";
@@ -23,6 +23,7 @@ function Land({ land }: { land: CoverLand | TrailLand }) {
       {still.neighbours ? <StillNeighbours still={still} d={still.neighbours} /> : null}
       {ground ? <TrailGround picture={ground} /> : still.relief ? <StillRelief still={still} bands={still.relief} /> : null}
       {still.lines ? <StillLines still={still} d={still.lines} /> : null}
+      {still.waters ? <StillWatersLines box={still.box} grid={still.grid} waters={still.waters} /> : null}
       {still.rivers ? <StillRivers still={still} rivers={still.rivers} lakes={still.lakes} /> : null}
     </>
   );

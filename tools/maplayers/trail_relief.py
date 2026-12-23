@@ -23,6 +23,7 @@ ZOOM = 10
 TILE = 256
 CELL = 0.0012
 COAST_RUN = 6
+PEAK_REACH = 0.02
 SHADE_QUALITIES = (72, 64, 56, 48, 40)
 MOST_BYTES = 150_000
 STEEPENING = 9.0
@@ -41,12 +42,30 @@ class Area:
     east: float
     north: float
     breaks: tuple[int, ...]
+    peak: tuple[str, float, float]
     coast: tuple[float, ...] = ()
 
 
 AREAS = (
-    Area("jaipur-in-the-sun", 75.05, 26.34, 76.31, 27.39, (400, 500)),
-    Area("kachchh-keeping-out", 69.13, 22.55, 70.46, 23.61, (20, 100), (69.35, 69.6)),
+    Area(
+        "jaipur-in-the-sun",
+        75.05,
+        26.34,
+        76.31,
+        27.39,
+        (400, 500),
+        ("OpenStreetMap peak node 8171518414", 75.8331261, 26.874302),
+    ),
+    Area(
+        "kachchh-keeping-out",
+        69.13,
+        22.55,
+        70.46,
+        23.61,
+        (20, 100),
+        ("Dhinodhar, GeoNames 1272766", 69.3423, 23.45457),
+        (69.35, 69.6),
+    ),
 )
 
 DATASET = {
@@ -54,17 +73,17 @@ DATASET = {
     "title": "Terrain Tiles, Terrarium elevation tiles",
     "publisher": "Mapzen, hosted in the Registry of Open Data on AWS",
     "edition": f"zoom {ZOOM}",
-    "version": "1.1",
-    "period": "SRTM and GMTED2010",
-    "nativeResolution": "about 1 arc-second over India",
+    "version": None,
+    "period": None,
+    "nativeResolution": "zoom 10 tiles, about 150 m a pixel at the equator; SRTM on land, ETOPO1 in the sea",
     "crs": "EPSG:3857",
     "licence": "Public domain, with attribution",
     "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-    "attribution": "Terrain Tiles; SRTM and GMTED2010 data courtesy of the U.S. Geological Survey",
+    "attribution": "Terrain Tiles; SRTM courtesy of the U.S. Geological Survey; ETOPO1, NOAA",
     "redistributable": True,
     "citation": (
         "Terrain Tiles, Registry of Open Data on AWS. "
-        "SRTM and GMTED2010 data courtesy of the U.S. Geological Survey."
+        "SRTM data courtesy of the U.S. Geological Survey; ETOPO1 Global Relief Model, NOAA."
     ),
     "doi": None,
     "landingUrl": "https://registry.opendata.aws/terrain-tiles/",
@@ -152,6 +171,29 @@ def coast_cell(values: np.ndarray, area: Area, longitude: float) -> dict[str, fl
     return {"longitude": longitude, "row": row + 1, "rows": rows}
 
 
+def peak_cell(values: np.ndarray, area: Area) -> dict[str, object]:
+    rows, columns = values.shape
+    name, longitude, latitude = area.peak
+    across = (area.east - area.west) / columns
+    down = (area.north - area.south) / rows
+    left = int((longitude - PEAK_REACH - area.west) / across)
+    top = int((area.north - latitude - PEAK_REACH) / down)
+    window = values[top : top + int(2 * PEAK_REACH / down), left : left + int(2 * PEAK_REACH / across)]
+    row, column = np.unravel_index(int(np.argmax(window)), window.shape)
+    inner = 0 < row < window.shape[0] - 1 and 0 < column < window.shape[1] - 1
+    if not inner:
+        raise ValueError(f"{name}: no summit inside the window around it")
+    return {
+        "name": name,
+        "longitude": longitude,
+        "latitude": latitude,
+        "column": left + int(column),
+        "row": top + int(row),
+        "columns": columns,
+        "rows": rows,
+    }
+
+
 def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
     out = layers / FOLDER
     out.mkdir(parents=True, exist_ok=True)
@@ -176,6 +218,7 @@ def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
                 "breaks": list(area.breaks),
                 "classes": sorted(int(value) for value in np.unique(classes)),
                 "sea": bool(np.mean(values < 0) > SEA_SHARE),
+                "peak": peak_cell(values, area),
                 "coast": [coast_cell(values, area, longitude) for longitude in area.coast],
             }
         )

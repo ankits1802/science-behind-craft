@@ -68,7 +68,7 @@ export const TRAILS: readonly Trail[] = [
         craft: "Kutch-Bandhani",
         town: "mandvi",
         see: ["552a8945-3901-5532-90a3-2575ccb06547", "b0a9de05-4ad7-5e02-8f17-fab4d5ba1912"],
-        photo: { id: "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd", caption: "A tie-dyed woollen Rabari shawl from Kutch, worked with mirror embroidery." }
+        photo: { id: "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd", caption: "Rows of tied white dots on a woollen Rabari shawl from Kutch, with mirror embroidery." }
       }
     ]
   },
