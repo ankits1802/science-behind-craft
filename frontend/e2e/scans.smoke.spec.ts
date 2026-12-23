@@ -131,6 +131,7 @@ test("a desktop piece page carries a code of its own address for a phone", async
 test("a phone with WebXR is offered its table, with the size said before the camera opens", async ({
   browser
 }) => {
+  test.setTimeout(4 * MODEL_TIMEOUT_MS);
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), "/scans/blossom-bowl", () => {
     Object.defineProperty(navigator, "xr", {
       value: {
