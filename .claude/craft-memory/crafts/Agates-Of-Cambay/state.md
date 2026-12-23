@@ -45,3 +45,16 @@ Even by work, not by count: lane 2 has the most new drawings and the fewest sent
 | 2026-12-22 | RESEARCH A | not metered | not metered | 69 facts sent (aoc-a-), each STATED in the reader first; 15 outcomes opened: 12 published, 1 waiting, 2 refused; 8 new works; no web searches |
 | 2026-12-22 to 23 | RESEARCH B | not metered | not metered | 100 facts sent (aoc-b-); 23 wait for a reviewer and about 22 were refused. MDPI, EMU Notes and two Springer hosts refuse the reader, so B02 to B06 are open. Log in `research-b.md` |
 | 2026-12-23 | SETTLE and wave 2 | not metered | about 105, half of it waiting for the read allowance | 60 facts sent (aoc-d-): 36 published, 5 waiting for a reviewer, 10 refused, 9 in the queue at the close (`waiting.md`, "Sent last"). Every fact has one chapter and one home figure. 315 source reads fell in 20 minutes from 08:21 UTC, over the 200 an hour allowed; no web searches |
+
+## Integration, 23 December 2026: work in hand
+
+Merged at 69957b97 (deploy/main and the three lanes); quick run 51314913758 passed the gates. Still to do, in this order:
+
+1. Iron: cite 5ce37108 (goethite turns to hematite at 300 to 325 °C, inside rubies and sapphires), afaac54c (which iron mineral, by deposit) and d83dec8d (carnelian spalls above 400 °C). No formula: both proposals that gave one were refused.
+2. Titles and openings that state one side of a dispute: chapters 1 and 11, the masthead's question.
+3. The what-if: only endings a source gives.
+4. One name for each source and each person; one spelling for a word.
+5. Source lines under every figure that cites; pointers checked by script.
+6. The museum's mounted cup shown whole; the kin figure's glyphs; narrow drawings.
+7. Map credits, source years, unused pictures.
+8. Quick render, full render with dark 1440, pressed run, draft pull request.
