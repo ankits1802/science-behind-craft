@@ -195,20 +195,25 @@ def supplied(user_id: uuid.UUID, text: str, linked: list[uuid.UUID]) -> Supplied
     )
 
 
-async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetched(
+async def supplier(session: AsyncSession) -> User:
+    user = User(id=uuid.uuid4(), name="Upkeep supplier", email=f"{uuid.uuid4().hex[:12]}@example.org")
+    session.add(user)
+    await session.flush()
+    return user
+
+
+async def test_a_supplied_extract_passes_its_quotes_and_fails_none_it_does_not_hold(
     session: AsyncSession,
 ) -> None:
     quotes = ["four times before it dries", "212 households of block printers", "fixes the indigo blue"]
     await cited(session, 6, list(quotes), url=CENSUS_URL)
-    user = User(id=uuid.uuid4(), name="Upkeep supplier", email=f"{uuid.uuid4().hex[:12]}@example.org")
-    session.add(user)
-    await session.flush()
+    user = await supplier(session)
     linked = [supplied(user.id, text, [source_id(6)]) for text in SUPPLIED_TEXTS]
     session.add_all([*linked, supplied(user.id, UNLINKED_TEXT, [])])
     await session.flush()
     fetcher = ScriptedFetcher({})
     await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
-    assert CENSUS_URL not in fetcher.asked
+    assert CENSUS_URL in fetcher.asked
     checks = dict(
         (
             await session.execute(
@@ -216,10 +221,15 @@ async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetc
             )
         ).all()
     )
-    assert checks == {claim_source_id(60): "PASS", claim_source_id(61): "PASS", claim_source_id(62): "FAIL"}
+    assert checks == {claim_source_id(60): "PASS", claim_source_id(61): "PASS", claim_source_id(62): "NA"}
     kept = await session.get(SourceUpkeep, source_id(6))
     assert kept is not None
-    assert (kept.outcome, kept.failures, kept.problem, kept.checkedAt) == ("SUPPLIED", 0, None, NOW)
+    assert (kept.outcome, kept.failures, kept.problem, kept.checkedAt) == (
+        "SUPPLIED",
+        0,
+        "ROBOTS_DISALLOWED",
+        NOW,
+    )
 
 
 async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_title_stays(

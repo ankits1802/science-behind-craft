@@ -32,6 +32,7 @@ __all__ = [
     "quote_key",
     "quote_occurs",
     "quote_overlap",
+    "reread_found",
     "rounded_figures",
     "spans_in_key",
     "states_value",
@@ -66,6 +67,15 @@ WORD_HYPHEN = re.compile(r"(?<=[^\W\d_])-(?=[^\W\d_])")
 CONTENT_WORD = re.compile(r"[^\W\d_]{4,}")
 OPEN_BOUNDARY = r"(?<!\w)(?<!\d[.,])"
 CLOSE_BOUNDARY = r"(?!\w)(?![.,]\d)"
+SPLIT_HYPHEN = re.compile(r"(?<=[^\W\d_])(?: - |- | -)(?=[^\W\d_])")
+SPACE_BEFORE_PUNCTUATION = re.compile(r"(?<=[^\W\d_]) (?=[,;:.!?](?!\d))")
+SPLIT_WORD = re.compile(r"(?<![^\W_'])([a-z]+) (?=([a-z]+)(?![^\W_]))")
+VOWEL = re.compile("[aeiouy]")
+LETTERS_AT_END = re.compile(r"[^\W\d_]*\Z")
+LETTERS_AT_START = re.compile(r"\A[^\W\d_]*")
+FIGURE_BEFORE = re.compile(r"\d[^\w]*\Z")
+FIGURE_AFTER = re.compile(r"\A[^\w]*\d")
+ONE_LETTER_WORDS = frozenset("aio")
 STOP_WORDS = frozenset(
     {
         "about",
@@ -149,6 +159,49 @@ def quote_occurs(quote: str, text: str) -> bool:
     return occurs_in_key(quote, quote_key(text))
 
 
+def reread_found(quote: str, key: str) -> bool:
+    if quote_found(quote, key):
+        return True
+    needle = match_key(quote)
+    gaps = _earlier_spacings(needle)
+    if not gaps:
+        return False
+    pieces, done = [], 0
+    for start, end, pattern in sorted(gaps):
+        pieces += [re.escape(needle[done:start]), pattern]
+        done = end
+    pieces.append(re.escape(needle[done:]))
+    return _within_words(needle, "".join(pieces)).search(key) is not None
+
+
+def _earlier_spacings(needle: str) -> list[tuple[int, int, str]]:
+    hyphens = [
+        (*found.span(), "(?: ?- ?)?")
+        for found in SPLIT_HYPHEN.finditer(needle)
+        if not _beside_a_figure(
+            LETTERS_AT_END.sub("", needle[: found.start()]), LETTERS_AT_START.sub("", needle[found.end() :])
+        )
+    ]
+    punctuation = [(*found.span(), " ?") for found in SPACE_BEFORE_PUNCTUATION.finditer(needle)]
+    words = [
+        (found.end(1), found.end(1) + 1, " ?")
+        for found in SPLIT_WORD.finditer(needle)
+        if (_fragment(found[1]) or _fragment(found[2]))
+        and not _beside_a_figure(needle[: found.start(1)], needle[found.end(2) :])
+    ]
+    return [*hyphens, *punctuation, *words]
+
+
+def _beside_a_figure(before: str, after: str) -> bool:
+    return FIGURE_BEFORE.search(before) is not None or FIGURE_AFTER.search(after) is not None
+
+
+def _fragment(letters: str) -> bool:
+    if len(letters) == 1:
+        return letters not in ONE_LETTER_WORDS
+    return VOWEL.search(letters) is None
+
+
 def occurs_in_key(quote: str, key: str) -> bool:
     needle = quote_key(quote)
     start = key.find(needle) if needle else -1
@@ -161,9 +214,13 @@ def spans_in_key(quote: str, key: str) -> list[tuple[int, int]]:
 
 
 def _bounded(needle: str) -> re.Pattern[str]:
+    return _within_words(needle, re.escape(needle))
+
+
+def _within_words(needle: str, body: str) -> re.Pattern[str]:
     opening = OPEN_BOUNDARY if needle[0].isalnum() else ""
     closing = CLOSE_BOUNDARY if needle[-1].isalnum() else ""
-    return re.compile(opening + re.escape(needle) + closing)
+    return re.compile(opening + body + closing)
 
 
 def trivial_quote(quote: str) -> bool:

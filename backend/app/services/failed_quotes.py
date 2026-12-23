@@ -10,13 +10,14 @@ from typing import Any
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import ClaimSource, Source
+from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher
 from app.retrieval.field_scope import portal_field_sources
 
 from .claim_holds import shown_held_ids
 from .claim_pages import refresh_claim_pages
 from .supplied_sources_gate import supplied_texts
+from .upkeep_archive import snapshot_column
 from .upkeep_quotes import FAIL, PASS, CitedQuote, DueSource, SourceCheck, check_source
 
 __all__ = ["FailedQuotesReport", "SourceRecheck", "failing_sources", "pass_quotes", "recheck_failed_quotes"]
@@ -80,8 +81,15 @@ async def recheck_failed_quotes(
 
 async def failing_sources(session: AsyncSession) -> list[DueSource]:
     rows = await session.execute(
-        select(ClaimSource.id, ClaimSource.quote, Source.id.label("source_id"), Source.url)
+        select(
+            ClaimSource.id,
+            ClaimSource.quote,
+            Source.id.label("source_id"),
+            Source.url,
+            snapshot_column().label("snapshot"),
+        )
         .join(Source, Source.id == ClaimSource.sourceId)
+        .outerjoin(SourceUpkeep, SourceUpkeep.sourceId == Source.id)
         .where(
             ClaimSource.quoteCheck == FAIL,
             ClaimSource.quote.is_not(None),
@@ -90,12 +98,17 @@ async def failing_sources(session: AsyncSession) -> list[DueSource]:
         .order_by(Source.url, Source.id, ClaimSource.id)
     )
     urls: dict[uuid.UUID, str] = {}
+    snapshots: dict[uuid.UUID, str | None] = {}
     quotes: dict[uuid.UUID, list[CitedQuote]] = defaultdict(list)
     for row in rows.all():
         urls[row.source_id] = row.url
+        snapshots[row.source_id] = row.snapshot
         quotes[row.source_id].append(CitedQuote(row.id, row.quote))
     supplied = await supplied_texts(session, list(urls))
-    return [DueSource(sid, url, tuple(quotes[sid]), supplied.get(sid)) for sid, url in urls.items()]
+    return [
+        DueSource(sid, url, tuple(quotes[sid]), supplied.get(sid), snapshots[sid])
+        for sid, url in urls.items()
+    ]
 
 
 async def pass_quotes(session: AsyncSession, claim_source_ids: Sequence[uuid.UUID], now: datetime) -> int:

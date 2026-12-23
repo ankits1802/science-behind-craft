@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, Protocol
 
-from sqlalchemy import or_, select
+from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
@@ -24,6 +24,7 @@ __all__ = [
     "SourceArchiver",
     "archive_sources",
     "recorded_snapshot",
+    "snapshot_column",
     "sources_at_risk",
 ]
 
@@ -87,6 +88,11 @@ async def recorded_snapshot(session: AsyncSession, source: Source) -> str | None
         return recorded
     found = await session.scalar(select(SourceUpkeep.archiveUrl).where(SourceUpkeep.sourceId == source.id))
     return found if isinstance(found, str) and found else None
+
+
+def snapshot_column() -> ColumnElement[str | None]:
+    recorded = func.nullif(Source.externalIds[ARCHIVED_KEY].astext, "")
+    return func.coalesce(recorded, SourceUpkeep.archiveUrl)
 
 
 async def archive_sources(

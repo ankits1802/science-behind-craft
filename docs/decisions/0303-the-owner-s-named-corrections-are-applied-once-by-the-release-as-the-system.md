@@ -10,6 +10,8 @@ Date: 2026-12-24. Status: accepted (the owner, 23 December 2026: "Have my author
 things as well. I permit you."; 24 December: "make the corrections and whatever is left"). It amends
 [decision 0194](0194-an-admin-removes-and-edits-published-content-over-mcp.md) (a staged removal or
 edit is applied only when a person confirms the batch), for the listed entries only.
+Carried out on 24 December 2026 (deploy run 51442530649): all sixteen entries applied and none
+refused. The step, the script, the list and the system actor were then removed, as item 8 says.
 
 | For | Read |
 |---|---|
