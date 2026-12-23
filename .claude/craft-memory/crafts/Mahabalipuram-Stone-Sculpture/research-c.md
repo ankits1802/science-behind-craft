@@ -123,6 +123,8 @@ Monuments and how they were cut, their history and rediscovery, the living town 
 | 16 | 20 | 2 | 2 |
 | All | 150 | 100 | 85 |
 
+Chapters 3 and 4 belong to other lanes: this lane's sources gave four facts for them (the gneiss of the ridge, soft stone, the Shivling's block). Figures 41, 47 and 54 have no fact from this lane.
+
 Published facts of this lane by figure: 2 (3), 5 (3), 8 (1), 15 (8), 16 (7), 17 (3), 18 (4), 19 (4), 28 (5), 39 (1), 40 (2), 42 (4), 43 (3), 44 (2), 45 (7), 46 (2), 48 (5), 49 (7), 50 (5), 51 (2), 52 (3), 55 (2), 56 (4).
 
 ## Works these facts brought to the page
@@ -134,9 +136,9 @@ Srinivasan, Cave-Temples of the Pallavas (1964); Longhurst, Pallava Architecture
 - G12 unfinished rocks (15): Srinivasan and Longhurst give the scarp, the grid of grooves, the cubes and the order of work.
 - G13 rathas and wood (16, 17): cut from the top, exterior first, scaffold sockets, curved brackets copied in stone, Bhima's Ratha crack.
 - G14 great relief (18): the cistern footings, the ground dug 7 to 8 feet, the size, the Nagas carved apart and fixed.
-- G15 wedges (19): the holes on the hill and the period accounts.
+- G15 wedges (19), in part: the wedge-shaped holes, the wood-or-metal question and the seed story are published. The holes on the hill (mss-c-101) wait for a reviewer.
 - G24 stone price (48): a 2019 price a ton for soft stone only.
-- G35 record between the Pallavas and 1957 (43): the 1959 council record of the training centre, the 1803, 1813 and 1830 accounts.
+- G35 record between the Pallavas and 1957 (43): in part: the 1959 council record of the training centre and the 1803 and 1813 accounts are published. The mason families of 1830 (mss-c-014) wait for a reviewer. Little is held between the ninth century and 1799.
 - G37 visitors and drawings (45): the album of 1816, the photographs, Chambers to Graham.
 - G39 works abroad (49): the 33-foot, 210-tonne Shivling, Stephen Cox, exports by country.
 - G41 health (52): protective equipment 44.8%, COPD 11.2%, years of work and lung function.
@@ -153,18 +155,23 @@ Srinivasan, Cave-Temples of the Pallavas (1964); Longhurst, Pallava Architecture
 
 ## Where the sources disagree (Fig. 56)
 
-- Carvers today: about 2,000 sculptors (The Citizen 2022); 150 businessmen and about 2,000 workers (IANS 2019); over 1,000 shops (India Currents 2002); over 500 families (Lokpriya); over 500 craftsmen (D'source); 162 units (Sivonen 2010); around 50 statue makers (Mathivanan).
-- Wedges: wedge-shaped holes worked with hammer and chisel (Srinivasan); wood or metal undecided (Gubbins 1853); seeds and growing plants (a told story, India Currents).
-- Why the work stopped: war with Pulikesi (India Currents); artificers called home (Graham; Goldingham); earthquake (Chambers; Phillips); the Western Chalukyas leaving (Sewell 1882); cracks in the rock (Longhurst); a sudden abandonment (Fergusson).
-- Bhima's Ratha crack: earthquake (Chambers); spontaneous splitting (Newbold); wood copied too literally (Fergusson); the crack may have stopped the work (Longhurst).
-- The trade's age: restarted in 1957 (Sivonen); mason families resident in 1830 (Babington); no direct lineage from the Pallava sculptors (cultureandheritage.org).
-- Who cleared the great relief: Hunter found the head, then Lord Napier dug 7 to 8 feet (Longhurst; Saxena); Dr. Hunter removed the sand at Fergusson's request (Fergusson).
-- Great relief: nearly 90 by 30 feet (Fergusson) against other measures; 154 figures (India Currents) against "over 100"; Arjuna, the Ganges or a Naga Raja.
-- Rathas: one ridge or separate boulders (Fergusson leaves it open; UNESCO says boulders); exterior first (Longhurst) or inside and outside together (Lepetitjournal).
-- Drowned temples: denied by Heyne (1814); reported by aged residents to Chambers.
-- Good months: January to May (IANS 2019); September to January (Elumalai).
-- The first map: 1808 (Saxena); map fragments in an album dated 1816 (British Library).
-- The Shivling: about ten years by one report; carving began in 2022 by another.
+Each side below rests on a published fact, named by its id. Sides that are not yet facts are listed apart and must not be drawn.
+
+- What saved the Shore Temple in 2004: it was built on bedrock (43c0ffa8, another lane). The groyne wall built to protect it (c0bbd9b8) was smashed by the same tsunami (fc9dd78e), both from another lane. This lane found no source that says the wall or the boulders saved it, so the page has one stated cause, not two.
+- Drowned temples: Heyne in 1814 denies that such a town ever stood or was swallowed (3342f9b9); the tsunami rekindled the controversy (fc9af002, another lane).
+- Carvers today: about 2,000 sculptors (b83a15f1); about 150 businessmen with about 2,000 workers (014fe518); over 1,000 shops (75bcd1b2); over 500 craftsmen (19b31580); 162 units and no official record (e59654e1); around 50 statue makers (02c2b1bd).
+- Wedges: wood swelled by water or metal, left open (0f8d5088); a line of wedge-shaped holes, perhaps as today (7a48950e); seeds and growing plants, a told story (4c86057d).
+- Why the work stopped: war with Pulikesi (d0a4270d); famine and the artificers leaving, a legend (28e3fdb6); a natural calamity like earthquakes (c6aadaf1); cracks in Bhima's Ratha (6c456ec1); abandoned as suddenly as begun, no cause given (1f4d2ea2).
+- Bhima's Ratha crack: the mass of material left above settled and cracked it (12dcd6d3); the crack may have stopped the work (6c456ec1). These two can both be true.
+- Where the artisans came from: the north of India, by the alphabet (8bb9642f); sculptors and masons fled from another prince's country (042783cd); Kanchipuram (0028c0bb, another lane).
+- Rathas: one ridge or separate boulders cannot be ascertained (da0b042a); each hewn from a huge boulder, UNESCO (ee4a4830); a single piece of rock, a field guide (2c2706a4).
+- The trade's age: Sivonen argues against an unbroken tradition since the Pallavas (b926fed5); no direct lineage from the Pallava sculptors (f6b8dec9); most families in the trade for more than three generations (b83a15f1).
+- The first map: 1808 (0d0beb64); two fragments of a map in an album dated 1816 (7f685cf3).
+- Exports: Malaysia, Sri Lanka and Mauritius (a6f88da4); the GI application's list (04720c4c).
+
+Sides that wait for a reviewer: stone-mason families resident by 1830 (mss-c-014); the Western Chalukyas leaving, by Sewell (mss-c-119).
+
+Sides seen in sources but only drafted: Dr. Hunter removing the sand himself (Fergusson, against Lord Napier's digging, 434da8e7); 154 figures; the relief as the Ganges, or its subject uncertain; inside and outside carved together, against the exterior first (4bc1a533); over 500 families; a season from September to January, against January to May (53ce0114); Chambers on an earthquake and on pagodas seen far out in the sea; Newbold on rock splitting by itself.
 
 ## Only the owner can supply
 
@@ -176,6 +183,7 @@ Srinivasan, Cave-Temples of the Pallavas (1964); Longhurst, Pallava Architecture
 
 - Four facts wait in the review queue because the judge at the gate found one phrase not carried by the quotes: mss-c-014, mss-c-101, mss-c-113 and mss-c-119. Narrower versions of the first three (mss-c-151, 152, 153) were refused as duplicates of the waiting ones, so they cannot be mended from this lane while those wait. The narrower wordings of 014 and 113 passed the support gate and can be taken from the table. The gate did not accept Kavali Lakshmayya's name in 101 or 152: the running head of Carr's book names the author, the passage itself does not. For 119 the page says "He suggests" under Sewell's heading.
 - The server approved each published fact at once, because this account has reviewer standing. No person has read them.
+- The "sources differ" mark was read from the gate for batches 2, 4 and 5 only. Batches 1 and 3 were settled from the page's list of facts, which does not show it.
 - mss-c-114 was a duplicate of mss-c-011. mss-c-012, 015, 040, 054 and 055 were refused as adding nothing new and are not resent.
 
 ## Drafts left for a second wave
@@ -186,4 +194,4 @@ Works not opened: Krishna Sastri, MASI 26; Jouveau-Dubreuil; Rea; Sketches of In
 
 ## Budget
 
-19 of 20 web searches. Source reads stayed under 120 an hour; one round was refused because the shared 480 were spent, and the lane waited for the next hour.
+19 of 20 web searches. Source reads were about 120 in the fullest hour, by this lane's own count, and below that in the others. One round was refused because the shared 480 were spent, and the lane waited for the next hour.
