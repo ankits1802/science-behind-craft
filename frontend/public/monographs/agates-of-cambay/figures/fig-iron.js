@@ -4,9 +4,9 @@ BP.figure('fig-iron', function (fig, kit) {
   var buttons = Array.prototype.slice.call(fig.querySelectorAll('.picks button'));
   if (!stage || !buttons.length) return;
   var SAID = {
-    "raw": "Raw: yellow iron, each grain holding water.",
-    "hot": "In the heat: the water is leaving.",
-    "done": "Fired: red iron oxide, and no water."
+    "raw": "Raw. One account: iron that holds water. The other: particles of iron, not yet oxidised.",
+    "hot": "In the heat. One account: water leaves. The other: oxygen joins.",
+    "done": "Fired. The stone is red by both accounts."
   };
   function hold(index) {
     buttons.forEach(function (button, place) {
