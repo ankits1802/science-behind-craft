@@ -3,10 +3,11 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 import { SCANS, isSized } from "../lib/scans";
 import { arPiece } from "../components/scans/useHandoff";
 import { KIT_SCRIPTS } from "../lib/scansKit";
-import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Width } from "./production/matrix";
+import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
 
 const SMOKE_PROJECT = "desktop";
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
+const COLLECTION_WIDTHS: readonly Width[] = [SMALL_PHONE, TABLET, DESKTOP];
 const PIECES = [
   "miniature-pottery",
   "bankura-horse",
@@ -82,7 +83,7 @@ async function stripEnds(page: Page, name: string): Promise<void> {
   }
 }
 
-for (const width of WIDTHS) {
+for (const width of COLLECTION_WIDTHS) {
   for (const scheme of SCHEMES) {
     test(`the collection at ${width.key} in ${scheme}`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, scheme), "/scans");
@@ -93,7 +94,11 @@ for (const width of WIDTHS) {
       await stripEnds(page, `scans-${width.key}-${scheme}`);
       expect(errors).toEqual([]);
     });
+  }
+}
 
+for (const width of WIDTHS) {
+  for (const scheme of SCHEMES) {
     test(`pieces at ${width.key} in ${scheme}`, async ({ browser }) => {
       test.setTimeout(4 * MODEL_TIMEOUT_MS);
       for (const piece of PIECES) {

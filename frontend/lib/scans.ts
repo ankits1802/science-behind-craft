@@ -77,10 +77,13 @@ function paintedThenSmallest(a: SizedScan, b: SizedScan): number {
   return Number(a.finish === "plain") - Number(b.finish === "plain") || a.size.cm - b.size.cm;
 }
 
-export function lineUp(scans: readonly Scan[]): { standing: SizedScan[]; flat: SizedScan[] } {
+const TALL_FROM_CM = 30;
+
+export function lineUp(scans: readonly Scan[]) {
   const sized = scans.filter(isSized).sort(paintedThenSmallest);
   return {
-    standing: sized.filter((scan) => scan.rests === "stands"),
+    standing: sized.filter((scan) => scan.rests === "stands" && scan.size.cm < TALL_FROM_CM),
+    tall: sized.filter((scan) => scan.rests === "stands" && scan.size.cm >= TALL_FROM_CM),
     flat: sized.filter((scan) => scan.rests !== "stands")
   };
 }
