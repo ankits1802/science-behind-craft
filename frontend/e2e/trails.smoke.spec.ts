@@ -124,16 +124,16 @@ for (const width of WIDTHS) {
       test(`${trail.slug}, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme, trail));
     }
 
-    test(`the index and a still trail at ${width.key} in ${scheme}`, async ({ browser }) => {
-      for (const [name, path] of [["index", "/trails"], ...DARK.map((trail) => [trail.slug, trailHref(trail.slug)])]) {
+    for (const [name, path] of [["index", "/trails"], ...DARK.map((trail) => [trail.slug, trailHref(trail.slug)])]) {
+      test(`${name}, still, at ${width.key} in ${scheme}`, async ({ browser }) => {
         const { page, errors } = await visit(browser, { ...contextOptions(width, scheme), reducedMotion: "reduce" }, path);
         await picturesDrawn(page);
         await noSidewaysScroll(page);
         await parts(page, `trails-${name}-${width.key}-${scheme}`);
         expect.soft(errors, "errors the page threw").toEqual([]);
         await page.context().close();
-      }
-    });
+      });
+    }
   }
 }
 
