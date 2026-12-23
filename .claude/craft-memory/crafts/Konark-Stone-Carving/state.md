@@ -47,3 +47,19 @@ The five build lanes are merged and the integration lane made them one page (`bu
 
 **Checks left, with the reason** (the skill's review step: a check left is named here):
 - **Facts told in two chapters: 9, all the masthead's.** `a3d4627c`, `17301c64`, `7687427a`, `662d1930`, `5183470f`, `bfb7d580`, `571bdc8d`, `81a14b29` and `bf67e5a1` are told in the masthead's six sentences and in their home figures (Figs. 7, 1, 34, 69, 11, 23, 62, 46). The build brief makes the masthead the one sanctioned retelling of its homes' facts, and the check counts the masthead (`#opening`) as a chapter. Every body chapter's fact has one home.
+
+## Last corrections, 2026-12-24
+
+The citation data follows `978f7fba`, corrected by the release of merge f328b192: it gains the carver's two quotes on the rains (5:02–5:40 and 21:38–22:04), under source 10. No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
+
+- `--fetch` was run, and only that fact was taken from it. **The stitch refuses the full fetch**, because the page cites five facts of Varanasi soft stone jali work that KalaVigyan no longer shows: `341fd3a7`, `cd623aba`, `ccc8e61f`, `4c8dcb82`, `0b8657a3`. They need a pass of their own.
+- It also brings these, not taken:
+  - Same quotes, moved from record `f44ef485` to `b633d3ab`: `0b2b9374`, `5582fd41`, `69681ced`, `4975cf5c`, `4c63973e`, `c2dbf258`, `a9a74bda`, `6555322b`, `ed525f0d`, `93d4834b`, `b26d2581`, `3e4a20f8`, `7832da94`.
+  - Same quotes, moved from record `41c5b9db` to `2040a66c`: `bf8b2a9b`, `7f0b4bb6`, `5def7714`, `be2a68c1`, `577e0d04`.
+  - Same quotes, moved from record `d451290a` to `0f61b624`: `723082ec`, `df56ff68`, `19df5a14`, `6a63cf51`, `3bfa0079`, `a4e2849a`.
+  - Same quotes, moved from record `b5ab8624` to `7773777e`: `81a14b29`.
+  - Same quotes, moved from record `07d01ade` to `34d92376`: `f71d6ad4`, `b9bcfee7`, `6a5671ad`, `e1c999b2`, `e59654e1`, `00b8c02f`.
+  - Same quotes, moved from record `82198c0d` to `33782731`: `6fe193ee`.
+  - `0e25b427` loses a quote (`d17b1eef`): "These st one are made without any joints."
+  - `4eb7ab32` loses a quote (`d17b1eef`): "Soft Stone is an auspicious craft of Vara nasi and is famous for the creating designs with the natural veins of the stone."
+- The three unused colours from `frontend/app/tokens.css` were again left out of `index.html`.
