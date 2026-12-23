@@ -32,7 +32,7 @@ export const ALLOYS: ScienceIdea = {
           note: "The two metals are a drawing.",
           states: [
             { step: 0, label: "Zinc and a little copper", claim: "ba429e0f-5db6-522b-a10f-48b51bad81dd", words: "16 parts of zinc and one part of copper", drawing: { kind: "scene", scene: "alloy-zinc-and-copper" } },
-            { step: 1, label: "The cast alloy, before its bath", claim: "ba429e0f-5db6-522b-a10f-48b51bad81dd", words: "form the base material for all the articles", picture: pictureOf("bidriware", "piece-before-bath-rolla-310", [310, 372], "A pale metal piece with a silver flower, before it is blackened", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0") }
+            { step: 1, label: "The cast alloy, before its bath", claim: "ba429e0f-5db6-522b-a10f-48b51bad81dd", words: "form the base material for all the articles", picture: { ...pictureOf("bidriware", "piece-before-bath-rolla-310", [310, 372], "A hand holding a pale metal piece with a faint flower inlaid, before it is blackened", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0"), focus: "30% 90%" } }
           ]
         }
       ]

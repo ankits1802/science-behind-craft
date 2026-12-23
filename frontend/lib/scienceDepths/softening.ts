@@ -10,7 +10,7 @@ export const SOFTENING_DEPTH: IdeaDepth = {
     title: "Warm it until it gives, then let it set",
     figure: {
       title: "Glass and lac under heat",
-      note: "Drawn by us as a guide, not to scale. The links in the glass stand for how tightly it holds together.",
+      note: "Drawn by us as a guide, not to scale. The circles stand for silica and soda ash, not for single atoms.",
       keys: [
         { swatch: "var(--dye-quartz-white)", label: "Silica" },
         { swatch: "var(--dye-turmeric)", label: "Soda ash, a flux" },

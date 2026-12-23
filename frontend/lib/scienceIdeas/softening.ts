@@ -51,7 +51,7 @@ export const SOFTENING: ScienceIdea = {
     ]
   },
   crafts: [
-    { slug: "Bareilly-Cane-Bamboo-Craft", states: "done", cells: { in: ["2bba60b1-94a0-536c-bffd-0ea11eb228a0"], done: ["dbf22725-80ac-5f2f-9ff7-231d9176ccae"], out: ["d45ea4f0-e4cc-51dd-9ede-d9504e94ccc2"], differs: ["9ee05160-fa23-5c26-a437-b24596cf5a8d"] } },
+    { slug: "Bareilly-Cane-Bamboo-Craft", states: "done", cells: { in: ["2bba60b1-94a0-536c-bffd-0ea11eb228a0"], done: ["dbf22725-80ac-5f2f-9ff7-231d9176ccae", "fe045b68-890d-5de0-a4e8-02886841fea5"], out: ["d45ea4f0-e4cc-51dd-9ede-d9504e94ccc2"], differs: ["9ee05160-fa23-5c26-a437-b24596cf5a8d"] } },
     { slug: "Firozabad-Glass", states: "done", cells: { in: ["feb92143-5591-5782-b31c-5bf01aafb213"], done: ["813cb240-d1a5-5d1c-885c-103bff1316b1", "f526f046-ed7c-5058-b4cb-e8db76e063fc"], out: ["26b627e0-068b-513a-8f22-5dc61a153d62"], differs: ["fa64b674-3a67-5b22-9bab-41f6be34fbf1"] } },
     { slug: "Channapatna-Toys-Dolls", states: "done", cells: { in: ["1f904d85-a91a-5277-8080-1ee7ff3b7375"], done: ["a50d1264-d8d5-5fc0-bfce-e370a2f2bba1"], out: ["6a5493ef-6d03-50d0-8397-53ea5234b862"], differs: ["2fbf8f6d-97da-55c6-9ac2-cf55c5afe6f0"] } },
     { slug: "Cane-Bamboo-Craft", states: "done", cells: { in: ["919ab535-4dcd-582f-9294-854a8727a41a"], done: ["181c79ab-ab76-5145-93df-b6214a62f7a9"], differs: ["4758e914-da3f-5ed2-92e5-b9734cdacfd0"] } }

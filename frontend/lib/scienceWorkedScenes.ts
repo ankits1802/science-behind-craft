@@ -21,7 +21,7 @@ const BAMBOO = "color-mix(in srgb, var(--dye-turmeric) 38%, var(--dye-cloth))";
 const GREEN_BAMBOO = "color-mix(in srgb, var(--dye-leuco) 45%, var(--dye-cloth))";
 const COPPER = "var(--atom-cu)";
 const ZINC = "var(--atom-zn)";
-const TIN = "var(--plate-metal)";
+const TIN = "var(--atom-sn)";
 const INK = "var(--ink-1)";
 
 const ENDGRAIN = "M120 26 C152 26 174 50 174 80 C174 110 152 134 120 134 C88 134 66 110 66 80 C66 50 88 26 120 26 Z";

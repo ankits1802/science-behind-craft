@@ -14,7 +14,7 @@ export const ALLOYS_DEPTH: IdeaDepth = {
       keys: [
         { swatch: "var(--atom-cu)", label: "Copper" },
         { swatch: "var(--atom-zn)", label: "Zinc" },
-        { swatch: "var(--plate-metal)", label: "Tin" }
+        { swatch: "var(--atom-sn)", label: "Tin" }
       ],
       panels: [
         panel("alloy-dissolved", "A little copper hides in zinc", "In solid zinc a maximum of about 2.7% copper can dissolve.", "679e34c5-0248-4f49-ae9f-42b223db83c7"),
@@ -69,7 +69,7 @@ export const ALLOYS_DEPTH: IdeaDepth = {
     ],
     plates: [
       plate(pictureOf("bidriware", "skin-micrograph-rolla-482", [482, 375], "Grey electron micrograph of a rough metal surface with branching growths and pits", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0"), "A bidri surface under the electron microscope: a dense growth of branching crystals with pits between.", "a8b1fd08-a502-4161-86bc-15e160d23475"),
-      plate(pictureOf("bidriware", "piece-after-bath-rolla-316", [316, 372], "A black metal piece with a bright silver flower", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0"), "Bidri after its bath. The sal ammoniac dissolves zinc first and leaves a surface rich in copper.", "65fc81c9-3d03-55af-a78b-b4766d65673a")
+      plate(pictureOf("bidriware", "piece-after-bath-rolla-316", [316, 372], "A hand holding a black metal piece with a bright silver flower and vine", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0"), "Bidri after its bath. The sal ammoniac dissolves zinc first and leaves a surface rich in copper.", "65fc81c9-3d03-55af-a78b-b4766d65673a")
     ]
   },
   controls: {
