@@ -51,6 +51,11 @@ function noFieldVoices(query: URLSearchParams): Answer {
   return { status: 200, body: JSON.stringify(page) };
 }
 
+export function smokeCraftPages(): ReturnType<typeof joinedPages> {
+  const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
+  return joinedPages([golden, momentPages(), trailsFixture().pages, soundsPages(), realPages()]);
+}
+
 function answers(): Map<string, Route> {
   const native = goldenText();
   const fragments = fragmentDocumentText(FRAGMENT_VERSION);
@@ -59,8 +64,7 @@ function answers(): Map<string, Route> {
   const phone = JSON.stringify(phoneFixtureDocument());
   const trails = trailsFixture();
   const spots = JSON.stringify(joinedSpots(trails.points, soundsFixture().spots));
-  const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
-  const crafts = [...joinedPages([golden, momentPages(), trails.pages, soundsPages(), realPages()])].map(([slug, page]): [string, Route] => {
+  const crafts = [...smokeCraftPages()].map(([slug, page]): [string, Route] => {
     const body = JSON.stringify(page);
     return [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body })];
   });
