@@ -995,6 +995,84 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 
 <!-- settle:end -->
 
+<!-- figures:start -->
+
+## The figures after the research
+
+Written 2026-12-23, after the settle and the second wave. "Facts" counts the published facts whose first home is the figure; a figure also reuses facts told elsewhere, by link. **One figure is folded and one waits for the lead.** Fig. 37 becomes two labels in Fig. 33 and its number stays empty. Fig. 42 is kept only in the reduced form given here, if the lead agrees. That leaves 60 or 61 of the craft's own figures and links, and 71 numbered at most. A fallback is the one its own entry above names, unless the note says otherwise.
+
+| Fig. | Facts | Standing | What arrived, and what the builder must not claim |
+|---|---|---|---|
+| 1 | 3 | Stands | All six stops rest on published facts. Fuel for low and high heat (3622ceb6) and seven to ten firings (26418d6f) arrived. That repeated firing deepens the red is published only as "before they reach the deep red": say that. No degrees here |
+| 2 | 3 | Fallback | The cup in the picture has no published measurements: they wait (b300da20). Do not print 1.3 mm beside it. The footed bloodstone cup's rim, 1.1 to 2.0 mm, is published (84f2f07e): use that object's own photograph (V&A O450844), draw only its wall at true size, and retitle the figure "A stone cup under two millimetres thick" |
+| 3 | 5 | Stands | Landscapes, forests and crescents arrived (b6dfdfbd, 2e8b41cc), and moss and veined agate as worked up (5cb04545, 9127b304). The picture is V&A 702-1903; the stained dish (e8e4c32d) is another object and belongs to Fig. 10 |
+| 4 | 4 | Fallback | Modan, dudhia and the *giloda* bead (65ed3d98). The drum and the winnowing fan are not published. A three-bead figure, with no sizes |
+| 5 | 4 | Fallback | The museum lists the stones and does not say which is which: no outlines and no sorting on the photograph. The list stands beside it, with the blue composition from China sold as Cambay stone (e504103f). The sorting step may use names, never the picture |
+| 6 | 4 | Stands, stronger | Four accounts are published: the Gazetteer bakes all but three; the monograph says all but those three need no heat (52067847) and also that only Rajpipla carnelian is fired (4e435d2c); the GI journal agrees with the last. So the monograph contradicts itself in its own text. Its Table XII is not a published fact: do not cite it |
+| 7 | 14 | Stands | Strings for Ratanpur, Tankara, Mardak Beyt, inland India and the Deccan. Kapadvanj's river balls wait (c030fcd9): its string carries only what b6dfdfbd says. Limbodara has no coordinates: do not place it by guess |
+| 8 | 6 | Stands | Names by eye, with Dola and Jamo (ec4c38e5) and bavagor (c8f5d657). No mineral reference tied to the craft was readable for onyx or bloodstone: name them, do not define them |
+| 9 | 3 | Fallback | Two steps, the band and the iron. No source tied to the craft gave a fibre size, pores or moganite, so no lens goes deeper and no scale bar is drawn |
+| 10 | 4 | Stands | Honey and acid, porous against dense layers (3faa0b16), Idar-Oberstein since 1820 (4fa9cb7e), the trench as Cambay's only method (7c028da7), and a Cambay dish that was probably stained (e8e4c32d). The step by step recipe waits (c1591d0a): no days of soaking |
+| 11 | 3 | Fallback | The held words, ferric hydrate to ferric oxide, without a formula or a temperature. Goethite and hematite are not named by any published fact |
+| 12 | 9 | Stands | Three stops. A fourth reading, eight to ten months at Ratanpur (8d9f5233), goes to the differ board |
+| 13 | 13 | Stands, stronger | Mouth-down pots, the 1821 hole one yard square, the closed kiln of today and its 200 kg load. The trench preferred to the pot (b82e04e3) and sawdust replacing dung (4bdc1004) arrived. Draw no layer depth that a fact does not give |
+| 14 | 7 | Stands | Seven to ten firings (26418d6f), 24 hours each (ee989117), ash and small pots (334a825e). The shades between first and last are the page's drawing and say so |
+| 15 | 4 | Stands | Four ranges: 300 to 400, about 340, 300 to 450 and 250 to 350 °C, with the colouring fires below the first (891fc445). No laboratory band behind them: that gap stayed open |
+| 16 | 12 | Stands, stronger | The second wow. The flake leaves from the point on the iron (634e6bc3), which was the gap. The śīk's sizes differ by source: print both |
+| 17 | 2 | Stands | Fifteen days and Rs. 0.37 (59a2afdb), trued with a file every two or three days (2b809611) |
+| 18 | 3 | Stands | Two sets of grade names (0bddade0, e2b70a10). No source says what makes a grade: the opened stones show no reason for their price |
+| 19 | 5 | Stands, stronger | 70% of the nodule is waste (78ce36e0). That chips become smaller beads is not published: the flakes stay where they fall |
+| 20 | 5 | Fallback | Ten years against three (8d0b8f2b, 91d6cc22) and what the experiment found (88da9262). No count of knappers and no plotted path is published: durations only, no hammer paths and no reader's swing set beside them |
+| 21 | 6 | Stands | With *ghodaveh*, the bead left out (8c7ce7c7), and straightness as skill (e067f1f6). The step inside is drawn, not measured, and says so |
+| 22 | 5 | Stands | Right palm in 1981, left in 1961: differ board. Tamarind solution in the pot (e98c82b9). The seven villages of the drillers are not published |
+| 23 | 4 | Stands | *Tekni* and the second drill (93541567), chips from Surat (83a3ea7a), the dent and the file (08eaf855) |
+| 24 | 4 | Stands | Twenty seconds, under a minute, twelve minutes and two to ten hours are four different beads. Never divide one by another |
+| 25 | 2 | Stands | The gap closed (6da50a9e, 24b4eacc). The Gazetteer gives a quarter of an inch; it gives no number of layers, so the three layers are the page's and say so |
+| 26 | 3 | Stands | Two diamonds to a ring of twelve (99a71903). The mortar's place field says Ahmedabad and its text Cambay: print both. The museum calls it a toy (cf6fd392) |
+| 27 | 6 | Stands | Two and a half to one, and equal parts of lac and carnelian dust (e4b7145a). The three to one for rough work is not published: two recipes, not three. The four types of wheel are not published |
+| 28 | 9 | Fallback | Four days, four hours and four minutes were not published. The figure becomes the grooved wheel as a section (49ec34fc) with the hand wheel and the motor by their prices (f7d72882). Retitle it |
+| 29 | 11 | Stands | Ten to fifteen days, one week, and two or three days are for different methods: name the method with each. The pattimar board is named only as given up (af518a64) |
+| 30 | 1 | Stands | The dust in the lustring drums is *varī* (2b8c4d3f) and the dust under the drill is reused (118d3977). That it is sold to polishers is not published: "one gram" is followed only from drill to pot and into the drum. That it goes into the lac of the wheel is not published |
+| 31 | 10 | Stands | No age in years beyond "early Miocene". Another reading puts Saurashtra's beds in the Lower Pleistocene (a6b16848): other beds, not a dispute |
+| 32 | 7 | Stands | Three depths are published: about 30 feet, 13 to 15 feet, and Possehl's small holes. The Gazetteer compiled in 1880 from older reports: date it so. cf60ef63 waits |
+| 33 | 6 | Stands | Condition met: the auction (58657c72), the wage (46696e94), the lease (78caddda). It also takes Fig. 37's two facts. Who leases the mines today was not found |
+| 34 | 8 | Stands | Pits, drying and drillers' fields are published, with the heating months March to May (d9045f20) and the closed months (cdbd241c). Rain and heat come from dataset D1: two periods, both named in the caption |
+| 35 | 10 | Fallback | The map of 1896 with the held sentences, and the tide of 33 feet (ba5c7e6d). No open shoreline dataset was found (D4): draw no line of today's coast, and give no distance to the sea |
+| 36 | 7 | Stands | Cart, river, ship, then truck or rail; coasting batelas (6795ddc1). The straight-line distance is computed and says so |
+| 37 | 2 | Folded | Its condition failed: nothing published on forest cover or on what a pit leaves (f7de08b0 and 0e7105b9 wait). Its acreage (a6433845) and the forest restrictions (88a928f6) become two labels in Fig. 33. The number stays empty |
+| 38 | 14 | Stands, stronger | Chanhu-daro's bored discs and sawn bar arrived. The Harappan origin of the chipping is disputed (95b3e515): show the dispute, and mark the copper stake as the authors' inference |
+| 39 | 2 | Fallback | The guess and one published answer (b14bd4d9), with no threads and no counts by site: Law's chapter was too large for the reader |
+| 40 | 19 | Stands | Nineteen facts, several of them oral history. Each teller keeps their own words; the HYPOTHESIS facts are labelled |
+| 41 | 15 | Stands, stronger | Six travellers in their own books. A century is given only where a fact gives it |
+| 42 | 1 | Lead decides | Its gaps stayed open: only the monograph's own extract from the Gazetteer is published (7764ea19). Reduced form: three pairs of published facts side by side, each with its own quote (the trench 8e5eec32 and 948871c7; the bag 0504688c and b05f8731; the copper and wood discs 786e34ae and c8d0e598), and no thread that claims one copied the other |
+| 43 | 17 | Stands | Region or town, with the Greek and Roman texts beside them (a2ab0ec3, 30ec5342, 279064b3, c97b592d) |
+| 44 | 20 | Stands, stronger | Nigeria, East Africa, Mali, Sudan, Arabia, Madagascar, China, Europe and the Naga hills. The shapes of 1787 wait (597afae8): no octagon and no pistol ball |
+| 45 | 1 | Fallback | The credited picture and one fact (6a14fb8d), which is about etched beads. The caption does not say that a long plain bead in the picture is Indian unless its record does |
+| 46 | 2 | Stands | Pottery copies with a red slip (67208168) and etched beads copied in steatite (ab89ffcd) |
+| 47 | 8 | Stands, stronger | The word from Arabic to Portuguese, and Columbus's collar (a52c0650). Agate, carnelian or bloodstone: translators disagree (cbdc8832), and the string says so |
+| 48 | 2 | Stands | Raw stone, labour and finished goods for all agate (dcdd7d2f). The switch to Rajpipla carnelian goes: its figures are not published. Rupees of 1961 are never converted |
+| 49 | 2 | Fallback | One hundred modan beads: Rs. 2 to shape, 4 to grind, 5 to drill (81296d2d). Per hundred, not per thousand: retitle it. The drillers' rates seen later (a56ebae8) are another year: never on one scale. The household income waits (b6b72735) |
+| 50 | 2 | Fallback | Condition met in part: the duty is published (604146b1), the exports of 1805 to 1807 too (3689a960). Africa's share is not published, and no source names Lagos: head it "A gate that closed" |
+| 51 | 9 | Stands | Registry read again: the logo valid to 7 January 2025 (c55e38c3) and a renewal notice dated 26 November 2024 (98100968). Never write "lapsed" or "renewed" |
+| 52 | 5 | Stands, stronger | Dust near the wheels is now measured. 40d7f263 gives the range at both kinds of machine: the haze is drawn from it. The wet rate is not published: no number on the wet counter |
+| 53 | 1 | Fallback, new form | The 123 X-rays are not published, only the 12% a year (2dea006c). Draw one hundred dots for each group instead: grinders 32, others 8, controls 0 (35c5820f), and retitle it. The clinic's patients and this survey are never one sample |
+| 54 | 3 | Stands | That neighbours are ill is not published. Deaths at 28 to 60 (8560c880) and twice the risk with both illnesses (b836f494). No route through the lung is drawn beyond "deep into the lungs" |
+| 55 | 8 | Stands, stronger | Hood, pipes, motor and bag, 93% less dust, Rs 8,000, and why it was not bought |
+| 56 | 9 | Stands | Every pair of hands is published |
+| 57 | 9 | Stands, stronger | Entry, feast, sick share, no fund for widows, and the dinner in the mangroves (29c620b5). The guilds by name (9448da08), what each cost (65c034e1) and two months of holidays (3badc795). Entry is given for three guilds only: the wheel workers and drillers show no price |
+| 58 | 3 | Fallback | Three makers' words, unnamed in the published facts (e70899a8, a1447321, a57e6519). So the title drops "Four lives". The proverb waits (b546003b): no epigraph |
+| 59 | 14 | Stands | Two counts, 600 and 446 families, and the shares of the 2018 survey. The 50,000 workers, the 2,000 of 1990 and 20 million beads all wait (dab738c4, ec00f253, bd094741): none is drawn |
+| 60 | 0 | Links | By design it holds no fact of its own: six switches, each linked to its home |
+| 61 | 0 | Links | Kin pages' own facts by link. Chanhu-daro and Sudan have their homes in Figs. 38 and 44. Kapadvanj's and Jaipur's lapidaries were not found |
+| 62 to 69 | 0 | Site tools | They reuse the page. Fig. 66: no dictionary of Gujarati was readable, so the craft's words stay in Latin letters until a reader of Gujarati writes them. Fig. 69: briefs only |
+| 70 to 72 | 0 | Links | The pairs are listed in the four research logs; each card links the figure where its fact lives. Source titles are set in `source-titles.json` and `source-works.json` |
+
+**43 stand, 14 take a fallback (2, 4, 5, 9, 11, 20, 28, 35, 39, 45, 49, 50, 53, 58), 2 are links by design, 1 is folded, 1 waits for the lead.** Where a drawing says more than a fact does (the inside of a bore, the layers of a cup, the shades of a string), it says on its face that the shape is ours.
+
+**Wait for a reviewer, and must not be drawn:** the thin cup's measurements (2), the river balls of Kapadvanj (7), the honey recipe (10), the shapes of 1787 (44), the household income (49), the proverb (58), the counts of 1990 and of 50,000 (59). All are in `waiting.md`.
+
+<!-- figures:end -->
+
 ## Pictures, slot by slot
 
 Eleven labelled or full-width photographs, all from open or museum collections, in `pictures.md`, each used once: Fig. 2, Fig. 3, Fig. 5, Fig. 26, Fig. 35, Fig. 45, Fig. 46, and four supporting pictures (the Shulgi bead, a Nagra shrine view or the Jami Masjid, the Nawab's portrait from Forbes, the goats on the agate waste). **No open photograph of a Khambhat maker, kiln, drill or mine was found.**
