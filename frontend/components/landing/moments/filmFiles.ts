@@ -12,6 +12,12 @@ export function filmFile(folder: string, shape: FilmShape, extension: string): s
   return `${FILM_FOLDER}/${folder}/${shape}.${extension}`;
 }
 
+export const STILL_SIZES = `${PHONE_FILM_MEDIA} 1px, ${STILL_SIZE.desktop[0]}px`;
+
+export function stillSet(folder: string, step: number): string {
+  return `${stillFile(folder, "phone", step)} ${STILL_SIZE.phone[0]}w, ${stillFile(folder, "desktop", step)} ${STILL_SIZE.desktop[0]}w`;
+}
+
 export function stillFile(folder: string, shape: FilmShape, step: number): string {
   return `${FILM_FOLDER}/${folder}/${shape}-${step + 1}.webp`;
 }
