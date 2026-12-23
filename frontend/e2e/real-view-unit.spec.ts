@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { REAL_CRAFTS, type Area, type Point } from "@/lib/real";
 import { listedReal } from "@/lib/realServer";
-import { leaderEnd, MIN_FACTS, realHref, realView } from "@/lib/realView";
+import { detailWindow, leaderEnd, MIN_FACTS, realHref, realView } from "@/lib/realView";
 import { isReadingRoute } from "@/lib/readingRoutes";
 
 import { realPages } from "./realSmokeApi";
@@ -21,7 +21,7 @@ test("every craft draws each of its marks, copies and checks from its stored fac
     expect(view.marks.map((mark) => mark.claims.map((claim) => claim.id))).toEqual(craft.marks.map((mark) => mark.facts));
     expect(view.copies).toHaveLength(craft.copies.length);
     expect(view.shop).toHaveLength(craft.shop.length);
-    expect(view.limit !== null).toBe(craft.limit !== undefined);
+    expect(view.limits.map((limit) => limit.claim?.id)).toEqual(craft.limits.map((limit) => limit.fact));
     expect(view.picture.creditHref).toContain("commons.wikimedia.org");
   }
 });
@@ -36,6 +36,27 @@ test("every mark lies on its photograph, its number stands off the area and no t
       expect(inside(pin, area), `${craft.slug} ${pin}`).toBe(false);
     }
   }
+});
+
+test("every mark and number lies inside the part of the photograph shown, and its close view holds it", () => {
+  for (const craft of REAL_CRAFTS) {
+    const [left, top, wide, high] = craft.photo.window;
+    for (const { area, pin } of craft.marks) {
+      const [x, y, width, height] = area;
+      for (const [across, down] of [[x, y], [x + width, y + height], pin]) expect(inside([across, down], [left, top, wide, high]), `${craft.slug} ${across} ${down}`).toBe(true);
+      const [from, above, across, down] = detailWindow(area);
+      expect(from <= x && above <= y && from + across >= x + width - 1e-9 && above + down >= y + height - 1e-9).toBe(true);
+      for (const share of [from, above, from + across, above + down]) expect(share >= -1e-9 && share <= 1 + 1e-9).toBe(true);
+    }
+  }
+});
+
+test("our own cautions carry no source and count toward nothing", () => {
+  const page = realPages()[bandhani.slug];
+  const oneFact = { ...page, claims: page.claims.filter((claim) => claim.id === DOTS) };
+  const cautioned = { ...bandhani, limits: [{ text: "First." }, { text: "Second." }, { text: "Third." }] };
+  expect(realView(cautioned, oneFact)).toBeNull();
+  expect(realView(cautioned, page)!.limits.map((limit) => limit.claim)).toEqual([null, null, null]);
 });
 
 test("a leader line ends at the point of the area nearest its number", () => {

@@ -30,21 +30,31 @@
     margin-inline: auto;
   }
 
-  .kv-real-stage .kv-real-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .kv-real-cover {
-    aspect-ratio: 4 / 3;
+  .kv-real-window {
+    position: relative;
     overflow: hidden;
+    width: 100%;
   }
 
-  .kv-real-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .kv-real-window .kv-photo {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .kv-real-window .kv-photo img {
+    width: var(--real-wide);
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+    translate: var(--real-x) var(--real-y);
+  }
+
+  .kv-real-look {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    min-width: 0;
   }
 
   .kv-real-lines {

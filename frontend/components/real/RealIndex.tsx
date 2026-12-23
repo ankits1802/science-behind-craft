@@ -1,19 +1,21 @@
-import { RealCredit, RealImage } from "@/components/real/RealPhoto";
+import { RealCredit, RealWindow } from "@/components/real/RealPhoto";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { realHref, type RealView } from "@/lib/realView";
 
 function RealCard({ view, priority }: { view: RealView; priority: boolean }) {
   return (
     <li className="grid min-w-0 content-start gap-3 border-t border-ink-1 pt-4" data-testid="real-card">
-      <RealImage picture={view.picture} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" priority={priority} className="kv-real-cover border border-rule" />
+      <div className="relative grid min-w-0 gap-3">
+        <RealWindow picture={view.picture} shown={view.cover} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" priority={priority} className="border border-rule" />
+        <h2 className="font-headline text-h2">
+          <SiteLink href={realHref(view.slug)} className="text-indigo underline underline-offset-4 after:absolute after:inset-0 hover:text-indigo-hover">
+            {view.name}
+          </SiteLink>
+        </h2>
+      </div>
       <p className="font-ui text-caption text-ink-3">
         <RealCredit picture={view.picture} />
       </p>
-      <h2 className="font-headline text-h2 text-ink-1">
-        <SiteLink href={realHref(view.slug)} className="underline-offset-4 hover:text-indigo-hover hover:underline">
-          {view.name}
-        </SiteLink>
-      </h2>
       <ul className="grid gap-1 font-ui text-ui text-ink-2">
         {view.marks.map((mark) => (
           <li key={mark.title}>{mark.title}</li>

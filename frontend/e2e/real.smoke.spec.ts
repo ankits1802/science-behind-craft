@@ -62,6 +62,18 @@ for (const width of WIDTHS) {
         await noSidewaysScroll(page);
         await whole(page, name);
         await stage.screenshot({ path: test.info().outputPath(`${name}-every-mark.png`) });
+        for (const detail of await page.getByTestId("real-detail").all()) {
+          await detail.scrollIntoViewIfNeeded();
+          await expect.soft(detail.locator("img")).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
+        }
+        if (width.key === SMALL_PHONE.key) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+          await page.screenshot({ path: test.info().outputPath(`${name}-first-screen.png`) });
+          await stage.scrollIntoViewIfNeeded();
+          await stage.locator(`label.kv-real-pin[for="real-mark-1"]`).click();
+          await page.screenshot({ path: test.info().outputPath(`${name}-after-tap.png`) });
+          await page.locator("#real-mark-0").check();
+        }
         for (let number = 1; number <= craft.marks.length; number += 1) {
           await stage.locator(`label.kv-real-pin[for="real-mark-${number}"]`).click();
           await expect(page.locator(`#real-mark-${number}`)).toBeChecked();

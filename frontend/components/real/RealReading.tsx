@@ -6,7 +6,8 @@ import { CitationChips } from "@/components/answer/CitationContext";
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { MarkedPhoto } from "@/components/real/MarkedPhoto";
 import { TextLink } from "@/components/ui/TextLink";
-import { REAL_PATH, realNumbers, type RealClaim, type RealView } from "@/lib/realView";
+import { SITE_ORIGIN } from "@/lib/kindPreview";
+import { REAL_PATH, realHref, realNumbers, type RealClaim, type RealView } from "@/lib/realView";
 
 function Said({ claim }: { claim: RealClaim }) {
   return (
@@ -58,8 +59,16 @@ function ShopList({ view }: { view: RealView }) {
           </li>
         ))}
       </ul>
-      {view.limit ? <p className="hidden font-ui text-label text-ink-2 print:block">{view.limit.text}</p> : null}
+      {view.limits.map((limit) => (
+        <p key={limit.text} className="hidden font-ui text-label text-ink-2 print:block">
+          {limit.text}
+        </p>
+      ))}
       <p className="font-ui text-label text-ink-2">A mark shows how something was done. It does not by itself prove who made a piece, or where.</p>
+      <p className="hidden font-ui text-caption text-ink-2 print:block">
+        KalaVigyan, {new URL(SITE_ORIGIN).host}
+        {realHref(view.slug)}
+      </p>
     </section>
   );
 }
@@ -70,36 +79,41 @@ export function RealReading({ view }: { view: RealView }) {
     <div className="kv-real-page">
       <CitedReading sources={view.sources} numbers={numbers}>
         <header className="grid gap-3 pt-6">
-          <div className="justify-self-start print:hidden">
-            <TextLink href={REAL_PATH} standalone>
-              Every craft with marks
-            </TextLink>
-          </div>
           <p className="kicker">Is it real?</p>
           <h1 className="font-headline text-h1 text-ink-1">{view.name}</h1>
-          <p className="max-w-[54ch] font-reading text-lede text-ink-2">
-            What to look at, and how the making leaves it. A photograph here shows where to look; it does not certify the piece in it.
-          </p>
+          <p className="max-w-[54ch] font-reading text-lede text-ink-2">Where to look, and why. The photograph does not certify the piece in it.</p>
+          {view.note ? <p className="max-w-[54ch] font-reading text-body text-ink-1">{view.note}</p> : null}
         </header>
         <MarkedPhoto view={view} />
-        {view.limit ? (
+        {view.limits.length > 0 ? (
           <section aria-labelledby="real-limit" className="grid gap-2 border-s-2 border-ink-1 ps-4" data-testid="real-limit">
             <h2 id="real-limit" className="font-ui text-label font-semibold text-ink-2">
               What this cannot settle
             </h2>
-            <p className="max-w-measure font-reading text-body text-ink-1" data-cite-host="">
-              {view.limit.text}
-              <CitationChips citations={view.limit.claim.citations} />
-            </p>
+            {view.limits.map((limit) =>
+              limit.claim ? (
+                <p key={limit.text} className="max-w-measure font-reading text-body text-ink-1" data-cite-host="">
+                  {limit.text}
+                  <CitationChips citations={limit.claim.citations} />
+                </p>
+              ) : (
+                <p key={limit.text} className="max-w-measure font-ui text-ui text-ink-1" data-testid="real-our-caution">
+                  Our caution: {limit.text}
+                </p>
+              )
+            )}
           </section>
         ) : null}
         <Copies view={view} />
         <ShopList view={view} />
-        <p className="font-ui text-ui print:hidden">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-ui text-ui print:hidden">
           <TextLink href={`/crafts/${view.slug}`} standalone>
             Read how {view.name} is made
           </TextLink>
-        </p>
+          <TextLink href={REAL_PATH} standalone>
+            Every craft with marks
+          </TextLink>
+        </div>
         <ListedSources sources={view.sources} idPrefix="real-source" />
       </CitedReading>
     </div>
