@@ -1,5 +1,7 @@
 "use client";
 
+import { CircleAlert } from "lucide-react";
+
 import { LiveWave } from "@/components/sounds/LiveWave";
 import { OriginLine, originLabel } from "@/components/sounds/OriginLine";
 import { SoundText } from "@/components/sounds/SoundText";
@@ -43,8 +45,13 @@ function Player({ sound, place }: { sound: Sound; place: string }) {
       <p role="status" className="sr-only">
         {own ? `Playing ${sound.title}, ${place}. ${originLabel(sound)}` : ""}
       </p>
-      <p role="alert" className="font-ui text-label text-error empty:hidden">
-        {failed === sound.id ? "This sound did not load. Press play again." : ""}
+      <p role="alert" className="flex items-start gap-1.5 font-ui text-label text-error empty:hidden">
+        {failed === sound.id ? (
+          <>
+            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+            This sound did not load. Press play again.
+          </>
+        ) : null}
       </p>
       <details>
         <summary className="cursor-pointer font-ui text-label text-ink-2 pointer-coarse:min-h-11">The tool and where the sound comes from</summary>
