@@ -16,7 +16,9 @@ Built 2026-12-23 on `craft-aoc-lane-1`. All seven chapters stand, with the masth
 ## Choices
 
 - **Fallbacks taken:** the bloodstone cup and its published rim (Fig. 2); four named beads (`fig-shapes`); no names on the photographed stones (`fig-not-agate`); two steps and no scale bar (`fig-band-lens`); words without a formula (`fig-iron`); the map of 1896 without today's coast (`fig-gulf`). NASA's picture of 11 January 2022 stands beside the map, dated and not aligned.
-- **`fig-shaft`** gives the Gazetteer's shafts about thirty feet from the quote published with c5c8fb60 ("on an average about thirty feet deep"). The claim's own sentence does not repeat the depth.
+- **`fig-shaft`** gives the Gazetteer's shafts about thirty feet from the quote published with c5c8fb60 ("on an average about thirty feet deep"). The claim's own sentence does not repeat the depth. The fact that waits for this figure, cf60ef63, is another matter (eighteen miles east of Broach) and is not used.
+- **`fig-shapes`** has four beads, not three: df4d6642 was published after the fallback was written, and `waiting.md` allows its 6 to 11 cm and no other size.
+- **`fig-dye`:** that the acid chars the honey is in the published quote of 3faa0b16. The days of soaking (c1591d0a) wait and are not given.
 - **`fig-year`** shows the accounts of 1821, 1880 and 2000 as separate arcs and never merges them. The drillers have no arc: no source names their months. Rain is CHIRPS 3.0 for 1981 to 2025, heat is CHELSA 2.1 for 1981 to 2010; `research-c.md` does not name the first.
 - **`fig-road-home`:** the 89 km is a great circle between the Wikidata coordinates of Khambhat and Ratanpur. The water line follows the named places and the gulf by eye, and says it is no survey. Limbodara is not placed.
 - **Our own readings, marked as ours on the page:** that the monograph's "Except these three varieties" is a copying slip; why Hamilton gave Cambay the stone; the shades between first and last firing; the sorting of the eight cups.
@@ -31,7 +33,8 @@ Built 2026-12-23 on `craft-aoc-lane-1`. All seven chapters stand, with the masth
 ## Not verified
 
 - The titles in `source-titles.json` were checked against the archives' and Crossref's records, not against each printed title page.
-- The V&A's terms were not found to speak of cropping, so no V&A file was cropped.
+- The V&A's terms were not found to speak of cropping, so no V&A file was cropped. Whether hiding margins by style counts was not settled.
+- Every run was `quick`: this page alone, at 360 and 1440 with motion reduced, without the comparison to Kutch Ajrakh and the best live page. The full run is the integration lane's.
 
 ## Runs
 
