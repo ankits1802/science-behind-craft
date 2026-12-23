@@ -2,7 +2,7 @@ import { SiteLink } from "@/components/ui/SiteLink";
 import { cn } from "@/lib/utils";
 
 export const INSTITUTION_LINE = "KalaVigyan, from IIT Kharagpur and its Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform.";
-export const CITATION_PROMISE = "Every reader sentence is cited to a verbatim quote.";
+export const CITATION_PROMISE = "Every fact is cited to a verbatim quote.";
 export const DATASET_PAGE = "/data";
 export const CITE_DATASET_LINK = "Cite this dataset";
 
