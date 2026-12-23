@@ -11,6 +11,7 @@ import { momentPages } from "./momentFixtures";
 import { fragmentDocumentText, goldenText } from "./monographNative";
 import { nativeDocumentPath } from "./monographNativeBrowser";
 import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
+import { scienceRoutes } from "./scienceSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
 import { withUnknownFields } from "./unknownFields";
 
@@ -55,6 +56,7 @@ function answers(): Map<string, Route> {
   const moments = Object.entries(momentPages()).map(([slug, page]): [string, Route] => [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body: JSON.stringify(page) })]);
   return new Map<string, Route>([
     ...moments,
+    ...scienceRoutes(),
     [nativeDocumentPath(), (query) => ({ status: 200, body: query.get("version") === String(FRAGMENT_VERSION) ? fragments : native })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 404, body: JSON.stringify({ detail: "No monograph" }) })],
     [`/api${CRAFT_PAGE_PATH(NATIVE_CRAFT)}`, () => ({ status: 200, body: craftPage })],
