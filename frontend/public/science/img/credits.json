@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "pictures": {
+    "dabu-mud-on-white": {
+      "files": [
+        "dabu-mud-on-white-960.jpg"
+      ],
+      "shows": "White cloth printed with flowers and leaves in dark mud, a hand holding its edge",
+      "author": "Om Prakash Chhipa",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "via": "Field Repository",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/183ff08c-3f50-5715-88ec-1a599d418cc1",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the cloth and resized"
+    },
+    "dabu-dipped": {
+      "files": [
+        "dabu-dipped-960.jpg"
+      ],
+      "shows": "The flower-and-leaf cloth after the indigo dip, dark all over, the mud still on it",
+      "author": "Om Prakash Chhipa",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "via": "Field Repository",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a1f0b848-7c5c-536e-b7e3-a37f993bb88d",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the cloth and resized"
+    },
+    "dabu-washed": {
+      "files": [
+        "dabu-washed-960.jpg"
+      ],
+      "shows": "The flower-and-leaf cloth washed: pale flowers and leaves on indigo blue",
+      "author": "Om Prakash Chhipa",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "via": "Field Repository",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/53944cd0-8931-556c-a9c9-c5eeafc55e32",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the cloth and resized"
+    },
+    "dabu-first-dip": {
+      "files": [
+        "dabu-first-dip-960.jpg"
+      ],
+      "shows": "Cloth with a leaf print and a diamond border, blue after one indigo dip",
+      "author": "Om Prakash Chhipa",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "via": "Field Repository",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/59efa9bc-e2d2-5029-8b2d-c8cec26b98ff",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the cloth and resized"
+    },
+    "dabu-second-dip-washed": {
+      "files": [
+        "dabu-second-dip-washed-960.jpg"
+      ],
+      "shows": "The same print after a second mud and a second dip, washed: lighter blue leaves and diamonds on a darker blue",
+      "author": "Om Prakash Chhipa",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "via": "Field Repository",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/441ef7a9-40bd-5e5c-986a-3305c16a615e",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the cloth and resized"
+    },
+    "aranmula-mirror": {
+      "files": [
+        "aranmula-mirror-574.jpg"
+      ],
+      "shows": "An Aranmula kannadi, its metal face polished to a mirror",
+      "author": "Rajesh Nair",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "via": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Aranmula_kannadi.jpg",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the mirror and resized"
+    }
+  }
+}

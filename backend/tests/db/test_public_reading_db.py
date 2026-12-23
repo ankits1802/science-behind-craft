@@ -147,6 +147,17 @@ async def test_an_anonymous_reader_gets_a_student_s_reads_and_a_researcher_the_c
     assert shown(page.text, NEVER_SHOWN) == shown(alum.text, NEVER_SHOWN) == []
 
 
+async def test_the_science_reads_leave_out_a_withdrawn_or_restricted_fact(session: AsyncSession) -> None:
+    await hide_material(session)
+    stored = await session.execute(select(Claim.text, Claim.id).where(Claim.text.in_((GUARDED, WITHDRAWN))))
+    ids = dict(stored.all())
+    asked = "&".join(f"id={one}" for one in (KUT_CLAIM, ids[GUARDED], ids[WITHDRAWN]))
+    facts = await read(session, f"/api/science/facts?{asked}", None)
+    assert facts.status_code == 200
+    assert [fact["claimId"] for fact in facts.json()["facts"]] == [str(KUT_CLAIM)]
+    assert shown(facts.text, NEVER_SHOWN) == []
+
+
 async def test_a_term_summary_never_quotes_restricted_text_to_any_reader(
     session: AsyncSession,
 ) -> None:

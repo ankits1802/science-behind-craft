@@ -139,6 +139,8 @@ design's bar or left out.
 - A source's error stays verbatim and marked; disagreeing sources are both shown in the differs
   note, never settled by the drawing.
 - A photograph or an AI illustration is never a state: pictures are plates beside the figure.
+  The pages at `/science` alone may show a state by its photograph, and say so when the two show
+  different objects (decision 0296).
 
 ## At rest, then motion
 

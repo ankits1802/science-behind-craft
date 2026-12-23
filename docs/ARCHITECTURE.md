@@ -187,6 +187,8 @@ curated overview and facts and All evidence (`docs/contracts/craft-page.md`, dec
 nine categories and a category's curated master page (`docs/contracts/category-page.md`, decision
 0078); a craft's stages, materials, conditions and reactions are the process view the answer
 builders read from stored rows (`docs/contracts/science.md`), served by no route since decision 0145;
+`GET /api/science/facts?id=…` (in `science`, public reading) answers up to 60 facts by their ids with
+their sources, leaving out any a reader may not see, for the pages at `/science`;
 `GET /api/crafts/{slug}/region` its places and each place's headline values (decision 0153), and `GET /api/map/layers` and
 `/api/map/layers/{layer}` (in `map_layers`) the district choropleths, all from the stored
 district statistics (`docs/contracts/region.md`). `GET /api/map/districts/{districtLgd}` (in

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useAuth } from "@/components/AuthProvider";
 import { SpecimenLabel } from "@/components/editorial/SpecimenLabel";
@@ -8,17 +8,23 @@ import { CitedText, useCiteMaps } from "@/components/landing/CitedText";
 import { HERO_SPECIMEN, HeroCredit, HeroPhoto } from "@/components/landing/heroPicture";
 import type { LandingStat } from "@/components/landing/landingCollection";
 import type { LandingContent } from "@/components/landing/landingContent";
+import { MomentDaysNav } from "@/components/landing/moments/MomentDaysNav";
+import { FilmHero } from "@/components/landing/moments/FilmHero";
+import { useShown } from "@/components/landing/moments/ShownMomentProvider";
 import { VAT_PLAYED_KEY, VatSteps } from "@/components/landing/VatSteps";
 import { useVatMoment } from "@/components/motion/useVatMoment";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { buttonLook } from "@/components/ui/button";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { EXPLORE_PATH } from "@/lib/exploreDoors";
 
 export const HERO_TITLE_ID = "landing-title";
 
 export const ATLAS_HREF = "/crafts";
 export const ACCESS_LINE = "Reading is open to everyone.";
 export const ACCESS_LINK = "Request access to ask questions and contribute";
+
+export const WAYS_LINK = "Choose your way in";
 
 export function fieldsLine(craftCount: number | null): string {
   const reach = craftCount === null ? "India’s crafts" : `${craftCount.toLocaleString("en-IN")} ${craftCount === 1 ? "craft" : "crafts"}`;
@@ -41,25 +47,38 @@ function usePhotoShown(host: React.RefObject<HTMLElement | null>): boolean {
   return shown;
 }
 
+function WaysLine() {
+  return (
+    <p className="kv-hero-access font-ui text-label">
+      <SiteLink href={EXPLORE_PATH} className="kv-hero-access-link inline-flex items-center pointer-coarse:min-h-11">
+        {WAYS_LINK}
+      </SiteLink>
+    </p>
+  );
+}
+
 function HeroActions() {
   const { user } = useAuth();
   if (user) {
     return (
-      <ActionGroup align="start" className="kv-hero-actions">
-        <SiteLink href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
-          Start asking
-        </SiteLink>
-        <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
-          Explore the crafts
-        </SiteLink>
-      </ActionGroup>
+      <>
+        <ActionGroup align="start" className="kv-hero-actions">
+          <SiteLink href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
+            Start asking
+          </SiteLink>
+          <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
+            See all the crafts
+          </SiteLink>
+        </ActionGroup>
+        <WaysLine />
+      </>
     );
   }
   return (
     <>
       <ActionGroup align="start" className="kv-hero-actions">
         <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "primary", onPhoto: true })}>
-          Explore the crafts
+          See all the crafts
         </SiteLink>
         <SiteLink href="/login" {...buttonLook({ variant: "quiet", onPhoto: true })}>
           Sign in
@@ -71,6 +90,7 @@ function HeroActions() {
           {ACCESS_LINK}
         </SiteLink>
       </p>
+      <WaysLine />
     </>
   );
 }
@@ -88,9 +108,10 @@ function HeroLedger({ stats }: { stats: readonly LandingStat[] }) {
   );
 }
 
-function HeroText({ craftCount, stats }: { craftCount: number | null; stats: readonly LandingStat[] | null }) {
+function HeroText({ craftCount, stats, strip }: { craftCount: number | null; stats: readonly LandingStat[] | null; strip?: ReactNode }) {
   return (
     <div className="kv-hero-in kv-on-photo">
+      {strip}
       <p className="kicker kv-hero-kicker">Science behind craft</p>
       <h1 id={HERO_TITLE_ID} className="kv-hero-title font-headline text-hero lining-nums">
         The science in India’s crafts, <em>sourced to the sentence.</em>
@@ -102,7 +123,7 @@ function HeroText({ craftCount, stats }: { craftCount: number | null; stats: rea
   );
 }
 
-export function LandingHero({ craftCount, content, stats = null }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null }) {
+function VatHero({ content, lead, days }: { content: LandingContent; lead: ReactNode; days: ReactNode }) {
   const cite = useCiteMaps(content.sources);
   const host = useRef<HTMLElement | null>(null);
   const shown = usePhotoShown(host);
@@ -113,22 +134,33 @@ export function LandingHero({ craftCount, content, stats = null }: { craftCount:
       <div className="vat-tint kv-hero-tint" aria-hidden />
       <div className="kv-hero-scrim" aria-hidden />
       <div className="kv-shell-wrap kv-hero-grid">
-        <HeroText craftCount={craftCount} stats={stats} />
-        <SpecimenLabel
-          variant="landing"
-          onPhoto
-          kicker={HERO_SPECIMEN.kicker}
-          family={content.family ?? undefined}
-          name={content.name}
-          nameId="landing-specimen"
-          sentence={content.vat ? <CitedText sentence={content.vat} cite={cite} /> : undefined}
-          steps={<VatSteps phase={vat.phase} onPlay={vat.play} />}
-          gi={content.gi ? <CitedText sentence={content.gi} cite={cite} /> : undefined}
-          place={content.place ?? undefined}
-          credit={<HeroCredit />}
-          className="kv-hero-label"
-        />
+        {lead}
+        <div className="kv-hero-side">
+          <SpecimenLabel
+            variant="landing"
+            onPhoto
+            kicker={HERO_SPECIMEN.kicker}
+            family={content.family ?? undefined}
+            name={content.name}
+            nameId="landing-specimen"
+            sentence={content.vat ? <CitedText sentence={content.vat} cite={cite} /> : undefined}
+            steps={<VatSteps phase={vat.phase} onPlay={vat.play} />}
+            gi={content.gi ? <CitedText sentence={content.gi} cite={cite} /> : undefined}
+            place={content.place ?? undefined}
+            credit={<HeroCredit />}
+            className="kv-hero-label"
+          />
+          {days}
+        </div>
       </div>
     </section>
   );
+}
+
+export function LandingHero({ craftCount, content, stats = null }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null }) {
+  const shown = useShown();
+  const moment = shown?.slot?.moment ?? null;
+  const days = shown ? <MomentDaysNav shown={shown} /> : null;
+  if (moment) return <FilmHero key={moment.slug} titleId={HERO_TITLE_ID} moment={moment} lead={(strip) => <HeroText craftCount={craftCount} stats={stats} strip={strip} />} days={days} />;
+  return <VatHero content={content} lead={<HeroText craftCount={craftCount} stats={stats} />} days={days} />;
 }

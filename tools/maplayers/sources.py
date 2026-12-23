@@ -19,6 +19,7 @@ __all__ = [
     "NATURAL_EARTH_SITE",
     "OSM_WATERS",
     "REGISTRY",
+    "TERRAIN_TILES",
     "WATERS_EXPORT",
     "Downloads",
     "Source",
@@ -78,7 +79,19 @@ ETOPO = Source(
     mirrors=(f"https://upwell.pfeg.noaa.gov{ETOPO_QUERY}",),
 )
 
-MRDS = Source(code="USGS_MRDS", file="mrds-csv.zip", url="https://mrdata.usgs.gov/mrds/mrds-csv.zip")
+TERRAIN_TILES = Source(
+    code="AWS_TERRAIN_TILES",
+    file="terrarium tiles",
+    url="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+)
+
+MRDS_URL = "https://mrdata.usgs.gov/mrds/mrds-csv.zip"
+MRDS = Source(
+    code="USGS_MRDS",
+    file="mrds-csv.zip",
+    url=MRDS_URL,
+    mirrors=(f"https://web.archive.org/web/20261217173811id_/{MRDS_URL}",),
+)
 
 OSM_WATERS = Source(
     code="OSM_WATERWAYS",

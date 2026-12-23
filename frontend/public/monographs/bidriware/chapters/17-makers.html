@@ -1,0 +1,220 @@
+<section class="kv-ch" id="makers" data-label="The makers" data-rail="Makers" aria-labelledby="makers-h">
+<style>
+#makers .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#makers .kv-pick button { min-height: var(--target); }
+#makers .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#makers [hidden] { display: none; }
+#makers .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#makers .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#makers .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#makers .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#makers .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#makers .edge { stroke: var(--dye-bdr-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#makers .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#makers .m-alloy { fill: var(--dye-bidri-white); } #makers .m-black { fill: var(--dye-bidri-black); } #makers .m-silver { fill: var(--dye-bidri-silver); } #makers .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #makers .m-brass { fill: var(--dye-bdr-brass); } #makers .m-gold { fill: var(--dye-bdr-gold); } #makers .m-copper { fill: var(--dye-bdr-copper); } #makers .m-cup { fill: var(--dye-bdr-cuprite); } #makers .m-earth { fill: var(--dye-bdr-earth); } #makers .m-bath { fill: var(--dye-bdr-bath); } #makers .m-lead { fill: var(--dye-bdr-lead); } #makers .m-card { fill: var(--dye-bdr-card); }
+#makers .on-card { fill: var(--dye-bdr-ink); }
+#makers svg[data-fit] .lab.on-card { fill: var(--dye-bdr-ink); }
+#makers .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#makers .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#makers a[data-fig-ref] { white-space: nowrap; }
+#fig-words .wo { display: grid; gap: var(--space-6); }
+#fig-words .wo-c { margin-top: var(--space-4); }
+#fig-words .wo-q { display: grid; gap: var(--space-5); align-content: start; }
+#fig-words .wo-q li { padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-words .wo-q .dim, #fig-words .wo-q .dim * { color: var(--ink-2); }
+#fig-words .wo-q:has(.dim) > li:not(.dim) { background: var(--indigo-wash); box-shadow: 0 0 0 var(--space-2) var(--indigo-wash); }
+#fig-words blockquote { font: 400 var(--text-lede)/1.38 var(--font-reading); color: var(--ink-1); }
+#fig-words .wo-b { margin-top: var(--space-2); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums; }
+#fig-hands .ha { display: grid; gap: var(--space-6); }
+#fig-hands .ha > li { padding-top: var(--space-3); border-top: 2px solid var(--ink-1); }
+#fig-hands h4 { margin-bottom: var(--space-3); font: 500 var(--text-h4)/1.3 var(--font-headline); font-size: var(--text-lede); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#fig-hands .ha-c { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+#fig-hands .ha-c span { padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-plate); background: var(--ground); font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-hands .ha-c .hi { border: 3px solid var(--ink-1); }
+#fig-hands .ha-c em { display: block; font-style: normal; font-weight: 400; color: var(--ink-2); }
+#fig-hands .ha-c b { font: 500 var(--text-h4)/1 var(--font-ui); color: var(--ink-2); }
+#fig-hands .ha-t { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+#fig-hands .ha-t dt { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-hands .pp { display: block; position: relative; width: 16px; height: 13px; margin-top: 11px; border: 2px solid var(--dye-bdr-line); border-radius: 8px 8px 2px 2px; transition: opacity var(--dur-state); }
+#fig-hands .pp.m { background: var(--chart-series); }
+#fig-hands .pp.w { background: var(--dye-bdr-line); }
+#fig-hands .pp.d { background: repeating-linear-gradient(135deg, var(--dye-bdr-line) 0 2px, transparent 2px 5px); }
+#fig-hands .pp.b { background: linear-gradient(0deg, var(--dye-bdr-line) 50%, transparent 50%); }
+#fig-hands .pp::before { content: ""; position: absolute; top: -12px; inset-inline-start: 1px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--dye-bdr-line); border-radius: 50%; background: inherit; }
+#fig-hands .pp.k { height: 9px; margin-top: 15px; align-self: end; }
+#fig-hands .pp.dim { opacity: 0.15; }
+#fig-hands .ha-p { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 5px; margin-block: var(--space-4) var(--space-3); }
+#fig-hands .ha-l { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-hands .ha-l span { display: inline-flex; align-items: center; gap: 6px; }
+#fig-hands .ha-y { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+#fig-hands .ha-y p { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 4px var(--space-3); align-items: center; font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-hands .ha-y span { grid-column: 1 / -1; }
+#fig-hands .ha-y i { position: relative; height: 18px; border-block-end: 1px solid var(--rule-strong); }
+#fig-hands .ha-y i::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: var(--a); width: var(--w); background: var(--chart-series); }
+#fig-hands .ha-y b { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+#fig-hands .ha-w { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); padding-inline-start: var(--space-4); border-inline-start: 2px solid var(--madder); }
+#fig-makers-count .mc-c { margin-bottom: var(--space-4); }
+#fig-makers-count .mc { margin-bottom: var(--space-6); }
+#fig-makers-count .mc li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--rule); align-items: center; }
+#fig-makers-count .mc-y { font: 600 var(--text-ui)/1.2 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#fig-makers-count .mc-b { display: flex; height: 24px; }
+#fig-makers-count .mc-b i { width: var(--a); background: linear-gradient(90deg, var(--dye-bdr-line) 62%, transparent 62%) 0 0 / calc(100% / var(--n)) 100%; }
+#fig-makers-count .mc-b i.pale { width: var(--b); opacity: 0.4; }
+#fig-makers-count .mc strong, #fig-makers-count .mc .an { grid-column: 2; }
+#fig-makers-count .mc strong { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-honours .hn { display: grid; gap: var(--space-6); }
+#fig-honours .hn-a .plate { max-width: 300px; }
+#fig-honours .hn-l { display: grid; gap: var(--space-4); align-content: start; }
+#fig-honours .hn-l li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
+#fig-honours .hn-l b { font: 600 var(--text-ui)/1.7 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#fig-next .nx { display: grid; gap: var(--space-6); }
+#fig-next .nx-h { display: flex; align-items: end; gap: var(--space-4); border-bottom: 2px solid var(--ink-1); }
+#fig-next .nx-h h4 { padding-bottom: 6px; font: 500 var(--text-h3)/1.1 var(--font-headline); color: var(--ink-1); }
+#fig-next .nx li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+#fig-next .nx-i { margin-block: var(--space-6); }
+#fig-next .nx-i h4 { font: 600 var(--text-ui)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-next .nx-b { display: flex; margin-block: var(--space-3); border: 2px solid var(--dye-bdr-line); }
+#fig-next .nx-b i { flex: 0 0 calc(var(--w) * 1%); min-width: 0; padding: 10px 8px; font: 600 var(--text-caption)/1.3 var(--font-ui); font-style: normal; color: var(--ink-1); }
+#fig-next .nx-b i + i { border-inline-start: 2px solid var(--dye-bdr-line); }
+#fig-next .nx-b .l { background: var(--dye-bdr-line); color: var(--sunk); }
+#fig-next .nx-b .m { background: repeating-linear-gradient(135deg, var(--rule-strong) 0 1px, transparent 1px 8px); }
+#fig-next .nx-b .m b { background: var(--sunk); padding-inline: 4px; }
+#fig-next .nx-o { display: grid; gap: var(--space-4); }
+#fig-next blockquote { font: 400 var(--text-h3)/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-next footer { margin-top: var(--space-2); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) {
+#fig-hands .ha-t, #fig-hands .ha-w { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-honours .hn { grid-template-columns: 240px minmax(0, 1fr); }
+#fig-makers-count .mc li { grid-template-columns: 52px minmax(0, 1.2fr) 112px minmax(0, 1fr); }
+#fig-makers-count .mc strong { grid-column: 3; }
+#fig-makers-count .mc .an { grid-column: 4; }
+}
+@media (min-width: 768px) {
+#fig-next .nx { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); }
+#fig-next .nx-o { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; gap: var(--space-6); }
+}
+@media (min-width: 1024px) {
+#fig-words .wo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+#fig-words .wo-q { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-words blockquote { font-size: var(--text-body); }
+#fig-hands .ha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+#fig-honours .hn { grid-template-columns: 300px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+#fig-hands .pp { transition: none; }
+}
+html[data-reduced-motion="true"] #fig-hands .pp { transition: none; }
+#fig-makers-count .mc-f { gap: 6px; align-items: center; }
+#fig-makers-count .mc-f span { width: 18px; height: 18px; border: 2.5px solid var(--dye-bdr-line); }
+#fig-next .nx-f { display: grid; gap: 0; margin-block: var(--space-3) var(--space-7); }
+#fig-next .nx-f li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); padding-bottom: var(--space-4); }
+#fig-next .nx-f li + li::before { content: ""; position: absolute; left: 21px; top: calc(-1 * var(--space-4)); height: var(--space-4); border-left: 2px solid var(--dye-bdr-line); }
+#fig-next .nx-f b { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--dye-bdr-line); border-radius: 50%; font: 480 var(--text-h4)/1 var(--font-headline); color: var(--ink-1); background: var(--sunk); }
+#fig-next .nx-f .me b { background: var(--ink-1); color: var(--sunk); }
+#fig-next .nx-f .an { align-self: center; }
+@media (min-width: 768px) {
+#fig-next .nx-f { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fig-next .nx-f li { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0 var(--space-4) 0 0; }
+#fig-next .nx-f li + li::before { left: calc(-100% + 44px); right: calc(100%); width: auto; top: 21px; height: 0; border-left: 0; border-top: 2px solid var(--dye-bdr-line); }
+#fig-next .nx-f .an { align-self: start; }
+}
+</style>
+<div class="kv-wrap kv-chapter">
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="makers-h">The makers</h2>
+<p class="t-lede">Four sources in four generations looked to see who makes bidri, and each found somebody else. What the makers say of themselves is plainer: long days, small pay, and few to follow them.</p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+<div class="spread"><figure class="kv-fig wide" id="fig-words" data-script="/monographs/bidriware/figures/fig-words.js" data-facts="9295485c 41de23c7 01747dd7 9cf814ff e57f9fdc eb241d57 17f0b75d 17d8820a b95c4c9e" aria-labelledby="fig-words-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-words-t">In their words</h3>
+<p class="chart-dek">Lines in quotation marks are the makers’ own, as reporters printed them. The rest is what a reporter wrote down.</p>
+</figcaption>
+<div class="fig-body"><div class="wo"><div class="wo-a"><figure class="plate " id="pic-maker-at-bench-bidar">
+<div class="ph"><img src="/monographs/bidriware/img/maker-at-bench-bidar-896.jpg" srcset="/monographs/bidriware/img/maker-at-bench-bidar-500.jpg 500w, /monographs/bidriware/img/maker-at-bench-bidar-896.jpg 896w" sizes="(min-width: 1024px) 460px, 100vw" width="896" height="1036" alt="A maker in glasses sits on a workshop floor at Bidar, bent close over a small vice on a wooden block. Finished plates and a blue jug stand at the edge of the step." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A maker at Bidar. The work is held in a small vice on a block of wood, close to the eye.</p><p class="credit" data-credit="maker-at-bench-bidar"></p></figcaption>
+</figure><div class="wo-c" hidden><div class="kv-pick" role="toolbar" aria-label="Hear about" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All</button><button class="kv-btn sm" type="button" data-c="day" aria-pressed="false">The day</button><button class="kv-btn sm" type="button" data-c="pay" aria-pressed="false">The pay</button><button class="kv-btn sm" type="button" data-c="orders" aria-pressed="false">The orders</button><button class="kv-btn sm" type="button" data-c="learn" aria-pressed="false">Learning it</button></div></div></div>
+<ul class="wo-q"><li data-g="learn"><blockquote><span class="s" data-src="eb241d57">“My father didn’t want me to learn the art of Bidri as we struggled to make a living from it.”</span></blockquote><p class="wo-b"><span class="s" data-src="9295485c">Shah Rasheed Ahmed Quadri, who began at ten</span>, 2023</p></li>
+<li data-g="day"><blockquote><span class="s" data-src="01747dd7">“It’s convenient”: “I can do all my housework because I can work from home.”</span></blockquote><p class="wo-b">Shahida Begum, 2011</p></li>
+<li data-g="day"><blockquote><span class="s" data-src="9cf814ff">An award-winning maker with a workshop at home in the Bidri colony, she works twelve hours a day beside her son.</span></blockquote><p class="wo-b">Of Lakshmi Amma, 2021</p></li>
+<li data-g="pay"><blockquote><span class="s" data-src="e57f9fdc">“I work eight to ten hours a day and support a family of six.” It comes to about Rs 18,000 a month.</span></blockquote><p class="wo-b">Mohammad Mohsin, 2023</p></li>
+<li data-g="orders"><blockquote><span class="s" data-src="17f0b75d">“We used to supply mostly to five-star hotels before Covid. Now, they have stopped purchasing from us”. Business fell by nearly three quarters.</span></blockquote><p class="wo-b">A bidri maker, 2023</p></li>
+<li data-g="orders"><blockquote><span class="s" data-src="41de23c7">Most of what they earned came from abroad, so the pandemic hit them hard.</span></blockquote><p class="wo-b">Of two makers, 2021</p></li>
+<li data-g="orders"><blockquote><span class="s" data-src="17d8820a">Take no more orders from today, and there would still be two years’ work to deliver.</span></blockquote><p class="wo-b">Of M. A. Rauf, holder of national awards</p></li>
+<li data-g="learn"><blockquote><span class="s" data-src="b95c4c9e">“This is the last generation that will create Bidriware, I think”</span></blockquote><p class="wo-b">Khwaja, 2021</p></li></ul></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">What is missing here: no openly licensed portrait of a named maker was found for this page, and no recording of a maker’s voice. The man in the photograph has no name in its record, and the words beside it are not his.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-hands" data-script="/monographs/bidriware/figures/fig-hands.js" data-facts="4b7c5c13 b84fff1e ff3356ed 3bb2af64 16568a30 26781487 17d108c0 fecc2652 374c56a8 92ae2b11 b49734d0 f68f4e2c 46b98b92 108bec41 b3be5818 119ebb8f 051e17b2 20899dc7 328b9142 e5d7f117 42f0b3d2" aria-labelledby="fig-hands-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hands-t">Whose hands? From 1809 to now</h3>
+<p class="chart-dek">Castes and communities are named here as each source names them, in its own year. No two of them agree on who makes bidri.</p>
+</figcaption>
+<div class="fig-body"><ol class="ha"><li><h4>1809–10, Purnea</h4><div class="ha-c"><span class="lo">melters and turners<em>poor wages</em></span><b aria-hidden="true">›</b><span class="hi">inlayers and polishers<em>high pay</em></span></div><p class="an"><span class="s" data-src="b84fff1e">Those who melted and turned were paid little, those who inlaid and polished a good deal.</span> <span class="s" data-src="4b7c5c13">The seller made the goods and hired the workmen by the day.</span> For the workshop itself, see <a class="kv-figref inline" href="#fig-towns" data-fig-ref></a>.</p></li>
+<li><h4>1813</h4><p class="an"><span class="s" data-src="ff3356ed">Makers of “Biddery ware” are of the goldsmith caste and wear the Brahmin’s thread.</span></p></li>
+<li><h4>1870 and 1888</h4><div class="ha-c"><span>moulder<em>casts and turns</em></span><b aria-hidden="true">›</b><span>carver<em>engraves</em></span><b aria-hidden="true">›</b><span>inlayer<em>designs, inlays, colours</em></span></div><p class="an"><span class="s" data-src="17d108c0">Three trades share a vessel, and the inlayer both draws the pattern and finishes the piece.</span> <span class="s" data-src="374c56a8">A drawing of 1870 shows the engraver at Lucknow: a man in spectacles with a small mallet.</span></p><dl class="ha-t"><div><dt>Bidar</dt><dd class="an"><span class="s" data-src="3bb2af64">Hindus of the Lingayat sect.</span></dd></div><div><dt>Purnea</dt><dd class="an"><span class="s" data-src="16568a30">Four families of the Hindu brazier caste, in one village, for moulding and turning.</span></dd></div><div><dt>Murshidabad</dt><dd class="an"><span class="s" data-src="26781487">Eight people, nearly all Muslim; one is a woman, Ladu.</span></dd></div><div><dt>Lucknow</dt><dd class="an"><span class="s" data-src="fecc2652">Thirteen men in 1881, and 31 the year after.</span></dd></div></dl></li>
+<li><h4>1966, Bidar</h4><div class="ha-k" hidden><div class="kv-pick" role="toolbar" aria-label="Count them by" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">Everyone</button><button class="kv-btn sm" type="button" data-c="w" aria-pressed="false">Women</button><button class="kv-btn sm" type="button" data-c="k" aria-pressed="false">Boys</button><button class="kv-btn sm" type="button" data-c="d" aria-pressed="false">Medar and Bestha</button></div></div><div class="ha-p" role="img" aria-label="Ninety-six small figures: 75 Muslim men, 2 Muslim women, 7 Medars, 1 Bestha and 11 boys"><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp m"></i><i class="pp w"></i><i class="pp w"></i><i class="pp d"></i><i class="pp d"></i><i class="pp d"></i><i class="pp d"></i><i class="pp d"></i><i class="pp d"></i><i class="pp d"></i><i class="pp b"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i><i class="pp k"></i></div><p class="ha-l"><span><i class="pp m"></i>75 Muslim men</span><span><i class="pp w"></i>2 Muslim women</span><span><i class="pp d"></i>7 Medar</span><span><i class="pp b"></i>1 Bestha</span><span><i class="pp k"></i>11 boys</span></p><p class="an"><span class="s" data-src="92ae2b11">Of 96 workers the census puts 77 Muslims in 55 families, seven Medars and one Bestha.</span> <span class="s" data-src="b49734d0">Two of the 77 are women.</span> <span class="s" data-src="f68f4e2c">The other eleven are boys.</span></p></li>
+<li><h4>What each was paid, 1960s</h4><div class="ha-y"><p><span>Designing and engraving</span><i style="--a:85.71428571428571%;--w:14.285714285714285%"></i><b>Rs 60–70</b></p><p><span>Filing and buffing</span><i style="--a:57.14285714285714%;--w:14.285714285714285%"></i><b>Rs 40–50</b></p><p><span>Moulding and casting</span><i style="--a:42.857142857142854%;--w:14.285714285714285%"></i><b>Rs 30–40</b></p><p><span>Colouring, by boys</span><i style="--a:21.428571428571427%;--w:21.428571428571427%"></i><b>Rs 15–30</b></p></div><p class="an"><span class="s" data-src="46b98b92">In Bidar’s societies the hand that drew and cut earned most.</span> <span class="s" data-src="108bec41">Boys did the colouring, for the least.</span> The table does not say how long the money was for. <span class="s" data-src="b3be5818">The societies had Rs 45,000 of capital between them, but the census found them run like private firms, the workers simply on wages.</span> <span class="s" data-src="119ebb8f">At Hyderabad the day began at nine, with Fridays off; in a rush people sat late into the night and through holidays.</span></p></li>
+<li><h4>Now</h4><div class="ha-w"><div><p class="ah">One newspaper</p><p class="an"><span class="s" data-src="20899dc7">“Many women work as inlayers.”</span></p></div><div><p class="ah">One survey</p><p class="an"><span class="s" data-src="328b9142">Of 144 makers at Bidar, 6.25 per cent are women.</span> That is nine people.</p></div></div><p class="an"><span class="s" data-src="e5d7f117">The craft has passed down mostly among Muslim and Lingayat families, a thesis says.</span> <span class="s" data-src="051e17b2">In Rauf’s workshop each worker is expert in one step only.</span> <span class="s" data-src="42f0b3d2">From moulder to engraver: a museum still shows the hand-over as a model, tools and all.</span></p></li></ol></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-makers-count" data-script="/monographs/bidriware/figures/fig-makers-count.js" data-facts="0529b3f2 40398ebc fe6522c3 e8903357 462097bd c7af023a fb68a0ad b95c4c9e 3af5f29f b45d0bdb c76dd942 a6519d3a fabd6cef e55eb0b2 164d20ad 01b76686" aria-labelledby="fig-makers-count-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-makers-count-t">How many are left?</h3>
+<p class="chart-dek">Twelve counts. Each counts something else: families, people at work, names on a register, one maker’s guess. So no line joins them. One tick is ten people and one open square a family; pale ticks are those gone, or not registered.</p>
+</figcaption>
+<div class="fig-body"><div class="mc-c" hidden><div class="kv-pick" role="toolbar" aria-label="Order of the counts" hidden><button class="kv-btn sm" type="button" data-c="y" aria-pressed="true">By year</button><button class="kv-btn sm" type="button" data-c="n" aria-pressed="false">From most to fewest</button></div></div>
+<ol class="mc"><li data-y="1813" data-n="5"><b class="mc-y">1813</b><div class="mc-b mc-f" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><strong>five families</strong><p class="an"><span class="s" data-src="0529b3f2">Dr Heyné wrote that the work had once enriched the place, and now “scarcely yielded food to five families that remained”.</span></p></li><li data-y="1966" data-n="96"><b class="mc-y">1966</b><div class="mc-b" style="--a:13.71%;--b:0%"><i style="--n:9.6"></i></div><strong>96</strong><p class="an"><span class="s" data-src="40398ebc">People at work at Bidar, in 61 households. The census.</span></p></li><li data-y="2005" data-n="500"><b class="mc-y">2005</b><div class="mc-b" style="--a:71.43%;--b:0%"><i style="--n:50"></i></div><strong>about 500</strong><p class="an"><span class="s" data-src="fe6522c3">Artisans at Bidar. The GI application.</span></p></li><li data-y="2011" data-n="200"><b class="mc-y">2011</b><div class="mc-b" style="--a:28.57%;--b:0%"><i style="--n:20"></i></div><strong>200-odd</strong><p class="an"><span class="s" data-src="e8903357">Artisans left at Bidar. A newspaper.</span></p></li><li data-y="2018" data-n="350"><b class="mc-y">2018</b><div class="mc-b" style="--a:35.71%;--b:14.29%"><i style="--n:25"></i><i class="pale" style="--n:10"></i></div><strong>250 and 100</strong><p class="an"><span class="s" data-src="462097bd">Registered, and not registered. A newspaper.</span></p></li><li data-y="2021" data-n="150"><b class="mc-y">2021</b><div class="mc-b" style="--a:21.43%;--b:0%"><i style="--n:15"></i></div><strong>barely 150</strong><p class="an"><span class="s" data-src="fb68a0ad">Artisans at Bidar, most in the Bidri colony. Hyderabad has 20 to 25 more.</span></p></li><li data-y="2021.1" data-n="155"><b class="mc-y">2021</b><div class="mc-b" style="--a:22.14%;--b:0%"><i style="--n:15.5"></i></div><strong>150 to 160</strong><p class="an"><span class="s" data-src="b95c4c9e">Artisans in the community. The maker Khwaja.</span></p></li><li data-y="2021" data-n="700"><b class="mc-y">2021</b><div class="mc-b" style="--a:25.71%;--b:74.29%"><i style="--n:18"></i><i class="pale" style="--n:52"></i></div><strong>700, then 180</strong><p class="an"><span class="s" data-src="c7af023a">Making and trading bidri: some years before, and in the pandemic.</span></p></li><li data-y="2022" data-n="150"><b class="mc-y">2022</b><div class="mc-b" style="--a:21.43%;--b:0%"><i style="--n:15"></i></div><strong>around 150</strong><p class="an"><span class="s" data-src="3af5f29f">Registered at Bidar, a handful of them masters.</span></p></li><li data-y="2023" data-n="250"><b class="mc-y">2023</b><div class="mc-b" style="--a:35.71%;--b:0%"><i style="--n:25"></i></div><strong>250</strong><p class="an"><span class="s" data-src="b45d0bdb">Craftsmen left in the city, one in ten of a new generation. Narasappa.</span></p></li><li data-y="2023.1" data-n="500"><b class="mc-y">2023</b><div class="mc-b" style="--a:35.71%;--b:35.71%"><i style="--n:25"></i><i class="pale" style="--n:25"></i></div><strong>around 500</strong><p class="an"><span class="s" data-src="c76dd942">Artisans at Bidar, but half are in other work. The maker Mohammad Mohsin.</span></p></li><li data-y="2026" data-n="45"><b class="mc-y">2026</b><div class="mc-b" style="--a:6.43%;--b:0%"><i style="--n:4.5"></i></div><strong>40 to 50</strong><p class="an"><span class="s" data-src="a6519d3a">Still active, by one maker’s estimate. An older list held 600 names registered with a youth body, which is another kind of count.</span></p></li></ol>
+<div class="fig-notes"><div class="keep"><h4>Hyderabad</h4><p><span class="s" data-src="fabd6cef">One report could find only two makers of bidri in that city.</span> In 1966 there had been more workshops: <a class="kv-figref inline" href="#fig-societies" data-fig-ref></a>.</p></div><div class="keep"><h4>How they came there</h4><p><span class="s" data-src="e55eb0b2">The maker Mujaheed tells of a grandfather from Bidar whom the Nizam called to Hyderabad and set to work for the state.</span></p></div><div class="keep"><h4>And further</h4><p><span class="s" data-src="164d20ad">At partition a few experts are said to have gone to Pakistan and started works there.</span></p></div><div class="keep"><h4>Where they live now</h4><p><span class="s" data-src="01b76686">The Bidri Colony was built for them at Bidar, at low rents, with room for about 170 houses.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">From 2011 on, the year is the one in which the report was published.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-honours" data-facts="46aa5d29 3159cf11 9078ad01 374aa348 382eb86f 8503d46c" aria-labelledby="fig-honours-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-honours-t">A stamp, a Padma, a prize</h3>
+</figcaption>
+<div class="fig-body"><div class="hn"><div class="hn-a"><figure class="plate " id="pic-bidriware-stamp-1967">
+<div class="ph"><img src="/monographs/bidriware/img/bidriware-stamp-1967-500.jpg" width="500" height="562" alt="A red-brown postage stamp for two paise. A round long-necked bottle, patterned with bands and ovals, stands in the middle; the word Bidriware runs up the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two paise, India, and the word “Bidriware” up the side.</p><p class="credit" data-credit="bidriware-stamp-1967"></p></figcaption>
+</figure></div>
+<ol class="hn-l"><li><b>1969</b><p class="an"><span class="s" data-src="382eb86f">Ghulam Sattar is the first bidri maker to win a state award. The same year Syed Tassaduq Hussain is given a national one.</span></p></li><li><b>1987</b><p class="an"><span class="s" data-src="8503d46c 9295485c">About twenty makers from Hyderabad and twenty from Bidar try for a place at a show in Boston. Shah Rasheed Ahmed Quadri, the only one chosen, stays four and a half months.</span></p></li><li><b>2011</b><p class="an"><span class="s" data-src="9078ad01">Bidri rides on Karnataka’s float in the Republic Day parade at New Delhi.</span></p></li><li><b>2023</b><p class="an"><span class="s" data-src="3159cf11">The Padma Shri list has, at number 69, the same Shah Rasheed Ahmed Quadri: art, Karnataka.</span> <span class="s" data-src="374aa348">Quadri is credited with the phooljhadi design, and with bringing sheet silver back.</span></p></li><li><b>Also</b><p class="an"><span class="s" data-src="46aa5d29">National and Shilp Guru awards went to M. A. Rauf and to Shah Rasheed Ahmed Quadri, and a national award to Raj Nageshwar.</span></p></li></ol></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-next" data-facts="a17af32b 576476a1 1bba2ae8 4e790591 3060b216 18bcf625 e36782f8 e4ee70b2 690e104f 191bc8a2 ad656560 defe5ee0 f8bf8d83 6f5045e7 ff395a04 88ce11ec" aria-labelledby="fig-next-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-next-t">Who will learn it?</h3>
+<p class="chart-dek"><span class="s" data-src="f8bf8d83">Low pay is the main reason there are fewer makers, a study of Bidar found.</span> <span class="s" data-src="a17af32b 6f5045e7">One family has reached a third generation, and a son has taken up the work.</span></p>
+</figcaption>
+<div class="fig-body"><p class="ah">One family that carried on</p><ol class="nx-f"><li><b>1</b><p class="an"><span class="s" data-src="a17af32b">Shah Mohammed Quadri, the grandfather, is the first of the family to take up bidri.</span></p></li><li><b>2</b><p class="an">Not named in the reports read for this page.</p></li><li class="me"><b>3</b><p class="an"><span class="s" data-src="a17af32b">Shah Rasheed Ahmed Quadri, of the third generation, wins the Padma Shri.</span></p></li><li><b>4</b><p class="an"><span class="s" data-src="6f5045e7">A son, thirty years old, has taken up the profession to continue the family’s legacy.</span></p></li></ol><div class="nx"><section aria-labelledby="fig-next-in"><div class="nx-h"><h4 id="fig-next-in">What draws people in</h4></div><ul><li class="an"><span class="s" data-src="e36782f8">Mohammed Abdul Bari studied electronics for a steady job. At sixteen, a shortage of makers brought Bari into the busy family workshop.</span></li><li class="an"><span class="s" data-src="ff395a04">Before the pandemic each maker had a monthly order worth five or six thousand rupees from the Cauvery Emporium.</span></li><li class="an"><span class="s" data-src="576476a1">In 1994 a state survey found most bidri families above the poverty line.</span></li></ul></section>
+<section aria-labelledby="fig-next-out"><div class="nx-h"><h4 id="fig-next-out">What sends them away</h4></div><ul><li class="an"><span class="s" data-src="4e790591">Young people find it dull, says the workshop owner Khaleel Ahmed, who can pay no more than Rs 500 a day.</span> <span class="s" data-src="defe5ee0">A year earlier a newspaper had put wages at Rs 200 to 400, by skill, and called that too little.</span></li><li class="an"><span class="s" data-src="3060b216">Several skilled makers work instead as masons, carpenters or labourers, to earn better.</span></li><li class="an"><span class="s" data-src="18bcf625">“Our children don’t want to continue with this work,” says Shahida Begum, 22 years at it.</span></li><li class="an">In 2011 <span class="s" data-src="191bc8a2">the brothers Rasheed Qadri and Majeed Qadri had not taught their children. “It’s a lot of hard work, but there’s not much money in it,” says Majeed Qadri.</span></li></ul></section></div>
+<div class="nx-i"><h4>A month’s income after the pandemic, 144 makers</h4><div class="nx-b" role="img" aria-label="A bar in three parts: 22.22 per cent below 5,000, 44.46 per cent from 5,000 to 10,000, and the remaining third"><i class="l" style="--w:22.22"><b>below 5,000</b></i><i class="m" style="--w:44.46"><b>5,000 to 10,000</b></i><i style="--w:33.32"><b>the rest</b></i></div><p class="an"><span class="s" data-src="690e104f">22.22 per cent brought home less than 5,000 a month, and 44.46 per cent between 5,000 and 10,000.</span> <span class="s" data-src="e4ee70b2">84.03 per cent had had no formal schooling.</span></p></div>
+<div class="nx-o"><p class="an"><span class="s" data-src="1bba2ae8">At Gulistan Bidri Works five or six people work, most of them past sixty.</span></p><blockquote><span class="s" data-src="ad656560">“Used to have many studios. Now, you’ll only see old men like me.”</span><footer>Rauf, pointing down the lane of showrooms</footer></blockquote></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap"><span class="s" data-src="88ce11ec">The report of 2011 writes Rasheed Qadri, and once Rasheed Ahmed Qadri.</span> <span class="s" data-src="a17af32b">The report of the Padma Shri writes Shah Rasheed Ahmed Quadri.</span> No source read here says whether they are one person.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+</div>
+</section>

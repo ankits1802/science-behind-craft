@@ -5,6 +5,10 @@ export function builtMonographFolder(slug: string): string {
   return slug.toLowerCase();
 }
 
+export function builtMonographNames(built: string = process.env.NEXT_PUBLIC_BUILT_MONOGRAPHS ?? ""): string[] {
+  return built.split(",").filter((name) => name !== "");
+}
+
 export function hasBuiltMonograph(slug: string, built: string = process.env.NEXT_PUBLIC_BUILT_MONOGRAPHS ?? ""): boolean {
   return built.split(",").includes(builtMonographFolder(slug));
 }

@@ -13,6 +13,7 @@ from app.api.routes import (
     molecules,
     public,
     rivers,
+    science,
     terms,
 )
 from app.core.http_cache import body_version
@@ -20,6 +21,7 @@ from app.data.craft_master_catalogue import build_catalogue
 from app.research.craft_compare import CraftComparison
 from app.research.craft_page import CraftPage
 from app.research.field_voices import FieldTranscript, FieldVoicesList
+from app.research.science_view import ScienceFacts
 from app.research.shared_science import ConceptCraftsPage, SharedConcept, SharedScience
 from app.services import craft_catalogue, knowledge_view
 from app.services.craft_page_cache import ServedPage, served_content
@@ -101,9 +103,18 @@ def stored_reads(asked: Asked) -> dict[Any, dict[str, Any]]:
         **_map_reads(asked),
         **_media_reads(),
         **_term_reads(asked),
+        **_science_reads(asked),
         **_field_voice_reads(),
         public: {"summary_records": returning(summary_fixture_records())},
     }
+
+
+def _science_reads(asked: Asked) -> dict[Any, dict[str, Any]]:
+    async def facts(_session: Any, _ids: Any, *, acls: Sequence[str]) -> ScienceFacts:
+        asked.heard("science_facts", acls)
+        return ScienceFacts(schema_version=1, facts=[], sources=[])
+
+    return {science: {"science_facts": facts}}
 
 
 def _craft_reads(asked: Asked) -> dict[Any, dict[str, Any]]:
