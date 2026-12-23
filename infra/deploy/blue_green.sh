@@ -21,6 +21,7 @@ CHECK_SECONDS="${CHECK_SECONDS:-180}"
 PAGES_SECONDS="${PAGES_SECONDS:-480}"
 DOCUMENTS_SECONDS="${DOCUMENTS_SECONDS:-420}"
 REFRESH_SECONDS="${REFRESH_SECONDS:-300}"
+CORRECTION_SECONDS="${CORRECTION_SECONDS:-240}"
 CLEANUP_SECONDS="${CLEANUP_SECONDS:-240}"
 STATE="${STATE_DIR:-$APP/state}"
 
@@ -99,6 +100,16 @@ sync_portal_crafts() {
   fi
 }
 
+apply_corrections() {
+  local tree="$1" report
+  curl -fsS -m 5 --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8090/health >/dev/null 2>&1 || say "::warning::kv-fetcher does not answer yet; a correction that needs a source read waits for the next release."
+  if report="$(cd "$tree" && timeout "$CORRECTION_SECONDS" runuser -u "$RUN_AS" -- bash -c "set -a; . '$ENV_FILE'; set +a; exec ./.venv/bin/python -m app.scripts.apply_named_corrections --write")"; then
+    say "app.scripts.apply_named_corrections done: $report"
+  else
+    say "::warning::app.scripts.apply_named_corrections did not finish (${report:-no report}); the release goes on, what it committed stays, and the next release tries the rest."
+  fi
+  embed_seeded "$tree" app.scripts.embed_knowledge
+}
 embed_seeded() {
   local tree="$1" module="$2" report
   if report="$(cd "$tree" && timeout "$((EMBED_SECONDS + EMBED_GRACE))" runuser -u "$RUN_AS" -- bash -c "set -a; . '$ENV_FILE'; set +a; exec ./.venv/bin/python -m $module --seconds $EMBED_SECONDS")"; then
@@ -293,6 +304,7 @@ cmd_release() {
   seed "$tree" || die "seeding failed. nginx still proxies to $live."
   check_retrieval "$tree" || die "retrieval fell below its floor. nginx still proxies to $live."
   start_and_promote
+  apply_corrections "$tree"
   rebuild_pages "$tree"
   refresh_served_pages "$tree"
   say "released: nginx -> $cand, current -> $(readlink "$APP/current")"

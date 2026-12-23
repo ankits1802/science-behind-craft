@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
+from app.core.system_actor import SystemActor
 from app.models import Claim, ClaimSource, User
 from app.research.candidate_gates import Candidate, GateOutcome
 from app.research.fetcher import Fetcher
@@ -38,7 +39,7 @@ QUOTED_ALREADY = "The fact already cites the quote {quote!r}; give a quote it do
 
 @dataclass(frozen=True)
 class SourceAsk:
-    proposer: User
+    proposer: User | SystemActor
     origin: str
     fetcher: Fetcher
     registries: DoiRegistries

@@ -1,0 +1,48 @@
+import argparse
+import asyncio
+import json
+from datetime import UTC, datetime
+from typing import Any
+
+from app.core.config import get_settings
+from app.core.db import dispose_engine, session_scope
+from app.services.candidate_sources import proposal_fetcher, proposal_registries
+from app.services.named_corrections import CorrectionTools, apply_corrections, correction_list
+from app.services.page_revalidation import refresh_in_batches
+
+
+async def run(*, write: bool) -> dict[str, Any]:
+    listed = correction_list()
+    try:
+        async with (
+            session_scope() as session,
+            proposal_fetcher() as fetcher,
+            proposal_registries(session) as registries,
+        ):
+            tools = CorrectionTools(
+                fetcher=fetcher,
+                registries=registries,
+                site=get_settings().public_web_url,
+                now=datetime.now(UTC),
+            )
+            applied = await apply_corrections(session, listed, tools, write=write)
+    finally:
+        await dispose_engine()
+    report = applied.as_dict()
+    if write and not applied.owners.empty:
+        report["unrefreshed"] = not (await refresh_in_batches(applied.owners)).unrefreshed.empty
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="apply_named_corrections")
+    parser.add_argument(
+        "--write", action="store_true", help="apply the named corrections; a dry run without it"
+    )
+    args = parser.parse_args(argv)
+    print(json.dumps(asyncio.run(run(write=args.write)), ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

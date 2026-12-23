@@ -15,6 +15,7 @@ SEEDED = (
     "app.scripts.eval_retrieval",
 )
 BELOW_FLOOR = "3"
+CORRECTIONS = "app.scripts.apply_named_corrections"
 REBUILD = "app.scripts.rebuild_stale_pages"
 REFRESH = "app.scripts.refresh_served_pages"
 
@@ -64,6 +65,14 @@ def test_a_release_stopped_by_its_retrieval_check_leaves_the_release_before_for_
     assert rollback.code == 0, rollback.said
     assert (box.proxied(), box.slot("current")) == ("8001", PREVIOUS)
     assert not box.active("kv-api@8000")
+
+
+def test_a_release_applies_the_named_corrections_from_its_own_tree_before_the_pages(box: FakeBox) -> None:
+    run = box.run("release", NEW)
+    assert run.code == 0, run.said
+    assert box.runs(CORRECTIONS) == [(NEW, NEW)]
+    events = box.events()
+    assert events.index(f"{CORRECTIONS} served") < events.index(f"{REBUILD} served")
 
 
 def test_a_release_rebuilds_the_stored_pages_only_once_its_own_colour_serves(box: FakeBox) -> None:

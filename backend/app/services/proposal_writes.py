@@ -101,7 +101,7 @@ async def cite_proposal(
     read: Sequence[ReadSource],
     *,
     found_by: str,
-    proposer_id: uuid.UUID,
+    proposer_id: uuid.UUID | None,
     checked_at: datetime,
 ) -> list[uuid.UUID]:
     kept: list[uuid.UUID] = []
@@ -132,14 +132,14 @@ async def cite_proposal(
 
 
 async def kept_source(
-    session: AsyncSession, source: ReadSource, document: SourceDocument, proposer_id: uuid.UUID
+    session: AsyncSession, source: ReadSource, document: SourceDocument, proposer_id: uuid.UUID | None
 ) -> uuid.UUID:
     if source.fell_back:
         if source.stored is None:
             raise InvalidInput(UNHELD_STAND_IN.format(url=source.proposed.url))
         return source.stored.id
     source_id = await (keep_supplied if source.route == SUPPLIED else keep_document)(session, document)
-    if source.stored is None:
+    if source.stored is None and proposer_id is not None:
         await _mark_contributed(session, source_id, proposer_id)
     return source_id
 
