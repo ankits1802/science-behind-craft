@@ -13,7 +13,8 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 | 51219219894 | 8 to 14 | contrast of source numbers on pale cards failed in dark: fixed |
 | 51219824317 | 8 to 14, commit `a181bc64` | every hard gate passes; one check left, a 1.8 px map tint line, since widened |
 | 51220274749 | commit `c59ce335` | every hard gate passes, all eight checks clear |
-| **51220885441** | commit `07397fea`, the page as it stands | **every hard gate passes and all eight checks are clear** |
+| 51220885441 | commit `07397fea` | every hard gate passes, all eight checks clear |
+| **51221673216** | commit `d6f0dd31`, the page as it stands | **every hard gate passes and all eight checks are clear** |
 
 ## Not cleared, and not seen
 
