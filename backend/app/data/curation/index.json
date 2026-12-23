@@ -368,14 +368,14 @@
       "craftSlug": "Bidriware",
       "scope": "CRAFT",
       "file": "Bidriware.json",
-      "version": 1,
+      "version": 2,
       "coverage": "FULL",
-      "curatedAt": "2026-11-18T09:40:00Z",
+      "curatedAt": "2026-12-23T13:40:00Z",
       "counts": {
-        "sources": 17,
+        "sources": 18,
         "claims": 150,
         "hypotheses": 7,
-        "corroborated": 48,
+        "corroborated": 49,
         "places": 12,
         "communities": 10,
         "stages": 10,
@@ -403,7 +403,7 @@
         "DESIGN": 22
       },
       "sourcesByReliability": {
-        "A": 10,
+        "A": 11,
         "B": 5,
         "C": 2,
         "D": 0
@@ -411,7 +411,7 @@
       "check": {
         "status": "PASS",
         "problems": 0,
-        "verifiedAt": "2026-11-18T09:44:19.476097Z"
+        "verifiedAt": "2026-12-23T13:49:58.929170Z"
       }
     },
     {

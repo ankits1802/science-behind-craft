@@ -1,8 +1,8 @@
 {
  "schemaVersion": 2,
  "craftSlug": "Bidriware",
- "version": 1,
- "curatedAt": "2026-11-18T09:40:00+00:00",
+ "version": 2,
+ "curatedAt": "2026-12-23T13:40:00+00:00",
  "curator": "claude-code",
  "coverage": "FULL",
  "searched": [
@@ -145,7 +145,7 @@
   {
    "id": "S03",
    "kind": "GOVERNMENT_REPORT",
-   "title": "Census of India 1961, Volume II, Andhra Pradesh, Part VII-A (3): Selected Crafts of Andhra Pradesh (monograph: Bidriware of Hyderabad City)",
+   "title": "Census of India 1961, Volume II, Andhra Pradesh, Part VII-A (3): Selected Crafts of Andhra Pradesh (monograph: Bidriware of Hyderabad City; surveyed February 1966; undated, not before 1966)",
    "authors": [
     "K. V. N. Gowd"
    ],
@@ -353,6 +353,22 @@
    "access": "OPEN",
    "reliability": "A",
    "retrievedAt": "2026-11-18"
+  },
+  {
+   "id": "S18",
+   "kind": "PAPER",
+   "title": "An Account of the Biddery Ware in India, Annals of Philosophy, vol. 2",
+   "authors": [
+    "Benjamin Heyne"
+   ],
+   "publisher": "London",
+   "year": 1813,
+   "url": "https://archive.org/stream/annalsofphilosop02anna/annalsofphilosop02anna_djvu.txt",
+   "language": "en",
+   "licence": "Public domain",
+   "access": "OPEN",
+   "reliability": "A",
+   "retrievedAt": "2026-12-23"
   }
  ],
  "claims": [
@@ -1010,8 +1026,23 @@
     "type": "PLACE",
     "ref": "L01"
    },
-   "text": "In 1817 Benjamin Heyne noted that bidri work at Bidar, once the means of enriching the place, scarcely yielded food for the five families that remained.",
+   "text": "An 1813 account reports the makers of Biddery ware complaining that their work, which had once supported a numerous class, scarcely yielded food to the five families that remained.",
    "quotes": [
+    {
+     "sourceId": "S18",
+     "locator": "p. 261",
+     "quote": "complained of want, in an employment which in former times had been the means of subsisting a numerous class of their own cast, and of enriching the place"
+    },
+    {
+     "sourceId": "S18",
+     "locator": "p. 261",
+     "quote": "scarcely yielded food to five families that remained"
+    },
+    {
+     "sourceId": "S18",
+     "locator": "p. 261, page head",
+     "quote": "1813.] An Account of the Biddery Ware in India"
+    },
     {
      "sourceId": "S12",
      "locator": "line 42",
