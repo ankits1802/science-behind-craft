@@ -31,7 +31,7 @@ RECORD_FIELDS = (
 
 def test_every_dataset_has_one_record_of_one_shape() -> None:
     entries = registry_entries(registry_rows())
-    assert len({entry.code for entry in entries}) == len(entries) == 17
+    assert len({entry.code for entry in entries}) == len(entries) == 18
     assert {entry.build for entry in entries} == set(DATASET_BUILDS) - {"contributed"}
     assert all(entry.landing_url and entry.crs and entry.version for entry in entries)
 

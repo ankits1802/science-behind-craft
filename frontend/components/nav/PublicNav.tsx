@@ -4,10 +4,12 @@ import { usePathname } from "next/navigation";
 
 import type { BarLink } from "@/components/nav/Appbar";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { EXPLORE_PATH, withinExplore } from "@/lib/exploreDoors";
 
 export const ATLAS_CATEGORIES_HREF = "/crafts#atlas-index";
 
 export const PUBLIC_LINKS = [
+  { key: "explore", href: EXPLORE_PATH, label: "Explore", section: EXPLORE_PATH },
   { key: "atlas", href: "/crafts", label: "Atlas", section: "/crafts" },
   { key: "map", href: "/map", label: "Map", section: "/map" },
   { key: "categories", href: ATLAS_CATEGORIES_HREF, label: "Categories", section: "/categories" },
@@ -19,7 +21,12 @@ function within(pathname: string, section: string): boolean {
 }
 
 export function publicLinks(pathname: string, categoriesHref: string = ATLAS_CATEGORIES_HREF): BarLink[] {
-  return PUBLIC_LINKS.map((link) => ({ href: link.key === "categories" ? categoriesHref : link.href, label: link.label, current: within(pathname, link.section) }));
+  const exploring = withinExplore(pathname);
+  return PUBLIC_LINKS.map((link) => ({
+    href: link.key === "categories" ? categoriesHref : link.href,
+    label: link.label,
+    current: link.key === "explore" ? exploring : !exploring && within(pathname, link.section)
+  }));
 }
 
 export function PublicNavLinks({ links }: { links: readonly BarLink[] }) {

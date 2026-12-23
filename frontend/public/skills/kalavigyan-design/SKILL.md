@@ -156,8 +156,8 @@ changes, quota), never ordinary facts.
 
 - `--dye-cloth`, `-harda`, `-harda-dry`, `-lime`, `-lime-edge`, `-kut`, `-kesari`, `-mud`,
   `-mud-wet`, `-leuco`, `-vat-liquor`, `-indigo`, `-indigo-deep`, `-madder`, `-madder-bright`,
-  `-pink`, `-pink-edge` and `--dip-1` to `--dip-4`, then the other crafts' records (bidri, blue
-  pottery, dhokra, `-turmeric`, `-pomegranate`, `-kali-mitti` and Pattachitra's `-cinnabar`,
+  `-pink`, `-pink-edge`, `-cotton-bare`, `-indigo-second`, `-madder-second` and
+  `--dip-1` to `--dip-4`, then the other crafts' records (bidri, blue pottery, dhokra, `-turmeric`, `-pomegranate`, `-kali-mitti` and Pattachitra's `-cinnabar`,
   `-red-ochre`, `-orpiment`, `-lamp-black`, `-conch-white`; SYSTEM.md 2.5): depicted materials.
   Always textured, framed (1px ink-2 outside a 2px raised mat) and named in a key; never a
   control, link, series or map class. A record is added only with the fact that quotes its colour;

@@ -6,29 +6,33 @@ import { HowToRead } from "@/components/landing/HowToRead";
 import type { LandingCollection } from "@/components/landing/landingCollection";
 import type { LandingContent } from "@/components/landing/landingContent";
 import { LandingHero } from "@/components/landing/LandingHero";
+import type { HeroMoments } from "@/components/landing/moments/heroMoment";
+import { ShownMomentProvider } from "@/components/landing/moments/ShownMomentProvider";
 import { PartnersFooter } from "@/components/landing/PartnersFooter";
 import { CraftsMapSection } from "@/components/map/CraftsMapSection";
 import { Appbar } from "@/components/nav/Appbar";
 import { PublicNav } from "@/components/nav/PublicNav";
 import { SkipLink } from "@/components/shell/ShellFrame";
 
-export type LandingProps = { craftCount: number | null; content: LandingContent; collection: LandingCollection | null; fields: FieldHoldings | null };
+export type LandingProps = { craftCount: number | null; content: LandingContent; collection: LandingCollection | null; fields: FieldHoldings | null; hero?: HeroMoments };
 
-export function Landing({ craftCount, content, collection, fields }: LandingProps) {
+export function Landing({ craftCount, content, collection, fields, hero }: LandingProps) {
   return (
     <div className="kv-shell">
       <SkipLink />
       <Appbar brandHref="/" tone="photo" overlay>
         <PublicNav categoriesHref={collection ? `#${CATEGORIES_ID}` : undefined} />
       </Appbar>
-      <main id="main-content" tabIndex={-1} className="flex-1">
-        <LandingHero craftCount={craftCount} content={content} stats={collection?.stats ?? null} />
-        {collection ? <CollectionSection collection={collection} /> : null}
-        {collection ? <CategoriesSection families={collection.families} /> : null}
-        <FieldsSection holdings={fields} />
-        <HowToRead content={content} />
-        <CraftsMapSection />
-      </main>
+      <ShownMomentProvider hero={hero}>
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          <LandingHero craftCount={craftCount} content={content} stats={collection?.stats ?? null} />
+          {collection ? <CollectionSection collection={collection} /> : null}
+          {collection ? <CategoriesSection families={collection.families} /> : null}
+          <FieldsSection holdings={fields} />
+          <HowToRead content={content} />
+          <CraftsMapSection />
+        </main>
+      </ShownMomentProvider>
       <PartnersFooter />
     </div>
   );

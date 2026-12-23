@@ -15,6 +15,7 @@ from shapely.geometry.base import BaseGeometry
 
 from .geo import encoded_rings, screen
 from .labels import PEAKS_HELD_BACK, RANGES, label_angle, peak_text
+from .shading import hillshade, smoothed
 from .sources import BOUNDS, BREAKS, ETOPO, Downloads
 
 __all__ = ["Grid", "hillshade", "read_grid", "relief_bands", "relief_body", "shade_webp"]
@@ -22,10 +23,6 @@ __all__ = ["Grid", "hillshade", "read_grid", "relief_bands", "relief_body", "sha
 BAND_TOLERANCE = 0.018
 PEAK_FLOOR = 1000
 SHADE_QUALITY = 70
-SUN_AZIMUTH = 315.0
-SUN_ALTITUDE = 45.0
-EXAGGERATION = 4.0
-METRES_PER_DEGREE = 111_320.0
 PEAK_REACH = 0.05
 ELONGATED = 2.2
 
@@ -53,12 +50,6 @@ def read_grid(downloads: Downloads) -> Grid:
     return Grid(values, transform)
 
 
-def _smoothed(values: np.ndarray) -> np.ndarray:
-    padded = np.pad(values, 1, mode="edge")
-    total = sum(padded[r : r + values.shape[0], c : c + values.shape[1]] for r in range(3) for c in range(3))
-    return total / 9.0
-
-
 def relief_bands(grid: Grid, india: BaseGeometry) -> list[dict[str, Any]]:
     return [{"min": threshold, "rings": _band(grid, threshold, india)} for threshold in BREAKS]
 
@@ -76,26 +67,10 @@ def _band(grid: Grid, threshold: float, india: BaseGeometry) -> list[str]:
     return encoded_rings(shapely.make_valid(shapely.intersection(merged, india)))
 
 
-def hillshade(values: np.ndarray, cell: float, latitudes: np.ndarray) -> np.ndarray:
-    surface = np.nan_to_num(values, nan=0.0) * EXAGGERATION
-    spacing_y = cell * METRES_PER_DEGREE
-    spacing_x = spacing_y * np.cos(np.radians(latitudes))[:, None]
-    along_rows, along_columns = np.gradient(surface)
-    rows = along_rows / spacing_y
-    columns = along_columns / spacing_x
-    slope = np.pi / 2 - np.arctan(np.hypot(rows, columns))
-    aspect = np.arctan2(-rows, columns)
-    altitude = math.radians(SUN_ALTITUDE)
-    azimuth = math.radians(SUN_AZIMUTH)
-    lit = math.sin(altitude) * np.sin(slope) + math.cos(altitude) * np.cos(slope) * np.cos(azimuth - aspect)
-    flat = math.sin(altitude)
-    return np.clip((flat - lit) / flat, 0.0, 1.0)
-
-
 def shade_webp(grid: Grid, india: BaseGeometry, path: Any) -> None:
     rows = grid.values.shape[0]
     latitudes = np.array([(grid.transform * (0, row + 0.5))[1] for row in range(rows)])
-    shade = hillshade(_smoothed(grid.values), abs(grid.transform.e), latitudes)
+    shade = hillshade(smoothed(grid.values), abs(grid.transform.e), latitudes)
     outside = geometry_mask([india], out_shape=grid.values.shape, transform=grid.transform)
     shade[outside] = 0.0
     scaled = np.round(np.power(shade, 0.85) * 255).astype("uint8")
