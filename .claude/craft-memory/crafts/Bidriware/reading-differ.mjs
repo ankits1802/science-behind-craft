@@ -113,7 +113,7 @@ const TERMS = [
   ["thing", "kairi, mahi-pusht", "71a0c8f9", "Mango shapes, and fish scale."]
 ];
 
-const TERM_HOMES = { "018cccdc": "fig-pandan", "28ff8d15": "fig-inlay-kin", "4d1b5bf2": "fig-inlay-kin", "5f0c9141": "fig-five", "15c54b33": "fig-five", "1461a76f": "fig-five", "a5b01cfb": "fig-aftabi" };
+const TERM_HOMES = { "018cccdc": "fig-pandan", "5f0c9141": "fig-five", "15c54b33": "fig-five", "1461a76f": "fig-five", "a5b01cfb": "fig-aftabi" };
 
 const ASK = [
   ["Is it real silver?", "54d37743", "The quality mark set for Hyderabad’s bidri asked for silver at least 96 per cent pure."],
@@ -160,8 +160,8 @@ const DIFFER = [
     reads: [["Sal ammoniac", "65628841", 0], ["Four salts with the mud", "b68da6b4", 0], ["No earth: rape seed oil and charcoal", "ed275586", 1]] },
   { group: "bench", q: "Which oil at the end?", say: ["fa19c799 7368f3d0 28e9ca86", "Groundnut in the GI papers, groundnut or coconut in a Kannada book, coconut in a laboratory."], settle: "Asking at each bench in Bidar.",
     reads: [["Groundnut", "fa19c799", 0], ["Groundnut or coconut", "7368f3d0", 0], ["Coconut", "28e9ca86", 1]] },
-  { group: "bench", q: "How many steps?", say: ["ba8947ff 20899dc7 abcda45b", "Thirty-six in one newspaper, six in another, and a paper that says four and lists three."], settle: "One piece followed from ingot to polish.",
-    reads: [["Thirty-six", "ba8947ff", 0], ["Six", "20899dc7", 1], ["Four, with three listed", "abcda45b", 0]] },
+  { group: "bench", q: "How many steps?", say: ["ba8947ff abcda45b", "Thirty-six in one newspaper; a paper says four, and lists three."], settle: "One piece followed from ingot to polish.",
+    reads: [["Thirty-six", "ba8947ff", 0], ["Four, with three listed", "abcda45b", 0]] },
   { group: "bench", q: "Is zarnishan the same as zarbuland?", say: ["81efeb0d 5fb19dde", "The GI papers join them as one kind; the census keeps them apart, low relief and high."], settle: "Pieces named by the people who made them.",
     reads: [["One kind", "81efeb0d", 1], ["Two kinds", "5fb19dde", 0]] },
   { group: "now", q: "How many makers are left?", say: ["e8903357 b95c4c9e 3af5f29f b45d0bdb a6519d3a", "Between 40 and 250, as five people and papers count."], settle: "A count that says who it counts.",
@@ -303,6 +303,7 @@ const differCss = `
 #fig-differ li + li::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
 #fig-differ .dr-v { font: 600 var(--text-ui)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-differ blockquote { margin-top: 2px; font: italic 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-differ blockquote[data-script="Knda"] { font: normal 400 var(--text-body-sm)/1.8 var(--font-knda-reading); }
 #fig-differ blockquote p::before { content: "\\201C"; }
 #fig-differ blockquote p::after { content: "\\201D"; }
 #fig-differ .dr-by { margin-top: 2px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }

@@ -25,7 +25,7 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 2. **The kin's facts are not in this page's `citations.json`,** so the Nizamabad and Agra halves of chapter 19 are uncited pointers to those pages. To cite them, lane 1's stitch must fetch them, and these lines of `19-kin.html` take the ids:
    - `fig-mirror`, the black, Nizamabad: `cca7886a`, `db3b6553`; the silver: `17e2257a`, `50a5fa07`; the name: `c0cd7c6d`; the closing line on the GI papers: `45317475`. Watt's note of black pottery made "in imitation of metal bidri-ware" is `860ceac4`, Mukharji's is `8ca69c5e`; neither is told yet.
    - `fig-inlay-kin`, Agra: the groove `e948191f`; the glue `786eb00e`, `fbe2f6dc`.
-   - Until then the Nizamabad cells are bare links to the figures that cite them, and claim no more than the link's own words.
+   - Until then the Nizamabad cells are bare links to the figures that cite them, and claim no more than the link's own words. `fig-inlay-kin`'s Agra section still draws a glued stone, with the labels "cut stone", "glue" and "marble", and its script says "The stone is held by its glue": cite these or cut that half.
 3. **Pictures I changed that were lane 1's.** `bidri-shops-bidar` is cut again from the original to its top 955 px, so that a small seated figure who may be young is out of the file at every size. `covered-bowl-auckland` is replaced by `covered-bowl-detail-auckland`, a detail from the full-size original, since the whole bowl repeated another view. `maker-with-hammer` and `nizamabad-black-clay-pottery-commons` were used by no lane and are deleted with their credits. Merge `img/credits.json` three ways; a union would bring the deleted entries back.
 4. `maker-at-bench-bidar` is kept as lane 1 cut it. The people behind the maker show as clothing and a foot, and look like adults at work.
 
@@ -43,7 +43,7 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 - `fig-what-if`: twelve tiles, each one change, with a guessing game. Two results are hatched because no source tried them.
 - `fig-mirror`: two photographs side by side, not one split down the middle: the shapes are too unlike to join.
 - `fig-eighty`: whole people are computed from percentages of 80 and say so. The paper's 92.1 per cent fits no whole number of 80, and is told as the second of two totals.
-- `fig-differ`: each question also says what would settle it.
+- `fig-differ`: each question also says what would settle it. "Six steps" (Deccan Herald, 2015) is left out of "How many steps?": its words sit only in a second quote under `20899dc7`, a fact about women inlayers. It needs a fact of its own.
 - The koftgari card rests on the Commons category of the Marwar box, and its text says so.
 
 ## Where these chapters fall short
