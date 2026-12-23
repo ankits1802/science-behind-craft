@@ -40,3 +40,4 @@ They wait because the support check found a phrase that their quotes do not carr
 | aoc-d-029 | `b6b72735` | 13, Fig. 49 | The Census of India 1961 monograph gives the average yearly income of an agate household at Cambay, across 446 households, as Rs. 1,305. |
 | aoc-d-035 | `c030fcd9` | 3, Fig. 7 | The Bombay Gazetteer, printed in 1880, says Kapadvanj agate is found on the banks and in the beds of rivers in round, kidney and almond shaped balls, and is picked up by Bhils. |
 | aoc-d-037 | `597afae8` | 12, Fig. 44 | In 1787 seal-shaped Cambay stones went to Europe and Arabia, pearl-shaped stones as big as a pistol ball to China, and octagons to the Guinea Coast and Mozambique. |
+| aoc-d-028 | `b546003b` | 15, Fig. 58 | A proverb of Cambay's agate shapers says that the person who can cut and shape stones properly into the small beads of a rosary becomes a really skilled craftsman. |

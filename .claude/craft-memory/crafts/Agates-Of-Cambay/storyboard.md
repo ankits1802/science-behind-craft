@@ -948,7 +948,7 @@ About 620 new accepted facts are wanted. A lane may send 100 proposals a wave, s
 
 ## The settle: published facts beside each target
 
-Read from the site on 2026-12-23, by script, over every lane. **384 facts are published, from 64 works** (the seven chapters of Roux's *Cornaline de l'Inde* counted as one). "Wanted" is the storyboard's count of facts at home plus facts to find. The target's sentences may rest on a dataset, a dispute or a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter. Every shortfall is named in `research-gaps.md`.
+Read from the site on 2026-12-23, by script, over every lane. **390 facts are published, from 64 works** (the seven chapters of Roux's *Cornaline de l'Inde* counted as one). "Wanted" is the storyboard's count of facts at home plus facts to find. The target's sentences may rest on a dataset, a dispute or a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter. Every shortfall is named in `research-gaps.md`.
 
 | # | Chapter | Target, sentences / works | Facts wanted | Published | Works | Waiting |
 |---|---|---|---|---|---|---|
@@ -965,13 +965,13 @@ Read from the site on 2026-12-23, by script, over every lane. **384 facts are pu
 | 11 | The same steps, since Lothal | 80 / 30 | 80 | 69 | 24 | 1 |
 | 12 | Made for every shore | 44 / 24 | 44 | 31 | 17 | 2 |
 | 13 | What a bead is worth | 50 / 20 | 50 | 15 | 7 | 1 |
-| 14 | The dust | 52 / 22 | 52 | 16 | 10 | 0 |
-| 15 | Many hands | 52 / 18 | 52 | 35 | 9 | 4 |
+| 14 | The dust | 52 / 22 | 52 | 20 | 10 | 0 |
+| 15 | Many hands | 52 / 18 | 52 | 37 | 9 | 5 |
 | 16 | What if | 14 / 14 | reuses | 0 | 0 | 0 |
 | 17 | Kin | 34 / 30 | 34 | 0 | 0 | 0 |
 | 18 | Reading tools | 90 / 25 | reuses | 0 | 0 | 0 |
 | 19 | Sources | 44 / 44 | reuses | 0 | 0 | 0 |
-| | **The page** | **916 / 140** | **770** | **384** | **64** | **34** |
+| | **The page** | **916 / 140** | **770** | **390** | **64** | **35** |
 
 Published facts by chapter and home figure (first eight characters; `get_facts` gives each whole). "S" is a sentence with no figure.
 
@@ -990,8 +990,8 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 | 11 | S: c78c26fa. Fig. 38: dcb2f93c, 17fcc267, a799f2de, 0db9f6ca, dc551e6c, 339a9ade, dfa5e295, 0765a9ae, 1e4445e8, 645f44c8, 95b3e515, d76c434f, 4400caf6, 842afdc9. Fig. 39: abc577e1, b14bd4d9. Fig. 40: 0b1e8350, a03bcfd3, ab2e1b2a, 345bfd70, c906dd73, 20702d12, 704e8010, 66e642d3, 8b151715, 29d1d7fb, 1a9f5632, 52bd447e, d283c3d6, 373565fc, a6c7f9e5, c44de0b8, fba9341f, 340bc956, a16ee564. Fig. 41: c94423da, 10b77439, 36e9d8e6, 07f45232, 2b82fd85, 783d4072, 2067f9d7, a5ac6584, e28b8181, 1b73daca, efa5af06, 4f1b7673, f58c9795, 828476db, f66a9bbd. Fig. 42: 7764ea19. Fig. 43: 9858bbcb, e9f99b31, 30ec5342, 279064b3, 594878fa, e48b1081, a2ab0ec3, d2edbbf9, c06f1624, d47a77fa, 7d51dc03, ea786046, c32b10d7, 1f6d6ada, 1c60f352, c97b592d, 97ddf938. |
 | 12 | Fig. 44: 14f0939f, ac25c021, c5f0c30d, 62563183, ce62499d, 64ec41b2, b32382d9, f19add5a, 6fe88880, 30fb4a2a, 9bdc5092, 4ff36c23, a31abb30, 9f5b5490, 05a3cf30, 3e8c1b6c, 7abad214, 82f04015, 8a325e67, a4c11c1e. Fig. 45: 6a14fb8d. Fig. 46: 67208168, ab89ffcd. Fig. 47: 863e1fbb, db488d19, 83e04283, dc6ba649, a52c0650, 4d6f065c, 3164ee0f, cbdc8832. |
 | 13 | Fig. 48: ec09cc93, dcdd7d2f. Fig. 49: a56ebae8, 81296d2d. Fig. 50: 3689a960, 604146b1. Fig. 51: 864b39c4, cfe45b81, 98100968, c55e38c3, b71d4f2c, fccd5b86, b6394abc, 2fe92220, 122c6710. |
-| 14 | S: da282d39. Fig. 52: 1dec33f8, 1adb5322, 31fc6ef9, 17956ae8. Fig. 53: 2dea006c. Fig. 54: 8560c880, b836f494. Fig. 55: 40136dd6, 1c447d81, 23d7cbcd, e1580823, cff4dfc1, fdfa50eb, 95318d31, 97a76962. |
-| 15 | S: 97432e7e, 8e1b26bc. Fig. 56: 4f584456, 39bc529a, 4c4e59c8, 1507528d, 49396b75, 7f325b8d, 060a9207, 51dcdfd1, c1d6fc09. Fig. 57: 9d33b1de, 22740326, 9fe1035e, 12843d6a, b3e6e791, 29c620b5, 9448da08, 65c034e1. Fig. 58: e70899a8, a1447321, a57e6519. Fig. 59: 4dcdb16b, 26a38030, d5ad5cfd, 3d76b0b0, 89c6dc67, bd6145e0, a5ed72fc, 621ab1e2, 1c80fad0, cdb353a9, 272bc173, 247ea644, 4048b7e1. |
+| 14 | S: da282d39. Fig. 52: 1dec33f8, 1adb5322, 31fc6ef9, 17956ae8, 40d7f263, 8f297235. Fig. 53: 2dea006c. Fig. 54: 8560c880, b836f494, 35c5820f, 5bc37818. Fig. 55: 40136dd6, 1c447d81, 23d7cbcd, e1580823, cff4dfc1, fdfa50eb, 95318d31, 97a76962. |
+| 15 | S: 97432e7e, 8e1b26bc. Fig. 56: 4f584456, 39bc529a, 4c4e59c8, 1507528d, 49396b75, 7f325b8d, 060a9207, 51dcdfd1, c1d6fc09. Fig. 57: 9d33b1de, 22740326, 9fe1035e, 12843d6a, b3e6e791, 29c620b5, 9448da08, 65c034e1, 3badc795. Fig. 58: e70899a8, a1447321, a57e6519. Fig. 59: 4dcdb16b, 26a38030, d5ad5cfd, 3d76b0b0, 89c6dc67, bd6145e0, a5ed72fc, 621ab1e2, 1c80fad0, cdb353a9, 272bc173, 247ea644, 4048b7e1, c6013b3e. |
 
 <!-- settle:end -->
 
@@ -1054,9 +1054,9 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 49 | 2 | Fallback | One hundred modan beads: Rs. 2 to shape, 4 to grind, 5 to drill (81296d2d). Per hundred, not per thousand: retitle it. The drillers' rates seen later (a56ebae8) are another year: never on one scale. The household income waits (b6b72735) |
 | 50 | 2 | Fallback | Condition met in part: the duty is published (604146b1), the exports of 1805 to 1807 too (3689a960). Africa's share is not published, and no source names Lagos: head it "A gate that closed" |
 | 51 | 9 | Stands | Registry read again: the logo valid to 7 January 2025 (c55e38c3) and a renewal notice dated 26 November 2024 (98100968). Never write "lapsed" or "renewed" |
-| 52 | 5 | Stands, stronger | Dust near the wheels is now measured. 40d7f263 gives the range at both kinds of machine: the haze is drawn from it. The wet rate is not published: no number on the wet counter |
+| 52 | 6 | Stands, stronger | Dust near the wheels is now measured. 40d7f263 gives the range at both kinds of machine: the haze is drawn from it. The wet rate is not published: no number on the wet counter |
 | 53 | 1 | Fallback, new form | The 123 X-rays are not published, only the 12% a year (2dea006c). Draw one hundred dots for each group instead: grinders 32, others 8, controls 0 (35c5820f), and retitle it. The clinic's patients and this survey are never one sample |
-| 54 | 3 | Stands | That neighbours are ill is not published. Deaths at 28 to 60 (8560c880) and twice the risk with both illnesses (b836f494). No route through the lung is drawn beyond "deep into the lungs" |
+| 54 | 4 | Stands | Particles of 2 to 5 μm (8f297235). Neighbours are exposed too (5bc37818). Deaths at 28 to 60 (8560c880) and twice the risk with both illnesses (b836f494). No route through the lung is drawn beyond "deep into the lungs" |
 | 55 | 8 | Stands, stronger | Hood, pipes, motor and bag, 93% less dust, Rs 8,000, and why it was not bought |
 | 56 | 9 | Stands | Every pair of hands is published |
 | 57 | 9 | Stands, stronger | Entry, feast, sick share, no fund for widows, and the dinner in the mangroves (29c620b5). The guilds by name (9448da08), what each cost (65c034e1) and two months of holidays (3badc795). Entry is given for three guilds only: the wheel workers and drillers show no price |

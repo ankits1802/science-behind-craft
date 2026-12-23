@@ -59,7 +59,7 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 | A03 | The trench's width and layers; the pots mouth down with a hole broken in the base; sunset to sunrise; which stones go back | 5 | Fig. 13 (also 1) | PROCESS | A | Gazetteer p. 199; Census, baking |
 | A04 | Where each other stone comes from: Ranpur, Tankara and Bud Kotra, the river Majam near Kapadvanj, Mardak Beyt; how each is gathered and by whom | 3 | Fig. 7 | GEOGRAPHY; MATERIALS | A | Gazetteer pp. 199 to 201; Census Table XII |
 | A05 | Dyeing at Idar-Oberstein as the monograph tells it: honey, acid, porous and dense layers, since when | 4 | Fig. 10 | CHEMISTRY | A | Census, artificial colouring |
-| A06 | The monograph's temperature range (the text layer prints "3000 to 4500 C" for 300° to 450°; confirm on the page image) | 5 | Fig. 15 | CHEMISTRY | A | Census, para on baking |
+| A06 | The monograph's temperature range (the text layer prints "300 0 to 450 0 C."; the page image confirms 300° to 450° C) | 5 | Fig. 15 | CHEMISTRY | A | Census, para on baking |
 | A07 | The life and price of each tool: the horn hammer's fifteen days first; what each trade needs to set up | 6 | Fig. 17 | MATERIALS; ECONOMICS | A | Census Table XIII and the investment table |
 | A08 | The monograph's quality names for Rajpipla stones (selan, madhyam, tukri, asli, malai) and what makes each | 6 | Fig. 18 | MATERIALS | A | Census, raw materials |
 | A09 | The driller's words: vindhar, sari, bhinthi, khamanu, ghodaveh (a mis-bored bead), gabha (waste); the coconut cup under the left palm; the seven villages of the drillers | 7 | Fig. 21 (also 22, 70) | PROCESS; SOCIETY | A | Census, drilling and glossary |
@@ -88,7 +88,7 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 | A32 | Piece rates per thousand; average household income | 13 | Fig. 49 | ECONOMICS | A | Census, wages and income tables |
 | A33 | Africa's share of exports; Nigeria's duty in 1955 and 1962; exports from 1804 to 1878 | 13 | Fig. 50 | ECONOMICS | A | Census, markets and tables |
 | A34 | The five guilds: entry feasts, the Nawab's fee, holidays, fines, the sick member's share, the polishers who left and came back | 15 | Fig. 57 | SOCIETY | A | Gazetteer pp. 204 to 205 |
-| A35 | Four lives, verbatim, and the proverb *Je khande tasbi te khare kasbi* in script | 15 | Fig. 58 | SOCIETY | A | Census, biographies. Follow `people-rule.md`; quotes on family illness only if the figure needs them |
+| A35 | Four lives, verbatim, and the proverb *Je khande tasbi te thay kasbi* (the page prints *thay*, not *khare*) in script | 15 | Fig. 58 | SOCIETY | A | Census, biographies. Follow `people-rule.md`; quotes on family illness only if the figure needs them |
 
 ### Lane B: the bench and the science
 
@@ -199,3 +199,45 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 - Photographs, film or interviews of Khambhat's makers, kilns, drills and the Jhagadia mines, from the Centre's own field visits. None is held.
 - Permission for the Penn Museum's photographs of 1981, J. M. Kenoyer's on harappa.com, CNRS Images' of Khambhat, and the plates of the 1961 monograph, whose catalogue page says "©ORGI Digital Library, All Rights Reserved".
 - A reader of Gujarati for the craft's words and the translated page.
+
+<!-- shortfalls:start -->
+
+## Shortfalls after the research
+
+Written 2026-12-23, after two waves. "Wanted" is the storyboard's count of facts at home. A chapter not listed meets its facts.
+
+**The page holds 390 published facts of 770 wanted, and 64 works of 140.** Two bounds explain most of the gap. The open papers on what agate is made of refuse the reader, and the page has two deep books (the 1961 monograph and Roux's) where it hoped for many. Chapters 16, 18 and 19 reuse other chapters' facts.
+
+| Ch. | Facts, published / wanted | Short | Works / target | What is missing, and what was searched |
+|---|---|---|---|---|
+| 1. The answer | 3 / 8 | 5 | 1 / 10 | The answer reuses chapter 5's facts; it needs none of its own beyond these. |
+| 2. The work | 19 / 34 | 15 | 10 / 18 | Bead names with their meanings and sizes (A23), the banded dish as an object (A21), and the thin cup's own measurements, which wait (b300da20). Read: the V&A's pages for five Cambay pieces, the Gazetteer's designs, the 1961 monograph's designs, Roux's table of beads. |
+| 3. Akik | 24 / 58 | 34 | 13 / 21 | The mineral definitions (B02) and the monograph's Table XII (A02). Table XII was read on the page image, but its text layer slips the columns, so no quote can match. Gliozzo 2019 answers the reader with 403. The other names came from Law, Kenoyer and the GI journal. |
+| 4. Inside an agate | 7 / 40 | 33 | 3 / 14 | What the bands, fibres, pores and iron phases are (B03, B04) and how agate is dyed (B05). **The largest shortfall for its size, and the reason is access, not search.** Götze 2020 and Zhou 2022 (MDPI) bar the reader by robots.txt; Li 2023 and Rupani 2024's hosts redirect without end; 10.1180/emu-notes.20.2 answers 403. Only facts tied to this stone pass the gate, so general mineralogy was not sent. |
+| 5. The fire | 36 / 66 | 30 | 14 / 24 | Goethite to hematite with a temperature (B06), cracking in agate itself and not in flint (B07), and the kiln's two builds (B08). The colouring papers are among those refused above. |
+| 6. Breaking it well | 27 / 46 | 19 | 6 / 16 | What a direct blow does to a blank (B11). Read: Roux chapters 2, 5 and 6, Kenoyer 1991 and 2003, Possehl. Six facts wait. |
+| 7. Two holes that meet | 24 / 48 | 24 | 7 / 16 | The shape of a stone-drilled bore (B17: the 2003 scan is too poor to quote) and the bench's own words (A09). Read: Roux chapters 4 and 6, Kenoyer 1991, Possehl, the Gazetteer. Five facts wait. |
+| 8. A thousand beads at once | 27 / 36 | 9 | 6 / 15 | Little: a second study of bag polishing, and the price of each disc. Five facts wait. |
+| 9. Out of old rivers | 24 / 60 | 36 | 10 / 18 | **Who leases the mines now, and under what rule (C03): nothing found.** Two registry and web searches (mining lease, agate, minor mineral, Jhagadia, district survey report) returned soil and groundwater papers and IBM's Yearbooks for all India, which were not opened. No lease list and no rule for agate turned up. How agate fills Deccan cavities (C02) rests on two papers. |
+| 10. A year with the pits shut | 27 / 62 | 35 | 15 / 27 | What a pit leaves behind (C05: two forest facts wait), and named plants and animals at the bench (C06: two published). The climate in a source's words (C20); the months themselves come from the site's district data. One search for abandoned pits and forest loss at Ratanpur and Jhagadia returned nothing about the place. The soils of Jhagadia and the tides of the Gulf were found and not read. |
+| 11. The same steps, since Lothal | 69 / 80 | 11 | 24 / 30 | The Gazetteer's own list of its sources (A26) and matching phrases in the monograph (A27), so Fig. 42 is reduced. The INAA counts by site (C08): Law's chapter 8 is 38 MB against a cap of 16. |
+| 12. Made for every shore | 31 / 44 | 13 | 17 / 24 | The Ur beads' own records (C13): its pages answer the reader with 403, and the Met's robots.txt bars it. Wear in the Naga hills by a museum record (C12). One search of museum collections for Cambay beads in Naga, Nigerian and Malian use. |
+| 13. What a bead is worth | 15 / 50 | 35 | 7 / 20 | Prices and pay after 2010, and the logo's validity with its count of users (C16). Read: the GI registry's applications 101 and 508, part of Patel and Rangiya 2018. One more search for wages and exports found no newer study. |
+| 14. The dust | 20 / 52 | 32 | 10 / 22 | More studies. The health papers that open were read whole (Falk 2019, Bhagia and Sadhu 2008 through its archived copy, Chaudhury 2010 and 2012, Rupani 2023). Rupani 2024 and PMC's own pages refuse the reader.  |
+| 15. Many hands | 37 / 52 | 15 | 9 / 18 | Any count of agate workers since 2011 (C17: one search, none found), and where the figure of 50,000 began (B33). Four facts wait. |
+| 17. Kin | 0 / 34 | 34 | 0 / 30 | Kin is built by links to pages that already hold the facts (Agra Marble Inlay above all), so it stores none here. Their facts keep their homes there. No source joins Khambhat to Jaipur's or Kapadvanj's lapidaries by family or training (C18). |
+
+**What follows for the build.** A chapter does not reach its sentence target by padding. It is written to the facts it holds and to the links it owes; chapters 4, 13 and 14 will be shorter than the storyboard asks. The page is set beside the bar by eye.
+
+**The words in Gujarati (C19).** Started, thin: no dictionary entry is a published fact. The tool in chapter 18 uses the words the sources print, in roman letters, until a reader of Gujarati checks the script.
+
+### Only the owner can supply, after both waves
+
+- **Photographs, film or interviews of Khambhat's benches, kilns and drills, and of the Jhagadia pits.** The largest gain for chapters 5 to 9.
+- **The open papers the reader refuses**, given as files: Götze 2020 (10.3390/min10111037), Zhou 2022 (10.3390/min12060677), Li 2023 (10.1186/s40494-023-01039-7), Gliozzo 2019 (10.1180/emu-notes.20.2), all CC BY. They fill chapter 4 and Figs. 9, 10 and 11.
+- **Law's chapter 8** in a smaller file: Fig. 39's counts.
+- **A reader of Gujarati** for the words of Fig. 66 and the translated page.
+- **Permission** for the Penn Museum's photographs of 1981, Kenoyer's on harappa.com, CNRS Images' of Khambhat, and the 1961 monograph's plates.
+- **A Professor or Admin to read the queue in `waiting.md`**, the thin cup (b300da20) first: it gives Fig. 2 back its title.
+
+<!-- shortfalls:end -->
