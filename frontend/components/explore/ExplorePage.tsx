@@ -26,7 +26,7 @@ const COLUMNS: Readonly<Record<DoorCover["kind"], Columns>> = { making: NARROW, 
 function Door({ view, lead = false, side = "start", kicker }: { view: DoorView; lead?: boolean; side?: Side; kicker: string }) {
   const { door, cover } = view;
   const columns = (lead ? EVEN : COLUMNS[cover.kind])[side];
-  const wordsFirst = cover.kind === "science";
+  const wordsFirst = cover.kind === "science" || cover.kind === "still";
   const picture = (
     <div className={cn("min-w-0 lg:row-span-2 lg:row-start-1", columns.picture)}>
       <DoorPicture view={view} priority={lead} />
