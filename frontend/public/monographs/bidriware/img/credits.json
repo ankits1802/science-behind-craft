@@ -900,19 +900,6 @@
             "retrieved": "2026-12-23",
             "changes": "one view cut from the figure"
         },
-        "fort-clay-micrograph-rolla": {
-            "files": [
-                "fort-clay-micrograph-rolla-684.jpg"
-            ],
-            "shows": "Electron micrograph of unused fort clay, scale bar 20 micrometres, the paper’s Fig. 7",
-            "author": "Krishna Priya Rolla and others",
-            "licence": "CC BY-NC 4.0",
-            "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-            "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
-            "via": null,
-            "retrieved": "2026-12-23",
-            "changes": null
-        },
         "bidri-huqqa-base-met": {
             "files": [
                 "bidri-huqqa-base-met-500.jpg",
@@ -1023,6 +1010,19 @@
             "via": "Wikimedia Commons",
             "retrieved": "2026-12-23",
             "changes": "cropped to one part; resized"
+        },
+        "fort-clay-grains-rolla": {
+            "files": [
+                "fort-clay-grains-rolla-409.jpg"
+            ],
+            "shows": "Electron micrograph of unused fort clay, scale bar 20 micrometres, the paper’s Fig. 7",
+            "author": "Krishna Priya Rolla and others",
+            "licence": "CC BY-NC 4.0",
+            "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+            "via": null,
+            "retrieved": "2026-12-23",
+            "changes": "cropped inside the instrument’s frame; its scale bar redrawn at the same length"
         }
     }
 }

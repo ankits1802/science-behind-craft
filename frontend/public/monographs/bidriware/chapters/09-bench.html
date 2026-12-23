@@ -112,6 +112,42 @@
 #fig-wire .v-w { display: block; }
 #fig-wire .v-n { display: none; }
 }
+#fig-kit .kt { display: grid; gap: var(--space-5); }
+#fig-kit .kt-l { padding: var(--space-3) var(--space-4); }
+#fig-kit .kt-l li + li { border-top: 1px solid var(--dye-bdr-lead); }
+#fig-kit .kt-b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-4); width: 100%; min-height: var(--target); padding: 6px 0; border: 0; background: none; color: var(--dye-bdr-ink); text-align: start; cursor: pointer; }
+#fig-kit .kt-b:disabled { cursor: default; }
+#fig-kit .kt-n { font: 480 calc(1rem * var(--p))/1.12 var(--font-headline); letter-spacing: -0.01em; }
+#fig-kit .kt-p { font: 600 var(--text-label)/1.3 var(--font-ui); font-variant-numeric: tabular-nums; }
+#fig-kit .kt-b[aria-pressed="false"] .kt-n { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--dye-bdr-ink-2); }
+#fig-kit .kt-s { display: grid; gap: var(--space-3); align-content: center; }
+#fig-kit .kt-t { font: 480 var(--text-title)/1.05 var(--font-headline); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#fig-kit .kt-bar { height: 22px; border: 2px solid var(--dye-bdr-line); }
+#fig-kit .kt-bar i { display: block; height: 100%; width: var(--w); background: var(--dye-bdr-line); }
+#fig-kit .wx { display: grid; gap: var(--space-4); }
+#fig-kit .wx-b { display: flex; margin-top: var(--space-2); border: 2px solid var(--dye-bdr-card); }
+#fig-kit .wx-b span { flex: var(--g) 0 0; min-width: 0; display: grid; gap: 2px; padding: 12px 6px; background: var(--dye-bidri-black); color: var(--photo-ink-1); font: 500 var(--text-caption)/1.2 var(--font-ui); }
+#fig-kit .wx-b span + span { border-inline-start: 2px solid var(--dye-bdr-card); }
+#fig-kit .wx-b b { font-weight: 600; }
+#fig-kit .wx-b .wx-d { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); }
+#fig-kit .wx-b .wx-o { background: var(--dye-bdr-brass); color: var(--dye-bdr-ink); }
+#fig-kalams .kl-o { margin-bottom: var(--space-6); }
+#fig-kalams .kl { display: grid; gap: var(--space-5); }
+#fig-kalams .tbk { fill: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); stroke: var(--dye-bdr-card); stroke-width: 5; }
+#fig-kalams .kl-p .ah { margin-top: var(--space-3); }
+#fig-kalams .hairl, #fig-kalams [data-tool="draw"] .a { fill: none; stroke: var(--dye-bidri-white); stroke-width: 1.6; }
+#fig-kalams .grv, #fig-kalams [data-tool="cut"] .a { fill: none; stroke: var(--dye-bidri-white); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kalams .grs, #fig-kalams [data-tool="cut"] .b { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-2px, 3px); }
+#fig-kalams .wir, #fig-kalams [data-tool="flat"] .a { fill: none; stroke: color-mix(in srgb, var(--dye-bidri-silver) 50%, var(--photo-ink-1)); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kalams .den, #fig-kalams [data-tool="flat"] .b { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0.1 14; }
+#fig-kalams [data-tool="draw"] .b { fill: none; }
+#fig-kalams.mine .kl-m { opacity: 0; }
+#fig-kalams.mine .kl-p svg { touch-action: none; cursor: crosshair; }
+@media (min-width: 768px) {
+#fig-kit .kt { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); }
+#fig-kit .wx { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+#fig-kalams .kl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
@@ -176,7 +212,27 @@
 
 </div>
 </figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-groove" data-script="/monographs/bidriware/figures/fig-groove.js" data-facts="0be170f7 09f2cc25 1bbc056a 31b59f80" aria-labelledby="fig-groove-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-kalams" data-script="/monographs/bidriware/figures/fig-kalams.js" data-facts="ba123671 123302a4 de0f4532 1bbc056a" aria-labelledby="fig-kalams-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kalams-t">Three pens of steel</h3>
+<p class="chart-dek">A tool is known by its mark. The same stroke, made three times on the passing black.</p>
+</figcaption>
+<div class="fig-body"><div class="kl-o"><figure class="plate " id="pic-engraving-point-detail">
+<div class="ph"><img src="/monographs/bidriware/img/engraving-point-detail-960.jpg" srcset="/monographs/bidriware/img/engraving-point-detail-500.jpg 500w, /monographs/bidriware/img/engraving-point-detail-960.jpg 960w, /monographs/bidriware/img/engraving-point-detail-1600.jpg 1600w" sizes="(min-width: 1200px) 990px, 100vw" width="960" height="690" alt="Two hands close to. A thin steel point rests on the rim of a dark oval disc, and a small hammer with a wooden handle is about to strike it. A row of short bright cuts follows the rim up to the point." loading="lazy" decoding="async"><svg viewBox="0 0 960 690" data-fit aria-hidden="true" focusable="false"><path class="pd" d="M692 387L339 499"/><path class="pw" d="M692 387L339 499"/><text class="pl" x="702" y="391" text-anchor="start">the point</text><path class="pd" d="M692 104L581 155"/><path class="pw" d="M692 104L581 155"/><text class="pl" x="702" y="106" text-anchor="start">hammer head</text><path class="pd" d="M692 559L404 549"/><path class="pw" d="M692 559L404 549"/><text class="pl" x="702" y="565" text-anchor="start">cut so far</text></svg></div>
+<figcaption><p class="cap">The cutting point at work: behind it, a row of short bright marks; before it, plain dark metal.</p><p class="credit" data-credit="engraving-point-detail"></p></figcaption>
+</figure></div><div class="kl"><div class="kl-p" data-tool="draw"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-draw-st fig-kalams-draw-sd"><title id="fig-kalams-draw-st">The drawing kalam’s mark</title><desc id="fig-kalams-draw-sd">One hair-thin pale line on black.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="hairl" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The drawing kalam</p><p class="an"><span class="s" data-src="ba123671">Its end is as sharp as a needle, to sketch the design; a second pen, the chilne-ki-kalam, is a chisel for chasing.</span></p></div>
+<div class="kl-p" data-tool="cut"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-cut-st fig-kalams-cut-sd"><title id="fig-kalams-cut-st">The cutting kalam’s mark</title><desc id="fig-kalams-cut-sd">A broad pale groove with one shaded inner wall.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="grv" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="grs" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The cutting kalam</p><p class="an"><span class="s" data-src="123302a4">Workers rub its tip on a whetstone into the shape of a lion’s face, and it cuts a little more on the inside of the line.</span></p></div>
+<div class="kl-p" data-tool="flat"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-flat-st fig-kalams-flat-sd"><title id="fig-kalams-flat-st">The flat chisel’s work</title><desc id="fig-kalams-flat-sd">The groove is filled with a bright wire that carries small round dents.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="grv" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="wir" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="den" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The flat chisel</p><p class="an">It cuts nothing: it holds the wire while the hammer drives it home, as in <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a>.</p></div></div>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="clear">Clear the pads and draw</button><button class="kv-btn sm" type="button" data-a="back">Show the three marks</button></div>
+<p class="an"><span class="s" data-src="de0f4532">For munauwatkari, chased work, there are two more: a U-shaped chisel and a flat-headed one, unlike the everyday kind.</span></p></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The marks are drawn at large scale from the words; none is measured. The photograph is a nearer view of the engraver in <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div><div class="spread"><figure class="kv-fig wide" id="fig-groove" data-script="/monographs/bidriware/figures/fig-groove.js" data-facts="0be170f7 09f2cc25 1bbc056a 31b59f80" aria-labelledby="fig-groove-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-groove-t">A wire, a groove, a hammer</h3>
@@ -186,10 +242,10 @@
 <div class="ph"><img src="/monographs/bidriware/img/wire-meets-tile-detail-960.jpg" srcset="/monographs/bidriware/img/wire-meets-tile-detail-500.jpg 500w, /monographs/bidriware/img/wire-meets-tile-detail-960.jpg 960w" sizes="(min-width: 1200px) 990px, 100vw" width="960" height="617" alt="Close view of the tile: a flat iron chisel stands on a thread of silver; round the edge a border of small triangles is already filled with fine lines, and the middle holds only a scratched grid." loading="lazy" decoding="async"><svg viewBox="0 0 960 617" data-fit role="img" aria-labelledby="fig-groove-p-st fig-groove-p-sd"><title id="fig-groove-p-st">The tile, labelled</title><desc id="fig-groove-p-sd">Labels: the wire comes in from the left, the flat chisel holds it down, the border is filled with lines, and a grid is scratched in the middle.</desc><path class="pd" d="M120 170L150 262"/><path class="pw" d="M120 170L150 262"/><text class="pl" x="129" y="170" dominant-baseline="central">the wire</text><path class="pd" d="M640 84L514 180"/><path class="pw" d="M640 84L514 180"/><text class="pl" x="649" y="84" dominant-baseline="central">flat chisel</text><path class="pd" d="M330 540L345 400"/><path class="pw" d="M330 540L345 400"/><text class="pl" x="339" y="540" dominant-baseline="central">filled border</text><path class="pd" d="M330 80L430 250"/><path class="pw" d="M330 80L430 250"/><text class="pl" x="321" y="80" dominant-baseline="central" text-anchor="end">scratched grid</text></svg></div>
 <figcaption><p class="cap">The same tile, close to. The border is filled; the middle is still a scratched grid.</p><p class="credit" data-credit="wire-meets-tile-detail"></p></figcaption>
 </figure>
-<ol class="gr-g"><li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-1-st fig-groove-1-sd"><title id="fig-groove-1-st">The groove</title><desc id="fig-groove-1-sd">A narrow groove in pale metal, a little wider at its foot than at its mouth.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/></svg><p class="ah">1. Cut</p><p class="an">A groove, a little wider below: see <a class="kv-figref inline" href="#fig-kalams" data-fig-ref></a>.</p></li>
-<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-2-st fig-groove-2-sd"><title id="fig-groove-2-st">The wire laid</title><desc id="fig-groove-2-sd">A round silver wire sits on the mouth of the groove under the tip of a flat chisel.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/><path class="m-silver ske" d="M80 38a15 15 0 1 0 .1 0Z"/><path class="tool" d="M66 0H94L90 37H70Z"/></svg><p class="ah">2. Lay</p><p class="an">The wire over the cut, under the flat chisel.</p></li>
-<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-3-st fig-groove-3-sd"><title id="fig-groove-3-st">The wire struck</title><desc id="fig-groove-3-sd">Silver fills the groove and stands a little proud of the face, spread over its edges.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/><path class="m-silver ske blow" data-blow="0" d="M80 38a15 15 0 1 0 .1 0Z" hidden/><path class="m-silver ske blow" data-blow="1" d="M80 42C96 42 98 52 97 60C97 74 95 84 80 84S63 74 63 60C62 52 64 42 80 42Z" hidden/><path class="m-silver ske blow" data-blow="2" d="M80 45C100 45 103 53 99 59C99 76 102 88 98 93C92 97 68 97 62 93C58 88 61 76 61 59C57 53 60 45 80 45Z" hidden/><path class="m-silver ske blow" data-blow="3" d="M80 47C104 47 110 55 98 58L104 100H56L62 58C50 55 56 47 80 47Z"/></svg><p class="ah">3. Strike</p><p class="an">The silver spreads into the groove and over its lips.</p></li>
-<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-4-st fig-groove-4-sd"><title id="fig-groove-4-st">Filed level</title><desc id="fig-groove-4-sd">The silver fills the groove and ends level with the face.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="m-silver ske" d="M62 58H98L104 100H56Z"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/></svg><p class="ah">4. File</p><p class="an">Silver and metal end in one face.</p></li></ol>
+<ol class="gr-g"><li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-1-st fig-groove-1-sd"><title id="fig-groove-1-st">The groove</title><desc id="fig-groove-1-sd">A narrow groove in pale metal, a little wider at its foot than at its mouth.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H66L50 100H110L94 58H160V132H0Z"/><path class="skin" d="M0 58H66M94 58H160"/><path class="ink" d="M0 58H66L50 100H110L94 58H160"/></svg><p class="ah">1. Cut</p><p class="an">A groove, a little wider below: see <a class="kv-figref inline" href="#fig-kalams" data-fig-ref></a>.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-2-st fig-groove-2-sd"><title id="fig-groove-2-st">The wire laid</title><desc id="fig-groove-2-sd">A round silver wire sits on the mouth of the groove under the tip of a flat chisel.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H66L50 100H110L94 58H160V132H0Z"/><path class="skin" d="M0 58H66M94 58H160"/><path class="ink" d="M0 58H66L50 100H110L94 58H160"/><path class="m-silver ske" d="M80 38a15 15 0 1 0 .1 0Z"/><path class="tool" d="M66 0H94L90 37H70Z"/></svg><p class="ah">2. Lay</p><p class="an">The wire over the cut, under the flat chisel.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-3-st fig-groove-3-sd"><title id="fig-groove-3-st">The wire struck</title><desc id="fig-groove-3-sd">Silver fills the groove and stands a little proud of the face, spread over its edges.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H66L50 100H110L94 58H160V132H0Z"/><path class="skin" d="M0 58H66M94 58H160"/><path class="ink" d="M0 58H66L50 100H110L94 58H160"/><path class="m-silver ske blow" data-blow="0" d="M80 38a15 15 0 1 0 .1 0Z" hidden/><path class="m-silver ske blow" data-blow="1" d="M80 42C96 42 98 52 97 60C97 74 95 84 80 84S63 74 63 60C62 52 64 42 80 42Z" hidden/><path class="m-silver ske blow" data-blow="2" d="M80 45C100 45 103 53 99 59C99 76 102 88 98 93C92 97 68 97 62 93C58 88 61 76 61 59C57 53 60 45 80 45Z" hidden/><path class="m-silver ske blow" data-blow="3" d="M80 47C100 47 106 55 94 58L110 100H50L66 58C54 55 60 47 80 47Z"/></svg><p class="ah">3. Strike</p><p class="an">The silver spreads into the groove and over its lips.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-4-st fig-groove-4-sd"><title id="fig-groove-4-st">Filed level</title><desc id="fig-groove-4-sd">The silver fills the groove and ends level with the face.</desc><rect class="m-card" width="160" height="132"/><path class="m-alloy" d="M0 58H66L50 100H110L94 58H160V132H0Z"/><path class="m-silver ske" d="M66 58H94L110 100H50Z"/><path class="ink" d="M0 58H66L50 100H110L94 58H160"/></svg><p class="ah">4. File</p><p class="an">Silver and metal end in one face.</p></li></ol>
 <div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="strike">Strike the wire</button><button class="kv-btn sm" type="button" data-a="again">A fresh wire</button></div>
 <div class="fig-notes"><div class="keep"><h4>The hammer’s signature</h4><p><span class="s" data-src="09f2cc25">On one old box, an optical instrument found small, neat, round dents in the inlay; its examiners took them for the marks of the hammer.</span></p></div><div class="keep"><h4>Not known</h4><p>No source we read shows the wire in section, or measures how tightly it holds.</p></div></div></div>
 <div class="fig-foot">
@@ -238,7 +294,26 @@
 
 </div>
 </figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-count-steps" data-facts="69981fc3 449f1dbc 6064a0b7 abcda45b 2e65c333 ba8947ff bfc08614" aria-labelledby="fig-count-steps-t">
+<div class="spread" id="tools"><figure class="kv-fig wide" id="fig-kit" data-script="/monographs/bidriware/figures/fig-kit.js" data-facts="186c9cd5 8fcdebf6 0b4acd13 1c815745 07ae95c5 3183d43c" aria-labelledby="fig-kit-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kit-t">A workshop’s tools, priced in 1962</h3>
+<p class="chart-dek">Each name is set at a size that follows its price. The twelve chisels that draw every flower are among the cheapest things on the list.</p>
+</figcaption>
+<div class="fig-body"><div class="kt"><ul class="kt-l cardp"><li style="--p:3.50"><button type="button" class="kt-b" data-lo="12" data-hi="60" aria-pressed="true" disabled><span class="kt-n">Vice</span><span class="kt-p">Rs 12 to 60</span></button></li><li style="--p:2.61"><button type="button" class="kt-b" data-lo="25" data-hi="25" aria-pressed="true" disabled><span class="kt-n">Grinder</span><span class="kt-p">Rs 25</span></button></li><li style="--p:2.37"><button type="button" class="kt-b" data-lo="1.5" data-hi="18" aria-pressed="true" disabled><span class="kt-n">File</span><span class="kt-p">Rs 1.50 to 18</span></button></li><li style="--p:2.21"><button type="button" class="kt-b" data-lo="14" data-hi="14" aria-pressed="true" disabled><span class="kt-n">Hand drill</span><span class="kt-p">Rs 14</span></button></li><li style="--p:1.72"><button type="button" class="kt-b" data-lo="5" data-hi="5" aria-pressed="true" disabled><span class="kt-n">Wire-drawing scale</span><span class="kt-p">Rs 5</span></button></li><li style="--p:1.65"><button type="button" class="kt-b" data-lo="4" data-hi="4" aria-pressed="true" disabled><span class="kt-n">Scraper</span><span class="kt-p">Rs 4</span></button></li><li style="--p:1.65"><button type="button" class="kt-b" data-lo="4" data-hi="4" aria-pressed="true" disabled><span class="kt-n">A dozen chisels</span><span class="kt-p">Rs 4</span></button></li></ul>
+<div class="kt-s"><p class="ah">All seven lines</p><p class="kt-t" data-total>Rs 65.50 to 130</p><div class="kt-bar" role="img" aria-label="Seven lines come to 65.50 to 130 rupees of a whole kit of about 1,000 rupees."><i data-bar style="--w:13.0%"></i></div><p class="ak">of about Rs 1,000</p>
+<p class="an"><span class="s" data-src="1c815745">The tools of each of Hyderabad’s two co-operative societies were put at about Rs 1,000 in all.</span></p>
+<p class="an"><span class="s" data-src="186c9cd5">A stock report of January 1962 gives the drill, the scraper, the wire-drawing scale and the dozen chisels their prices.</span> <span class="s" data-src="8fcdebf6">The vice and the grinder stand in the same report.</span></p></div></div>
+<div class="wx"><div><p class="ah">The wax that holds the work</p><div class="wx-b" role="img" aria-label="Wax 250 grams, resin 250 grams, wood ash 100 grams, oil 100 grams."><span style="--g:250">wax<b>250 g</b></span><span style="--g:250">resin<b>250 g</b></span><span class="wx-d" style="--g:100">ash<b>100 g</b></span><span class="wx-o" style="--g:100">oil<b>100 g</b></span></div></div>
+<p class="an"><span class="s" data-src="07ae95c5">Boiled together, these make the setting wax that keeps a piece from breaking while it is engraved and the silver is set.</span></p></div>
+<div class="fig-notes"><div class="keep"><h4>A file’s second life</h4><p><span class="s" data-src="0b4acd13">A file lasted about a month; once used up, it was made into scrapers and chisels.</span></p></div><div class="keep"><h4>From another town</h4><p><span class="s" data-src="3183d43c">The crucibles came to Hyderabad from Rajahmundry.</span></p></div><div class="keep"><h4>Seen at work</h4><p>Chisel, hammer, wire and wax lie on the bench in <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a>; no open photograph of a whole kit was found.</p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Totals are computed. The report lists more tools than the lines quoted here, and the file’s price comes from the monograph’s own text, not from the report.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div><div class="spread"><figure class="kv-fig wide" id="fig-count-steps" data-facts="69981fc3 449f1dbc 6064a0b7 abcda45b 2e65c333 ba8947ff bfc08614" aria-labelledby="fig-count-steps-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-count-steps-t">Three parts, four, eight, or thirty-six?</h3>
