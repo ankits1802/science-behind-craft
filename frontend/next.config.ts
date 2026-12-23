@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import type { NextConfig } from "next";
 
+import { OFFLINE_WORKER, OFFLINE_WORKER_OFF } from "./lib/exhibitOffline";
 import { doorsInBuild } from "./lib/server/exploreRoutes";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -101,6 +102,10 @@ export const PICTURE_WIDTHS = [330, 500, 960, 1280, 1920];
 export const PICTURE_QUALITIES = [80];
 export const PICTURE_CACHE_SECONDS = 31_536_000;
 
+function exhibitOfflineRewrites() {
+  return process.env.EXHIBIT_OFFLINE === "off" ? [{ source: OFFLINE_WORKER, destination: OFFLINE_WORKER_OFF }] : [];
+}
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -126,7 +131,7 @@ const nextConfig: NextConfig = {
     root: __dirname
   },
   async rewrites() {
-    return { beforeFiles: BUILT_MONOGRAPHS.map(builtMonographRewrite), afterFiles: [], fallback: [] };
+    return { beforeFiles: [...BUILT_MONOGRAPHS.map(builtMonographRewrite), ...exhibitOfflineRewrites()], afterFiles: [], fallback: [] };
   },
   async headers() {
     return [
