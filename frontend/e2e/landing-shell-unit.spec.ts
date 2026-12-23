@@ -112,12 +112,14 @@ test("the landing is about the whole collection: monographs from every family, t
 test("the landing's appbar names the atlas, the map and the categories, and the reading bar keeps them at every width", () => {
   const links = publicLinks("/categories/Textiles-Based-Craft-Category");
   expect(links.map((link) => [link.label, link.href, link.current])).toEqual([
+    ["Explore", "/explore", false],
     ["Atlas", "/crafts", false],
     ["Map", "/map", false],
     ["Categories", "/crafts#atlas-index", true],
     ["Compare", "/compare", false]
   ]);
   expect(publicLinks("/crafts/Kutch-Ajrakh", "#categories").map((link) => [link.href, link.current])).toEqual([
+    ["/explore", false],
     ["/crafts", true],
     ["/map", false],
     ["#categories", false],
@@ -125,7 +127,7 @@ test("the landing's appbar names the atlas, the map and the categories, and the 
   ]);
   const account = createElement("a", { href: "/login" }, "Sign in");
   const markup = renderToStaticMarkup(createElement(ReadingBarView, { links, account }));
-  expect(markup).toMatch(/<nav class="kv-pnav" aria-label="Reading"[^>]*>.*>Atlas<.*>Map<.*>Categories<.*>Compare<.*<\/nav>/);
+  expect(markup).toMatch(/<nav class="kv-pnav" aria-label="Reading"[^>]*>.*>Explore<.*>Atlas<.*>Map<.*>Categories<.*>Compare<.*<\/nav>/);
   expect(markup).not.toContain("max-md:hidden");
   expect(markup).not.toContain('data-testid="menu-button"');
   expect(markup).toContain('<div class="kv-bar-end" data-testid="reading-bar"><a href="/login">Sign in</a></div>');

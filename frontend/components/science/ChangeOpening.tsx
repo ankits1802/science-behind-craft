@@ -28,7 +28,7 @@ function ChangeLane({ lane, step, priority }: { lane: ChangeLaneView; step: numb
   );
 }
 
-function Change({ change, priority }: { change: IdeaChangeView; priority: boolean }) {
+export function Change({ change, priority }: { change: IdeaChangeView; priority: boolean }) {
   const heading = useId();
   const [step, setStep] = useState(restingStep(change));
   const [moved, setMoved] = useState(false);

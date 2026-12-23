@@ -43,9 +43,15 @@
     .kv-pnav {
       order: 3;
       flex-basis: 100%;
-      margin-inline: -0.625rem;
-      overflow-x: auto;
-      scrollbar-width: none;
+      justify-content: space-between;
+      gap: 0;
+      margin-inline: -0.25rem;
+    }
+
+    .kv-pnav-link {
+      justify-content: center;
+      min-width: var(--target);
+      padding-inline: 0.25rem;
     }
   }
 
