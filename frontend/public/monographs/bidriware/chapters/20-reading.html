@@ -1,14 +1,99 @@
-<section class="kv-ch" id="reading" data-stub data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
+<section class="kv-ch" id="reading" data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
+<style>
+#reading .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#reading .kv-pick button { min-height: var(--target); }
+#reading .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#reading [hidden] { display: none; }
+#reading .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#reading .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#reading .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#reading .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#reading .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#reading .edge { stroke: var(--dye-bdr-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#reading .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#reading .m-alloy { fill: var(--dye-bidri-white); } #reading .m-black { fill: var(--dye-bidri-black); } #reading .m-silver { fill: var(--dye-bidri-silver); } #reading .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #reading .m-brass { fill: var(--dye-bdr-brass); } #reading .m-gold { fill: var(--dye-bdr-gold); } #reading .m-copper { fill: var(--dye-bdr-copper); } #reading .m-cup { fill: var(--dye-bdr-cuprite); } #reading .m-earth { fill: var(--dye-bdr-earth); } #reading .m-bath { fill: var(--dye-bdr-bath); } #reading .m-lead { fill: var(--dye-bdr-lead); } #reading .m-card { fill: var(--dye-bdr-card); }
+#reading .on-card { fill: var(--dye-bdr-ink); }
+#reading svg[data-fit] .lab.on-card { fill: var(--dye-bdr-ink); }
+#reading .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#reading .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-languages .ei { display: grid; gap: var(--space-5) var(--space-6); counter-reset: ei; }
+#fig-languages .ei li { counter-increment: ei; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-3); }
+#fig-languages .ei li::before { content: counter(ei); display: grid; place-items: center; grid-row: 1 / span 2; width: 44px; height: 44px; background: var(--dye-bidri-black); color: var(--dye-bidri-silver); border: 2px solid var(--dye-bdr-card); font: 400 1.25rem/1 var(--font-headline); font-variant-numeric: lining-nums; }
+#fig-languages .ei h4 { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-languages .ei p { font: 400 var(--text-body)/1.45 var(--font-reading); color: var(--ink-1); }
+#fig-terms .kv-pick { margin-bottom: var(--space-5); }
+#fig-terms .tm { display: grid; }
+#fig-terms .tm > div { display: grid; gap: 2px var(--space-5); align-content: start; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-terms .tm > div[hidden] { display: none; }
+#fig-terms dt { font: italic 400 var(--text-body)/1.35 var(--font-reading); color: var(--ink-1); }
+#fig-terms dd { font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
+#fig-terms .tm-k { display: block; margin-top: 2px; font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+#fig-terms .tm-k bdi { font-size: 1.15em; color: var(--ink-1); }
+#fig-ask .qa { display: grid; column-gap: var(--space-6); align-items: start; }
+#fig-ask details { border-top: 1px solid var(--rule); }
+#fig-ask summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; font: 500 var(--text-ui-lg)/1.35 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }
+#fig-ask summary::-webkit-details-marker { display: none; }
+#fig-ask summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-end: 4px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }
+#fig-ask details[open] summary::after { transform: rotate(-135deg); }
+#fig-ask details p { padding-bottom: var(--space-4); font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
+@media (min-width: 640px) {
+#fig-ask .qa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+#fig-languages .ei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-terms .tm { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+}
+@media (min-width: 1200px) {
+#fig-terms .tm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print {
+#fig-ask details::details-content { content-visibility: visible; display: block; }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="reading-h">Reading tools</h2>
+<p class="t-lede">The page in short, its words, and the questions a visitor brings to the shop.</p>
 </div>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-languages" aria-labelledby="fig-languages-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-languages-t">The page in short, in five languages</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-terms" aria-labelledby="fig-terms-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-terms-t">The bench’s words</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-ask" aria-labelledby="fig-ask-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-ask-t">Questions people ask</h3></figcaption></figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-languages" data-facts="5daf44e5 ba429e0f 50559522 4d03f226 9f1f3308 3021ebdb 6dbcdd56 1bbc056a 04dbc628 a6519d3a" aria-labelledby="fig-languages-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-languages-t">The page in eight sentences</h3>
+<p class="chart-dek">One question from each part of the page, and the shortest true answer to it.</p>
+</figcaption>
+<div class="fig-body"><ol class="ei"><li><h4>What turns black?</h4><p><span class="s" data-src="5daf44e5">Dipped in hot fort earth and sal ammoniac, the zinc alloy turns black and the silver keeps its colour.</span> <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></p></li><li><h4>What is the metal?</h4><p><span class="s" data-src="ba429e0f">Sixteen parts of zinc to one of copper, by the census and the GI papers.</span> <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a></p></li><li><h4>Why any copper?</h4><p><span class="s" data-src="50559522">The black forms on zinc with 2 to 10 per cent copper, and not on pure zinc or on brass.</span> <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></p></li><li><h4>What is the black?</h4><p><span class="s" data-src="4d03f226 9f1f3308 3021ebdb">Three teams give three answers: tiny needles that swallow light, a finely spread zinc oxide, or two oxides of copper.</span> <a class="kv-figref inline" href="#fig-three-answers" data-fig-ref></a></p></li><li><h4>Why the fort’s earth?</h4><p><span class="s" data-src="6dbcdd56">A Bidar master wants it from deep in the fort’s old buildings, where neither sun nor rain has reached for hundreds of years.</span> <a class="kv-figref inline" href="#fig-where-soil" data-fig-ref></a></p></li><li><h4>How does the silver stay?</h4><p><span class="s" data-src="1bbc056a">The wire is held on the cut line with a flat chisel, and hammered in.</span> <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a></p></li><li><h4>How old is it?</h4><p><span class="s" data-src="04dbc628">Tradition says the 15th century; no document has been found from before the middle of the 17th.</span> <a class="kv-figref inline" href="#fig-two-clocks" data-fig-ref></a></p></li><li><h4>Who still makes it?</h4><p><span class="s" data-src="a6519d3a">One maker reckons that 40 to 50 active artisans are left.</span> <a class="kv-figref inline" href="#fig-makers-count" data-fig-ref></a></p></li></ol></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-terms" data-script="/monographs/bidriware/figures/fig-terms.js" data-facts="018cccdc 28ff8d15 4d1b5bf2 8c78c802 f5e0939c 3955c079 ba123671 31b59f80 ec261a6d 1bbc056a c10a3994 91b1f0f5 5f0c9141 15c54b33 1461a76f 5fb19dde a5b01cfb f88ce472 65628841 4089928d 309a7c8c 1a63600b 0a27a0f7 71a0c8f9" aria-labelledby="fig-terms-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-terms-t">The bench’s words</h3>
+<p class="chart-dek">In the order of the work, not the alphabet. Each is spelled as its source spells it.</p>
+</figcaption>
+<div class="fig-body"><div class="kv-pick" role="toolbar" aria-label="Show the words of one step" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All the words</button><button class="kv-btn sm" type="button" data-c="name" aria-pressed="false">The name</button><button class="kv-btn sm" type="button" data-c="mould" aria-pressed="false">Casting</button><button class="kv-btn sm" type="button" data-c="cut" aria-pressed="false">Drawing and cutting</button><button class="kv-btn sm" type="button" data-c="silver" aria-pressed="false">The silver</button><button class="kv-btn sm" type="button" data-c="kind" aria-pressed="false">Kinds of work</button><button class="kv-btn sm" type="button" data-c="bath" aria-pressed="false">The bath</button><button class="kv-btn sm" type="button" data-c="thing" aria-pressed="false">Objects and patterns</button></div><dl class="tm"><div data-group="name"><dt>bidri<span class="tm-k"><bdi lang="kn" data-script="Knda">ಬಿದ್ರಿ ಕಲೆ</bdi> bidri art, the title of Rehaman Patel’s Kannada book of 2016</span></dt><dd><span class="s" data-src="018cccdc">From Bidar, the city; and Bidar, it is said, from <i>bidiru</i>, bamboo.</span> <a class="kv-figref inline" href="#fig-pandan" data-fig-ref></a></dd></div><div data-group="name"><dt>bidar</dt><dd><span class="s" data-src="28ff8d15">Damascene-work, in a glossary of 1880.</span> <a class="kv-figref inline" href="#fig-inlay-kin" data-fig-ref></a></dd></div><div data-group="name"><dt>koftgari</dt><dd><span class="s" data-src="4d1b5bf2">What one newspaper says bidri is called locally.</span> <a class="kv-figref inline" href="#fig-inlay-kin" data-fig-ref></a></dd></div><div data-group="name"><dt>koftagiri</dt><dd><span class="s" data-src="8c78c802">One paper’s word for the damascene work it counts bidri among.</span> <a class="kv-figref inline" href="#fig-inlay-kin" data-fig-ref></a></dd></div><div data-group="mould"><dt>darza</dt><dd><span class="s" data-src="f5e0939c">The hollow iron frame that holds the clay of the mould.</span> <a class="kv-figref inline" href="#fig-flask" data-fig-ref></a></dd></div><div data-group="cut"><dt>kalam</dt><dd><span class="s" data-src="3955c079">The sharp iron point that draws the design on the metal.</span> <a class="kv-figref inline" href="#fig-vanish" data-fig-ref></a></dd></div><div data-group="cut"><dt>chilne-ki-kalam</dt><dd><span class="s" data-src="ba123671">The chisel for chasing.</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></dd></div><div data-group="cut"><dt>khodna</dt><dd><span class="s" data-src="31b59f80">To engrave the line to its full depth.</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></dd></div><div data-group="silver"><dt>pautha</dt><dd><span class="s" data-src="ec261a6d">Also <i>tarpatti</i>: the steel plate of small holes that thins the wire.</span> <a class="kv-figref inline" href="#fig-wire" data-fig-ref></a></dd></div><div data-group="silver"><dt>bithana</dt><dd><span class="s" data-src="1bbc056a">To make sit: hammering the wire into its groove.</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></dd></div><div data-group="silver"><dt>tagadu<span class="tm-k"><bdi lang="kn" data-script="Knda">ತಗಡಿನ</bdi> as the same book prints it</span></dt><dd><span class="s" data-src="c10a3994">Lifting silver leaf into the empty places, often a student’s job.</span> <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></dd></div><div data-group="silver"><dt>pardashkari</dt><dd><span class="s" data-src="91b1f0f5">Fine detail over the silver. One master says it was <i>prakashkari</i>, from <i>prakash</i>, light.</span> </dd></div><div data-group="kind"><dt>tarkashi</dt><dd><span class="s" data-src="5f0c9141">Inlay with wire: Persian <i>tar</i>, wire, and <i>kashidan</i>, to draw.</span> <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></dd></div><div data-group="kind"><dt>tehnishan</dt><dd><span class="s" data-src="15c54b33">Inlay sunk flush: Persian <i>teh</i>, below, and <i>nishan</i>, mark. Also <i>teh nashin</i> and <i>tainishan</i>.</span> <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></dd></div><div data-group="kind"><dt>zarnishan</dt><dd><span class="s" data-src="1461a76f">A pattern slightly raised. <i>Zar</i> is gold, though most of it is silver.</span> <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></dd></div><div data-group="kind"><dt>zarbuland</dt><dd><span class="s" data-src="5fb19dde">High relief, one of five kinds the census lists.</span> <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></dd></div><div data-group="kind"><dt>aftabi</dt><dd><span class="s" data-src="a5b01cfb">Silver for the background, the pattern left dark: from <i>aftab</i>, sun.</span> <a class="kv-figref inline" href="#fig-aftabi" data-fig-ref></a></dd></div><div data-group="kind"><dt>Ganga-Jamuna</dt><dd><span class="s" data-src="f88ce472">Copper and silver on one piece.</span> <a class="kv-figref inline" href="#fig-gold-last" data-fig-ref></a></dd></div><div data-group="bath"><dt>navsadar</dt><dd><span class="s" data-src="65628841">Sal ammoniac, ammonium chloride, the salt that goes in with the earth.</span> <a class="kv-figref inline" href="#fig-bath-parts" data-fig-ref></a></dd></div><div data-group="thing"><dt>farshi</dt><dd><span class="s" data-src="4089928d">The flat-bottomed huqqa: from <i>farsh</i>, carpet.</span> <a class="kv-figref inline" href="#fig-huqqa" data-fig-ref></a></dd></div><div data-group="thing"><dt>chilam, mohnal</dt><dd><span class="s" data-src="309a7c8c">A huqqa’s fire cup, and its mouthpiece.</span> <a class="kv-figref inline" href="#fig-huqqa" data-fig-ref></a></dd></div><div data-group="thing"><dt>sailabchi</dt><dd><span class="s" data-src="1a63600b">The wide-rimmed basin that catches the water when hands are washed.</span> <a class="kv-figref inline" href="#fig-table" data-fig-ref></a></dd></div><div data-group="thing"><dt>phooljhadi</dt><dd><span class="s" data-src="0a27a0f7">Star work, the best known pattern in wire.</span> <a class="kv-figref inline" href="#fig-motifs" data-fig-ref></a></dd></div><div data-group="thing"><dt>kairi, mahi-pusht</dt><dd><span class="s" data-src="71a0c8f9">Mango shapes, and fish scale.</span> <a class="kv-figref inline" href="#fig-motifs" data-fig-ref></a></dd></div></dl></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-ask" data-facts="54d37743 5daf44e5 1f5aa2b2 c167eae7 0bfaf08e 2deab667 e0737219 6dd28125 65741968 f75f262e 328b9142 10fb8ecb" aria-labelledby="fig-ask-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ask-t">Questions people ask</h3>
+<p class="chart-dek">Twelve, each with one answer and the figure it comes from.</p>
+</figcaption>
+<div class="fig-body"><div class="qa"><details><summary>Is it real silver?</summary><p><span class="s" data-src="54d37743">The quality mark set for Hyderabad’s bidri asked for silver at least 96 per cent pure.</span> <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a></p></details><details><summary>Is the black a paint?</summary><p><span class="s" data-src="5daf44e5">No. The metal itself turns black, in a hot bath of fort earth and sal ammoniac.</span> <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></p></details><details><summary>Will it rust?</summary><p><span class="s" data-src="1f5aa2b2">The black holds up fairly well, but damp storage raises grey and white blisters that can lift the inlay.</span> <a class="kv-figref inline" href="#fig-rust" data-fig-ref></a></p></details><details><summary>How do I clean it?</summary><p><span class="s" data-src="c167eae7">One care note says silver polish on the silver, then pure vegetable oil rubbed over the whole.</span> <a class="kv-figref inline" href="#fig-polish" data-fig-ref></a></p></details><details><summary>May I wash it?</summary><p><span class="s" data-src="0bfaf08e">Water can mark it: a short time in water left white corrosion on one bidri disc, though not on a box that may have been waxed.</span> <a class="kv-figref inline" href="#fig-rust" data-fig-ref></a></p></details><details><summary>Is there lead in it?</summary><p><span class="s" data-src="2deab667">In some pieces: lead, tin or iron turns up in some of the alloys tested.</span> <a class="kv-figref inline" href="#fig-extras" data-fig-ref></a></p></details><details><summary>Is it ever gold?</summary><p><span class="s" data-src="e0737219">Rarely. The census found gold inlay still practised, but little used, for its cost.</span> <a class="kv-figref inline" href="#fig-gold-last" data-fig-ref></a></p></details><details><summary>Do they really taste the earth?</summary><p><span class="s" data-src="6dd28125">Yes, they say, for a sharp taste that tells the right kind.</span> <a class="kv-figref inline" href="#fig-taste" data-fig-ref></a></p></details><details><summary>Is there fake bidri?</summary><p><span class="s" data-src="65741968">Yes. Fakes have been made and sold in Hyderabad, and the makers fear them.</span> <a class="kv-figref inline" href="#fig-real" data-fig-ref></a></p></details><details><summary>Is it made only in Bidar?</summary><p><span class="s" data-src="f75f262e">No. Bidar and Hyderabad are named together as its chief centres today.</span> </p></details><details><summary>Do women make it?</summary><p><span class="s" data-src="328b9142">Yes, though few: just over 6 per cent of 144 artisans who answered a survey in Bidar.</span> <a class="kv-figref inline" href="#fig-hands" data-fig-ref></a></p></details><details><summary>Is it still made?</summary><p><span class="s" data-src="10fb8ecb">Yes. At Bidar’s Bidri colony, people as old as 80 work about twelve hours a day.</span> <a class="kv-figref inline" href="#fig-exposure" data-fig-ref></a></p></details></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
 </div>
 </section>

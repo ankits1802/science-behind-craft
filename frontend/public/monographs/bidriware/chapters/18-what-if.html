@@ -19,12 +19,13 @@
 #fig-what-if .wi-defs { position: absolute; width: 0; height: 0; }
 #fig-what-if .wi { display: grid; gap: var(--space-6); }
 #fig-what-if .wi-s { display: block; max-width: 340px; margin-inline: auto; }
+#fig-what-if .edge { stroke: var(--dye-bdr-card); stroke-width: 3; }
 #fig-what-if .hat { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 1.6; }
 #fig-what-if .stem { fill: none; stroke: var(--dye-bdr-brass); stroke-width: 1.6; stroke-linecap: round; }
 #fig-what-if .stem.g { stroke: var(--dye-bdr-gold); }
 #fig-what-if .cl { stroke: var(--dye-bidri-black); stroke-width: 0.7; stroke-linejoin: round; }
 #fig-what-if .gone { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 1; }
-#fig-what-if .sk { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 1.3; }
+#fig-what-if .sk { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.1; }
 #fig-what-if .pit { fill: var(--dye-bdr-lead); stroke: var(--dye-bdr-card); stroke-width: 0.5; }
 #fig-what-if .hole { fill: var(--dye-bdr-ink); }
 #fig-what-if .shn { fill: none; }
@@ -59,9 +60,10 @@
 #not-known dl div { grid-template-columns: 140px minmax(0, 1fr); }
 }
 @media (min-width: 1024px) {
-#fig-what-if .wi { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+#fig-what-if .wi { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 #fig-what-if .wi-r { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-#fig-what-if .wi-l { position: sticky; top: 72px; align-self: start; }
+#fig-what-if .wi-s { max-width: none; }
+#fig-what-if .wi-c { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 #fig-what-if .wi-m, #fig-what-if .wi-m .af { transition: none; }
