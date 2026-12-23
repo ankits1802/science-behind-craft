@@ -14,8 +14,8 @@ BP.figure('fig-three-answers', function (fig, kit) {
     var from = x - lean * 64;
     lines('fine', ['M' + from + ' 8L' + x + ' 122', 'M' + x + ' 122L' + (x + lean * 22) + ' 160', 'M' + (x + lean * 22) + ' 160L' + (x + lean * 36) + ' 186']);
     lines('needle', ['M' + from + ' 8L' + x + ' 128', 'M' + x + ' 128l' + -22 * lean + ' 22l' + 26 * lean + ' 14', 'M' + (x + 4 * lean) + ' 164l' + -14 * lean + ' 14l' + 18 * lean + ' 10']);
-    lines('grain', ['M' + from + ' 8L' + (x + 6 * lean) + ' 176']);
-    hit.setAttribute('x', x + 6 * lean - 13);
+    lines('grain', ['M' + from + ' 8L' + (x - 2 * lean) + ' 126']);
+    hit.setAttribute('x', x - 2 * lean - 13);
     range.setAttribute('aria-valuetext', value < 34 ? 'Beam at the left' : value > 66 ? 'Beam at the right' : 'Beam in the middle');
   }
   range.addEventListener('input', function () { show(Number(range.value)); });
