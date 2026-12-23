@@ -61,6 +61,11 @@ def languages(monkeypatch: pytest.MonkeyPatch) -> AskedLanguages:
     return asked
 
 
+def note_rebuild(state: dict[str, Any], kind: str, slug: str) -> None:
+    state["queued"].append((kind, slug))
+    state["session"].ended.append("rebuild started")
+
+
 @pytest.fixture
 def held(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, languages: AskedLanguages) -> dict[str, Any]:
     state: dict[str, Any] = {
@@ -84,8 +89,7 @@ def held(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, languages: AskedLangua
         return GeneratedRead(SimpleNamespace(kind=kind, slug=slug), held, rebuild=state["rebuild"])  # type: ignore[arg-type]
 
     async def queued(kind: str, slug: str) -> None:
-        state["queued"].append((kind, slug))
-        state["session"].ended.append("rebuild started")
+        note_rebuild(state, kind, slug)
 
     async def layout(session: Any, kind: str, slug: str) -> PageLayout | None:
         await subject(session, kind, slug)
