@@ -7,9 +7,10 @@ import { SOUND_PEAKS } from "@/lib/soundPeaks";
 import { GENERATED_CLIPS, GENERATED_LABEL } from "@/lib/soundsClips";
 import { PLACES } from "@/lib/soundsPlaces";
 import { RECORDINGS } from "@/lib/soundsRecorded";
+import { readSounds } from "@/lib/soundsServer";
 import { soundNumbers, soundsView, spreadPins, type SoundReads } from "@/lib/soundsView";
 
-import { soundsFixture } from "./soundsSmokeApi";
+import { soundsFixture, soundsRoutes } from "./soundsSmokeApi";
 
 const PUBLIC = join(__dirname, "..", "public");
 
@@ -88,6 +89,39 @@ test("one craft that cannot be read drops only its own sounds, and a missing pho
   expect(lost.sort()).toEqual(["agra-diamond-chisel", "agra-emery-wheel"]);
   const sounds = soundsView(changed).places.flatMap((place) => place.sounds);
   expect(sounds.every((sound) => sound.origin === "RECORDED" || sound.photo === null)).toBe(true);
+});
+
+function served(broken: ReadonlyMap<string, Response>): typeof fetch {
+  const routes = new Map(soundsRoutes());
+  return (async (input: string | URL | Request) => {
+    const url = new URL(String(input));
+    const failed = broken.get(url.pathname);
+    if (failed) return failed.clone();
+    const answer = routes.get(url.pathname)?.(url.searchParams);
+    return new Response(answer?.body ?? "{}", { status: answer?.status ?? 404 });
+  }) as typeof fetch;
+}
+
+const ENV = { API_ORIGIN: "https://api.example.test", NODE_ENV: "production" };
+
+test("a craft the server answers with an error or a wrong shape drops its own sounds and no others", async () => {
+  const whole = await readSounds({ fetcher: served(new Map()), env: ENV });
+  const broken = new Map([
+    ["/api/crafts/Agra-Marble-Inlay/page", new Response("", { status: 500 })],
+    ["/api/crafts/Konark-Stone-Carving/page", new Response('{"claims":"none"}', { status: 200 })]
+  ]);
+  const view = await readSounds({ fetcher: served(broken), env: ENV });
+  expect(whole.generated).toBe(20);
+  expect(view.generated).toBe(15);
+  expect(view.recorded).toBe(1);
+  expect(view.places.map((place) => place.key)).not.toContain("agra");
+});
+
+test("each tool picture is named as its own record names it, and a drawing is called a drawing", () => {
+  const kinds = new Map(soundsView(reads()).places.flatMap((place) => place.sounds).flatMap((sound) => (sound.origin === "GENERATED" && sound.photo ? [[sound.id, sound.photo.kind] as const] : [])));
+  expect(kinds.get("agra-diamond-chisel")).toBe("Workshop photograph, recorded as \u201cSculpting/Engraving Tool\u201d");
+  expect(kinds.get("bamboo-chisel")).toBe("Line drawing from a workshop\u2019s tool table, recorded as \u201cEk Inch Half Khail\u201d");
+  expect(kinds.size).toBe(7);
 });
 
 test("pins closer than a finger are moved apart and a lone pin stays where it is", () => {

@@ -13,7 +13,7 @@ function Tool({ name, photo }: { name: string; photo: SoundPhoto | null }) {
       <figcaption className="grid min-w-0 font-ui">
         <span className="kicker">Tool</span>
         <span className="text-ui text-ink-1">{name}</span>
-        {photo ? <span className="break-words text-caption text-ink-3">Workshop photograph: {photo.credit}</span> : null}
+        {photo ? <span className="break-words text-caption text-ink-3">{photo.kind}: {photo.credit}</span> : null}
       </figcaption>
     </figure>
   );

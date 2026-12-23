@@ -1,9 +1,12 @@
+import { join } from "node:path";
+
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 import { GENERATED_LABEL } from "../lib/soundsClips";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE } from "./production/matrix";
 
 const PATH = "/sounds";
+const PICTURE = join(__dirname, "..", "public", "landing", "ajrakh-print-detail-indigo-ground.jpg");
 
 async function capture(page: Page, info: TestInfo, name: string, fullPage: boolean) {
   await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage });
@@ -38,7 +41,11 @@ test("nothing loads until a press, then one clip plays with its label and a stop
   });
   await opened(page);
   expect(asked).toEqual([]);
+  await page.route("**/api/field-voices/images/**", (route) => route.fulfill({ path: PICTURE, contentType: "image/jpeg" }));
   await page.getByRole("button", { name: "Play: Splitting a rock, Konark Stone Carving" }).click();
+  const picture = page.locator("#sound-konark-chisel-split img");
+  await picture.scrollIntoViewIfNeeded();
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   const bar = page.getByTestId("sounds-playing");
   await expect(bar).toContainText(GENERATED_LABEL);
   await capture(page, info, "sounds-playing", false);

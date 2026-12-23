@@ -22,7 +22,7 @@ export const soundPageShape: Shape<SoundPage> = object<SoundPage>({
 });
 export const fieldPageShape: Shape<FieldPage> = object<FieldPage>({ nextCursor: nullable(text), quotes: list(pageVoiceShape), images: list(pageFieldPhotoShape) });
 
-export type SoundPhoto = { src: string; alt: string; credit: string; width: number; height: number };
+export type SoundPhoto = { src: string; kind: string; alt: string; credit: string; width: number; height: number };
 type Shared = { id: string; craft: { name: string; href: string }; title: string; tool: string; seconds: number; files: readonly { src: string; type: string }[]; peaks: readonly number[] };
 export type RecordedSound = Shared & { origin: "RECORDED"; caption: string; credit: string; creditHref: string };
 export type GeneratedSound = Shared & { origin: "GENERATED"; claim: SoundClaim; photo: SoundPhoto | null };
@@ -47,7 +47,13 @@ function recordedSound({ place: _place, craft, ...recording }: Recording): Recor
 }
 
 function photoOf(photo: PageFieldPhoto | undefined): SoundPhoto | null {
-  return photo ? { src: photo.imageUrl, alt: photo.alt, credit: photo.credit, width: photo.width, height: photo.height } : null;
+  return photo ? { src: photo.imageUrl, kind: pictureKind(photo), alt: photo.alt, credit: photo.credit, width: photo.width, height: photo.height } : null;
+}
+
+function pictureKind(photo: PageFieldPhoto): string {
+  const shown = /line drawing/i.test(photo.caption ?? photo.alt) ? "Line drawing from a workshop\u2019s tool table" : "Workshop photograph";
+  const label = photo.groups.find((group) => group.kind === "TOOL")?.label;
+  return label ? `${shown}, recorded as \u201c${label}\u201d` : shown;
 }
 
 export function generatedSound(clip: GeneratedClip, reads: SoundReads): GeneratedSound | null {
