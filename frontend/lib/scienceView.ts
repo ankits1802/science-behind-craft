@@ -1,6 +1,6 @@
 import { UUID, sourceRefShape } from "@/lib/answerShapes";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
-import { changeViews, type IdeaChangeView } from "@/lib/scienceChange";
+import { changeViews, stateClaims, type IdeaChangeView } from "@/lib/scienceChange";
 import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
 import { list, object, oneOf, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
@@ -45,11 +45,11 @@ export type IdeaView = {
   sources: SourceRef[];
 };
 
-const stateClaims = (idea: ScienceIdea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.map((state) => state.claim)));
+const openingClaims = (idea: ScienceIdea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap(stateClaims)));
 
 export function ideaFactIds(idea: ScienceIdea): string[] {
   const cells = idea.crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []));
-  return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? []), ...stateClaims(idea)])];
+  return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? []), ...(idea.wording?.quoted.map((quoted) => quoted.claim) ?? []), ...openingClaims(idea)])];
 }
 
 export function citedSourceIdsOf(sentences: readonly ExplainerSentence[]): Set<string> {
@@ -100,6 +100,18 @@ export function comparedCells(crafts: readonly IdeaCraftView[], lede: ExplainerS
   });
 }
 
+function wordedLede(idea: ScienceIdea, sentences: ReadonlyMap<string, ExplainerSentence>): ExplainerSentence | null {
+  if (!idea.wording) return null;
+  const held = idea.wording.quoted.flatMap((quoted) => sentences.get(quoted.claim) ?? []);
+  if (held.length < idea.wording.quoted.length) return null;
+  return { ...held[0], id: `lede.${idea.slug}`, text: idea.wording.text, terms: [], citations: held.flatMap((sentence) => sentence.citations) };
+}
+
+function openedFirst(crafts: readonly IdeaCraftView[], opened: readonly string[]): IdeaCraftView[] {
+  const place = (slug: string) => (opened.includes(slug) ? opened.indexOf(slug) : opened.length);
+  return [...crafts].sort((one, other) => place(one.slug) - place(other.slug));
+}
+
 export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyMap<string, ScienceCraft>): IdeaView | null {
   const sentences = new Map(read.facts.map((fact) => [fact.claimId, fact.sentence]));
   const found = idea.crafts.flatMap((entry): IdeaCraftView[] => {
@@ -113,15 +125,16 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
   });
   if (found.length < IDEA_CRAFTS_MIN) return null;
   const states = new Map(idea.crafts.map((entry) => [entry.slug, entry.states]));
-  const lede = sentences.get(idea.lede) ?? found[0].cells[states.get(found[0].slug)!]![0];
-  const crafts = comparedCells(found, lede);
+  const lede = wordedLede(idea, sentences) ?? sentences.get(idea.lede) ?? found[0].cells[states.get(found[0].slug)!]![0];
+  const opened = idea.changes.flatMap((change) => change.lanes.map((lane) => lane.craft));
+  const crafts = openedFirst(comparedCells(found, lede), opened);
   const changes = changeViews(idea.changes, crafts, sentences);
   if (changes.length === 0) return null;
   const strip = idea.strip ? stripView(idea.strip, crafts, sentences) : null;
   const cited = citedSourceIdsOf([
     lede,
     ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? [])),
-    ...changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap((state) => sentences.get(state.claim) ?? []))),
+    ...changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap((state) => stateClaims(state).flatMap((claim) => sentences.get(claim) ?? [])))),
     ...(strip?.rows.flatMap((row) => row.entries.map((entry) => entry.sentence)) ?? [])
   ]);
   return {

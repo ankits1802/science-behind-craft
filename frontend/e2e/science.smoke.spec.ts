@@ -123,11 +123,35 @@ for (const width of WIDTHS) {
       await expect(change.locator('.kv-change-panel[data-shown="true"]').first()).toContainText(idea.changes[0].lanes[0].states[0].label);
       await settled(page);
       await page.screenshot({ path: test.info().outputPath(`science-pressed-${idea.slug}-${width.key}.png`), animations: "disabled" });
+      for (const [at, { steps }] of idea.changes.entries()) {
+        const section = page.getByTestId("science-change").nth(at);
+        for (const [step, name] of steps.entries()) {
+          if (at === 0 && step === 0) continue;
+          const button = section.getByRole("group").getByRole("button", { name, exact: true });
+          await button.click();
+          await expect(button).toHaveAttribute("aria-pressed", "true");
+          await section.screenshot({ path: test.info().outputPath(`science-step-${idea.slug}-${at + 1}-${step + 1}-${width.key}.png`), animations: "disabled" });
+        }
+      }
       expect.soft(errors, "errors the page threw").toEqual([]);
       await page.context().close();
     }
   });
 }
+
+test("the site's own reduced-motion switch opens a panel at once", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), scienceHref(AIR));
+  const panel = page.locator(".kv-change-panel").first();
+  const moved = () => panel.evaluate((node) => getComputedStyle(node).transitionProperty);
+  expect(await moved()).toBe("flex-grow");
+  await page.evaluate(() => document.documentElement.setAttribute("data-reduced-motion", "true"));
+  expect(await moved()).toBe("none");
+  const narrow = (await panel.boundingBox())!.width;
+  await page.getByRole("button", { name: "Just lifted" }).click();
+  expect((await panel.boundingBox())!.width).toBeGreaterThan(narrow * 2);
+  await page.screenshot({ path: test.info().outputPath("science-switch-reduced-motion.png") });
+  await page.context().close();
+});
 
 test("a citation opens on a phone", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref("heat-changes-colour"));

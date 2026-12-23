@@ -3,7 +3,6 @@
   "pictures": {
     "dabu-mud-on-white": {
       "files": [
-        "dabu-mud-on-white-500.jpg",
         "dabu-mud-on-white-960.jpg"
       ],
       "shows": "White cloth printed with flowers and leaves in dark mud, a hand holding its edge",
@@ -17,7 +16,6 @@
     },
     "dabu-dipped": {
       "files": [
-        "dabu-dipped-500.jpg",
         "dabu-dipped-960.jpg"
       ],
       "shows": "The flower-and-leaf cloth after the indigo dip, dark all over, the mud still on it",
@@ -31,7 +29,6 @@
     },
     "dabu-washed": {
       "files": [
-        "dabu-washed-500.jpg",
         "dabu-washed-960.jpg"
       ],
       "shows": "The flower-and-leaf cloth washed: pale flowers and leaves on indigo blue",
@@ -45,7 +42,6 @@
     },
     "dabu-first-dip": {
       "files": [
-        "dabu-first-dip-500.jpg",
         "dabu-first-dip-960.jpg"
       ],
       "shows": "Cloth with a leaf print and a diamond border, blue after one indigo dip",
@@ -59,7 +55,6 @@
     },
     "dabu-second-dip-washed": {
       "files": [
-        "dabu-second-dip-washed-500.jpg",
         "dabu-second-dip-washed-960.jpg"
       ],
       "shows": "The same print after a second mud and a second dip, washed: lighter blue leaves and diamonds on a darker blue",
@@ -73,7 +68,6 @@
     },
     "aranmula-mirror": {
       "files": [
-        "aranmula-mirror-500.jpg",
         "aranmula-mirror-574.jpg"
       ],
       "shows": "An Aranmula kannadi, its metal face polished to a mirror",

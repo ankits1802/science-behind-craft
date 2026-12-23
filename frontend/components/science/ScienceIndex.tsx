@@ -3,11 +3,12 @@
 import { useMemo } from "react";
 
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
+import { CitationChips } from "@/components/answer/CitationContext";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
 import { ChangeCover } from "@/components/science/ChangeCover";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { listedSourceNumbers } from "@/lib/citations";
-import { laneCredits } from "@/lib/scienceChange";
+import { coverCitations, coverSummary, laneCaption } from "@/lib/scienceChange";
 import { citedSourceIdsOf, joinedSources, scienceHref, type IdeaView } from "@/lib/scienceView";
 
 function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
@@ -18,7 +19,8 @@ function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
         <ChangeCover lane={lane} priority={priority} />
       </SiteLink>
       <p className="font-ui text-caption text-ink-3">
-        {[`${lane.name}: ${lane.states.map((state) => state.label).join(", then ")}`, ...laneCredits(lane)].join(". ")}.
+        {coverSummary(lane)}
+        <CitationChips citations={coverCitations(lane)} /> {laneCaption(lane)}
       </p>
       <h2 className="font-headline text-h2 text-ink-1">
         <SiteLink href={scienceHref(idea.slug)} className="hover:text-indigo hover:underline hover:underline-offset-3">
@@ -36,6 +38,7 @@ function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
 export function ScienceIndex({ ideas }: { ideas: readonly IdeaView[] }) {
   const sources = useMemo(() => {
     const cited = citedSourceIdsOf(ideas.map((idea) => idea.lede));
+    for (const idea of ideas) for (const { sourceId } of coverCitations(idea.changes[0].lanes[0])) cited.add(sourceId);
     return joinedSources(...ideas.map((idea) => idea.sources)).filter((source) => cited.has(source.id));
   }, [ideas]);
   const numbers = useMemo(() => listedSourceNumbers(sources), [sources]);
@@ -47,7 +50,7 @@ export function ScienceIndex({ ideas }: { ideas: readonly IdeaView[] }) {
         <p className="max-w-[52ch] font-reading text-lede text-ink-2">Pick an idea and see it at work in several crafts, each statement cited to its source.</p>
       </header>
       <CitedReading sources={sources} numbers={numbers}>
-        <ul className="grid min-w-0 gap-x-6 gap-y-10 md:grid-cols-3 md:[&>li:last-child:nth-child(3n+1)]:col-span-3">
+        <ul className="grid min-w-0 gap-x-6 gap-y-10 md:grid-cols-3">
           {ideas.map((idea, index) => (
             <IdeaCard key={idea.slug} idea={idea} priority={index === 0} />
           ))}

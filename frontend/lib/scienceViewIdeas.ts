@@ -1,4 +1,4 @@
-import type { IdeaChange } from "@/lib/scienceChange";
+import type { IdeaChange, QuotedWords } from "@/lib/scienceChange";
 import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienceChangeStates";
 
 export type IdeaRow = "in" | "done" | "out" | "differs";
@@ -10,13 +10,21 @@ export type MarkLine = StripLine & { marks: readonly string[]; note?: string };
 export type IdeaStripData =
   | { form: "range"; title: string; unit: string; max: number; lines: readonly SpanLine[] }
   | { form: "marks"; title: string; columns: readonly string[]; lines: readonly MarkLine[] };
-export type ScienceIdea = { slug: string; title: string; lede: string; changes: readonly IdeaChange[]; strip?: IdeaStripData; crafts: readonly IdeaCraft[] };
+export type LedeWording = { text: string; quoted: readonly QuotedWords[] };
+export type ScienceIdea = { slug: string; title: string; lede: string; wording?: LedeWording; changes: readonly IdeaChange[]; strip?: IdeaStripData; crafts: readonly IdeaCraft[] };
 
 export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "heat-changes-colour",
     title: "Heat changes a colour",
-    lede: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18",
+    lede: "58c49cfa-ce54-5ba3-8331-b618ac7e586b",
+    wording: {
+      text: "Jaipur's pottery is baked in a kiln at 800 to 850 °C for six hours, and its oxide of cobalt becomes a deep blue.",
+      quoted: [
+        { claim: "58c49cfa-ce54-5ba3-8331-b618ac7e586b", words: "the object is baked in a kiln at 800-850° C for six hours" },
+        { claim: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18", words: "The oxide of cobalt becomes a deep blue" }
+      ]
+    },
     changes: HEAT,
     strip: {
       form: "range",
@@ -30,7 +38,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     },
     crafts: [
       { slug: "Agates-Of-Cambay", states: "done", cells: { in: ["ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8"], done: ["06917dd6-df48-59f2-9fe3-d1d9fd121cc1", "a22b71fe-f819-5b86-b288-9b56a9d588f9"], out: ["5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713"], differs: ["3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"] } },
-      { slug: "Blue-Pottery-Of-Jaipur", states: "out", cells: { in: ["37b8d58a-7a2d-5c8e-975c-8bc250a8bb04"], done: ["58c49cfa-ce54-5ba3-8331-b618ac7e586b"], out: ["ab3382a7-8c28-5bfc-b1fa-75d6f812cb18"], differs: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04"] } },
+      { slug: "Blue-Pottery-Of-Jaipur", states: "done", cells: { in: ["37b8d58a-7a2d-5c8e-975c-8bc250a8bb04"], done: ["58c49cfa-ce54-5ba3-8331-b618ac7e586b"], differs: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04"] } },
       { slug: "Nizamabad-Black-Pottery", states: "done", cells: { done: ["366c1697-ea97-5158-a028-46711b74a7c5"], out: ["f12eb825-405d-5cde-a584-dea34bc5ca3c"], differs: ["3d543291-c049-5af3-828a-5e79362c2728", "db3b6553-83cc-5097-976e-b39d86e7146d"] } }
     ]
   },

@@ -5,18 +5,17 @@ import { useId, useState, type CSSProperties } from "react";
 import { CitationChips } from "@/components/answer/CitationContext";
 import { ChangePanel } from "@/components/science/ChangePanel";
 import { SegmentedChoice } from "@/components/ui/SegmentedChoice";
-import { changeStatus, laneCredits, restingStep, shownState, type ChangeLaneView, type IdeaChangeView } from "@/lib/scienceChange";
+import { changeStatus, laneCaption, restingStep, shownState, type ChangeLaneView, type IdeaChangeView } from "@/lib/scienceChange";
 
 function ChangeLane({ lane, step, priority }: { lane: ChangeLaneView; step: number; priority: boolean }) {
   const shown = shownState(lane.states, step);
-  const credits = laneCredits(lane);
   return (
     <figure className="kv-change-lane" data-testid="science-lane">
       <p className="font-reading text-body text-ink-1">{lane.name}</p>
       <div className="kv-change-panels" data-section={lane.states.some((state) => state.drawing && state.drawing.kind.endsWith("mould")) || undefined}>
         {lane.states.map((state, at) => (
           <div key={state.label} className="kv-change-panel" data-shown={at === shown}>
-            <ChangePanel state={state} priority={priority} />
+            <ChangePanel state={state} priority={priority && at === shown} wide={at === shown} />
             <p className="kv-change-label font-ui text-label font-semibold text-ink-1">
               {state.label}
               <CitationChips citations={state.citations} />
@@ -24,7 +23,7 @@ function ChangeLane({ lane, step, priority }: { lane: ChangeLaneView; step: numb
           </div>
         ))}
       </div>
-      <figcaption className="font-ui text-caption text-ink-3">{[...(lane.note ? [lane.note] : []), ...credits.map((credit) => `${credit}.`)].join(" ")}</figcaption>
+      <figcaption className="font-ui text-caption text-ink-3">{laneCaption(lane)}</figcaption>
     </figure>
   );
 }

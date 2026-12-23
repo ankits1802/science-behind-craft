@@ -4,9 +4,9 @@ import type { ChangeDrawing } from "@/lib/scienceChange";
 
 type Mould = Extract<ChangeDrawing, { kind: "wax-mould" | "mirror-mould" }>;
 
-const METAL = "var(--ink-2)";
 const CLAY = "color-mix(in srgb, var(--dye-river-soil) 45%, var(--raised))";
 const SILVER_GREY = "color-mix(in srgb, black 30%, white)";
+const METAL = SILVER_GREY;
 const DISC_EDGE = "color-mix(in srgb, black 72%, white)";
 const BELL = "M120 96 C168 96 176 140 178 176 C180 200 188 214 194 226 H46 C52 214 60 200 62 176 C64 140 72 96 120 96 Z M120 112 C84 112 80 148 78 178 C76 200 72 214 70 226 H170 C168 214 164 200 162 178 C160 148 156 112 120 112 Z";
 const BLOCK = "M28 238 V120 C28 84 60 66 98 62 L84 22 H156 L142 62 C180 66 212 84 212 120 V238 Z";

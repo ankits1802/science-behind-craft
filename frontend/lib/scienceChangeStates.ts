@@ -1,6 +1,6 @@
 import type { ChangePicture, IdeaChange } from "@/lib/scienceChange";
 
-const FIELD = "IIT Kharagpur field documentation, via Field Repository";
+const FIELD = "IIT Kharagpur field documentation, via Field Repository. Not openly licensed: ask the rights holder before any other use";
 const FILM = "a still from the Centre's 2026 workshop film, IIT Kharagpur";
 const FILMED_BY: Readonly<Record<string, string>> = { "konark-stone-carving": "; filmed by Epictetus Photography" };
 
@@ -32,7 +32,7 @@ export const HEAT: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Blue-Pottery-Of-Jaipur",
-        note: "The oxide in a museum dish, and a finished coaster.",
+        note: "Two different things: the oxide in a museum dish, and a finished coaster.",
         states: [
           {
             step: 0,
@@ -43,29 +43,32 @@ export const HEAT: readonly IdeaChange[] = [
           },
           {
             step: 1,
-            label: "Deep blue",
-            claim: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18",
-            words: "becomes a deep blue",
+            label: "Fired at 800 to 850 °C: deep blue",
+            claim: "58c49cfa-ce54-5ba3-8331-b618ac7e586b",
+            words: "the object is baked in a kiln at 800-850° C",
+            also: { claim: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18", words: "becomes a deep blue" },
             picture: { src: "/monographs/blue-pottery-of-jaipur/img/field-coaster-5f8b26d7e023-960.jpg", width: 960, height: 971, alt: "A round coaster, deep blue with white petals", credit: `Photo: Reena Parajapati, ${FIELD}` }
           }
         ]
       },
       {
         craft: "Nizamabad-Black-Pottery",
+        note: "Two stills of one workshop's firing; the pots may not be the same ones.",
         states: [
-          { step: 0, label: "Slipped pots go in", claim: "3d543291-c049-5af3-828a-5e79362c2728", words: "a clay slip", picture: still("nizamabad-black-pottery", "workshop-film-hands-loading-matka-960", 960, 614, "Brown pots going into the mouth of a clay firing pot, a hand beside it", "92% 50%") },
+          { step: 0, label: "Oiled, before firing", claim: "33ca3bf8-8ab3-5488-a5b7-dc08e3f99652", words: "rubbed with mustard oil before firing", picture: still("nizamabad-black-pottery", "workshop-film-hands-loading-matka-960", 960, 614, "Brown pots going into the mouth of a clay firing pot, a hand beside it", "92% 50%") },
           { step: 1, label: "Black, from trapped smoke", claim: "db3b6553-83cc-5097-976e-b39d86e7146d", words: "imparts a jet black colour", picture: still("nizamabad-black-pottery", "workshop-film-black-pots-in-opened-matka-960", 960, 782, "Black pots inside the opened firing pot, two hands at its mouth", "55% 60%") }
         ]
       },
       {
         craft: "Agates-Of-Cambay",
-        note: "A carnelian amulet from northern India.",
+        note: "The stone is a carnelian amulet from northern India, shown for its colour.",
         states: [
+          { step: 0, label: "Yellowish-brown", claim: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8", words: "yellowish-brown, iron-impregnated agate", drawing: { kind: "words" } },
           {
             step: 1,
-            label: "Yellowish-brown stone turned red-orange",
+            label: "Red-orange, once heated",
             claim: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8",
-            words: "develop the red-orange hue",
+            words: "develop the red-orange hue characteristic of carnelian when heat-treated",
             picture: { src: "/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-960.jpg", width: 736, height: 420, alt: "An engraved carnelian amulet, red-orange", credit: "Photo: SpeakingArch, CC BY-SA 4.0, via Wikimedia Commons" }
           }
         ]
@@ -128,7 +131,7 @@ export const MORDANT: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Bagru-Hand-Block-Print",
-        note: "Drawing. Flowers are printed with alum, stars with iron; dashes mark where the paste went on, not its colour.",
+        note: "In this drawing flowers are printed with alum and stars with iron; dashes mark where the paste went on, not its colour.",
         states: [
           { step: 0, label: "Two mordants, no dye yet", claim: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81", words: "the two mordants", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "unseen" }, { motif: "star", style: "unseen" }] } },
           { step: 1, label: "Red from alum, black from iron", claim: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81", words: "red (with alum ) and black (with ferrous)", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: KUT }] } }
@@ -136,7 +139,7 @@ export const MORDANT: readonly IdeaChange[] = [
       },
       {
         craft: "Bagh-Prints-Of-Madhya-Pradesh",
-        note: "Drawing. Paisleys are printed with alum, stars with iron rust; dashes mark where each went on.",
+        note: "In this drawing paisleys are printed with alum and stars with iron rust; dashes mark where each went on.",
         states: [
           { step: 0, label: "Alum is colourless", claim: "6b0e39c7-3a1e-5bff-9966-c11826f26c3b", words: "Alum is colourless", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }, { motif: "star", style: "unseen" }] } },
           { step: 1, label: "Bright red and bright black", claim: "2e2b3372-3842-56da-b4eb-378e2f0ef6bd", words: "a bright black colour and with the alum solution to give a bright red", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: KUT }] } }
@@ -144,7 +147,7 @@ export const MORDANT: readonly IdeaChange[] = [
       },
       {
         craft: "Machilipatnam-Kalamkari",
-        note: "Drawing. Alum in babul gum, and no iron; dashes mark where the paste went on, not its colour.",
+        note: "Drawing. Only the alum paste is drawn; dashes mark where the paste went on, not its colour.",
         states: [
           { step: 0, label: "Alum in gum", claim: "278fbf07-3721-50c9-95e1-8eae1778e016", words: "A decoction of alum", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }, { motif: "flower", style: "unseen" }] } },
           { step: 1, label: "Firm red", claim: "278fbf07-3721-50c9-95e1-8eae1778e016", words: "firm red colour", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "solid", colour: MADDER }, { motif: "flower", style: "solid", colour: MADDER }] } }
@@ -169,7 +172,7 @@ export const IRON: readonly IdeaChange[] = [
       },
       {
         craft: "Bagru-Hand-Block-Print",
-        note: "Drawing.",
+        note: "In this drawing the yellow follows Ajrakh's harde; the source names no colour.",
         states: [
           { step: 0, label: "Treated with harda", claim: "b135b1a6-fa18-5f34-b5ab-1863721c079b", words: "harda treated fabric", drawing: { kind: "cloth", ground: HARDA, marks: [] } },
           { step: 1, label: "Black, once the air reaches it", claim: "b135b1a6-fa18-5f34-b5ab-1863721c079b", words: "turns black on getting exposure to the air", drawing: { kind: "cloth", ground: HARDA, marks: [{ motif: "flower", style: "solid", colour: KUT }] } }
@@ -183,7 +186,7 @@ export const IRON: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Machilipatnam-Kalamkari",
-        note: "Drawing. The same iron liquid is printed on both; dashes mark where it went on.",
+        note: "Drawing; dashes mark where the iron liquid went on. The source describes Kalahasti, and calls Masulipatnam's way almost similar.",
         states: [
           { step: 0, label: "The black does not take", claim: "5562efad-db82-5737-ab60-f91f14490f96", words: "the black colouring does not take effect", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }] } },
           { step: 1, label: "Permanent black", claim: "5562efad-db82-5737-ab60-f91f14490f96", words: "a permanent black colour results", drawing: { kind: "cloth", ground: HARDA_DRY, marks: [{ motif: "paisley", style: "solid", colour: KUT }] } }
@@ -200,7 +203,7 @@ export const RESIST: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Dabu-Hand-Block-Printing",
-        note: "The same print at three steps.",
+        note: "The same print in three photographs; the field record places the dipped one at a second dip.",
         states: [
           { step: 0, label: "Mud printed on the cloth", claim: "0013afaa-c9e1-58c2-8380-5547f1c323e2", words: "the clay-rich mud", picture: dabu("dabu-mud-on-white", 1120, "White cloth printed with flowers and leaves in dark mud") },
           { step: 1, label: "Dipped, the mud still on", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "dipped into dye", picture: dabu("dabu-dipped", 1133, "The cloth dark after its dip, the mud flowers dull on it") },
@@ -257,7 +260,7 @@ export const RUBBING: readonly IdeaChange[] = [
       },
       {
         craft: "Nizamabad-Black-Pottery",
-        note: "The brown is the slip they were dipped in; the shine is the oil. Both are before the firing.",
+        note: "Different pots. The brown is the slip they were dipped in; the shine is the oil. Both are before the firing.",
         states: [
           { step: 0, label: "Turned on the wheel", claim: "a7fab460-f316-56d3-a1fc-7ed211f90c39", words: "turned on the wheel", picture: still("nizamabad-black-pottery", "workshop-film-turned-pots-close-500", 500, 500, "Small turned pots, dull grey-brown") },
           { step: 1, label: "Shinier, with mustard oil", claim: "33ca3bf8-8ab3-5488-a5b7-dc08e3f99652", words: "rubbed on it to make it shinier", picture: still("nizamabad-black-pottery", "workshop-film-slipped-pots-set-out-500", 360, 480, "Brown oiled bottles and cups with a soft shine") }

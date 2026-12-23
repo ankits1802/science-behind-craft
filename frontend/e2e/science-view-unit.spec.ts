@@ -22,12 +22,14 @@ import {
   type ScienceCraft,
   type ScienceFacts
 } from "@/lib/scienceView";
-import { changeStatus, changeViews, restingStep, shownState } from "@/lib/scienceChange";
+import { HERO_PICTURE } from "@/components/landing/heroPicture";
+import { changeStatus, changeViews, coverCitations, coverSummary, laneCaption, restingStep, shownState, stateClaims } from "@/lib/scienceChange";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
 
 import { scienceFixture } from "./scienceSmokeApi";
 
+const LABELLED = /\b(?:red|orange|yellow|green|blue|indigo|brown|black|white|grey|\d+)\b/g;
 const SCIENCE_FACTS_QUERY_MAX = 60;
 
 const IDEA: ScienceIdea = {
@@ -71,11 +73,11 @@ const slugsOf = (view: ReturnType<typeof ideaView>) => view?.crafts.map((craft) 
 
 test("an idea shows its crafts in aligned rows and never repeats its opening sentence as a cell", () => {
   const view = ideaView(IDEA, read(ALL), KNOWN);
-  expect(slugsOf(view)).toEqual(["A", "B", "C", "D"]);
+  expect(slugsOf(view), "the opening's crafts come first").toEqual(["A", "D", "B", "C"]);
   expect(view && ideaRows(view.crafts)).toEqual(["done", "differs"]);
   expect(view?.lede.text).toBe("Text a2");
   expect(view?.crafts[0].cells.out).toBeUndefined();
-  expect(view?.crafts[1].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1", "Text b2"]);
+  expect(view?.crafts[2].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1", "Text b2"]);
 });
 
 test("a row is drawn when half the crafts fill it, and a lone fact moves to what is particular", () => {
@@ -89,8 +91,8 @@ test("a row is drawn when half the crafts fill it, and a lone fact moves to what
 
 test("a withdrawn fact drops out by itself and takes its source with it", () => {
   const view = ideaView(IDEA, without("b2", "c2"), KNOWN);
-  expect(view?.crafts[1].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1"]);
-  expect(view?.crafts[2].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text c1"]);
+  expect(view?.crafts[2].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1"]);
+  expect(view?.crafts[3].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text c1"]);
   expect(view?.sources.map((source) => source.id)).toEqual(["source-a1", "source-a2", "source-b1", "source-b3", "source-c1", "source-d1"]);
 });
 
@@ -156,11 +158,17 @@ test("every state of an opening is stated by its fact's own words", () => {
         expect(slugs, `${idea.slug} ${change.title}`).toContain(lane.craft);
         const steps = lane.states.map((state) => state.step);
         expect(steps, `${idea.slug} ${lane.craft}`).toEqual([...new Set(steps)].sort());
+        expect(steps[0], `${idea.slug} ${lane.craft} has a state for the first step`).toBe(0);
+        if (lane.states.some((state) => state.picture?.tint)) expect(lane.note, `${idea.slug} ${lane.craft} says what is laid over`).toContain("laid over the photograph");
         for (const state of lane.states) {
           expect(change.steps[state.step], `${idea.slug} ${state.label}`).toBeTruthy();
           expect(Boolean(state.picture) !== Boolean(state.drawing), `${idea.slug} ${state.label} is a photograph or a drawing`).toBe(true);
           const quotes = facts[state.claim].citations.map((citation) => citation.quote);
           expect(quotes.some((quote) => quote?.includes(state.words)), `${idea.slug} ${lane.craft}: ${state.words}`).toBe(true);
+          const { also } = state;
+          if (also) expect(facts[also.claim].citations.some((citation) => citation.quote?.includes(also.words)), `${idea.slug} ${lane.craft}: ${also.words}`).toBe(true);
+          const stated = stateClaims(state).flatMap((claim) => facts[claim].citations.map((citation) => citation.quote ?? "")).join(" ").toLowerCase();
+          for (const word of state.label.toLowerCase().match(LABELLED) ?? []) expect(stated, `${idea.slug} ${lane.craft}: ${state.label}`).toContain(word);
         }
       }
     }
@@ -172,7 +180,11 @@ test("every photograph of an opening is on the site with its maker named", () =>
   for (const picture of states.flatMap((state) => state.picture ?? [])) {
     const file = join(__dirname, "..", "public", picture.src);
     expect(existsSync(file), picture.src).toBe(true);
-    if (picture.src.startsWith("/landing/")) continue;
+    if (picture.src === HERO_PICTURE.src) {
+      expect(picture.credit).toBe(`Photo: ${HERO_PICTURE.author}, ${HERO_PICTURE.licence}, via Wikimedia Commons`);
+      continue;
+    }
+    if (picture.credit.includes("Field Repository")) expect(picture.credit, picture.src).toContain("Not openly licensed: ask the rights holder before any other use");
     const { pictures } = JSON.parse(readFileSync(join(dirname(file), "credits.json"), "utf8")) as { pictures: Record<string, { files: string[]; author: string; licence: string }> };
     const held = Object.values(pictures).find((entry) => entry.files.includes(basename(file)));
     expect(held, picture.src).toBeTruthy();
@@ -184,11 +196,40 @@ test("every photograph of an opening is on the site with its maker named", () =>
 test("an opening rests on its last step, and a craft without a step keeps the state it has", () => {
   const states = [{ step: 0 }, { step: 2 }];
   expect([0, 1, 2].map((step) => shownState(states, step))).toEqual([0, 0, 1]);
-  expect(shownState([{ step: 1 }], 0)).toBe(0);
+  expect(shownState([{ step: 1 }], 0), "a later state never stands in for an earlier step").toBe(-1);
   const [change] = changeViews(IDEA.changes, [...KNOWN.values()], new Map(read(ALL).facts.map((fact) => [fact.claimId, fact.sentence])));
   expect(restingStep(change)).toBe(1);
-  expect(changeStatus(change, 0)).toBe("Before. Craft A: Red. Craft D: Black.");
+  expect(changeStatus(change, 0)).toBe("Before. Craft A: Red.");
   expect(changeStatus(change, 1)).toBe("After. Craft A: Blue. Craft D: Black.");
+});
+
+test("a card's caption says what a drawing or a laid colour is, and cites its states", () => {
+  const changes = IDEA.changes.map((change) => ({ ...change, lanes: change.lanes.map((lane) => ({ ...lane, note: "The green is laid over the photograph." })) }));
+  const [lane] = ideaView({ ...IDEA, changes }, read(ALL), KNOWN)!.changes[0].lanes;
+  expect(coverSummary(lane)).toBe("Craft A: Red, then blue.");
+  expect(laneCaption(lane)).toBe("The green is laid over the photograph.");
+  expect(coverCitations(lane).map((citation) => citation.sourceId)).toEqual(["source-a1", "source-a2"]);
+});
+
+test("a state whose fact is withdrawn takes its lane, and an idea with no lane left is not shown", () => {
+  const kept = ideaView(IDEA, without("a1"), KNOWN);
+  expect(slugsOf(kept)).toContain("D");
+  expect(kept?.changes[0].lanes.map((lane) => lane.slug)).toEqual(["D"]);
+  const craftKept: ScienceIdea = { ...IDEA, changes: [{ ...IDEA.changes[0], lanes: [IDEA.changes[0].lanes[0]] }] };
+  expect(ideaView(craftKept, read(ALL), KNOWN)?.changes).toHaveLength(1);
+  expect(ideaView(craftKept, without("a2"), KNOWN)).toBeNull();
+});
+
+test("a worded opening sentence keeps to its quotes, cites each fact and gives way when one is withdrawn", () => {
+  const { facts } = scienceFixture();
+  for (const { slug, wording } of SCIENCE_IDEAS) {
+    for (const quoted of wording?.quoted ?? []) expect(facts[quoted.claim].citations.some((citation) => citation.quote?.includes(quoted.words)), `${slug}: ${quoted.words}`).toBe(true);
+  }
+  const worded: ScienceIdea = { ...IDEA, wording: { text: "Both.", quoted: [{ claim: "a2", words: "q" }, { claim: "c2", words: "q" }] } };
+  const { lede } = ideaView(worded, read(ALL), KNOWN)!;
+  expect(lede.text).toBe("Both.");
+  expect(lede.citations.map((citation) => citation.sourceId)).toEqual(["source-a2", "source-c2"]);
+  expect(ideaView(worded, without("c2"), KNOWN)?.lede.text).toBe("Text a2");
 });
 
 test("the facts of an idea are asked for by id", () => {
