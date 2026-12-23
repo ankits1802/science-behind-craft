@@ -5,7 +5,7 @@
 ## What was read
 
 - **Yazdani, *Bidar: Its History and Monuments*:** chapters I to III whole, and the opening of chapter IV. The rest of IV, on the monuments one by one, was read only where the index leads to inlay, craftsmen, tiles or the Rangin Mahall. The book gives Bidri one page and one footnote (pp. 19 and 20); most of the rest is architecture, so it helps the place and not the craft.
-- **The thirteen leads** listed in `research-settle.md`: each was tested, sent, or set aside with a reason below.
+- **The thirteen leads** listed in `research-settle.md`: nine were tested or sent. The other four are the first rows of "Found, not sent" below.
 - **Also read for the thin chapters:** Watt 1903, Mukharji 1888, the Imperial Gazetteer, the Salar Jung catalogue of 1961, the Náprstek Museum's study and its glossary, La Niece 2015, the open IIT Madras theses, the SOAS article, D'source, and press articles of 2012, 2019 and 2026.
 - **Fifteen web searches** went to health at the bench, conservation treatment, casting and design studies, kin, and tool names. They found **no** study of lungs, eyes, fumes or posture, **no** conservator's treatment report, and **no** maker's list of tools.
 - **Cleveland 2024.81** answered through the museum's own data service. It is supplied as source `60accc00-1f9d-4cfb-92c6-977b0a044f57` (CC0), and two facts rest on it.
@@ -13,19 +13,23 @@
 ## For whoever looks at the gates
 
 1. **NOVELTY gave every refusal in this wave but two**, and several of its verdicts say that the fact is new. The clearest are `l04-polish`, `k01-dropped`, `r06-adjective` and `n04-shakudo`. The gate's own words are in the table of refusals. The other two (`k06-severeblow`, `e08-delhiprice`) are not verdicts at all: archive.org took more than 30 seconds, and QUOTES refused the fact as if it were wrong. The first was sent once more as `k08-severeblow2`, and NOVELTY then refused it. `e08-delhiprice` passed both checks when tested, and is ready to send.
-2. **The support judge can call a claim STATED while its own reason says that no quote states it.** Seen twice on 23 December while testing Yazdani: "Quote 2 describes a building of dark basalt with these patterns but the quotes never name the Rangin Mahall; this claim is not actually stated by any quote", and "it does not name the Nizam; the Nizam attribution is not stated by the quotes". Both had status STATED and the statement passed. Neither sentence was sent. The passed tests of all lanes were then searched for reasons of this kind. Among facts now published, three have a reason that hedges on a detail, and an editor may want to look at them: `28ff8d15` ("old glossary" is known from the source's title, not its quotes), `31f405e4` (the workshops' city is known from the monograph's title), and `5f0c9141` ("Persian" rests on the glossary's mark "(P.)").
+2. **The support judge can call a claim STATED while its own reason says that no quote states it.** Seen twice on 23 December while testing Yazdani: "Quote 2 describes a building of dark basalt with these patterns but the quotes never name the Rangin Mahall; this claim is not actually stated by any quote", and "it does not name the Nizam; the Nizam attribution is not stated by the quotes". Both had status STATED and the statement passed. Neither sentence was sent. The passed tests of all lanes were then searched for reasons of this kind. Among facts now published, three have a reason that hedges on a detail. `28ff8d15` calls the glossary "old", which no quote says: it is the ninth repair in `repairs.md`. The other two stand: `31f405e4` (the workshops' city is known from the monograph's title), and `5f0c9141` ("Persian" rests on the glossary's mark "(P.)").
 
 ## Found, not sent
 
 | Chapter | What it says | Why it was not sent |
 |---|---|---|
+| `#work` | In the poppy pattern the leaves are silver and the flowers gold (Watt, p. 47) | Not sent, and not tested. Three facts on the poppy are held, and the hundred went to thinner chapters |
+| `#makers` | Of 25 workers sampled in private concerns, 15 were aged 10 to 25 (census, p. 17) | Not sent, and not tested: `#makers` is far over its target. It is the best number held on young workers, so send it first if more are allowed |
+| `#towns` | Lucknow set large patches of silver as fish, flowers and leaves (Watt, p. 48) | It had been sent by lane B as `g31-08`, and NOVELTY refused it |
+| `#market` | Gold for inlay had to be at least 96 per cent pure (census, p. 17) | Not sent, and not tested. The same standard for silver is held in `54d37743` |
 | `#market` | The Delhi catalogue of 1902-1903 prices a zar nashan piece from Lucknow at Rs. 300 | Sent, timed out (above). The hundred were then used |
 | `#bidar`, `#kin` | The Rangin Mahall at Bidar has mother-of-pearl set in jet-black stone, "all the more brilliant" for it (Yazdani, pp. 14 and 47) | No single passage names the palace, Bidar and the black stone together, so the support check fails. A fourth quote may join them. It is the best neighbour the craft has: bright inlay on black, in the same fort |
 | `#bidar` | The canal of Naubad has twenty-one manholes | It does not touch the craft |
 | `#towns` | "The only place in Bengal where this ware is made is Purnia" | It contradicts Mukharji, who also names Murshidabad. It belongs in `fig-differ` if anyone sends it |
 | `#tools` | Brass wire is also inlaid (D'source) | Brass inlay is already held |
 
-**Do not use** the EPCH project file on bidri artisans (`epch.in`, `proj006.pdf`). It prints artisans' identity and bank numbers in public. It was not cited, no number was copied, and the local copy was deleted. The lead should tell the owner.
+**A public project file on bidri artisans was found and must not be used.** It prints artisans' identity and bank numbers in public. It was not cited, no number was copied, and the local copy was deleted. Its address is given to the lead only, who should tell the owner.
 
 ## Published
 

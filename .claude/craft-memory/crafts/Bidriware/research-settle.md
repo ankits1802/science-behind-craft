@@ -320,10 +320,10 @@ Yazdani's book and the 2012 article were read by word search, not whole. They ar
 
 Brought up to date after the third wave, 23 December 2026.
 
-1. **An editor's texts:** `repairs.md` has eight sentences and the source records. The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
+1. **An editor's texts:** `repairs.md` has nine entries and the source records. The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
 2. **A reviewer:** `waiting.md` has 47 facts, each with its quote and a view.
 3. **Two gate faults to look at:** NOVELTY refuses facts while its own reason calls them new, and the support judge can pass a claim that its own reason calls unstated. Both are in `research-third.md`, with the words.
-4. **A public file to report:** the EPCH project file on bidri artisans prints their identity and bank numbers. It is not used here. See `research-third.md`.
+4. **A public file to report:** a public project file on bidri artisans prints their identity and bank numbers. It is not used here. See `research-third.md`.
 5. **The owner's list** at the foot of `research-gaps.md`: photographs of the pour, the mould and the tools; readers of Kannada, Urdu and Telugu.
 6. **What a builder can start** is the last table of the shortfalls in `research-gaps.md`. `#bidar` needs your word on a lower target.
 

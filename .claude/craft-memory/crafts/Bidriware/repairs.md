@@ -74,6 +74,15 @@
 - **Why:** this pass sent the fact, and its "against" makes the comparison that the source itself warns off. The mistake is ours.
 - Tested.
 
+### 9. `28ff8d15-a45d-4205-bb3b-b39c1544824e`
+
+- **Present:** An old glossary gives bidar as damascene-work, for the inlaid work in silver on a basis of inferior metal.
+- **Corrected:** Bidar is damascene-work: inlaid work in silver on a basis of inferior metal.
+- **Quotes:** "Bidar, damascene-work." (Glossary); "This is inlaid work in silver on a basis of inferior metal." (Bidarsaz).
+- **Source:** `a8195a8c`, a monograph on trade in northern India of 1880, already on the fact. No quote to add.
+- **Why:** no quote says that the glossary is old. The date is in the source record and can be shown from there.
+- Tested.
+
 ## Source records
 
 "Present" is the record as the server gives it.
@@ -81,7 +90,7 @@
 | Record | Present | Corrected | Read from |
 |---|---|---|---|
 | `abf73c67` *Selected Crafts of Andhra Pradesh* | Year empty | Leave the year empty. Add to the title or note: "surveyed February 1966; undated, not before 1966" | The volume itself: see below |
-| `9f2f7d08` *Beautiful and breathtaking*, Deccan Herald | 2026, author "DHNS Last Updated" | 2012, author "DHNS" | The article's own date line: check it on the page before the change |
+| `9f2f7d08` *Beautiful and breathtaking*, Deccan Herald | 2026, author "DHNS Last Updated" | 2012, author "DHNS" | The article's own date line: "Last Updated : 18 February 2012, 19:15 IST" |
 | `7e4056c4` | "Madras Journal of Literature and Science" | "Description of Biddery Ware, Madras Journal of Literature and Science, October to December 1856" | Page head: "1856. ] Description of Biddery Ware". The seven g38 facts cite this article |
 | `152955b5` | Authors "Victoria", "Albert Museum", "Online Museum", "Web Team"; year 2010 | Authors Beardmore, Martin, McPhail and Chater; year 2007 | The article's own byline (*V&A Conservation Journal*, issue 55) |
 | `664e212e` | "Annals of Philosophy"; year 1814; no author | "An Account of the Biddery Ware in India, Annals of Philosophy, vol. 2"; author Benjamin Heyne; year 1813 | Contents page: "Account of the Biddery Ware in India. By Dr. Heyné"; page heads, October 1813 |
