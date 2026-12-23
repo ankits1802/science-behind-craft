@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import hashlib
 import io
-import json
 import math
 import sys
 import urllib.request
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -91,7 +90,7 @@ def tile(folder: Path, x: int, y: int) -> bytes:
     return held.read_bytes()
 
 
-def heights(area: Area, folder: Path, seen: "hashlib._Hash") -> np.ndarray:
+def heights(area: Area, folder: Path, seen: hashlib._Hash) -> np.ndarray:
     columns = round((area.east - area.west) / CELL)
     rows = round((area.north - area.south) / CELL)
     longitudes = area.west + (np.arange(columns) + 0.5) * (area.east - area.west) / columns
@@ -195,7 +194,7 @@ def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
                 "check": check_cell(values, area),
             }
         )
-    read = {"file": "terrarium tiles", "readOn": date.today().isoformat(), "sha256": seen.hexdigest()}
+    read = {"file": "terrarium tiles", "readOn": datetime.now(tz=UTC).date().isoformat(), "sha256": seen.hexdigest()}
     body = {
         "datasets": [{**DATASET, **read}],
         "pictures": pictures,

@@ -80,11 +80,11 @@ function useWidth() {
     watch.observe(node);
     return () => watch.disconnect();
   }, []);
-  return { box, width };
+  return [box, width] as const;
 }
 
 export function TrailWalk({ view, land, lead }: { view: TrailView; land: TrailLand; lead: ReactNode }) {
-  const drawn = useWidth();
+  const [drawnBox, drawnWidth] = useWidth();
   const map = useRef<HTMLDivElement | null>(null);
   const { hold, current } = useTrailStop(map);
   const moving = useMotionAllowed();
@@ -100,8 +100,8 @@ export function TrailWalk({ view, land, lead }: { view: TrailView; land: TrailLa
       <div className="kv-trail-lead">{lead}</div>
       <div ref={map} className="kv-trail-map" data-testid="trail-map" data-current={shown}>
         <div className="kv-trail-map-inner">
-          <div ref={drawn.box} className="min-w-0">
-            <TrailMap stops={mapStops} frame={frame} settled={target} current={shown} widthPx={drawn.width} named land={land} names={names} />
+          <div ref={drawnBox} className="min-w-0">
+            <TrailMap stops={mapStops} frame={frame} settled={target} current={shown} widthPx={drawnWidth} named land={land} names={names} />
             {land.ground ? <p className="mt-1 font-ui text-caption text-ink-3" data-testid="trail-ground-credit">{GROUND_ATTRIBUTION}</p> : null}
           </div>
           <div className="flex items-center justify-between gap-3">
