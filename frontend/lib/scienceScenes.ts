@@ -1,8 +1,11 @@
+import { WORKED_SCENES } from "@/lib/scienceWorkedScenes";
+
 export type SceneBox = readonly [left: number, top: number, width: number, height: number];
 export type SceneLayer =
   | { kind: "fill"; fill: string; box?: SceneBox }
   | { kind: "path"; d: string; fill?: string; stroke?: string; width?: number; dash?: string }
   | { kind: "fibres"; fill: string; rows: number; box?: SceneBox }
+  | { kind: "atoms"; rows: readonly string[]; size: number; fills: Readonly<Record<string, string>> }
   | { kind: "arrows"; lines: readonly (readonly [number, number, number, number])[] }
   | { kind: "specks"; mark: "dot" | "ring" | "needle" | "plate" | "grain"; count: number; size: number; fill: string; box?: SceneBox; seed?: number; level?: boolean };
 
@@ -38,6 +41,7 @@ const MOULD = "M96 6 H144 V34 C188 44 200 84 184 116 C172 140 150 150 120 150 C9
 const GRAIN = "var(--dye-quartz-white)";
 
 export const SCENES = {
+  ...WORKED_SCENES,
   "heat-iron-dries": [
     { kind: "fill", fill: STONE },
     { kind: "fill", fill: "color-mix(in srgb, var(--dye-red-ochre) 30%, var(--dye-cloth))", box: [120, 0, 120, 160] },

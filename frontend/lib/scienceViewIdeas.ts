@@ -1,3 +1,8 @@
+import { ALLOYS } from "@/lib/scienceIdeas/alloys";
+import { FIRING } from "@/lib/scienceIdeas/firing";
+import { HARDNESS } from "@/lib/scienceIdeas/hardness";
+import { MOISTURE } from "@/lib/scienceIdeas/moisture";
+import { SOFTENING } from "@/lib/scienceIdeas/softening";
 import type { IdeaChange, QuotedWords } from "@/lib/scienceChange";
 import type { IdeaDepth } from "@/lib/scienceDepth";
 import { AIR_DEPTH } from "@/lib/scienceDepths/air";
@@ -168,5 +173,10 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
       { slug: "Aranmula-Kannadi", states: "done", cells: { in: ["22c2b7e6-fd45-52ce-b846-c997770d76c7", "8d54edd7-8170-5e19-aa33-b3941d030c54"], done: ["870094da-5060-52b2-abeb-d58bd313a9b2"], out: ["9fca79cb-8843-5945-be07-5da9920667d5"], differs: ["bb96a385-a46a-5ecb-a08e-fd7df719fb0b"] } },
       { slug: "Bidriware", states: "done", cells: { in: ["db219978-de2c-5bed-944d-9ba73cee5d7a"], done: ["69981fc3-19d2-568d-8a93-791efd7c30b8", "f5e0939c-6231-59ea-8dd0-1271837f58dd"], out: ["f4adfe25-bd58-5ab7-af74-65667ef7235e"] } }
     ]
-  }
+  },
+  FIRING,
+  SOFTENING,
+  ALLOYS,
+  HARDNESS,
+  MOISTURE
 ];

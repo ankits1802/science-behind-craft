@@ -35,12 +35,23 @@ function fibre(top: number, height: number, left: number, width: number): string
   return `${upper} v${height} q${-quarter / 2} ${sway} ${-quarter} 0 t${-quarter} 0 t${-quarter} 0 t${-quarter} 0 Z`;
 }
 
+function Atoms({ layer }: { layer: Extract<SceneLayer, { kind: "atoms" }> }) {
+  const { rows, size, fills } = layer;
+  const pitch = size * 1.8;
+  const top = (SCENE_HEIGHT - (rows.length - 1) * pitch) / 2;
+  return rows.flatMap((row, down) => {
+    const left = (SCENE_WIDTH - (row.length - 1) * size * 2.1) / 2;
+    return [...row].map((atom, across) => <circle key={`${down} ${across}`} cx={left + across * size * 2.1} cy={top + down * pitch} r={size} fill={fills[atom]} {...EDGE} />);
+  });
+}
+
 function Layer({ layer }: { layer: SceneLayer }) {
   if (layer.kind === "fill") {
     const [x, y, width, height] = layer.box ?? WHOLE;
     return <rect x={x} y={y} width={width} height={height} fill={layer.fill} />;
   }
   if (layer.kind === "path") return <path d={layer.d} fill={layer.fill ?? "none"} stroke={layer.stroke ?? "var(--ink-1)"} strokeWidth={layer.width ?? 1.2} strokeDasharray={layer.dash} strokeLinejoin="round" strokeLinecap="round" />;
+  if (layer.kind === "atoms") return <Atoms layer={layer} />;
   if (layer.kind === "fibres") {
     const [left, top, width, height] = layer.box ?? WHOLE;
     const pitch = height / layer.rows;
@@ -64,10 +75,10 @@ function Layer({ layer }: { layer: SceneLayer }) {
   ));
 }
 
-export function SceneDrawing({ scene }: { scene: SceneName }) {
+export function SceneDrawing({ scene, filling = false }: { scene: SceneName; filling?: boolean }) {
   const layers: readonly SceneLayer[] = SCENES[scene];
   return (
-    <svg viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} className="kv-scene" aria-hidden focusable="false">
+    <svg viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} className={filling ? "kv-change-art" : "kv-scene"} preserveAspectRatio={filling ? "xMidYMid slice" : undefined} aria-hidden focusable="false">
       {layers.map((layer, at) => (
         <Layer key={at} layer={layer} />
       ))}

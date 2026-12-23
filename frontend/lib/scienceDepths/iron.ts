@@ -99,7 +99,7 @@ export const IRON_DEPTH: IdeaDepth = {
     title: "Measured in the pot and on the cloth",
     lines: [
       said("The 2025 study followed the acid in the pot. It reached pH 3.5 to 4.5 by day 14, then eased to 5.5 to 6.5 by day 30.", "d7aa16c6-612a-42fd-8910-81ab93c6b18a"),
-      said("Conservators made copies of old black cloth to test. The dyed copies were acidic, pH 2.65 to 3.91, where undyed ones were 5.36 to 7.46.", "97aeba1b-de1d-5288-84d8-199ac24cfe61"),
+      said("Conservators made copies of old dyed cloth to test. The dyed copies were acidic, pH 2.65 to 3.91, where undyed ones were 5.36 to 7.46.", "97aeba1b-de1d-5288-84d8-199ac24cfe61"),
       said("Heated to age them fast, the dyed cottons lost strength sooner, and lost more of it, than the undyed.", "73559ae5-61bc-56ec-89c7-109f45c2dbff"),
       said("Another laboratory measured 4.08 for freshly dyed cotton against 6.85 for plain cotton. The acidity grew as the cloth aged.", "f31a93bc-93fb-526a-82dc-1cf712a6dcf3")
     ]
