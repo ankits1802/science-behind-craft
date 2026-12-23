@@ -36,11 +36,17 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 
 **Gone, and where the facts went.** `fig-taste` into `fig-clay-inside`; `fig-purnea` into `fig-towns`; `fig-five-families` into `fig-makers-count`; `fig-file-life` into `fig-kit`; the density bars of `fig-kilo`, the scales of `fig-silver` and the dots of `fig-exposure` into sentences. `fig-kilo` now opens chapter 4 with the bowl's grey foot.
 
-**Still told twice.** 5daf44e5 and 20a90641 stand in the masthead and once more at home. That is the masthead's retelling.
+**Still told twice.** 20a90641 (the black is unsettled) stands in the masthead and again in chapter 6. The masthead is a summary, so it stays.
 
 **Read from a photograph, not from a source.** The bands of script on the Met's huqqa base (Fig. 5): its page refuses automated readers, so there is no fact, and the caption says where the words come from.
 
-**Swept over the whole page by script.** Every name and year inside a cited sentence against its quotes and its source record. It found one the review had not: Jagdish Mittal's name in Fig. 11, now gone. Years of publication come from the source records, not from quotes.
+**Swept over the whole page by script.** Every name and year inside a cited sentence against its quotes and its source record. It found one the review had not: Jagdish Mittal's name in Fig. 11, now gone. Years no quote carries were taken out of the cited sentences. The years left in labels are years of publication. For Fig. 64, the page of each report was opened and its own date read. That caught one error: the Khaleej Times report is of 8 September 2021, not 2020 as the page had it, nor 2026 as its source record has it. The page now says 2021; the source list still prints the record's 2026, which only a correction of the record can change. The title page of Eastern India, vol. 3, says 1838.
+
+**"Boiling" in the bath (Fig. 19).** One account says boiling and gives no figure. Its ring at 100 °C is placed by us and the caption says so.
+
+**Runs.** Named in the row above.
+
+**Not checked.** A real phone and a screen reader. In the pressed run the console gate fails because the presser logs there; its own list of errors is empty. The blank it counts in Fig. 1 is only in the presser's copies, which drop the credits.
 
 ## Integration, 2026-12-23
 

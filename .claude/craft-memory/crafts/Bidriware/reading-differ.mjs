@@ -88,7 +88,7 @@ const SHORT = [
 const STEPS = [["all", "All the words"], ["name", "The name"], ["mould", "Casting"], ["cut", "Drawing and cutting"], ["silver", "The silver"], ["kind", "Kinds of work"], ["bath", "The bath"], ["thing", "Objects and patterns"]];
 const TERMS = [
   ["name", "bidri", "018cccdc", "From Bidar, the city; and Bidar, it is said, from <i>bidiru</i>, bamboo.", ["ಬಿದ್ರಿ ಕಲೆ", "bidri art, the title of Rehaman Patel’s Kannada book of 2016"]],
-  ["name", "bidar", "28ff8d15", "Damascene-work, in a glossary of 1880."],
+  ["name", "bidar", "28ff8d15", "Damascene-work, in a glossary of northern India’s trades."],
   ["name", "koftgari", "4d1b5bf2", "What one newspaper says bidri is called locally."],
   ["name", "koftagiri", "8c78c802", "One paper’s word for the damascene work it counts bidri among."],
   ["mould", "darza", "f5e0939c", "The hollow iron frame that holds the clay of the mould."],
@@ -138,7 +138,7 @@ const DIFFER = [
     reads: [["Ahmed Shah, 1422 to 1436", "ad7f6717", 1], ["Alauddin Ahmad II, 1436 to 1458", "6922b472", 0], ["Ahmed Shah, but 400 years ago", "5774404a", 0]] },
   { group: "start", q: "What is the first sure sign of it?", say: ["e5f363ac 60eb8e0e 04dbc628", "A painting of about 1625, a book of 1759, or a document of the middle of the 17th century."], settle: "Agreement on what counts: a picture, a piece or a word.",
     reads: [["A painting of about 1625", "e5f363ac", 0], ["A Persian history of 1759", "60eb8e0e", 0], ["Nothing on paper before the mid-17th century", "04dbc628", 1], ["Pieces of the early 17th century", "f8eff1d0", 0]] },
-  { group: "start", q: "What is the work called?", say: ["8c78c802 4d1b5bf2 28ff8d15", "Koftagiri in a paper, koftgari in a newspaper, damascene-work in a glossary of 1880."], settle: "Asking at the benches in Bidar, and writing the word down as it is said.",
+  { group: "start", q: "What is the work called?", say: ["8c78c802 4d1b5bf2 28ff8d15", "Koftagiri in a paper, koftgari in a newspaper, damascene-work in a glossary of northern India’s trades."], settle: "Asking at the benches in Bidar, and writing the word down as it is said.",
     reads: [["Koftagiri", "8c78c802", 0], ["Koftgari", "4d1b5bf2", 0], ["Bidar, for damascene-work", "28ff8d15", 1]] },
   { group: "metal", q: "How much copper?", say: ["ba429e0f b0a25287 91516d2c 0dcab299", "Most give about one part in seventeen; museum tests found from 2 to 10 per cent, one writer says 12, and an account of 1813 calls the metal tin."], settle: "More old pieces tested, with their towns and dates known.",
     reads: [["One part in seventeen", "ba429e0f", 3], ["From 2 to 10 per cent", "b0a25287", 0], ["Twelve per cent, and lead", "91516d2c", 0], ["Mostly tin", "0dcab299", 0]] },
