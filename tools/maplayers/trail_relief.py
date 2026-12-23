@@ -190,40 +190,36 @@ def peak_cell(values: np.ndarray, area: Area, peak: tuple[str, float, float]) ->
     }
 
 
+def picture_record(area: Area, values: np.ndarray, out: Path) -> dict[str, object]:
+    classes = tint_classes(values, area.breaks)
+    drawn = {"shade": shade_bytes(values, area), "tint": tint_bytes(classes, len(area.breaks))}
+    if area.coast:
+        drawn["water"] = water_bytes(sea_mask(values))
+    for kind, body in drawn.items():
+        (out / f"{area.slug}-{kind}.webp").write_bytes(body)
+    return {
+        "slug": area.slug,
+        "west": area.west,
+        "south": area.south,
+        "east": area.east,
+        "north": area.north,
+        **{kind: f"/layers/{FOLDER}/{area.slug}-{kind}.webp" for kind in drawn},
+        "water": f"/layers/{FOLDER}/{area.slug}-water.webp" if area.coast else None,
+        "columns": values.shape[1],
+        "rows": values.shape[0],
+        "breaks": list(area.breaks),
+        "classes": sorted(int(value) for value in np.unique(classes)),
+        "sea": bool(np.mean(values < 0) > SEA_SHARE),
+        "peaks": [peak_cell(values, area, peak) for peak in area.peaks],
+        "coast": [coast_cell(values, area, longitude) for longitude in area.coast],
+    }
+
+
 def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
     out = layers / FOLDER
     out.mkdir(parents=True, exist_ok=True)
     seen = hashlib.sha256()
-    pictures = []
-    for area in AREAS:
-        values = heights(area, folder, seen)
-        classes = tint_classes(values, area.breaks)
-        shade = shade_bytes(values, area)
-        tint = tint_bytes(classes, len(area.breaks))
-        (out / f"{area.slug}-shade.webp").write_bytes(shade)
-        (out / f"{area.slug}-tint.webp").write_bytes(tint)
-        water = f"/layers/{FOLDER}/{area.slug}-water.webp" if area.coast else None
-        if water:
-            (out / f"{area.slug}-water.webp").write_bytes(water_bytes(sea_mask(values)))
-        pictures.append(
-            {
-                "slug": area.slug,
-                "west": area.west,
-                "south": area.south,
-                "east": area.east,
-                "north": area.north,
-                "shade": f"/layers/{FOLDER}/{area.slug}-shade.webp",
-                "tint": f"/layers/{FOLDER}/{area.slug}-tint.webp",
-                "water": water,
-                "columns": values.shape[1],
-                "rows": values.shape[0],
-                "breaks": list(area.breaks),
-                "classes": sorted(int(value) for value in np.unique(classes)),
-                "sea": bool(np.mean(values < 0) > SEA_SHARE),
-                "peaks": [peak_cell(values, area, peak) for peak in area.peaks],
-                "coast": [coast_cell(values, area, longitude) for longitude in area.coast],
-            }
-        )
+    pictures = [picture_record(area, heights(area, folder, seen), out) for area in AREAS]
     read = {
         "file": "terrarium tiles",
         "url": TERRAIN_TILES.url,
