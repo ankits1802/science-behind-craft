@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 import { checkedCraftPage } from "@/lib/craftPageChecks";
 import { craftPageShape } from "@/lib/craftPageContract";
 import { parseShape } from "@/lib/shape";
+import { soundPageShape } from "@/lib/soundsView";
+import { trailPageShape } from "@/lib/trailsView";
 
 import { momentPages } from "./momentFixtures";
 import { NATIVE_CRAFT, smokeCraftPages } from "./smokeApi";
@@ -21,5 +23,18 @@ for (const slug of WHOLE_CRAFTS) {
     const features = [momentPages(), trailsFixture().pages, soundsPages()] as Record<string, { claims: { id: string }[] }>[];
     const wanted = features.flatMap((pages) => pages[slug]?.claims ?? []);
     expect(wanted.filter((claim) => !held.has(claim.id))).toEqual([]);
+  });
+}
+
+for (const slug of Object.keys(soundsPages())) {
+  test(`Sounds reads the smoke API's ${slug} page as the built site does`, () => {
+    const page = smokeCraftPages().get(slug);
+    expect(() => parseShape(soundPageShape, page, "ignore")).not.toThrow();
+  });
+}
+
+for (const slug of Object.keys(trailsFixture().pages)) {
+  test(`Trails reads the smoke API's ${slug} page as the built site does`, () => {
+    expect(() => parseShape(trailPageShape, smokeCraftPages().get(slug), "ignore")).not.toThrow();
   });
 }
