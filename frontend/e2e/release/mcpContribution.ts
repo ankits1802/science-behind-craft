@@ -17,6 +17,7 @@ export type ProposalState = { state: string; reply: Json | null };
 export type ContributionSlot = { slug: string; field: string };
 export type PageKind = (typeof PAGE_KINDS)[number];
 export type CheckFact = ContributionSlot & { claimId: string };
+export type CheckFacts = { proposals: number; own: number; published: CheckFact[] };
 export type AwaitedReply = { reply: Json | null; late: boolean };
 
 function record(value: unknown): Json | null {
@@ -180,13 +181,15 @@ export function slowQueueProblem(reply: Json | null, retraction: number | null):
   return `${waited}; it finished later, and its retraction answered ${retraction}`;
 }
 
-export function checkFacts(tickets: Json): CheckFact[] {
-  return records(tickets.proposals)
-    .filter((ticket) => String(ticket.idempotencyKey ?? "").startsWith(KEY_PREFIX))
-    .flatMap((ticket) => {
-      const claimId = record(ticket.reply)?.claimId;
-      const slug = record(ticket.subject)?.slug;
-      const named = typeof claimId === "string" && typeof slug === "string";
-      return named ? [{ claimId, slug, field: String(ticket.field) }] : [];
-    });
+function publishedFact(ticket: Json): CheckFact[] {
+  const reply = record(ticket.reply);
+  const slug = record(ticket.subject)?.slug;
+  if (reply?.outcome !== "PUBLISHED" || typeof reply.claimId !== "string" || typeof slug !== "string") return [];
+  return [{ claimId: reply.claimId, slug, field: String(ticket.field) }];
+}
+
+export function checkFacts(tickets: Json): CheckFacts {
+  const proposals = records(tickets.proposals);
+  const own = proposals.filter((ticket) => String(ticket.idempotencyKey ?? "").startsWith(KEY_PREFIX));
+  return { proposals: proposals.length, own: own.length, published: own.flatMap(publishedFact) };
 }

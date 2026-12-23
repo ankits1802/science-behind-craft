@@ -12,6 +12,7 @@ from app.research.contribution_queue import ProposalBatch
 from app.research.knowledge_writes import STATEMENT_MAX_CHARS
 from app.services.contribution_queue import QueuedFact, enqueue_facts
 from app.services.contribution_queue_tickets import own_ticket
+from app.services.contribution_queue_turns import queue_position
 from app.services.contribution_queue_worker import claim_next, drain
 
 from ..knowledge_writes.fakes import STATEMENT
@@ -220,6 +221,16 @@ async def test_proposers_of_one_subject_take_turns_and_each_is_told_its_place(
     assert second.items[0].ticket is not None and second.items[0].ticket.position == 1
     assert await positions(session, many, first) == [0, 2, 3]
     assert await claimed_keys(session, 4) == ["many-run:0", "one-run:0", "many-run:1", "many-run:2"]
+
+
+async def test_a_fact_claimed_since_it_was_read_has_nothing_ahead_of_it(session: AsyncSession) -> None:
+    researcher = await person(session, "RESEARCHER")
+    (item,) = (await queued(session, researcher, QueuedFact(0, fact(), "claimed-run:a"))).items
+    assert item.ticket is not None
+    row = await session.get(QueuedProposal, item.ticket.proposal_id)
+    assert row is not None
+    await claim_next(session, now=NOW + timedelta(minutes=1))
+    assert await queue_position(session, row) == 0
 
 
 async def test_a_proposer_who_arrives_later_waits_one_check_not_the_whole_backlog(

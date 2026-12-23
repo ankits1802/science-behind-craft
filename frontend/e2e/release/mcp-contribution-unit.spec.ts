@@ -155,14 +155,17 @@ test("a slow queue is said plainly, with what became of the fact", () => {
   expect(slowQueueProblem(null, null)).toBe(`${waited}, nor within 14; the next run retracts it if it is published`);
 });
 
-test("only the check's own proposals that stored a fact are swept", () => {
-  const ticket = (idempotencyKey: string, claimId: string | null) => ({
+test("only the check's own published facts are swept, never another's or a refusal's", () => {
+  const ticket = (idempotencyKey: string, claimId: string, outcome: string) => ({
     idempotencyKey,
     subject: { kind: "craft", slug: SLOT.slug },
     field: SLOT.field,
-    reply: claimId ? { claimId } : null
+    reply: { claimId, outcome }
   });
-  const tickets = [ticket("release-check:1", CLAIM), ticket("agent-run:1", "another"), ticket("release-check:2", null)];
-  expect(checkFacts({ proposals: tickets })).toEqual([{ ...SLOT, claimId: CLAIM }]);
+  const tickets = [
+    ticket("release-check:1", CLAIM, "PUBLISHED"),
+    ticket("agent-run:1", "another", "PUBLISHED"),
+    ticket("release-check:2", "a-twin-of-another", "REFUSED")
+  ];
+  expect(checkFacts({ proposals: tickets })).toEqual({ proposals: 3, own: 2, published: [{ ...SLOT, claimId: CLAIM }] });
 });
-

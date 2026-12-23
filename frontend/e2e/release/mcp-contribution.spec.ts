@@ -26,7 +26,6 @@ import {
   sourceChoices,
   sourceCrafts,
   unlistedSlugs,
-  type CheckFact,
   type ContributionSlot,
   type PageKind,
   type SourceChoice
@@ -188,21 +187,15 @@ async function ownProposals(page: Page): Promise<Json> {
   return answer.body as Json;
 }
 
-async function stillLive(run: Run, fact: CheckFact): Promise<boolean> {
-  const args = { craft_slug: fact.slug, field: fact.field, limit: 50 };
-  return listedCitations(await tool(run, "get_facts", args, false), fact.claimId) !== null;
-}
-
-async function sweptEarlier(page: Page, run: Run): Promise<void> {
-  const notes: string[] = [];
+async function sweptEarlier(page: Page): Promise<void> {
+  const found = checkFacts(await ownProposals(page));
+  const notes = [`${found.proposals} proposals listed, ${found.own} of them the check's own, ${found.published.length} published`];
   const problems: string[] = [];
-  for (const fact of checkFacts(await ownProposals(page))) {
-    if (!(await stillLive(run, fact))) continue;
+  for (const fact of found.published) {
     const status = await retract(page, fact.claimId);
-    notes.push(`retracted ${fact.claimId} on ${fact.slug}, ${fact.field}`);
-    if (status !== 200) problems.push(`the retraction of ${fact.claimId} answered ${status}`);
+    if (status === 200) notes.push(`retracted ${fact.claimId} on ${fact.slug}, ${fact.field}`);
+    else if (status !== 409) problems.push(`the retraction of ${fact.claimId} answered ${status}`);
   }
-  if (!notes.length) notes.push("no test fact of an earlier run was still live");
   settled("the check's test facts still live from earlier runs are retracted", problems, { notes });
 }
 
@@ -219,7 +212,7 @@ test("a Professor's fact proposed through MCP from a closed page is seen by a si
   const account = roleCredentials("PROFESSOR");
   if (!account) throw new Error(PROFESSOR_SECRETS);
   const run = await test.step("the Professor signs an MCP client in with the contribute scope", () => signIn(page, account, CONTRIBUTION_SCOPE));
-  await test.step("test facts an earlier run left live are retracted", () => sweptEarlier(page, run));
+  await test.step("test facts an earlier run left live are retracted", () => sweptEarlier(page));
   const choice = await test.step("the test fact goes to the first craft page with a field that holds no fact", () => chosen(run));
   const { slot } = choice;
   settled("a craft and a field that hold no fact are chosen from coverage", [], { subject: slot.slug, notes: [`${slot.field} of ${slot.slug}, read on its ${slot.page} page`] });

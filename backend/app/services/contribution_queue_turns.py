@@ -80,6 +80,8 @@ async def queue_position(session: AsyncSession, row: QueuedProposal) -> int:
             .order_by(QueuedProposal.availableAt, QueuedProposal.createdAt, QueuedProposal.id)
         )
     ).all()
+    if row.id not in {item.id for item in waiting}:
+        return 0
     turns = await session.execute(_last_turns([row.subjectKey]))
     ahead = _ahead_in_subject(waiting, {turn.proposerId: turn.taken for turn in turns}, row)
     slot = waiting[ahead]
