@@ -64,3 +64,12 @@ The skill's phases, with its new loop (`.claude/skills/kalavigyan-craft-monograp
   - `ab7b2a60` (pebbles and polythene in the ponds) and `56c5ab09` (ponds kept for fish farming), home Fig. 10.
 - **Next:** review round 1, with an independent reviewer on the CI screens (the skill's step 4).
 
+
+## Corrected fact, 2026-12-23
+
+"How deep" in `17-kin.html` (`fig-mirror-crafts`) follows Bidriware's fact `5704d0a9`, corrected in `backend/app/data/curation/Bidriware.json` on `release/2026-12-23-fourth`.
+
+- **Must not merge before that release is live.** A fresh reviewer then checks the change and writes the verdict and the `Page:` line.
+- `citations.json` was not fetched. The fact was copied into it by script from the dossier, and La Niece's chapter was added from Bidriware's own `citations.json`.
+- `source-works.json` folds that chapter with the bibliography record of it that the page already cited, as Bidriware's page does. La Niece is now source 135 (was 138) and opens the chapter itself; 135, 136 and 137 became 136, 137 and 138. The page still has 153 sources.
+- The stitch also copies three new colours from `frontend/app/tokens.css` (`--dye-cotton-bare`, `--dye-indigo-second`, `--dye-madder-second`). The page uses none of them, so they were left out of `index.html`.
