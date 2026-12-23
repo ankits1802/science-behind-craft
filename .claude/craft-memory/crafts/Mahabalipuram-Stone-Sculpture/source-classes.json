@@ -1,0 +1,336 @@
+{
+ "https://archive.org/stream/in.ernet.dli.2015.534008/2015.534008.architectural-survey_djvu.txt": {
+  "kind": "scholarly book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Archaeological Survey of India monograph, read in the Internet Archive scan"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.70476/2015.70476.Seven-Pagodas-Of-The-Coromandel-Coast_djvu.txt": {
+  "kind": "scholarly book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Carr’s edition of papers on the Seven Pagodas of 1869, read in the Internet Archive scan"
+ },
+ "https://archive.org/stream/rsdebate.nic.in.107371/IQ_213_18032008_U1885_p61_p62_djvu.txt": {
+  "kind": "parliamentary answer",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Rajya Sabha answer of 18 March 2008"
+ },
+ "https://archive.org/stream/TNLC-DB-1959-30-3-QH4_1959-02-17/TNLC-DB-1959-30-3-QH4(1959-02-17)_djvu.txt": {
+  "kind": "legislative debate",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Tamil Nadu Legislative Council debate of 17 February 1959"
+ },
+ "https://drive.google.com/file/d/1ExbwlH9BnxI636CuoY-zFxL3TacQlvre/view": {
+  "kind": "the Centre’s field record",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "The Centre’s own record of its workshop meeting with the carvers"
+ },
+ "https://drive.google.com/file/d/12euhkmniXIFb9uSxZDWIK76273RG8xeK/view": {
+  "kind": "the Centre’s field record",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "The Centre’s own record of its workshop meeting with the carvers"
+ },
+ "https://tnhdc.poompuhar.com/welcome/schemes/": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Poompuhar is a corporation of the Government of Tamil Nadu"
+ },
+ "https://meetingorganizer.copernicus.org/EGU2017/EGU2017-820.pdf": {
+  "kind": "conference abstract",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "European Geosciences Union abstract"
+ },
+ "https://studio.m-anage.com/gsa/2018AM/webprogram/Paper316739.html": {
+  "kind": "conference abstract",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Geological Society of America abstract, not a full paper"
+ },
+ "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/TamilNadu-Sundaresh2011.pdf": {
+  "kind": "paper",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A review of marine archaeology on the Tamil Nadu coast"
+ },
+ "https://kalavigyan.vercel.app/voices/bfb7b374-08f1-5ac8-857b-3911d986e967": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/b1a6139b-aba0-5b30-b23d-43f95cc8b36d": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/a0af86d2-7cd9-5a59-980c-23595cf16ac3": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/447a689e-c08f-503d-b0a6-e03305c32ec3": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/ff5ffd1b-1ca9-55ac-8db9-59b2f3da0d0d": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/dfabfab9-efa6-5415-8806-ce331e02c6d8": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/329ef388-7a83-5fce-9ad9-8a20a0546d05": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/f977a0f1-4308-548f-82f5-9ff0d749c86d": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/93aad587-8622-5452-87db-e405044a5c8d": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/8de17c0d-3c23-529a-8053-349aab5fd036": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/2ae9574b-d82e-5a24-83bc-daad816c79e1": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/782a1972-3806-584b-9063-b9fee423655d": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/2c4a4192-eaf7-5ce9-9009-2c5fb2719c9f": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/ffa6af2e-e9a6-5f57-8bff-3c0b95189800": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/d7347e05-b74e-56c4-b262-a01154e4023c": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/200aea7a-419c-5947-bc70-91666e1befde": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/97c531be-8900-5dd0-a950-9a1fff9018e6": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/6a2d9913-286a-5576-b910-7626b00a7cbf": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/9319431d-8441-5fa5-aa6c-8d65f2289066": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/664d8f9e-95a6-51d9-9f61-16d06bf29897": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/8a8cdf7e-0fbb-5726-ba07-9a16a8511c76": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/d22479e3-49cf-5cac-ac2a-d3b154ace39d": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/203575ab-4262-5d40-aae7-e7059ff0114f": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/5219fcc7-78b7-5720-a8ea-ca2b119c67ab": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/9e09fc40-4938-5881-8fd7-1df7768cdeb8": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/fb99d4b8-e110-5302-bd6f-2bd3d7be2c96": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/2ef09cf3-3ae6-5980-a543-db73c172dc0e": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/b5950f62-e2c2-5224-98ce-35c7e3188196": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/4481d695-fa2a-5149-b6a6-86155de739eb": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/8670d82b-368c-5ae4-97f2-cae686c39ed3": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/a6a326aa-3cd0-5954-b392-926c24feccc7": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/b3068f42-2035-5eb8-8d9d-5cd761f8b361": {
+  "kind": "recording transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://archive.org/stream/dli.jZY9lup2kZl6TuXGlZQdjZM9k0Iy.TVA_BOK_0009006/TVA_BOK_0009006_Pallava_Architecture_djvu.txt": {
+  "kind": "Archaeological Survey of India memoir",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Longhurst’s memoir on Pallava architecture, in the 1998 reprint"
+ },
+ "https://web.archive.org/web/20180517230724id_/http://asi.nic.in/asi_monu_whs_mahabalipuram.asp": {
+  "kind": "Archaeological Survey of India page",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "The Survey’s own page on the monuments, read in the web archive"
+ },
+ "https://whc.unesco.org/en/list/249": {
+  "kind": "UNESCO’s World Heritage listing",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre page of the listed monuments"
+ }
+}
