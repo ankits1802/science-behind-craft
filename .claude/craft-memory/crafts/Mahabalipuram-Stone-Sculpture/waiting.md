@@ -61,3 +61,5 @@ They wait because the support check found a phrase that their quotes do not carr
 | mss-e-035-arappasam-four | `2aad9792` | 9, Fig. 33 | The arappasam, a finishing tool of Tamil Nadu stone sculpture, comes in four varieties, periya, nadu, siriya and pall arappasam, each suited to a stage of finishing. |
 | mss-e-040-linga-stones | `4c0b8010` | 3, Fig. 6 | Of the earliest Pallava lingas found at Mamallapuram, some were made in the local granite and others in black basalt brought from a distance. |
 | mss-e-049-power-cut | `0c5f9fd0` | 14, Fig. 50 | An artisan of Mamallapuram, Bhaskaran, says the machines always depend on electricity, so when the power is out they have to go home. |
+| mss-e-064-bihar-gneiss | `b2604360` | 16, Fig. 54 | Before the Pallavas, hard rock had been cut for caves only in Bihar, where masses of quartzose gneiss were finished with an enamel-like polish, about a thousand years earlier. |
+| mss-e-071-unsold-months | `05b996cc` | 13, Fig. 48 | An artisan of Mamallapuram, Jayaseelan, has tried for months to sell the sculptures lined up outside his factory, as few foreign tourists have come in the last few years. |
