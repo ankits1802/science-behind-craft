@@ -964,6 +964,47 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-23",
       "changes": "frame at 1:36.000; cropped to the hands and the work; resized"
+    },
+    "elephant-old": {
+      "files": [
+        "elephant-old-467.jpg"
+      ],
+      "shows": "The great elephant of the relief in an old photograph, with the ground up to its belly",
+      "author": "anonymous photographer, Yale Center for British Art",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Descent_of_the_Ganges,_Mamallapuram_-_B2018.7.21_-_Yale_Center_for_British_Art.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one elephant from the whole picture shown as an old photograph of the great relief, Yale Center for British Art; resized"
+    },
+    "elephant-boeck": {
+      "files": [
+        "elephant-boeck-500.jpg",
+        "elephant-boeck-960.jpg"
+      ],
+      "shows": "The great elephant’s head and back in Kurt Boeck’s printed photograph",
+      "author": "Kurt Boeck",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Kurt_boeck_indien_nepal_096B.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one elephant from the whole picture shown as the great relief in Kurt Boeck’s printed photograph; resized"
+    },
+    "elephant-today": {
+      "files": [
+        "elephant-today-500.jpg",
+        "elephant-today-712.jpg"
+      ],
+      "shows": "The great elephant today, with its feet and the young elephants under it in sight",
+      "author": "Persuasive Writer MS",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arjuna_Tapas_unfinished_sculpture.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one elephant from the whole picture shown as the great relief at Mahabalipuram, its whole width with the elephants; resized"
     }
   }
 }
