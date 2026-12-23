@@ -50,7 +50,7 @@ export const REAL_GUIDE: RealGuide = {
     {
       title: "Tilt it to the light",
       look: "Move the piece, and watch how the light moves over it.",
-      view: { slug: "Nizamabad-Black-Pottery", area: [0.13, 0.66, 0.2, 0.25] },
+      view: { slug: "Nizamabad-Black-Pottery", area: [0.77, 0.6, 0.19, 0.34] },
       facts: [
         { slug: "Nizamabad-Black-Pottery", fact: "6053e60d-38df-4ccb-8144-7ba8f0142db1" },
         { slug: "Kutch-Bandhani", fact: "552a8945-3901-5532-90a3-2575ccb06547" }

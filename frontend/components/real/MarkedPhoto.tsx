@@ -74,7 +74,7 @@ export function MarkedPhoto({ view }: { view: RealView }) {
               <SaidList claims={mark.claims} />
               {mark.how.length > 0 ? (
                 <>
-                  <h3 className="kicker">How the work leaves it</h3>
+                  <h3 className="kicker">More on this mark</h3>
                   <SaidList claims={mark.how} />
                 </>
               ) : null}

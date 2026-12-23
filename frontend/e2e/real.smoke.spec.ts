@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Browser, type BrowserContext, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
 
 import { REAL_CRAFTS } from "../lib/real";
 import { REAL_GUIDE } from "../lib/realGuide";
@@ -22,12 +22,28 @@ test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
 });
 
-async function visit(browser: Browser, options: BrowserContextOptions, path: string): Promise<{ page: Page; errors: string[] }> {
-  const page = await (await browser.newContext(options)).newPage();
+type Visit = { page: Page; errors: string[] };
+
+async function opened(context: BrowserContext, path: string, scheme?: Scheme): Promise<Visit> {
+  const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  if (scheme) await page.emulateMedia({ colorScheme: scheme });
   await page.goto(path, { waitUntil: "networkidle" });
   return { page, errors };
+}
+
+const visit = async (browser: Browser, options: BrowserContextOptions, path: string): Promise<Visit> => opened(await browser.newContext(options), path);
+
+async function inEachScheme(browser: Browser, width: Width, path: string, look: (page: Page, scheme: Scheme) => Promise<void>): Promise<void> {
+  const context = await browser.newContext(contextOptions(width, "light"));
+  for (const scheme of SCHEMES) {
+    const { page, errors } = await opened(context, path, scheme);
+    await look(page, scheme);
+    expect.soft(errors, `errors the page threw in ${scheme}`).toEqual([]);
+    await page.close();
+  }
+  await context.close();
 }
 
 async function picturesDrawn(page: Page): Promise<void> {
@@ -61,11 +77,6 @@ async function whole(page: Page, name: string): Promise<void> {
 
 const shot = (page: Page | Locator, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`) });
 
-async function inScheme(page: Page, scheme: Scheme): Promise<void> {
-  await page.emulateMedia({ colorScheme: scheme });
-  await page.reload({ waitUntil: "networkidle" });
-}
-
 async function readWhole(page: Page): Promise<void> {
   await picturesDrawn(page);
   await noSidewaysScroll(page);
@@ -84,7 +95,6 @@ async function marksAnswer(page: Page, craft: RealCraft, name: string): Promise<
     await expect(stage.locator("g[data-mark]:visible")).toHaveAttribute("data-mark", String(number));
     await shot(stage, `${name}-mark-${number}`);
   }
-  await page.locator("#real-mark-0").check();
 }
 
 async function firstTap(page: Page, name: string): Promise<void> {
@@ -132,9 +142,7 @@ for (const width of WIDTHS) {
 for (const craft of REAL_CRAFTS) {
   for (const width of WIDTHS) {
     test(`${craft.slug}, each mark highlighted, at ${width.key} in light and dark`, async ({ browser }) => {
-      const { page, errors } = await visit(browser, contextOptions(width, "light"), realHref(craft.slug));
-      for (const scheme of SCHEMES) {
-        if (scheme !== "light") await inScheme(page, scheme);
+      await inEachScheme(browser, width, realHref(craft.slug), async (page, scheme) => {
         const name = `real-${craft.slug}-${width.key}-${scheme}`;
         await readWhole(page);
         if (width.key === SMALL_PHONE.key || scheme === "light") await whole(page, name);
@@ -142,22 +150,15 @@ for (const craft of REAL_CRAFTS) {
         await wordsRead(page, name, CRAFT_WORDS);
         await (width.key === SMALL_PHONE.key ? firstTap(page, name) : photographBeside(page, name));
         await marksAnswer(page, craft, name);
-      }
-      expect.soft(errors, "errors the page threw").toEqual([]);
-      await page.context().close();
+      });
     });
   }
 
   test(`${craft.slug} at ${TABLET.key} in light and dark`, async ({ browser }) => {
-    const { page, errors } = await visit(browser, contextOptions(TABLET, "light"), realHref(craft.slug));
-    for (const scheme of SCHEMES) {
-      if (scheme !== "light") await inScheme(page, scheme);
-      const name = `real-${craft.slug}-${TABLET.key}-${scheme}`;
+    await inEachScheme(browser, TABLET, realHref(craft.slug), async (page, scheme) => {
       await readWhole(page);
-      await shot(page, `${name}-first-screen`);
-    }
-    expect.soft(errors, "errors the page threw").toEqual([]);
-    await page.context().close();
+      await shot(page, `real-${craft.slug}-${TABLET.key}-${scheme}-first-screen`);
+    });
   });
 }
 

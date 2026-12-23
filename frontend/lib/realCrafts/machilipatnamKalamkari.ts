@@ -3,7 +3,7 @@ import type { RealCraft } from "@/lib/realTypes";
 export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   slug: "Machilipatnam-Kalamkari",
   name: "Machilipatnam Kalamkari",
-  note: "This is an old museum cloth, worn and torn in places. A new one will look different. No record read for this page says whether its lines were printed or drawn.",
+  note: "An old museum cloth, worn and torn. No record read here says if its lines were printed or drawn.",
   photo: {
     id: "9806d215-cc7d-5251-b4f2-7adb1354c1eb",
     width: 3456,
