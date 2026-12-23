@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { arPiece, useHandoff } from "@/components/scans/useHandoff";
 import { Button } from "@/components/ui/button";
@@ -44,12 +44,15 @@ function useCameraSession(scan: Scan) {
       }
     );
   };
-  return { overlay, open, placed, refused, start, close: () => session.current?.end() };
+  const close = () => session.current?.end();
+  return [overlay, { open, placed, refused, start, close }] as const;
 }
 
-function Overlay({ scan, camera }: { scan: Scan; camera: ReturnType<typeof useCameraSession> }) {
+type CameraState = ReturnType<typeof useCameraSession>[1];
+
+function Overlay({ scan, camera, root }: { scan: Scan; camera: CameraState; root: RefObject<HTMLDivElement | null> }) {
   return (
-    <div ref={camera.overlay} hidden={!camera.open} className="fixed inset-0 z-dialog flex flex-col items-center justify-between p-4">
+    <div ref={root} hidden={!camera.open} className="fixed inset-0 z-dialog flex flex-col items-center justify-between p-4">
       <p className="m-0 rounded-card bg-raised px-4 py-2 text-center font-ui text-ui text-ink-1">
         About {scan.size.heightCm} cm tall, our estimate
         <br />
@@ -64,7 +67,7 @@ function Overlay({ scan, camera }: { scan: Scan; camera: ReturnType<typeof useCa
 
 export function ScanHandoff({ scan }: { scan: Scan }) {
   const { camera, ready, usdz, failed } = useHandoff(scan);
-  const session = useCameraSession(scan);
+  const [overlay, session] = useCameraSession(scan);
   if (camera === "none" || failed) {
     return (
       <p className={NOTE} data-testid="handoff-viewer">
@@ -83,7 +86,7 @@ export function ScanHandoff({ scan }: { scan: Scan }) {
           {REFUSED}
         </p>
       ) : null}
-      <Overlay scan={scan} camera={session} />
+      <Overlay scan={scan} camera={session} root={overlay} />
     </div>
   );
 }
