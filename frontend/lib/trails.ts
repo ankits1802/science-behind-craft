@@ -137,9 +137,9 @@ export const TRAILS: readonly Trail[] = [
     ]
   },
   {
-    slug: "wheel-and-flame",
-    title: "Shaped by wheel and flame",
-    idea: "Stone, glass and cane, each shaped with a wheel or a flame.",
+    slug: "wheel-and-heat",
+    title: "Shaped by wheel and heat",
+    idea: "Stone, glass and cane, each shaped with a wheel or with heat.",
     cover: "Firozabad-Glass",
     kind: "ideas",
     cities: ["delhi", "lucknow"],

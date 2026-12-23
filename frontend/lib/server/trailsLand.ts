@@ -1,5 +1,3 @@
-import { cache } from "react";
-
 import { decodeRings } from "@/components/map/basemap";
 import { cutStill, NO_WATERS } from "@/components/map/mapStillCut";
 import { inFrame, rangeLabels, riverLabels } from "@/components/map/placesMapLabels";
@@ -17,7 +15,21 @@ import rivers from "@/public/layers/rivers.json";
 const LAND_GRID = 800;
 const COVER_GRID = 240;
 
-export const trailLand = cache(async (view: TrailView): Promise<TrailLand> => {
+const kept = new Map<string, unknown>();
+
+async function keptLand<T>(key: string, cut: () => Promise<T>): Promise<T> {
+  const found = kept.get(key) as T | undefined;
+  if (found) return found;
+  const made = await cut();
+  kept.set(key, made);
+  return made;
+}
+
+const landKey = (part: string, view: TrailView) => [part, view.slug, ...view.stops.map((stop) => stop.craft.slug)].join("|");
+
+export const trailLand = (view: TrailView): Promise<TrailLand> => keptLand(landKey("trail", view), () => cutTrailLand(view));
+
+async function cutTrailLand(view: TrailView): Promise<TrailLand> {
   const box = cameraBox(view.stops, view.kind);
   const geometry = cutStill(await heldLayers(), box, { physical: ["relief", "rivers"], base: true, district: null, home: [] }, NO_WATERS, LAND_GRID);
   const districts = new Set(view.stops.map((stop) => stop.district));
@@ -29,9 +41,11 @@ export const trailLand = cache(async (view: TrailView): Promise<TrailLand> => {
       .filter((district) => districts.has(district.lgd))
       .map((district) => ({ lgd: district.lgd, stateLgd: district.stateLgd, rings: district.rings.map(decodeRing), centroid: [district.centroid[0], district.centroid[1]] }))
   };
-});
+}
 
-export async function coverLand(view: TrailView): Promise<CoverLand> {
+export const coverLand = (view: TrailView): Promise<CoverLand> => keptLand(landKey("cover", view), () => cutCoverLand(view));
+
+async function cutCoverLand(view: TrailView): Promise<CoverLand> {
   const geometry = cutStill(await heldLayers(), coverFrame(view.stops), { physical: [], base: true, district: null, home: [] }, NO_WATERS, COVER_GRID);
   return { still: { ...geometry, lines: null, valued: null, district: null } };
 }

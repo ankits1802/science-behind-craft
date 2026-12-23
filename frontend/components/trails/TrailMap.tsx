@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 
 export type TrailMapStop = Ground & { key: string; name: string };
 
+const STATE_MARGIN = 0.15;
+
 export type TrailMarkProps = { index: number; stop: TrailMapStop };
 export type TrailMapNames = { states: readonly (Ground & { name: string })[]; cities: readonly (Ground & { name: string })[] };
 
@@ -29,7 +31,8 @@ function Land({ land }: { land: CoverLand | TrailLand }) {
 
 function Named({ frame, land, names, stops }: { frame: MapBox; land: TrailLand; names: TrailMapNames; stops: readonly Projected[] }) {
   const at = (place: Ground) => project(place.longitude, place.latitude);
-  const states = names.states.filter((state) => inFrame(frame, at(state)) && !names.cities.some((city) => city.name === state.name)).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
+  const clear = { ...frame, x: frame.x + frame.width * STATE_MARGIN, width: frame.width * (1 - 2 * STATE_MARGIN) };
+  const states = names.states.filter((state) => inFrame(clear, at(state)) && !names.cities.some((city) => city.name === state.name)).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
   const cities = names.cities.filter((city) => inFrame(frame, at(city)));
   return (
     <>

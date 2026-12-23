@@ -22,7 +22,7 @@ function StopStep({ stop, index, stops }: { stop: TrailStopView; index: number; 
   const next = stops[index + 1];
   const where = [stop.town, stop.districtName === stop.town ? null : `${stop.districtName} district`, stop.stateName].filter(Boolean).join(", ");
   return (
-    <div className="grid min-w-0 content-center gap-4">
+    <div className="grid min-w-0 content-start gap-4">
       <p className="kicker">
         Stop {index + 1} of {stops.length}
         {stop.legKm === null ? "" : ` · ${kmText(stop.legKm)} in a straight line from ${stops[index - 1].town}`}

@@ -173,6 +173,14 @@ test("a trail is complete and still with reduced motion, without script and in p
   }
 });
 
+test("a trail whose map reaches another country draws it without script", async ({ browser }) => {
+  const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, trailHref("printing-and-the-rains"));
+  await expect(page.getByTestId("trail-map").getByTestId("still-neighbours")).toBeAttached();
+  await picturesDrawn(page);
+  await parts(page, "trail-no-script-neighbours");
+  await page.context().close();
+});
+
 test("a trail that does not exist is not found", async ({ browser }) => {
   const page = await (await browser.newContext(contextOptions(DESKTOP, "light"))).newPage();
   const response = await page.goto(trailHref("the-road-nobody-walks"), { waitUntil: "networkidle" });

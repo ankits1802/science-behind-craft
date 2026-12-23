@@ -143,7 +143,7 @@ test("the list of crafts on the map must be read", async () => {
 test("the index keeps the trails that read and fails only when none does", async () => {
   const deps = served(trailsFixture(), "/api/crafts/Agra-Marble-Inlay/page", 500);
   const listed = await listedTrails((trail) => readTrail(trail, deps));
-  expect(listed.map((view) => view.slug)).toEqual(TRAILS.map((trail) => trail.slug).filter((slug) => slug !== "wheel-and-flame"));
+  expect(listed.map((view) => view.slug)).toEqual(TRAILS.map((trail) => trail.slug).filter((slug) => slug !== "wheel-and-heat"));
   await expect(listedTrails((trail) => readTrail(trail, served(trailsFixture(), "/api/map/crafts", 500)))).rejects.toThrow(TRAILS_UNAVAILABLE);
 });
 

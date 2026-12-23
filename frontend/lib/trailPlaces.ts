@@ -24,7 +24,7 @@ export const TOWNS = {
   raghurajpur: town("Raghurajpur", 19.8854, 85.8265, "osm", "node/4156997240", 369, "Puri", "Odisha"),
   kondagaon: town("Kondagaon", 19.5908, 81.664, "geonames", "1266216", 643, "Kondagaon", "Chhattisgarh"),
   agra: town("Agra", 27.1753, 78.0098, "osm", "node/567267943", 118, "Agra", "Uttar Pradesh"),
-  firozabad: town("Firozabad", 27.1509, 78.3978, "geonames", "1271885", 143, "Firozabad", "Uttar Pradesh"),
+  firozabad: town("Firozabad", 27.1528, 78.3991, "osm", "node/1307089395", 143, "Firozabad", "Uttar Pradesh"),
   bareilly: town("Bareilly", 28.3551, 79.4179, "osm", "node/245765070", 130, "Bareilly", "Uttar Pradesh"),
   mamallapuram: town("Mamallapuram", 12.6196, 80.1936, "osm", "node/6187308686", 730, "Chengalpattu", "Tamil Nadu"),
   channapatna: town("Channapatna", 12.6514, 77.2067, "geonames", "1274641", 631, "Ramanagara", "Karnataka"),
