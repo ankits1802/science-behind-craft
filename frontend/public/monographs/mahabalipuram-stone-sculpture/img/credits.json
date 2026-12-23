@@ -964,6 +964,62 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-23",
       "changes": "frame at 1:36.000; cropped to the hands and the work; resized"
+    },
+    "god-head-and-crown": {
+      "files": [
+        "god-head-and-crown-500.jpg",
+        "god-head-and-crown-700.jpg"
+      ],
+      "shows": "The head and crown of the same standing god, close",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(46).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail cut from the photograph standing-god-four-arms; resized"
+    },
+    "shop-three-deities": {
+      "files": [
+        "shop-three-deities-500.jpg",
+        "shop-three-deities-900.jpg"
+      ],
+      "shows": "Three standing deities at the back of the same shop step",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(26).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail cut from the photograph shop-step-gods-animals; resized"
+    },
+    "goddess-head-and-crown": {
+      "files": [
+        "goddess-head-and-crown-500.jpg",
+        "goddess-head-and-crown-844.jpg"
+      ],
+      "shows": "The head and crown of the same seated goddess, close",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail cut from the photograph goddess-lotus-seat; resized"
+    },
+    "goddess-face": {
+      "files": [
+        "goddess-face-500.jpg",
+        "goddess-face-687.jpg"
+      ],
+      "shows": "The face of the same seated goddess, close",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail cut from the photograph goddess-lotus-seat; resized"
     }
   }
 }
