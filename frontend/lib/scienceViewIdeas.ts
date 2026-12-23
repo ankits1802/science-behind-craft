@@ -1,9 +1,12 @@
 import type { IdeaChange, QuotedWords } from "@/lib/scienceChange";
 import type { IdeaDepth } from "@/lib/scienceDepth";
 import { AIR_DEPTH } from "@/lib/scienceDepths/air";
+import { CASTING_DEPTH } from "@/lib/scienceDepths/casting";
 import { HEAT_DEPTH } from "@/lib/scienceDepths/heat";
 import { IRON_DEPTH } from "@/lib/scienceDepths/iron";
 import { MORDANT_DEPTH } from "@/lib/scienceDepths/mordant";
+import { RESIST_DEPTH } from "@/lib/scienceDepths/resist";
+import { RUBBING_DEPTH } from "@/lib/scienceDepths/rubbing";
 import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienceChangeStates";
 
 export type IdeaRow = "in" | "done" | "out" | "differs";
@@ -98,6 +101,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "How do mud, lime and thread keep a pattern pale in a bath of dye?",
     lede: "0013afaa-c9e1-58c2-8380-5547f1c323e2",
     changes: RESIST,
+    depth: RESIST_DEPTH,
     strip: {
       form: "marks",
       title: "What holds the dye back",
@@ -120,6 +124,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "Why does rubbing make a dull surface shine?",
     lede: "bf282a2a-0a5c-558b-9bbb-81833d7aec76",
     changes: RUBBING,
+    depth: RUBBING_DEPTH,
     strip: {
       form: "marks",
       title: "What does the rubbing",
@@ -147,6 +152,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "How does poured metal come out in the shape of wax or clay?",
     lede: "ce27e50f-2373-58f5-9667-fa0ce474ef29",
     changes: CASTING,
+    depth: CASTING_DEPTH,
     strip: {
       form: "marks",
       title: "Which metal is melted",
