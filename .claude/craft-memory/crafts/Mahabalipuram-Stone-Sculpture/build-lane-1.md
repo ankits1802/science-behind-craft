@@ -28,5 +28,11 @@
 ## Runs
 
 - 51281445837 on 94334542: every gate passes and no finding is left in chapters 0, 1, 3, 4, 5, 10 and 11.
-- Four throwaway branches clicked the first four buttons of every toolbar on load and were rendered, so those states were seen, not only read in the script: 51281529721, 51281542817, 51281556836, 51281566747. The branches are deleted. One flag stays in all four: the dark veil in `fig-grains` that dims the photographs not asked for is meant to be dark. Two more flags were on states hidden at the time.
+- Four throwaway branches clicked the first four buttons of every toolbar on load and were rendered, so those states were seen, not only read in the script: 51281529721, 51281542817, 51281556836, 51281566747. The branches are deleted. One flag stays in all four: the dark veil in `fig-grains` that dims the photographs not asked for is meant to be dark. Three more were strokes measured in states hidden at the time: two pit marks in `fig-two-colours` and the wave in `fig-guarding-the-shore`.
 - Not pressed in a render: the masthead slider, Strike and Fresh face in `fig-upright-blow`, the two sound buttons in `fig-ring`, and marks 5 to 7 in `fig-surveyors-map`.
+- Those runs were quick: this page only, 1440 light and 360 light and dark.
+- The chapters' text and drawings came from Python builders in a scratch folder that is not kept. Edit the chapter files directly.
+
+## Shared files this lane touched
+
+- `frame.html`, `chapters/README.md`, `chapters/data-credits.html`, and `source-classes.json`: the Centre's field recordings and interviews had no class and showed as "peer-reviewed article". They now carry the class Konark gives them.
