@@ -74,11 +74,22 @@ The review failed the page, with 10 of 18 chapters passing. All thirteen musts w
 
 **Left, with the reason**
 
-- D20: no published fact measures the hardness, strength or density of the stone the town buys, so none is given.
+- D20: no published fact measures the hardness, strength or density of the stone the town buys, so none is given; chapter 3 now says so.
 - D38: the pink panel is the only Odisha surface held, so Fig. 57 now compares crafts, not stones.
-- Fig. 27 keeps bars for its heights, and Fig. 40 its section: the values are few and no photograph held shows either.
+- Fig. 40 keeps its section: the values are few and no photograph held shows them.
 - Told twice, three facts (b926fed5, 4d876a1d, 736b0e75): the opening sums up what chapters 8, 12 and 13 tell. The page's rules leave the opening out of the count; the check does not.
 - Chapter 16 has two figures and few facts, where Agra sets five kin pages side by side. No new research was allowed.
 - Fig. 3's photograph of the goddess is soft when enlarged. Fig. 21 now has a cut from the full-size original.
 
 **Seen.** Every figure changed was looked at at 1440 in light and at 360 in dark, and its pressed states at 1440 in light. Of the pressed states at 360 in dark only a part was looked at, and of 360 in light only a few figures. Nothing was looked at in dark at 1440.
+
+## Mending after the second review, 2026-12-23
+
+The second review (review.md) passed 18 of 19 chapters and failed chapter 9 on two sentences of Fig. 32. Five things were mended and nothing else.
+
+- D1: Fig. 32 says what is done and gives no cause for pale or dark; its band of changing colour is gone. The same claim was mended in the slider of the opening picture (its label and spoken values), the lede, the first ending and the drawing's description in chapter 15, and one picture description in chapter 14. No source gives the cause; Fig. 1 and Fig. 32 both say so.
+- D2: chapter 5 opens “When a stone is chosen”.
+- D3: Fig. 4 is two photographs and one line for the third; its script is removed.
+- D4: chapter 3 says no source found measures the bought stone.
+- D5: Fig. 27 has no height bars; the heights stay in its notes and table.
+- D6, the thin chapter 15, is left as it is: no padding.
