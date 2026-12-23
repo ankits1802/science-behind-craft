@@ -8,7 +8,7 @@ export type ScenePainterMaker = (canvas: HTMLCanvasElement, size: number, stoppe
 export type InnerState = { inner: MakingInner | null; surface: MakingSurface };
 export type InnerFrame = { from: InnerState; to: InnerState; share: number };
 export type InnerMover = (frame: InnerFrame) => void;
-export type SceneWords = { colours: string; inside: string; opening: string; aside: string; note: string };
+export type SceneWords = { colours: string; inside: string; opening: string; aside: string; note: string; caption: string };
 export type MakingScene = {
   words: SceneWords;
   Symbols: ComponentType;
