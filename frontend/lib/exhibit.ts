@@ -164,13 +164,21 @@ export function showScenes(show: ExhibitShow): Played[] {
 
 export const sceneKey = ({ craft, scene: shown }: Played): string => `${craft.slug}/${shown.id}`;
 
+const SHORTEST_PART = 70;
+const CLAUSE_END = /[,;:.!?]$/;
+const CLAUSE_START = /^(which|while|where|whereas|because|but)$/;
+
 function halvedText<T extends Marked>(entry: T): T[] | null {
   const words = entry.text.split(" ");
-  if (words.length < 2) return null;
-  const half = Math.ceil(words.length / 2);
+  const headLength = (count: number): number => words.slice(0, count).join(" ").length;
+  const roomy = words.map((_, count) => count).filter((count) => headLength(count) >= SHORTEST_PART && entry.text.length - headLength(count) > SHORTEST_PART);
+  const clauses = roomy.filter((count) => CLAUSE_END.test(words[count - 1]) || CLAUSE_START.test(words[count]));
+  const offCentre = (count: number): number => Math.abs(headLength(count) - entry.text.length / 2);
+  const [at] = (clauses.length > 0 ? clauses : roomy).sort((left, right) => offCentre(left) - offCentre(right));
+  if (at === undefined) return null;
   return [
-    { ...entry, id: `${entry.id}~1`, text: `${words.slice(0, half).join(" ")} …` },
-    { ...entry, id: `${entry.id}~2`, text: `… ${words.slice(half).join(" ")}` }
+    { ...entry, id: `${entry.id}~1`, text: `${words.slice(0, at).join(" ")} …` },
+    { ...entry, id: `${entry.id}~2`, text: `… ${words.slice(at).join(" ")}` }
   ];
 }
 

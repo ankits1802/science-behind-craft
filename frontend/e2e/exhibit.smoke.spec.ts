@@ -99,6 +99,26 @@ test("every scene plays on a landscape kiosk, cited, with its code and no link",
   await page.context().close();
 });
 
+test("an upright kiosk gives a sentence several lines, and never leaves a part of one on a single line", async ({ browser }) => {
+  const page = await openedShow(browser, PORTRAIT, { reducedMotion: "reduce" });
+  const fragments: string[] = [];
+  for (let at = 0; at === 0 || !(await atStart(page)); at += 1) {
+    expect(at, "the show comes round again").toBeLessThan(200);
+    await page.waitForTimeout(300);
+    const found = await page.evaluate(() => {
+      const room = document.querySelector(".kv-exhibit-words")?.getBoundingClientRect().height ?? 0;
+      const short = [...document.querySelectorAll(".kv-exhibit-said")]
+        .filter((said) => said.textContent?.includes("…") && said.getBoundingClientRect().height < 1.5 * parseFloat(getComputedStyle(said).lineHeight))
+        .map((said) => said.textContent ?? "");
+      return room < 0.2 * window.innerHeight ? [...short, `words have ${room}px`] : short;
+    });
+    fragments.push(...found);
+    await stepped(page);
+  }
+  expect(fragments).toEqual([]);
+  await page.context().close();
+});
+
 for (const width of STILL_SIZES) {
   test(`with reduced motion every scene is finished and fits at ${width.label}`, async ({ browser }) => {
     const page = await openedShow(browser, width, { reducedMotion: "reduce" });

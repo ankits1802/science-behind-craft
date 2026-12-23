@@ -130,7 +130,9 @@ test("every film of a moment has the exhibit's own cut, both shapes, both format
 
 test("a scene too long for its screen is shown in parts that lose no word and keep their own sources", () => {
   const craft = madeCraft() as ExhibitCraft;
-  const scene = craft.scenes[0];
+  const clause = (colour: string) => `the cloth is dipped in the ${colour} bath and left there until it has taken the whole of the colour,`;
+  const long = ["first", "second", "third", "fourth"].map(clause).join(" ");
+  const scene = { ...craft.scenes[0], sentences: [{ ...craft.scenes[0].sentences[0], text: long }], colours: [] };
   const whole = [{ craft, scene }];
   const key = sceneKey(whole[0]);
   const said = [...scene.sentences, ...scene.colours].map((entry) => entry.text).join(" ");
@@ -139,6 +141,9 @@ test("a scene too long for its screen is shown in parts that lose no word and ke
   expect(parts.map(sceneKey)).toEqual([`${key}~1`, `${key}~2`]);
   expect(parts.flatMap(({ scene: part }) => [...part.sentences, ...part.colours].map((entry) => entry.text)).join(" ").replace(/ … …/g, "")).toBe(said);
   for (const { scene: part } of parts) expect(sceneSources(craft, part).length).toBeGreaterThan(0);
+  expect(parts[0].scene.sentences[0].text).toBe(`${clause("first")} ${clause("second")} …`);
+  const short = { ...scene, sentences: [{ ...scene.sentences[0], text: "Washed, then dried in the sun." }] };
+  expect(fittedScenes([{ craft, scene: short }], keys)).toHaveLength(1);
   keys.add(`${key}~1`);
   expect(fittedScenes(whole, keys).length).toBeGreaterThan(2);
 });

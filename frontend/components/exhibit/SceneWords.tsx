@@ -83,14 +83,19 @@ export function SceneWords({ craft, scene, tooLong }: { craft: ExhibitCraft; sce
       ))}
       <Colours craft={craft} scene={scene} />
       {scene.differs ? <p className="kv-exhibit-differs">Sources differ about this step. The craft’s page gives both readings.</p> : null}
-      <ul className="kv-exhibit-sources" aria-label="Sources of this scene" data-testid="exhibit-sources">
-        {sceneSources(craft, scene).map((source) => (
-          <li key={source.number}>
-            <b>{source.number}</b> {[source.title, source.byline, source.rights].filter(Boolean).join(" · ")}
-          </li>
-        ))}
-      </ul>
     </div>
+  );
+}
+
+export function SceneSources({ craft, scene }: { craft: ExhibitCraft; scene: ExhibitScene }) {
+  return (
+    <ul className="kv-exhibit-sources" aria-label="Sources of this scene" data-testid="exhibit-sources">
+      {sceneSources(craft, scene).map((source) => (
+        <li key={source.number}>
+          <b>{source.number}</b> {[source.title, source.byline, source.rights].filter(Boolean).join(" · ")}
+        </li>
+      ))}
+    </ul>
   );
 }
 

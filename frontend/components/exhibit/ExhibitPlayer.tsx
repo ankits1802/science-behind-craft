@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ExhibitControls } from "@/components/exhibit/ExhibitControls";
 import { FilmStage } from "@/components/exhibit/FilmStage";
 import { MadeStage } from "@/components/exhibit/MadeStage";
-import { CraftCode, SceneWords } from "@/components/exhibit/SceneWords";
+import { CraftCode, SceneSources, SceneWords } from "@/components/exhibit/SceneWords";
 import { useExhibitShow } from "@/components/exhibit/useExhibitShow";
 import { useKeptOffline } from "@/components/exhibit/useKeptOffline";
 import { useKiosk, useScenePace, useVisitorInput } from "@/components/exhibit/useKiosk";
@@ -69,8 +69,11 @@ export function ExhibitPlayer({ slug, initial }: { slug: string; initial: Exhibi
       <Stage craft={craft} scene={scene} round={state.round} paused={state.paused} />
       <div className="kv-exhibit-panel">
         <SceneWords key={key} craft={craft} scene={scene} tooLong={tooLong} />
-        <CraftCode craft={craft} />
-        <p className="kv-exhibit-place">{`${at + 1} of ${scenes.length}${state.paused ? " · paused" : ""}`}</p>
+        <div className="kv-exhibit-foot">
+          <SceneSources craft={craft} scene={scene} />
+          <CraftCode craft={craft} />
+          <p className="kv-exhibit-place">{`${at + 1} of ${scenes.length}${state.paused ? " · paused" : ""}`}</p>
+        </div>
       </div>
       <p className="sr-only" role="status" aria-live={state.awake ? "polite" : "off"}>
         {`${craft.name}: ${scene.title}`}
