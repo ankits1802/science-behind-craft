@@ -16,13 +16,13 @@ dependencies = [
     "requests>=2.34.2",
     "defusedxml>=0.7.1",
     "psycopg[binary]>=3.3.10",
-    "boto3>=1.44.23",
+    "boto3>=1.45.3",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
 ]
 
 [build-system]

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
+import { expect, test, type Browser, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
 
 import { craftWays, type CraftWay } from "../lib/craftWays";
 import { EXPLORE_DOORS, EXPLORE_PATH } from "../lib/exploreDoors";
@@ -10,6 +10,7 @@ import { doorsInBuild } from "../lib/server/exploreRoutes";
 import { BUILT_PAGE_FILE, builtMonographs, MONOGRAPHS_FOLDER } from "../next.config";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
+import { UNREADABLE_IDEA } from "./scienceSmokeApi";
 import { smokeApiAddress } from "./smokeApi";
 
 const FIRST_LOAD_LIMIT = 3 * 1024 * 1024;
@@ -23,6 +24,45 @@ const NAV_WIDTHS = [SMALL_PHONE, NARROW_TABLET, EDGE_TABLET, TABLET, DESKTOP];
 const ONE_ROW_FROM = 768;
 const FIRST_SCREENS = [SMALL_PHONE, NARROW_TABLET, TABLET, DESKTOP];
 const SAME_AS_THE_FILE = ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"];
+
+const SCRIPTS = "**/_next/static/chunks/**/*.js*";
+const DOOR_CODE = /explore-play|kv-trail-cardmap|science-change/;
+const DOOR_PICTURE = "figure, [data-testid=science-change], [data-testid=explore-play]";
+const DRAWN = `[data-testid=explore-door]:has(${DOOR_PICTURE})`;
+
+function countEmptyDoors(): void {
+  const seen = window as unknown as { emptyDoors: number };
+  seen.emptyDoors = 0;
+  const look = () => {
+    const doors = document.readyState === "loading" ? [] : [...document.querySelectorAll("[data-testid=explore-door]")];
+    seen.emptyDoors += doors.filter((door) => !door.querySelector("figure, [data-testid=science-change], [data-testid=explore-play]")).length;
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+}
+
+async function holdScripts(page: Page, wanted: (code: string) => boolean): Promise<{ count: () => number; release: () => Promise<void> }> {
+  let count = 0;
+  let open: () => void = () => undefined;
+  const opening = new Promise<void>((resolve) => {
+    open = resolve;
+  });
+  await page.route(SCRIPTS, async (route) => {
+    const response = await route.fetch();
+    if (wanted(await response.text())) {
+      count += 1;
+      await opening;
+    }
+    await route.fulfill({ response });
+  });
+  return {
+    count: () => count,
+    release: async () => {
+      open();
+      await page.waitForLoadState("load");
+    }
+  };
+}
 
 test.describe.configure({ mode: "default", timeout: 120_000 });
 
@@ -143,6 +183,86 @@ test("the page works without script, holds still under either switch, and prints
   await paper.page.context().close();
 });
 
+test("a link inside the site brings every door drawn, before any script arrives", async ({ browser }) => {
+  const ways: [string, Width, (page: Page) => Locator][] = [
+    ["/sounds", SMALL_PHONE, (page) => page.getByTestId("public-nav").getByRole("link", { name: "Explore", exact: true })],
+    ["/", SMALL_PHONE, (page) => page.getByTestId("landing-hero").getByRole("link", { name: "Choose your way in" })],
+    ["/", DESKTOP, (page) => page.getByTestId("public-nav").getByRole("link", { name: "Explore", exact: true })]
+  ];
+  for (const [index, [from, width, link]] of ways.entries()) {
+    const { page, errors } = await opened(browser, contextOptions(width, "light"), from);
+    await page.addInitScript(countEmptyDoors);
+    const held = await holdScripts(page, () => true);
+    const pressed = Date.now();
+    await link(page).click({ noWaitAfter: true });
+    await expect(page).toHaveURL(new RegExp(`${EXPLORE_PATH}$`));
+    await expect(page.locator(DRAWN)).toHaveCount(DOORS.length);
+    console.log(`ARRIVES ${from} ${width.key}: every door drawn ${Date.now() - pressed} ms after the press, ${held.count()} scripts held`);
+    for (const door of await page.getByTestId("explore-door").all()) await expect(door.locator(DOOR_PICTURE).first()).toBeVisible();
+    expect(held.count()).toBeGreaterThan(0);
+    await expect(page.locator("[data-live]")).toHaveCount(0);
+    await shot(page, `explore-arrives-${index + 1}-${width.key}`);
+    await page.locator('[data-door="sounds"]').scrollIntoViewIfNeeded();
+    await held.release();
+    await expect(page.locator('[data-door="sounds"] [data-live]')).toHaveCount(1);
+    expect(await page.evaluate(() => (window as unknown as { emptyDoors: number }).emptyDoors), "frames with an empty door").toBe(0);
+    expect(errors).toEqual([]);
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+    await page.context().close();
+  }
+});
+
+test("coming back to Explore shows no empty door while a door's code is on its way", async ({ browser }) => {
+  const context = await browser.newContext(contextOptions(SMALL_PHONE, "light"));
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(countEmptyDoors);
+  const held = await holdScripts(page, (code) => DOOR_CODE.test(code));
+  await page.goto(`${EXPLORE_PATH}?door=making`, { waitUntil: "domcontentloaded" });
+  const sounds = page.locator('[data-door="sounds"]');
+  await sounds.scrollIntoViewIfNeeded();
+  await expect.poll(held.count).toBeGreaterThan(0);
+  await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+  await sounds.getByTestId("door-link").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sounds of the workshop");
+  await page.evaluate(() => window.history.back());
+  await expect(page).toHaveURL(/door=making$/);
+  await page.waitForTimeout(1000);
+  await shot(page, "explore-back-held");
+  await held.release();
+  await expect(page.locator(DRAWN)).toHaveCount(DOORS.length);
+  await shot(page, "explore-back");
+  expect(await page.evaluate(() => (window as unknown as { sameDocument?: boolean }).sameDocument), "the same document").toBe(true);
+  expect(await page.evaluate(() => (window as unknown as { emptyDoors: number }).emptyDoors), "frames with an empty door").toBe(0);
+  expect(errors).toEqual([]);
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await context.close();
+});
+
+test("a door whose code does not arrive stays as served, says so, and keeps the keyboard's place when tried again", async ({ browser }) => {
+  const page = await (await browser.newContext(contextOptions(DESKTOP, "light"))).newPage();
+  let lost = true;
+  await page.route(SCRIPTS, async (route) => {
+    const response = await route.fetch();
+    if (lost && (await response.text()).includes("explore-play")) await route.abort();
+    else await route.fulfill({ response });
+  });
+  await page.goto(`${EXPLORE_PATH}?door=sounds`);
+  const sounds = page.locator('[data-door="sounds"]');
+  const again = sounds.getByRole("button", { name: "Try again" });
+  await expect(again).toBeVisible({ timeout: 30_000 });
+  await expect(sounds.getByTestId("explore-play")).toBeVisible();
+  await shot(page, "explore-door-failed");
+  lost = false;
+  await again.press("Enter");
+  await expect(sounds.locator("[data-live]")).toHaveCount(1);
+  await expect(again).toHaveCount(0);
+  await expect(sounds.getByTestId("explore-play")).toBeFocused();
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.context().close();
+});
+
 test("the science corner and the sound answer the keyboard", async ({ browser }) => {
   const { page } = await opened(browser, contextOptions(DESKTOP, "light"), EXPLORE_PATH);
   const change = page.getByTestId("science-change");
@@ -210,7 +330,7 @@ test("every built craft page is served as built, with its links to the features 
       await shot(page, `explore-built-${name}-${width.key}-${scheme}`);
       await page.context().close();
     }
-    for (const way of ways) if (!kinds.has(way.key)) kinds.set(way.key, way);
+    for (const way of ways) if (!kinds.has(way.key) && !way.href.endsWith(`/${UNREADABLE_IDEA}`)) kinds.set(way.key, way);
   }
   expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
   for (const way of kinds.values()) {

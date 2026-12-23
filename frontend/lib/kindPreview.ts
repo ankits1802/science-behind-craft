@@ -8,7 +8,7 @@ export const KIND_PREVIEW_TITLE = "Every kind on other crafts";
 const BLOCK = 100;
 const OPENING = "opening";
 const SLUG = "Kind-Fixtures";
-const ORIGIN = "https://kalavigyan.vercel.app";
+export const SITE_ORIGIN = "https://kalavigyan.vercel.app";
 
 type Built = {
   sources: Record<string, MonographSource>;
@@ -102,7 +102,7 @@ export function kindPreviewDocument(fixtures: readonly KindFixture[]): Monograph
     language: "en",
     title: KIND_PREVIEW_TITLE,
     version: 1,
-    pageUrl: `${ORIGIN}${KIND_PREVIEW_PATH}`,
+    pageUrl: `${SITE_ORIGIN}${KIND_PREVIEW_PATH}`,
     shell: null,
     content: { schemaVersion: 1, craftSlug: SLUG, sources: built.sources, citations: built.citations, citationClaims: {}, data: {}, units: built.units, components: built.components, layout: built.layout },
     specs: built.specs,

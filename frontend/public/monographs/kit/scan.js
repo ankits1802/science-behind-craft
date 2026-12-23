@@ -49,11 +49,13 @@
   function texturesWithoutBlobUrls(T) {
     return function (parser) {
       return {
-        name: 'KV_textures_without_blob_urls',
+        name: 'EXT_texture_webp',
         loadTexture: function (index) {
           var json = parser.json;
           var def = json.textures[index];
-          var image = def && def.source !== undefined ? json.images[def.source] : null;
+          var webp = def && def.extensions && def.extensions.EXT_texture_webp;
+          var source = webp ? webp.source : def && def.source;
+          var image = source !== undefined ? json.images[source] : null;
           if (!image || image.bufferView === undefined) return null;
           var key = 'kv:' + image.bufferView + ':' + def.sampler;
           if (parser.textureCache[key]) return parser.textureCache[key];
@@ -430,7 +432,23 @@
     var first = buttons.findIndex(function (button) { return button.getAttribute('aria-pressed') === 'true'; });
     choose(first < 0 ? 0 : first, false);
     try { build(); } catch (error) { fallBack(); }
+    return { dispose: fallBack };
   }
 
-  window.KVScan = { shelf: shelf, still: still };
+  function load(url, finish) {
+    var L = libs();
+    return loaderFor(L.T, L.A).loadAsync(url).then(function (gltf) {
+      return { root: gltf.scene, size: settle(L.T, gltf.scene, finish) };
+    });
+  }
+
+  window.KVScan = {
+    shelf: shelf,
+    still: still,
+    load: load,
+    stage: function (renderer) {
+      var L = libs();
+      return stage(L.T, L.A, renderer);
+    }
+  };
 })();

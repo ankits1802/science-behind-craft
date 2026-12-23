@@ -16,6 +16,7 @@ import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
 import { scienceRoutes } from "./scienceSmokeApi";
 import { soundsFixture, soundsPages, soundsRoutes } from "./soundsSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
+import { realPages } from "./realSmokeApi";
 import { trailsFixture, trailsRoutes } from "./trailsSmokeApi";
 import { withUnknownFields } from "./unknownFields";
 
@@ -52,7 +53,7 @@ function noFieldVoices(query: URLSearchParams): Answer {
 
 export function smokeCraftPages(): ReturnType<typeof joinedPages> {
   const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
-  return joinedPages([golden, momentPages(), trailsFixture().pages, soundsPages()]);
+  return joinedPages([golden, momentPages(), trailsFixture().pages, soundsPages(), realPages()]);
 }
 
 function answers(): Map<string, Route> {
