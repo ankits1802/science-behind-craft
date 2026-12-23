@@ -4746,27 +4746,35 @@
   "byline": "Tanya Chaudhary, The Leaflet"
  },
  "https://kalavigyan.vercel.app/voices/b3068f42-2035-5eb8-8d9d-5cd761f8b361": {
-  "kind": "the Centre’s field recording",
+  "kind": "recording transcript",
   "grade": "B",
   "group": "Community and press",
-  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+  "reason": "A recording at one of the Centre’s 2026 craft workshops, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
  },
  "https://kalavigyan.vercel.app/voices/a71527ec-c5af-58eb-8153-1498d917791a": {
-  "kind": "the Centre’s field recording",
+  "kind": "recording transcript",
   "grade": "B",
   "group": "Community and press",
-  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+  "reason": "A recording at one of the Centre’s 2026 craft workshops, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
  },
  "https://kalavigyan.vercel.app/voices/d173956a-0336-5375-af5a-7643fc2d73b4": {
-  "kind": "the Centre’s field recording",
+  "kind": "recording transcript",
   "grade": "B",
   "group": "Community and press",
-  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+  "reason": "A recording at one of the Centre’s 2026 craft workshops, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
  },
  "https://kalavigyan.vercel.app/voices/6a2d9913-286a-5576-b910-7626b00a7cbf": {
-  "kind": "the Centre’s field recording",
+  "kind": "recording transcript",
   "grade": "B",
   "group": "Community and press",
-  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+  "reason": "A recording at one of the Centre’s 2026 craft workshops, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
  }
 }
