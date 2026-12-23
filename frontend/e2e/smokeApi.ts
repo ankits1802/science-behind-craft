@@ -6,15 +6,17 @@ import { CRAFT_PAGE_PATH } from "../lib/craftPageContract";
 import { documentLanguagesPath } from "../lib/documentLanguages";
 import { FIELD_VOICES_PATH } from "../lib/fieldVoicesContract";
 import { MONOGRAPH_DOCUMENT_PATH } from "../lib/monographDocument";
+import { MAP_SPOTS_PATH } from "../lib/soundsView";
 
-import { joinedPages } from "./joinedPages";
+import { joinedPages, joinedSpots } from "./joinedPages";
 import { momentPages } from "./momentFixtures";
 import { fragmentDocumentText, goldenText } from "./monographNative";
 import { nativeDocumentPath } from "./monographNativeBrowser";
 import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
 import { scienceRoutes } from "./scienceSmokeApi";
-import { soundsPages, soundsRoutes } from "./soundsSmokeApi";
+import { soundsFixture, soundsPages, soundsRoutes } from "./soundsSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
+import { trailsFixture, trailsRoutes } from "./trailsSmokeApi";
 import { withUnknownFields } from "./unknownFields";
 
 export const FRAGMENT_VERSION = 2;
@@ -54,15 +56,19 @@ function answers(): Map<string, Route> {
   const laterPage = laterBackendPage();
   const template = JSON.stringify(templateDocument());
   const phone = JSON.stringify(phoneFixtureDocument());
+  const trails = trailsFixture();
+  const spots = JSON.stringify(joinedSpots(trails.points, soundsFixture().spots));
   const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
-  const crafts = [...joinedPages([golden, momentPages(), soundsPages()])].map(([slug, page]): [string, Route] => {
+  const crafts = [...joinedPages([golden, momentPages(), trails.pages, soundsPages()])].map(([slug, page]): [string, Route] => {
     const body = JSON.stringify(page);
     return [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body })];
   });
   return new Map<string, Route>([
     ...scienceRoutes(),
     ...soundsRoutes(),
+    ...trailsRoutes(),
     ...crafts,
+    [`/api${MAP_SPOTS_PATH}`, () => ({ status: 200, body: spots })],
     [nativeDocumentPath(), (query) => ({ status: 200, body: query.get("version") === String(FRAGMENT_VERSION) ? fragments : native })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 404, body: JSON.stringify({ detail: "No monograph" }) })],
     [`/api${CRAFT_PAGE_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 200, body: laterPage })],

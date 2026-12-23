@@ -1,0 +1,324 @@
+@layer components {
+  .kv-trail-walk {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  .kv-trail-map {
+    min-width: 0;
+    background-color: var(--ground);
+  }
+
+  .kv-trail-map-inner {
+    display: grid;
+    gap: 0.5rem;
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    padding-block: 0.5rem;
+  }
+
+  .kv-trail-lead {
+    min-width: 0;
+  }
+
+  .kv-trail-steps {
+    display: grid;
+    gap: 3rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kv-trail-step {
+    display: grid;
+    min-width: 0;
+    scroll-margin-top: 1rem;
+  }
+
+  .kv-trail-walk [data-testid="map-salt"] path,
+  .kv-trail-yearmap [data-testid="map-salt"] path,
+  .kv-trail-cardmap [data-testid="map-salt"] path {
+    fill: var(--map-salt);
+  }
+
+  .kv-trail-walk [data-testid="trail-ground"] ~ [data-testid="map-salt"] path {
+    fill-opacity: 0.5;
+    stroke: none;
+  }
+
+  .kv-trail-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .kv-trail-cover {
+    aspect-ratio: 6 / 7;
+  }
+
+  .kv-trail-key-beside {
+    display: none;
+  }
+
+  .kv-trail-key-after {
+    display: grid;
+    grid-column: 1 / -1;
+  }
+
+  .kv-trail-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding-inline: 0.625rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-size: var(--text-label);
+    color: var(--indigo);
+  }
+
+  .kv-trail-jump[aria-current="step"] {
+    border-color: var(--indigo);
+    background-color: var(--indigo-wash);
+    font-weight: 600;
+  }
+
+  .kv-trail-jump-name {
+    display: none;
+  }
+
+  .kv-trail-months {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .kv-trail-month {
+    min-height: var(--target);
+    border-bottom: 2px solid var(--rule-strong);
+    font-family: var(--font-ui);
+    font-size: var(--text-label);
+    color: var(--indigo);
+  }
+
+  .kv-trail-month[aria-pressed="true"] {
+    border-bottom-color: var(--indigo);
+    background-color: var(--indigo-wash);
+    font-weight: 600;
+  }
+
+  .kv-trail-strip,
+  .kv-trail-letters {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .kv-trail-letters {
+    text-align: center;
+  }
+
+  .kv-trail-cell {
+    display: grid;
+    gap: 2px;
+    padding-inline: 1px;
+  }
+
+  .kv-trail-cell-on {
+    background-color: var(--indigo-wash);
+  }
+
+  .kv-trail-heat {
+    block-size: 0.75rem;
+    forced-color-adjust: none;
+  }
+
+  .kv-trail-rain {
+    display: flex;
+    align-items: flex-end;
+    block-size: 3.5rem;
+    border-block-end: 1px solid var(--chart-axis-line);
+    padding-inline: 12%;
+    forced-color-adjust: none;
+  }
+
+  .kv-trail-rain > span {
+    display: block;
+    inline-size: 100%;
+    background-color: var(--series-rain);
+  }
+
+  .kv-trail-mark {
+    block-size: 4px;
+  }
+
+  .kv-trail-mark-on {
+    background-color: var(--ink-1);
+    forced-color-adjust: none;
+  }
+
+  .kv-trail-swatch {
+    display: inline-block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 1px solid var(--ink-3);
+    forced-color-adjust: none;
+  }
+
+  .kv-trail-yearmap {
+    min-width: 0;
+  }
+
+  .kv-trail-onward {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .kv-trail-jump-name {
+      display: inline;
+    }
+
+    .kv-trail-months {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .kv-trail-walk {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 2.5rem;
+    }
+
+    .kv-trail-lead {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .kv-trail-map {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+    }
+
+    .kv-trail-steps {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .kv-trail-map-inner {
+      width: min(100%, calc((100svh - 14rem) / 0.9));
+    }
+
+    .kv-trail-key-beside {
+      display: grid;
+    }
+
+    .kv-trail-key-after {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .kv-trail-photo {
+      aspect-ratio: 3 / 2;
+    }
+
+    .kv-trail-yearmap {
+      position: static;
+    }
+  }
+
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html:not([data-reduced-motion="true"]) .kv-trail-walk {
+      gap: 0;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-map {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      border-block-end: 1px solid var(--rule);
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
+      width: min(100%, 40svh);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 0.25rem;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-step {
+      align-content: center;
+      min-height: 62svh;
+      padding-block: 2rem;
+      scroll-margin-top: calc(36svh + 8rem);
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-onward {
+      display: inline;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-join {
+      transition: stroke-dashoffset 900ms ease-in-out;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-water {
+      transition:
+          height 500ms ease-in-out,
+          y 500ms ease-in-out,
+          fill 500ms ease-in-out;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-rain > span {
+      transition: block-size 320ms ease-out;
+    }
+  }
+
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    html:not([data-reduced-motion="true"]) .kv-trail-walk {
+      grid-template-rows: auto auto;
+      column-gap: 2.5rem;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-steps {
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-map {
+      grid-row: 1 / span 2;
+      top: 1rem;
+      background-color: transparent;
+      border-block-end: 0;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
+      width: min(100%, calc((100svh - 22rem) / 0.9));
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-step {
+      min-height: 100svh;
+      scroll-margin-top: 0;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-step:first-child {
+      min-height: 70svh;
+    }
+  }
+}
+
+@media print {
+  .kv-trail-walk .kv-trail-photo {
+    max-width: 60%;
+    break-inside: avoid;
+  }
+}

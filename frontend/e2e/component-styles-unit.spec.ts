@@ -32,7 +32,8 @@ test("the views' stylesheets load as one sheet of the root layout, in the order 
     "components/monograph/documentPage.css",
     "components/monograph/kinds/blocks/answerBlock.css",
     "components/making/making.css",
-    "components/science/science.css"
+    "components/science/science.css",
+    "components/trails/trails.css"
   ]);
   expect(readFileSync(join(APP, "layout.tsx"), "utf8")).toContain('import "./globals.css";\nimport "./component-views.css";');
 });
