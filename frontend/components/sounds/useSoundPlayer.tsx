@@ -21,23 +21,23 @@ export function useSoundPlayer(): SoundPlayer {
 }
 
 function useOneAudio() {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const frame = useRef(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const frameRef = useRef(0);
   const release = useCallback(() => {
-    cancelAnimationFrame(frame.current);
-    const held = audio.current;
-    audio.current = null;
+    cancelAnimationFrame(frameRef.current);
+    const held = audioRef.current;
+    audioRef.current = null;
     if (!held) return;
     held.onended = null;
     held.onerror = null;
     held.pause();
   }, []);
   useEffect(() => release, [release]);
-  return { audio, frame, release };
+  return { audioRef, frameRef, release };
 }
 
 export function SoundPlayerProvider({ children }: { children: ReactNode }) {
-  const { audio, frame, release } = useOneAudio();
+  const { audioRef, frameRef, release } = useOneAudio();
   const [playing, setPlaying] = useState<Playing | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
@@ -51,26 +51,26 @@ export function SoundPlayerProvider({ children }: { children: ReactNode }) {
       release();
       setFailed(null);
       const next = new Audio();
-      audio.current = next;
+      audioRef.current = next;
       const file = sound.files.find((one) => next.canPlayType(one.type) !== "") ?? sound.files[0];
       next.src = file.src;
       const fail = () => {
-        if (audio.current !== next) return;
+        if (audioRef.current !== next) return;
         stop();
         setFailed(sound.id);
       };
       const follow = () => {
-        if (audio.current !== next) return;
+        if (audioRef.current !== next) return;
         const progress = next.duration > 0 ? Math.min(1, next.currentTime / next.duration) : 0;
         setPlaying({ sound, place, progress });
-        frame.current = requestAnimationFrame(follow);
+        frameRef.current = requestAnimationFrame(follow);
       };
       next.onended = stop;
       next.onerror = fail;
       setPlaying({ sound, place, progress: 0 });
       next.play().then(follow, fail);
     },
-    [audio, frame, release, stop]
+    [audioRef, frameRef, release, stop]
   );
 
   const player = useMemo(() => ({ playing, failed, play, stop }), [playing, failed, play, stop]);
