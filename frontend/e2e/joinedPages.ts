@@ -70,7 +70,7 @@ function bareJoined(held: CraftBody, page: CraftBody): CraftBody {
   return {
     ...page,
     ...held,
-    claims: joined(held.claims, page.claims, byId),
+    claims: joined(held.claims, page.claims, byId).map((claim) => ({ level: CLAIM_GAPS.level, ...claim })),
     sources: joined(held.sources, page.sources, byId),
     pictures: joined(held.pictures ?? [], page.pictures ?? [], byMedia),
     fieldPhotos: joined(held.fieldPhotos ?? [], page.fieldPhotos ?? [], wholeItem)
