@@ -20,7 +20,7 @@ BP.figure('fig-ring', function (fig, kit) {
   }
   var stones = fig.querySelector('.rings3');
   var SAID = { ring: 'It rings on: the sound the carvers want.', knock: 'One dead knock: a “black sound”.' };
-  var WATER = { dry: 'Dry, the crack is easy to miss.', wet: 'Both stones wet all over.', wait: 'The whole stone has dried. The water that went into the crack stays.' };
+  var WATER = { dry: 'Dry, the crack is easy to miss.', wet: 'Every stone is wet all over.', wait: 'The whole stone has dried. The water that went into the crack stays.' };
   var players = Array.prototype.slice.call(fig.querySelectorAll('audio'));
   Array.prototype.slice.call(fig.querySelectorAll('[data-play]')).forEach(function (button) {
     var stone = button.closest('.rb');

@@ -34,7 +34,7 @@
 #market .ga p, #market .gb p { margin-top: 6px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
 #market .ga .kcite { color: var(--dye-mss-ink); text-decoration: underline; }
 #market .gb { background: var(--raised); color: var(--ink-1); } #market .gb small { font: 600 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-2); }
-#fig-gi-slab [data-v="paper"] .gb, #fig-gi-slab [data-v="people"] .ga { opacity: 0.22; }
+#fig-gi-slab [data-v="paper"] .gb > *, #fig-gi-slab [data-v="people"] .ga > * { visibility: hidden; }
 #market .bar { stroke: var(--dye-mss-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; } #market .more { fill: var(--dye-mss-hill); }
 #market .msea { fill: var(--map-water); } #market .mland { fill: var(--map-land-foreign); stroke: var(--map-coast); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
 #market .way { fill: none; stroke: var(--map-place); stroke-width: 2; vector-effect: non-scaling-stroke; } #market .waye { fill: none; stroke: var(--map-place); stroke-width: 2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
@@ -43,7 +43,7 @@
 #fig-where-gods-went { --fig-drawing-max: 640px; } #fig-price-cubes { --fig-drawing-max: 540px; }
 #market .m-pol.bar { stroke: var(--dye-mss-card); stroke-width: 2.6; }
 #fig-where-gods-went .way, #fig-where-gods-went .waye { transition: none; }
-#fig-where-gods-went [data-v="named"] [data-t="open"], #fig-where-gods-went [data-v="open"] [data-t="named"] { opacity: 0.15; }
+#fig-where-gods-went [data-v="named"] [data-t="open"], #fig-where-gods-went [data-v="open"] [data-t="named"] { opacity: 0.15; } #fig-where-gods-went [data-v="named"] [data-t="open"] text, #fig-where-gods-went [data-v="open"] [data-t="named"] text, #fig-where-gods-went [data-v="named"] text[data-t="open"], #fig-where-gods-went [data-v="open"] text[data-t="named"] { visibility: hidden; }
 @media (min-width: 768px) { #market .gr { grid-template-columns: repeat(2, minmax(0, 1fr)); } #market .gr + .gr .gb, #market .gb { border-inline-start: 1px solid var(--dye-mss-line); } }
 @media (max-width: 767px) { #market .shop .ph { aspect-ratio: 1 / 1; } #market .shop .ph img { height: 100%; } }
 #market .fignote { margin-top: var(--space-3); font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-3); }
