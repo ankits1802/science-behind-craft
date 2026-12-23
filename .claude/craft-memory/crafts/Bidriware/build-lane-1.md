@@ -13,12 +13,16 @@ Branch `craft-bdr-lane-1`. Scaffold commit `bd55f930`.
 | 51213583038 | adds 2 and 4 | citations and dark contrast failed (a class name `s` on a mark, pale cards), fixed |
 | 51214277026 | 1 to 7 | **every hard gate passes; every check is clear but `toldTwice`** |
 | 51214932337 | 1 to 7, last wording | the same: gates pass, only `toldTwice` left |
+| 51215505441 | `fig-brass` labels | the same |
+| **51216824248** | commit `8e678bcd`, the page as it stands: uncited lines cited, cut or made pointers | **every hard gate passes; only `toldTwice` left**; first load 676,777 bytes |
 
 ## Not cleared, and why
 
 - `toldTwice`, five facts: `53b899c0` `5daf44e5` `c96ffd62` `20a90641` `aa6f8821`. Each is told once in its home figure and once in the first screen's lede, which sums the page up. To clear it, the lede would have to lose its citations or its content. The lead may decide otherwise.
 - **The working states were not seen.** The render photographs every figure at rest. Nobody has yet looked at: the masthead bath half way down, the lit silver and black on the box (`fig-pandan`), the smoke steps (`fig-huqqa`), the hidden outlines (`fig-motifs`), the turned-round flower (`fig-aftabi`), the light beam moved (`fig-three-answers`), the reordered ruler (`fig-ruler`), the emptied bowl (`fig-soil-lives`). The scripts load with no console error. Someone with a browser should press each once.
-- Cited sentences are under the storyboard's targets: 5, 43, 26, 34, 29, 27, 40 against 7, 34, 30, 58, 41, 34, 61. Every home fact of these chapters is told; one sentence often carries several. I added none to reach a count.
+- **Screens looked at by eye:** every chapter at 1440 light and at 360 in at least one theme; chapters 3 and 7 whole at 360 dark, chapter 2 at 360 in both. Not looked at: 1440 dark, for any chapter, since the quick render does not make it.
+- A piece of scratch, `page.json`, was left at the root of the session's shared scratch folder; it is the public page record and can go.
+- Cited sentences fall short of the storyboard's targets in chapters 4 to 7: 7, 45, 32, 38, 29, 27, 42 against 7, 34, 30, 58, 41, 34, 61. Every home fact of these chapters is told; one sentence often carries several. I added none to reach a count.
 
 ## Forms that differ from the storyboard
 
