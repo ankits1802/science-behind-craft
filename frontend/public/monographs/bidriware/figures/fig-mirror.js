@@ -30,7 +30,7 @@ BP.figure('fig-mirror', function (fig, kit) {
     rows.forEach(function (row) {
       var on = choice === 'all' || row.getAttribute('data-r') === choice;
       row.classList.toggle('dim', !on);
-      if (on && choice !== 'all') said = row.cells[0].textContent + '. Bidri: ' + row.cells[1].firstChild.textContent.trim() + ' Nizamabad: ' + row.cells[2].firstChild.textContent.trim();
+      if (on && choice !== 'all') said = row.cells[0].textContent + '. Bidri: ' + row.cells[1].firstChild.textContent.trim() + ' Nizamabad: ' + row.cells[2].textContent.trim() + '.';
     });
     kit.say(said || 'Five differences, and one look.');
   });
