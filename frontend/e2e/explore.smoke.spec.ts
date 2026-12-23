@@ -25,6 +25,8 @@ const ONE_ROW_FROM = 768;
 const FIRST_SCREENS = [SMALL_PHONE, NARROW_TABLET, TABLET, DESKTOP];
 const SAME_AS_THE_FILE = ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"];
 
+const BUILT_PAGE_LOOKS = [[SMALL_PHONE, "light"], [SMALL_PHONE, "dark"], [DESKTOP, "light"]] as const;
+
 const SCRIPTS = "**/_next/static/chunks/**/*.js*";
 const DOOR_CODE = /explore-play|kv-trail-cardmap|science-change/;
 const DOOR_PICTURE = "figure, [data-testid=science-change], [data-testid=explore-play]";
@@ -304,34 +306,36 @@ test("a phone's first load is light whichever door leads", async ({ browser }) =
   console.log(lines.join("\n"));
 });
 
-test("every built craft page is served as built, with its links to the features before its footer", async ({ browser, request }) => {
-  const kinds = new Map<string, CraftWay>();
-  for (const name of builtMonographs()) {
+for (const name of builtMonographs()) {
+  test(`${name}'s built page is served as built, with its links to the features before its footer`, async ({ browser, request }) => {
     const ways = craftWays(name, DOORS);
     const file = await request.get(`/monographs/${name}/${BUILT_PAGE_FILE}`);
     const served = await request.get(`/crafts/${name.toUpperCase()}`);
-    expect(served.status(), name).toBe(200);
-    expect((await served.text()) === builtPageWithWays(name, readFileSync(join(MONOGRAPHS_FOLDER, name, BUILT_PAGE_FILE), "utf8"), ways), `${name} is its file and its links`).toBe(true);
+    expect(served.status()).toBe(200);
+    expect((await served.text()) === builtPageWithWays(name, readFileSync(join(MONOGRAPHS_FOLDER, name, BUILT_PAGE_FILE), "utf8"), ways), "the page is its file and its links").toBe(true);
     expect(served.headers()["content-type"].toLowerCase()).toBe(file.headers()["content-type"].toLowerCase());
     expect(served.headers()["cache-control"]).toBe("public, max-age=0, must-revalidate");
     expect(served.headers()["x-robots-tag"]).toBeUndefined();
     for (const header of SAME_AS_THE_FILE) expect(served.headers()[header], header).toBe(file.headers()[header]);
-    if (ways.length === 0) continue;
-    for (const [width, scheme] of [[SMALL_PHONE, "light"], [SMALL_PHONE, "dark"], [DESKTOP, "light"]] as const) {
+    for (const [width, scheme] of ways.length > 0 ? BUILT_PAGE_LOOKS : []) {
       const page = await (await browser.newContext({ ...contextOptions(width, scheme), javaScriptEnabled: false })).newPage();
       await page.goto(`/crafts/${name}`, { waitUntil: "domcontentloaded" });
       const section = page.getByTestId("craft-ways");
       await expect(section.getByRole("link")).toHaveText(ways.map((way) => way.label));
       await section.scrollIntoViewIfNeeded();
       const box = (await section.boundingBox())!;
-      expect.soft(box.x + box.width, `${name} at ${width.key}`).toBeLessThanOrEqual(width.viewport.width);
-      if (width === SMALL_PHONE) for (const link of await section.getByRole("link").all()) expect.soft((await link.boundingBox())!.height, `${name}: ${await link.textContent()}`).toBeGreaterThanOrEqual(TARGET_PX);
+      expect.soft(box.x + box.width, `at ${width.key}`).toBeLessThanOrEqual(width.viewport.width);
+      if (width === SMALL_PHONE) for (const link of await section.getByRole("link").all()) expect.soft((await link.boundingBox())!.height, `${await link.textContent()}`).toBeGreaterThanOrEqual(TARGET_PX);
       await section.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - 160, behavior: "instant" }));
       await shot(page, `explore-built-${name}-${width.key}-${scheme}`);
       await page.context().close();
     }
-    for (const way of ways) if (!kinds.has(way.key) && !way.href.endsWith(`/${UNREADABLE_IDEA}`)) kinds.set(way.key, way);
-  }
+  });
+}
+
+test("a built craft page's links open the feature they name, one of each kind", async ({ browser }) => {
+  const kinds = new Map<string, CraftWay>();
+  for (const way of builtMonographs().flatMap((name) => craftWays(name, DOORS))) if (!kinds.has(way.key) && !way.href.endsWith(`/${UNREADABLE_IDEA}`)) kinds.set(way.key, way);
   expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
   for (const way of kinds.values()) {
     const { page } = await opened(browser, contextOptions(DESKTOP, "light"), way.href);
