@@ -24,7 +24,7 @@
 #market .ring { fill: none; stroke: var(--dye-mss-card); stroke-width: 3.5; vector-effect: non-scaling-stroke; } #market .ringb { fill: none; stroke: var(--dye-mss-ink); stroke-width: 7; vector-effect: non-scaling-stroke; }
 #market .shop .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 #fig-shop-read [data-ring] { display: none; }
-#fig-shop-read [data-v="1"] [data-ring="1"], #fig-shop-read [data-v="2"] [data-ring="2"], #fig-shop-read [data-v="3"] [data-ring="3"], #fig-shop-read [data-v="4"] [data-ring="4"], #fig-shop-read [data-v="5"] [data-ring="5"] { display: inline; }
+#fig-shop-read .stage:not([data-v]) [data-ring="1"], #fig-shop-read [data-v="1"] [data-ring="1"], #fig-shop-read [data-v="2"] [data-ring="2"], #fig-shop-read [data-v="3"] [data-ring="3"], #fig-shop-read [data-v="4"] [data-ring="4"], #fig-shop-read [data-v="5"] [data-ring="5"] { display: inline; }
 #market .gi { display: grid; gap: 0; border: 1px solid var(--dye-mss-line); border-radius: 3px; overflow: hidden; }
 #market .gr { display: grid; grid-template-columns: minmax(0, 1fr); }
 #market .gr + .gr { border-top: 1px solid var(--dye-mss-ink-2); }
