@@ -42,7 +42,7 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 | 2026-12-23 | RESEARCH, settle and second wave | not measured | about 120 | One agent. Log: `research-e.md`. Page at 463 facts. Figures, shortfalls and build lanes written. No web search, build or test run. Next: the three build lanes |
 | 2026-12-23 | BUILD, three lanes | not counted | not counted | Notes: `build-lane-1.md` to `build-lane-3.md` |
 | 2026-12-23 | INTEGRATION | not counted | not counted | One agent. Renders: full 51297341991; pressed 51297400071, 51297417861 and 51297435237. Next: the lead's fresh reviewer |
-| 2026-12-23 | MENDING, after the first review | not counted | not counted | One agent, branch `craft-mss-fix`. Quick renders 51310034263, 51311580411 and @@Q; pressed 51311665730; sounds played 51310241030. Next: the second review |
+| 2026-12-23 | MENDING, after the first review | not counted | not counted | One agent, branch `craft-mss-fix`. Quick renders 51310034263, 51311580411, 51313452870 and 51314569589; pressed 51311665730 and 51314702515; sounds played 51310241030. Next: the second review |
 
 ## Integration, 2026-12-23
 
@@ -52,11 +52,11 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 
 **Pressed states.** The runner shows figures at rest. Three throwaway branches, `craft-mss-press-0` to `-2`, added a script that pressed every button, moved every slider and kept a copy of each state, a third of the chapters each; none was merged. No script error; every control changes something or was already in that state; arrow keys work, with one tab stop per toolbar. The states were looked at in light at 1440 in the pressed run made from 2f9e8e41, and in dark at 360 in the one made from ebbdf613; of the last run, made from 049b0ea4, the log was read and only the three changed figures were looked at: the masthead slider, Strike and Fresh face, the sound buttons, marks 1 to 7 of the 1808 map, "The district before 2019", "The tsunami", and all of lanes 2 and 3. Chapter 18 was looked at there too, in its four filters, since the workflow takes no picture of it. In those runs the copied figures trip the weight limit, and a rail link the script adds trips accessibility; neither is on the page.
 
-**Sounds.** The two sounds of Fig. 13 are generated and say so. Lane 1 measured the files: the ring dies over about 4 seconds, the knock is dead in 0.1 second. Run 51310241030, on a throwaway branch, clicked each button in Chromium at 1440 and at 360: the clock of each clip moved (4.5 s and 0.9 s), each clip ran to its end, and the figure never said the browser would not play it. Nobody has listened to them.
+**Sounds.** The two sounds of Fig. 13 are generated and say so. Lane 1 measured the files: the ring dies over about 4 seconds, the knock is dead in 0.1 second. Run 51310241030, on a throwaway branch, clicked each button in Chromium at 1440 and at 360: the clock of each clip moved (4.5 s and 0.9 s), each clip ran to its end, and the figure never said the browser would not play it. Nobody has listened to them. The pressed screens show “would not play” because a scripted press is refused there; the run above is the proof.
 
 **Chapters below their sentence target:** 1 (4 of 6), 2 (28 of 33), 3 (23 of 58), 4 (20 of 40), 5 (12 of 24), 7 (14 of 20), 8 (50 of 66), 10 (35 of 60), 11 (38 of 62), 12 (48 of 80), 13 (48 of 50), 14 (40 of 51), 15 (0 of 15), 16 (13 of 35). Chapter 17 is over its target, but has 62 translated sentences of 80. Nothing was added to reach a count. Chapter 15 cites nothing: it names each ending and links its home figure.
 
-**Read by eye, not measured by a source.** The crowns and nine parts (Figs. 20, 21), the chisel lengths (Fig. 28) and the pairing of figures between the two reliefs (Fig. 18). Each says so. Mark 1 of the 1808 map is a guess and is worded as one. Kaaranai and Echur are named beside Fig. 38 and have no dot. One hamlet is spelt Pooncheri, Puncherri and Poonjeri, as each source spells it.
+**Read by eye, not measured by a source.** The crowns and nine parts (Figs. 20, 21), the chisel lengths (Fig. 28) and the pairing of figures between the two reliefs (Fig. 18). Each says so. Mark 1 of the 1816 map is a guess and is worded as one. Kaaranai and Echur are named beside Fig. 38 and have no dot. One hamlet is spelt Pooncheri, Puncherri and Poonjeri, as each source spells it.
 
 **People.** All pictures were opened whole. The men in `sculptors-small-dark-pieces`, `workshop-floor-2010` and `sculptor-ganesha` were judged plainly adult and kept; a reviewer should look again, above all at the man in the cap on the 2010 floor, whose face is hidden. The people on the sand in `beach-and-tree-belt` are specks nobody could know. The son is nowhere on the page.
 
@@ -70,7 +70,7 @@ The review failed the page, with 10 of 18 chapters passing. All thirteen musts w
 - Male stone is told in words, never shown by a monument cut from the hill (Figs. 13, 14).
 - The five stills of Fig. 23 and the one of Fig. 30 are credited to the Centre's film titled “Mahabalipuram Stone”; the page says the film names neither carver nor stone, and that its line is red.
 - The map of Fig. 39 is dated 1816 by its source; 1808 stays with the first map.
-- Figs. 9, 24 and 29 lost their scripts with the drawings they moved. Fig. 56 has four endings; it had six.
+- Figs. 9, 24 and 29 lost their scripts with the drawings they moved. Three pictures no figure shows any more were removed with their credits: thiruvalluvar-eyes, cave-hall-plain-pillars and elephant-boeck. Fig. 56 has four endings; it had six.
 
 **Left, with the reason**
 
@@ -81,4 +81,4 @@ The review failed the page, with 10 of 18 chapters passing. All thirteen musts w
 - Chapter 16 has two figures and few facts, where Agra sets five kin pages side by side. No new research was allowed.
 - Fig. 3's photograph of the goddess is soft when enlarged. Fig. 21 now has a cut from the full-size original.
 
-**Seen.** Every figure changed was looked at at 1440 in light and at 360 in dark, and its pressed states at 1440 in light. The pressed states at 360 were rendered but not looked at one by one.
+**Seen.** Every figure changed was looked at at 1440 in light and at 360 in dark, and its pressed states at 1440 in light. Of the pressed states at 360 in dark only a part was looked at, and of 360 in light only a few figures. Nothing was looked at in dark at 1440.
