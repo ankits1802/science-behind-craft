@@ -141,14 +141,14 @@ jobs:
           retention-days: 1
 
   smoke-parts:
-    name: Browser specs (part ${{ matrix.part }} of 4)
+    name: Browser specs (part ${{ matrix.part }} of 8)
     needs: build
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     defaults:
       run:
         working-directory: frontend
@@ -184,7 +184,7 @@ jobs:
           E2E_BASE_URL: http://localhost:3000
           API_ORIGIN: http://127.0.0.1:8000
           NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
-        run: npm run test:smoke -- --shard=${{ matrix.part }}/4
+        run: npm run test:smoke -- --shard=${{ matrix.part }}/8
 
       - name: Measure the craft pages on a slowed phone and warn of any past their budget
         if: ${{ !cancelled() && inputs.phone_budget && matrix.part == 1 }}
