@@ -38,7 +38,7 @@ export function keptDoor<P extends object>(load: () => Promise<ComponentType<P>>
     const [live, setLive] = useState<{ View: ComponentType<P> } | null>(null);
     const [failed, setFailed] = useState(false);
     const Written = onServer ? use(onServer) : null;
-    const Arrived = served ? null : use(codeAskedOnce());
+    const Arrived = served || live ? null : use(codeAskedOnce());
     const View = live?.View ?? Arrived;
     const open = useCallback(() => {
       void askForCode().then((Loaded) => {
