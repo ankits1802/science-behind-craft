@@ -23,6 +23,14 @@
 #fig-mirror .mi-t th, #fig-mirror .mi-t td { padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; font: 400 var(--text-ui)/1.5 var(--font-ui); color: var(--ink-1); }
 #fig-mirror .mi-t th { font-weight: 600; }
 #fig-mirror .mi-t thead > tr > * { border-bottom: 1px solid var(--ink-1); }
+@media (max-width: 639px) {
+#fig-mirror .mi-t, #fig-mirror .mi-t thead, #fig-mirror .mi-t tbody { display: block; }
+#fig-mirror .mi-t tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+#fig-mirror .mi-t tr > * { padding: 0; border-bottom: 0; }
+#fig-mirror .mi-t tbody th:first-child { grid-column: 1 / -1; width: auto; padding-bottom: 4px; }
+#fig-mirror .mi-t thead td { display: none; }
+#fig-mirror .mi-t thead tr { border-bottom: 0; }
+}
 #fig-mirror .dim { opacity: 0.68; }
 #kin #fig-mirror .dim * { color: var(--ink-1); }
 #fig-mirror tbody:has(.dim) tr:not(.dim) { background: var(--indigo-wash); }
@@ -98,12 +106,12 @@ html[data-reduced-motion="true"] #fig-inlay-kin .lift { transition: none; }
 <figcaption><p class="cap">Nizamabad black pottery, made at a workshop in September 2026.</p><p class="credit" data-credit="workshop-decorative-pot-vase"></p></figcaption>
 </figure></div>
 <div class="mi-c" hidden><div class="kv-pick" role="toolbar" aria-label="Compare one thing" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All five</button><button class="kv-btn sm" type="button" data-c="body" aria-pressed="false">The body</button><button class="kv-btn sm" type="button" data-c="black" aria-pressed="false">The black</button><button class="kv-btn sm" type="button" data-c="silver" aria-pressed="false">The silver</button><button class="kv-btn sm" type="button" data-c="hold" aria-pressed="false">What holds it</button><button class="kv-btn sm" type="button" data-c="name" aria-pressed="false">The name</button></div></div>
-<table class="mi-t"><thead><tr><td></td><th scope="col">Bidri</th><th scope="col">Nizamabad</th></tr></thead><tbody>
-<tr data-r="body"><th scope="row">The body</th><td>Metal: zinc with a little copper, cast. <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-seven-hands">Clay</a></td></tr>
-<tr data-r="black"><th scope="row">The black</th><td>A bath of fort earth and salt. <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-close-the-lid">Smoke</a>: <span class="s" data-src="cca7886a db3b6553">given off by the fuel and shut in with the pots.</span></td></tr>
-<tr data-r="silver"><th scope="row">The silver</th><td>Silver, as wire and sheet. <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-amalgam">A paste</a>: <span class="s" data-src="17e2257a">lead, zinc and mercury in several accounts;</span> <span class="s" data-src="50a5fa07">tin, in the GI journal.</span></td></tr>
-<tr data-r="hold"><th scope="row">What holds it</th><td>Hammered into its groove. <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-groove-filled">Rubbed</a> <span class="s" data-src="d21e6e77">into its groove with the thumbs.</span></td></tr>
-<tr data-r="name"><th scope="row">The name</th><td>From Bidar. <a class="kv-figref inline" href="#fig-pandan" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">Bindri</a>: <span class="s" data-src="c0cd7c6d">so the silver work is called there, though it is made another way.</span></td></tr></tbody></table>
+<table class="mi-t" role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Bidri</th><th scope="col" role="columnheader">Nizamabad</th></tr></thead><tbody role="rowgroup">
+<tr role="row" data-r="body"><th scope="row" role="rowheader">The body</th><td role="cell">Metal: zinc with a little copper, cast. <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a></td><td role="cell"><a href="/crafts/Nizamabad-Black-Pottery#fig-seven-hands">Clay</a></td></tr>
+<tr role="row" data-r="black"><th scope="row" role="rowheader">The black</th><td role="cell">A bath of fort earth and salt. <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></td><td role="cell"><a href="/crafts/Nizamabad-Black-Pottery#fig-close-the-lid">Smoke</a>: <span class="s" data-src="cca7886a db3b6553">given off by the fuel and shut in with the pots.</span></td></tr>
+<tr role="row" data-r="silver"><th scope="row" role="rowheader">The silver</th><td role="cell">Silver, as wire and sheet. <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></td><td role="cell"><a href="/crafts/Nizamabad-Black-Pottery#fig-amalgam">A paste</a>: <span class="s" data-src="17e2257a">lead, zinc and mercury in several accounts;</span> <span class="s" data-src="50a5fa07">tin, in the GI journal.</span></td></tr>
+<tr role="row" data-r="hold"><th scope="row" role="rowheader">What holds it</th><td role="cell">Hammered into its groove. <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a></td><td role="cell"><a href="/crafts/Nizamabad-Black-Pottery#fig-groove-filled">Rubbed</a> <span class="s" data-src="d21e6e77">into its groove with the thumbs.</span></td></tr>
+<tr role="row" data-r="name"><th scope="row" role="rowheader">The name</th><td role="cell">From Bidar. <a class="kv-figref inline" href="#fig-pandan" data-fig-ref></a></td><td role="cell"><a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">Bindri</a>: <span class="s" data-src="c0cd7c6d">so the silver work is called there, though it is made another way.</span></td></tr></tbody></table>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
@@ -114,7 +122,7 @@ html[data-reduced-motion="true"] #fig-inlay-kin .lift { transition: none; }
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-copy-t">A pot that is called bidri</h3>
-<p class="chart-dek">For more than a century writers have looked at Azamgarh’s black pots and named the metal. What they say in order.</p>
+<p class="chart-dek">For more than a century writers have looked at Azamgarh’s black pots and named the metal. What they say, in order.</p>
 </figcaption>
 <div class="fig-body"><ol class="cy">
 <li><b>1888</b><i>It looks like it</i><p class="an"><span class="s" data-src="8ca69c5e">T. N. Mukharji finds the pottery jet black, with silvery flowers that make it look like Bidri ware. How it is made is a family secret.</span></p></li>
