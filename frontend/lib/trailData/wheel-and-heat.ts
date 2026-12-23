@@ -60,7 +60,7 @@ export const wheelAndHeat: Trail = {
       change: {
         from: "Firozabad-Glass",
         said: [
-          { text: "The heat drops from a furnace to a lamp: glass is melted at more than 1,200Â°C, while a bamboo stick is heated with a kerosene lamp.", claims: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"] },
+          { text: "The heat drops from a furnace to a lamp: glass is melted at more than 1,200°C, while a bamboo stick is heated with a kerosene lamp.", claims: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"] },
           { text: "What is made grows from a ring for the wrist to a sofa or a swing.", claims: ["26b627e0-068b-513a-8f22-5dc61a153d62", "bdab5ba3-b54a-5cf9-838d-2a0f4143de46"] }
         ]
       },
