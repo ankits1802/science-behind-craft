@@ -463,13 +463,14 @@
 
   @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
     .kv-hero[data-moment] {
-      --kv-film-box: 640px;
+      --kv-film-box: min(640px, 90vw);
       --kv-strip-at: calc(var(--appbar-h) + 360px);
       --kv-clear-at: var(--appbar-h);
     }
 
     .kv-moment-still img,
     .kv-moment-reel {
+      height: 97vw;
       object-position: 100% 0;
     }
   }

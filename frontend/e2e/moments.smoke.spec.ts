@@ -211,6 +211,37 @@ test("previous and next keep focus on the pressed control and announce the momen
   await page.context().close();
 });
 
+test("Back shows the craft its address names: a moment at its own address, today's at the front page", async ({ browser }) => {
+  const page = await opened(browser, DESKTOP, "light");
+  const name = hero(page).getByTestId("specimen-label").getByRole("paragraph").nth(1);
+  const away = async () => {
+    await hero(page).getByRole("link", { name: "Explore the crafts" }).click();
+    await expect(hero(page)).toHaveCount(0);
+    await page.goBack();
+  };
+  await expect(async () => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("moment-days")).toBeVisible({ timeout: 3_000 });
+  }).toPass();
+  const today = (await name.textContent()) ?? "";
+  await page.getByRole("button", { name: "Next moment" }).click();
+  await expect(name).not.toHaveText(today);
+  const next = (await name.textContent()) ?? "";
+  const address = new URL(page.url()).pathname;
+  expect(address).toMatch(/^\/moment\/./);
+  await away();
+  await expect(page).toHaveURL(address);
+  await expect(name).toHaveText(next);
+  await page.goto(address, { waitUntil: "networkidle" });
+  await expect(name).toHaveText(next);
+  await page.getByRole("button", { name: "Today’s moment" }).click();
+  await expect(name).toHaveText(today);
+  await away();
+  await expect(page).toHaveURL("/");
+  await expect(name).toHaveText(today);
+  await page.context().close();
+});
+
 type Largest = { ms: number; element: string };
 
 async function largestPaint(browser: Browser, markup: string): Promise<Largest> {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { isWhole, momentHref, momentView, type MomentSlot } from "@/components/landing/moments/momentLinks";
+import { isWhole, momentAt, momentHref, momentView, type MomentSlot } from "@/components/landing/moments/momentLinks";
 import { indiaDay, nextWhole } from "@/lib/momentDay";
 
 export type MomentControl = "previous" | "next";
@@ -31,8 +31,8 @@ export function useShownMoment<T>({ slots, day, asked }: AskedMoments<T>): Shown
   }, []);
 
   useEffect(() => {
-    setView(momentView(slots, indiaDay(new Date()), asked));
-  }, [slots, asked]);
+    setView(momentView(slots, indiaDay(new Date()), momentAt(slots, window.location.pathname)));
+  }, [slots]);
 
   const show = (index: number, control: MomentControl) => {
     pressed.current = control;

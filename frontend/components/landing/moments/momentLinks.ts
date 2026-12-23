@@ -15,3 +15,7 @@ export function momentView<T>(slots: readonly MomentSlot<T>[], day: number, aske
 export function momentHref(slug: string): string {
   return `/moment/${encodeURIComponent(slug)}`;
 }
+
+export function momentAt<T>(slots: readonly MomentSlot<T>[], path: string): string | null {
+  return slots.find(({ slug }) => momentHref(slug) === path)?.slug ?? null;
+}
