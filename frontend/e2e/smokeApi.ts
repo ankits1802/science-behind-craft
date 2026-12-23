@@ -7,11 +7,13 @@ import { documentLanguagesPath } from "../lib/documentLanguages";
 import { FIELD_VOICES_PATH } from "../lib/fieldVoicesContract";
 import { MONOGRAPH_DOCUMENT_PATH } from "../lib/monographDocument";
 
+import { joinedPages } from "./joinedPages";
 import { momentPages } from "./momentFixtures";
 import { fragmentDocumentText, goldenText } from "./monographNative";
 import { nativeDocumentPath } from "./monographNativeBrowser";
 import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
 import { scienceRoutes } from "./scienceSmokeApi";
+import { soundsPages, soundsRoutes } from "./soundsSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
 import { withUnknownFields } from "./unknownFields";
 
@@ -50,16 +52,19 @@ function answers(): Map<string, Route> {
   const native = goldenText();
   const fragments = fragmentDocumentText(FRAGMENT_VERSION);
   const laterPage = laterBackendPage();
-  const craftPage = readFileSync(CRAFT_GOLDEN, "utf8");
   const template = JSON.stringify(templateDocument());
   const phone = JSON.stringify(phoneFixtureDocument());
-  const moments = Object.entries(momentPages()).map(([slug, page]): [string, Route] => [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body: JSON.stringify(page) })]);
+  const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
+  const crafts = [...joinedPages([golden, momentPages(), soundsPages()])].map(([slug, page]): [string, Route] => {
+    const body = JSON.stringify(page);
+    return [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body })];
+  });
   return new Map<string, Route>([
-    ...moments,
     ...scienceRoutes(),
+    ...soundsRoutes(),
+    ...crafts,
     [nativeDocumentPath(), (query) => ({ status: 200, body: query.get("version") === String(FRAGMENT_VERSION) ? fragments : native })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 404, body: JSON.stringify({ detail: "No monograph" }) })],
-    [`/api${CRAFT_PAGE_PATH(NATIVE_CRAFT)}`, () => ({ status: 200, body: craftPage })],
     [`/api${CRAFT_PAGE_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 200, body: laterPage })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(TEMPLATE_CRAFT)}`, () => ({ status: 200, body: template })],
     [`/api${FIELD_VOICES_PATH(LATER_BACKEND_CRAFT, "quotes", null).split("?")[0]}`, noFieldVoices],
