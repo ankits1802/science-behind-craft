@@ -266,8 +266,8 @@
           "quote": "Bidri vessels have been manufactured in India from at least the 17th century until the present day"
         },
         {
-          "source": "S06",
-          "locator": "line 1",
+          "source": "S19",
+          "locator": "p. 185, abstract",
           "quote": "produced in India from the 17th century or earlier and which is still being made today"
         }
       ]
@@ -363,11 +363,11 @@
       "url": "https://mci.si.edu/node/1221430",
       "reliability": "A"
     },
-    "S06": {
+    "S19": {
       "title": "Bidri ware and its black patina",
-      "publisher": "National Institute of Advanced Studies",
+      "publisher": "National Institute of Advanced Studies, Bangalore",
       "year": 2015,
-      "url": "https://pennds.org/archaeobib/items/show/22389",
+      "url": "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
       "reliability": "B"
     },
     "S07": {

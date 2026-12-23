@@ -592,6 +592,11 @@ most put a decision in front of a person, who sees it with its reason and the ap
   behind a confirmation; a staged item of a kind the web does not know is left out of the
   production build (decision 0167).
 
+**Once, without a confirmation (decision 0303).** A release applies the owner's closed list of
+corrections (`backend/app/data/named_corrections.json`) through `propose_source` and
+`apply_decision` as the system (`core/system_actor`), recorded with actor kind `SYSTEM` and no user.
+No other staged change is applied without its person.
+
 ## Erased testimony takes its orphaned concepts
 
 When an artisan withdraws testimony or deletes a conversation, its claims are erased

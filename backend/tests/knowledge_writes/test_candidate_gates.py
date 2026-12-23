@@ -221,3 +221,20 @@ def test_the_judge_s_novelty_verdict_decides_and_a_refusal_names_the_covering_fa
     adds = NoveltyVerdict(adds=True, covered_by=[covering], reason="It gives the number of dips.")
     kept = novelty_outcome(CANDIDATE, differs=[], held_count=3, verdict=adds)
     assert kept is not None and (kept.passed, kept.related) == (True, [])
+
+
+def test_a_figure_a_held_quote_carries_needs_no_repeat_in_the_new_quote() -> None:
+    outcome = quote_gate("The cloth takes 40 dips in the vat.", [cited(QUOTE)], held=["It takes 40 dips."])
+    assert outcome.passed
+
+
+def test_a_figure_no_held_or_new_quote_carries_is_still_refused() -> None:
+    outcome = quote_gate("The cloth takes 600 dips in the vat.", [cited(QUOTE)], held=["It takes 40 dips."])
+    assert not outcome.passed
+    assert outcome.reasons == ["600 in the statement appears in none of its quotes"]
+
+
+def test_a_held_quote_does_not_stand_in_for_a_new_quote_the_page_does_not_hold() -> None:
+    outcome = quote_gate(STATEMENT, [cited("The cloth is dipped in the vat nine times")], held=[QUOTE])
+    assert not outcome.passed
+    assert outcome.reasons == [f"quote 1 from {PAGE_URL} is not in the page as fetched"]

@@ -9,7 +9,8 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import Capability
+from app.core.system_actor import permits
 from app.models import User
 from app.research.published_edits import NOTHING_CHANGES, StagedEdit, moved_fields
 from app.research.review_labels import cut_label
@@ -106,7 +107,7 @@ async def published_before(session: AsyncSession, decision: StagedDecision) -> S
 async def carry_out(
     session: AsyncSession, decision: StagedDecision, reviewer: User, *, now: datetime
 ) -> Carried:
-    if not can(reviewer, Capability.REVIEW_CONTRIBUTIONS):
+    if not permits(reviewer, Capability.REVIEW_CONTRIBUTIONS):
         raise NotYourQueue(NOT_AN_ADMIN)
     carried = await PUBLISHED_KINDS[decision.kind].actions[decision.action](session, decision, reviewer, now)
     if decision.takedown:

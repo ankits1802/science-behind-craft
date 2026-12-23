@@ -136,8 +136,10 @@ class _Judging:
     novelty_failure: NoveltyFailure = NOVELTY_FAILURE_RAISED
 
 
-def first_gates(candidate: Candidate, sources: Sequence[CitedSource]) -> tuple[GateOutcome, ...]:
-    quoted = quote_gate(candidate.statement, sources)
+def first_gates(
+    candidate: Candidate, sources: Sequence[CitedSource], held: Sequence[str] = ()
+) -> tuple[GateOutcome, ...]:
+    quoted = quote_gate(candidate.statement, sources, held)
     if not quoted.passed:
         return (quoted,)
     return quoted, source_gate(candidate.statement, candidate.field, sources)

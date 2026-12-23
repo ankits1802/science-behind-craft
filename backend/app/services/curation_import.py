@@ -33,7 +33,13 @@ from .curation_plan import CurationPlan, curation_plan
 from .curation_rows import CraftTarget
 from .curation_sections import publish_dossier_sections
 from .curation_seed_rows import SeedRetirement, retire_curated_seed_rows
-from .curation_store import write_evidence, write_records, write_structure
+from .curation_store import (
+    drop_outlived_quotes,
+    rewritten_claims,
+    write_evidence,
+    write_records,
+    write_structure,
+)
 from .curation_terms import write_curated_term_summaries
 from .curation_writes import insert_missing, stored_values, sync_rows
 from .group_names import keep_dossier_group_names
@@ -182,8 +188,10 @@ async def import_dossier(
     plan = plan.with_sources(await planned_aliases(session, plan.part("sources")))
     note = f"curation import {dossier.craft_slug} v{dossier.version}"
     marked = craft_curated_claims(craft.id)
+    rewritten = await rewritten_claims(session, plan.part("claims"))
     changed = {"claims": await write_claims(session, marked, plan.part("claims"), note)}
     changed |= await write_evidence(session, plan)
+    changed["outlivedQuotes"] = await drop_outlived_quotes(session, rewritten)
     changed |= await write_structure(session, plan, previous)
     changed |= await write_records(session, plan, previous)
     changed["groupNames"] = await keep_dossier_group_names(session, craft.id, dossier)

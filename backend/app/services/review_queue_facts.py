@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.clock import INDIA_TZ
 from app.core.roles import ROLE_LABELS, decides_own, role_value
+from app.core.system_actor import event_actor
 from app.models import CandidateCheck, Claim, ReviewEvent, User
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
 from app.research.review_queue import (
@@ -34,7 +35,6 @@ from .stored_document_versions import redact_kept_versions
 
 __all__ = ["FactDecision", "decide_fact"]
 
-USER_ACTOR = "USER"
 MESSAGES = {
     APPROVE: "Approved: the fact is shown at its level.",
     REJECT: "Rejected: the fact is not shown, and the reason is kept with it.",
@@ -108,7 +108,8 @@ async def _gated_claim(
     claim = await session.get(Claim, claim_id, with_for_update=True)
     if claim is None or not await _decidable(session, claim):
         raise UnknownItem(f"No proposed or researched fact has the id {claim_id}.")
-    if claim.createdById == reviewer.id and not (own_allowed or decides_own(reviewer)):
+    own = reviewer.id is not None and claim.createdById == reviewer.id
+    if own and not (own_allowed or decides_own(reviewer)):
         raise OwnItem("A reviewer does not decide their own fact; they may only retract it.")
     return claim
 
@@ -136,8 +137,7 @@ def _event(claim: Claim, reviewer: User, note: str | None, *, was_status: str, w
     level_changed = claim.evidenceLevel != was_level
     return ReviewEvent(
         claimId=claim.id,
-        actorId=reviewer.id,
-        actorKind=USER_ACTOR,
+        **event_actor(reviewer),
         fromStatus=was_status,
         toStatus=claim.status,
         fromLevel=was_level if level_changed else None,

@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any
 
-from sqlalchemy import Select, and_, select, tuple_
+from sqlalchemy import Select, and_, or_, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
 
 from app.models import (
+    Claim,
     ClaimSource,
     Concept,
     ConceptEdge,
@@ -29,16 +31,20 @@ from app.models import (
     TermConcept,
     TermCraft,
 )
+from app.research.published_edits import fact_text_problems
 
 from .claim_holds import with_kept_verdicts
 from .curated_compounds import linked_compounds
 from .curated_index import CuratedPage
 from .curation_claims import craft_curated_claims
+from .curation_keys import CURATION_ACTOR
 from .curation_plan import CurationPlan, PlanParts
 from .curation_structure import CONTRAST_RELATION
 from .curation_writes import delete_rows, insert_missing, keep_only, stored_values, sync_rows, update_rows
 
 __all__ = [
+    "drop_outlived_quotes",
+    "rewritten_claims",
     "write_evidence",
     "write_media_and_terms",
     "write_records",
@@ -59,9 +65,48 @@ async def write_evidence(
             session, ClaimSource, await with_kept_verdicts(session, plan.part("claimSources"))
         ),
         "droppedQuotes": await delete_rows(
-            session, ClaimSource, ClaimSource.claimId.in_(claim_ids), keep_only(ClaimSource.id, kept)
+            session,
+            ClaimSource,
+            ClaimSource.claimId.in_(claim_ids),
+            ClaimSource.foundBy == CURATION_ACTOR,
+            keep_only(ClaimSource.id, kept),
         ),
+        "adoptedQuotes": await _drop_adopted_quotes(session, plan.part("claimSources")),
     }
+
+
+def _added_through_the_gates() -> ColumnElement[bool]:
+    return or_(ClaimSource.foundBy.is_(None), ClaimSource.foundBy != CURATION_ACTOR)
+
+
+async def _drop_adopted_quotes(session: AsyncSession, planned: Sequence[Mapping[str, Any]]) -> int:
+    quoted = [(row["claimId"], row["sourceId"], row["quote"]) for row in planned if row["quote"] is not None]
+    if not quoted:
+        return 0
+    held = tuple_(ClaimSource.claimId, ClaimSource.sourceId, ClaimSource.quote).in_(quoted)
+    return await delete_rows(session, ClaimSource, _added_through_the_gates(), held)
+
+
+async def rewritten_claims(
+    session: AsyncSession, planned: Sequence[Mapping[str, Any]]
+) -> dict[uuid.UUID, str]:
+    texts = {row["id"]: row["text"] for row in planned}
+    stored = await session.execute(select(Claim.id, Claim.text).where(Claim.id.in_(list(texts))))
+    return {claim_id: texts[claim_id] for claim_id, text in stored.all() if text != texts[claim_id]}
+
+
+async def drop_outlived_quotes(session: AsyncSession, rewritten: Mapping[uuid.UUID, str]) -> int:
+    if not rewritten:
+        return 0
+    added = await session.execute(
+        select(ClaimSource.id, ClaimSource.claimId, ClaimSource.quote).where(
+            ClaimSource.claimId.in_(list(rewritten)),
+            ClaimSource.quote.is_not(None),
+            _added_through_the_gates(),
+        )
+    )
+    outlived = [row.id for row in added.all() if fact_text_problems(rewritten[row.claimId], [row.quote])]
+    return await delete_rows(session, ClaimSource, ClaimSource.id.in_(outlived)) if outlived else 0
 
 
 async def write_structure(
