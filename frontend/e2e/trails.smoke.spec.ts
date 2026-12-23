@@ -136,9 +136,8 @@ for (const width of WIDTHS) {
   }
 }
 
-test("what a phone downloads for the index and each trail", async ({ browser }) => {
-  const lines: string[] = [];
-  for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))]) {
+for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))]) {
+  test(`what a phone downloads for ${path}, and how much it says`, async ({ browser }) => {
     const page = await (await browser.newContext(contextOptions(SMALL_PHONE, "light"))).newPage();
     const sizes: Promise<{ type: string; bytes: number }>[] = [];
     page.on("requestfinished", (request) =>
@@ -151,15 +150,23 @@ test("what a phone downloads for the index and each trail", async ({ browser }) 
       const count = (node: Element | null) => ((node as HTMLElement | null)?.innerText.match(/\S+/g) ?? []).length;
       return { all: count(main), sources: count(main.querySelector('[data-testid="sources-list"]')) };
     });
-    lines.push(`WORDS ${path} ${words.all} in main, ${words.all - words.sources} without the list of sources`);
-    const measured = await Promise.all(sizes);
     const byType = new Map<string, number>();
-    for (const { type, bytes } of measured) byType.set(type, (byType.get(type) ?? 0) + bytes);
-    const total = measured.reduce((sum, one) => sum + one.bytes, 0);
-    lines.push(`PHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    for (const { type, bytes } of await Promise.all(sizes)) byType.set(type, (byType.get(type) ?? 0) + bytes);
+    const total = [...byType.values()].reduce((sum, bytes) => sum + bytes, 0);
+    console.log(`WORDS ${path} ${words.all} in main, ${words.all - words.sources} without the list of sources\nPHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
     await page.context().close();
-  }
-  console.log(lines.join("\n"));
+  });
+}
+
+test("the index puts every trail on one map and leads to each", async ({ browser }) => {
+  const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, "/trails");
+  const map = page.getByTestId("trails-map");
+  await expect(map.getByTestId("trail-pin")).toHaveCount(TRAILS.length);
+  await expect(map.getByTestId("trail-all-line")).toHaveCount(TRAILS.length);
+  await expect(page.getByTestId("trail-card")).toHaveCount(TRAILS.length);
+  await expect(page.getByTestId("trails-numbers").getByRole("row")).toHaveCount(TRAILS.length + 1);
+  for (const trail of TRAILS) await expect(page.getByTestId("trails-choose").getByRole("link", { name: trail.title }).first()).toHaveAttribute("href", trailHref(trail.slug));
+  await page.context().close();
 });
 
 test("the year plays by itself and can be paused from the keyboard", async ({ browser }) => {

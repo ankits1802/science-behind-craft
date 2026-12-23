@@ -1,3 +1,7 @@
+import { askingTheStone } from "@/lib/trailData/asking-the-stone";
+import { colourInsideALine } from "@/lib/trailData/colour-inside-a-line";
+import { pouredIntoEarth } from "@/lib/trailData/poured-into-earth";
+import { whatTheFireDoes } from "@/lib/trailData/what-the-fire-does";
 import type { FocalBox } from "@/lib/commonsPicture";
 import { jaipurInTheSun } from "@/lib/trailData/jaipur-in-the-sun";
 import { kachchhKeepingOut } from "@/lib/trailData/kachchh-keeping-out";
@@ -41,4 +45,4 @@ export type Trail = {
   leaves: readonly Cited[];
 };
 
-export const TRAILS: readonly Trail[] = [jaipurInTheSun, kachchhKeepingOut, printingAndTheRains, workingRoundTheMonsoon, wheelAndHeat, polishedUntilItShines];
+export const TRAILS: readonly Trail[] = [jaipurInTheSun, kachchhKeepingOut, printingAndTheRains, workingRoundTheMonsoon, wheelAndHeat, polishedUntilItShines, pouredIntoEarth, colourInsideALine, askingTheStone, whatTheFireDoes];

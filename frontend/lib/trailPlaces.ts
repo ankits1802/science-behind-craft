@@ -28,7 +28,13 @@ export const TOWNS = {
   bareilly: town("Bareilly", 28.3551, 79.4179, "osm", "node/245765070", 130, "Bareilly", "Uttar Pradesh"),
   mamallapuram: town("Mamallapuram", 12.6196, 80.1936, "osm", "node/6187308686", 730, "Chengalpattu", "Tamil Nadu"),
   channapatna: town("Channapatna", 12.6514, 77.2067, "geonames", "1274641", 631, "Ramanagara", "Karnataka"),
-  aranmula: town("Aranmula", 9.3268, 76.6857, "osm", "node/7804833861", 564, "Pathanamthitta", "Kerala")
+  aranmula: town("Aranmula", 9.3268, 76.6857, "osm", "node/7804833861", 564, "Pathanamthitta", "Kerala"),
+  konark: town("Konark", 19.8904, 86.0974, "osm", "node/481077178", 369, "Puri", "Odisha"),
+  mysuru: town("Mysuru", 12.3052, 76.6554, "osm", "node/2068274800", 545, "Mysuru", "Karnataka"),
+  bidar: town("Bidar", 17.9166, 77.5113, "osm", "node/245642463", 529, "Bidar", "Karnataka"),
+  madhubani: town("Madhubani", 26.3578, 86.0693, "osm", "node/1266047148", 206, "Madhubani", "Bihar"),
+  machilipatnam: town("Machilipatnam", 16.1817, 81.1348, "osm", "node/3478288118", 510, "Krishna", "Andhra Pradesh"),
+  nizamabad: town("Nizamabad", 26.0553, 82.9931, "osm", "relation/10036368", 123, "Azamgarh", "Uttar Pradesh")
 } as const satisfies Record<string, Town>;
 
 export type TownKey = keyof typeof TOWNS;
