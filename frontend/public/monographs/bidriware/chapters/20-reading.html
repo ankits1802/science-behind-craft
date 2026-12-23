@@ -16,8 +16,9 @@
 #reading svg[data-fit] .lab.on-card { fill: var(--dye-bdr-ink); }
 #reading .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #reading .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#reading a[data-fig-ref] { white-space: nowrap; }
 #fig-languages .ei { display: grid; gap: var(--space-5) var(--space-6); counter-reset: ei; }
-#fig-languages .ei li { counter-increment: ei; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-3); }
+#fig-languages .ei li { counter-increment: ei; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-3); }
 #fig-languages .ei li::before { content: counter(ei); display: grid; place-items: center; grid-row: 1 / span 2; width: 44px; height: 44px; background: var(--dye-bidri-black); color: var(--dye-bidri-silver); border: 2px solid var(--dye-bdr-card); font: 400 1.25rem/1 var(--font-headline); font-variant-numeric: lining-nums; }
 #fig-languages .ei h4 { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 #fig-languages .ei p { font: 400 var(--text-body)/1.45 var(--font-reading); color: var(--ink-1); }
@@ -28,7 +29,7 @@
 #fig-terms dt { font: italic 400 var(--text-body)/1.35 var(--font-reading); color: var(--ink-1); }
 #fig-terms dd { font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
 #fig-terms .tm-k { display: block; margin-top: 2px; font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
-#fig-terms .tm-k bdi { font-size: 1.15em; color: var(--ink-1); }
+#fig-terms .tm-k bdi { font-size: 1.35em; margin-inline-end: 4px; color: var(--ink-1); }
 #fig-ask .qa { display: grid; column-gap: var(--space-6); align-items: start; }
 #fig-ask details { border-top: 1px solid var(--rule); }
 #fig-ask summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; font: 500 var(--text-ui-lg)/1.35 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }

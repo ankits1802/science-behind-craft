@@ -156,6 +156,10 @@ const DIFFER = [
     reads: [["Only the fort’s", "69eaefa4", 2], ["The clay is not crucial", "9373be2b", 0]] },
   { group: "bath", q: "Why is that earth rich?", say: ["6dbcdd56 49b157d5", "A master says neither sun nor rain has reached it; a thesis points to a latrine."], settle: "Earth from inside and outside the old walls, tested for nitrate.",
     reads: [["Shelter from sun and rain", "6dbcdd56", 0], ["A latrine nearby", "49b157d5", 0]] },
+  { group: "bath", q: "What goes on with the earth?", say: ["65628841 b68da6b4 ed275586", "Sal ammoniac alone, or with saltpetre, salt and even copper sulphate; one catalogue leaves the earth out."], settle: "The vessel of a working bath, tested.",
+    reads: [["Sal ammoniac", "65628841", 0], ["Four salts with the mud", "b68da6b4", 0], ["No earth: rape seed oil and charcoal", "ed275586", 1]] },
+  { group: "bench", q: "Which oil at the end?", say: ["fa19c799 7368f3d0 28e9ca86", "Groundnut in the GI papers, groundnut or coconut in a Kannada book, coconut in a laboratory."], settle: "Asking at each bench in Bidar.",
+    reads: [["Groundnut", "fa19c799", 0], ["Groundnut or coconut", "7368f3d0", 0], ["Coconut", "28e9ca86", 1]] },
   { group: "bench", q: "How many steps?", say: ["ba8947ff 20899dc7 abcda45b", "Thirty-six in one newspaper, six in another, and a paper that says four and lists three."], settle: "One piece followed from ingot to polish.",
     reads: [["Thirty-six", "ba8947ff", 0], ["Six", "20899dc7", 1], ["Four, with three listed", "abcda45b", 0]] },
   { group: "bench", q: "Is zarnishan the same as zarbuland?", say: ["81efeb0d 5fb19dde", "The GI papers join them as one kind; the census keeps them apart, low relief and high."], settle: "Pieces named by the people who made them.",
@@ -186,7 +190,7 @@ const byline = (citation) => {
 const reading = ([claim, id, index, repairs]) => {
   const citation = fact(id).citations[index];
   if (!citation) throw new Error(`${id} has no quote ${index}`);
-  return `<li><p class="dr-v">${claim}</p><blockquote><p>${quoted(citation.quote, repairs)}</p></blockquote><p class="dr-by">${byline(citation)}</p></li>`;
+  return `<li><p class="dr-v">${claim}</p><blockquote${/[\u0c80-\u0cff]/.test(citation.quote) ? ' lang="kn" data-script="Knda"' : ""}><p>${quoted(citation.quote, repairs)}</p></blockquote><p class="dr-by">${byline(citation)}</p></li>`;
 };
 const card = (one, index) => {
   const drawn = [...new Set(one.reads.map((read) => home(read[1])).filter(Boolean))];
@@ -227,8 +231,9 @@ const ask = figure({ id: "fig-ask", title: "Questions people ask", facts: ids(AS
   body: `<div class="qa">${ASK.map(([q, id, text, at]) => `<details><summary>${q}</summary><p>${cite(id, text)} ${link(id, at)}</p></details>`).join("")}</div>` });
 
 const readingCss = `
+#reading a[data-fig-ref] { white-space: nowrap; }
 #fig-languages .ei { display: grid; gap: var(--space-5) var(--space-6); counter-reset: ei; }
-#fig-languages .ei li { counter-increment: ei; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-3); }
+#fig-languages .ei li { counter-increment: ei; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-3); }
 #fig-languages .ei li::before { content: counter(ei); display: grid; place-items: center; grid-row: 1 / span 2; width: 44px; height: 44px; background: var(--dye-bidri-black); color: var(--dye-bidri-silver); border: 2px solid var(--dye-bdr-card); font: 400 1.25rem/1 var(--font-headline); font-variant-numeric: lining-nums; }
 #fig-languages .ei h4 { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 #fig-languages .ei p { font: 400 var(--text-body)/1.45 var(--font-reading); color: var(--ink-1); }
@@ -239,7 +244,7 @@ const readingCss = `
 #fig-terms dt { font: italic 400 var(--text-body)/1.35 var(--font-reading); color: var(--ink-1); }
 #fig-terms dd { font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
 #fig-terms .tm-k { display: block; margin-top: 2px; font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
-#fig-terms .tm-k bdi { font-size: 1.15em; color: var(--ink-1); }
+#fig-terms .tm-k bdi { font-size: 1.35em; margin-inline-end: 4px; color: var(--ink-1); }
 #fig-ask .qa { display: grid; column-gap: var(--space-6); align-items: start; }
 #fig-ask details { border-top: 1px solid var(--rule); }
 #fig-ask summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; font: 500 var(--text-ui-lg)/1.35 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }
@@ -281,7 +286,11 @@ ${ask}
 `);
 
 const differCss = `
-#fig-differ .kv-pick { margin-bottom: var(--space-5); }
+#differ-h { margin-block: var(--space-7) var(--space-5); }
+#fig-differ .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+#fig-differ .kv-pick[hidden] { display: none; }
+#fig-differ .kv-pick button { min-height: var(--target); }
+#fig-differ .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
 #fig-differ .dr { display: grid; gap: var(--space-5) var(--space-5); align-items: start; }
 #fig-differ .dr-card { min-width: 0; padding-top: var(--space-3); border-top: 2px solid var(--madder); }
 #fig-differ .dr-card[hidden] { display: none; }
@@ -299,7 +308,8 @@ const differCss = `
 #fig-differ .dr-by { margin-top: 2px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
 #fig-differ .dr-e { margin-top: var(--space-2); font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
 #fig-differ .dr-e b { font-weight: 600; color: var(--ink-1); }
-#fig-differ .dr-f { margin-top: var(--space-1); }
+#fig-differ .dr-f { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin-top: var(--space-1); font: 500 var(--text-label)/1.5 var(--font-ui); }
+#fig-differ .dr-f a { font: inherit; }
 @media (min-width: 768px) {
 #fig-differ .dr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -312,13 +322,13 @@ const differCss = `
 }`;
 const differ = figure({ id: "fig-differ", title: `${DIFFER.length} questions this craft has not agreed on`, script: true,
   facts: ids(DIFFER.flatMap((one) => [one.say[0], ...one.reads.map((read) => read[1])])),
-  dek: "Every reading is in its source’s own words; a word its copy garbles is set right in square brackets. We settle none of them.",
+  dek: "Every reading is in its source’s own words; a word its copy garbles is set right in square brackets.",
   body: `${toolbar("Show the questions of one part", GROUPS)}<div class="dr">${DIFFER.map(card).join("")}</div>` });
 writeFileSync(join(CHAPTERS, "21-differ.html"), `<section class="kv-part kv-ch-part" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
 <style>
 ${differCss.trim()}
 </style>
-<h3 class="t-h3" id="differ-h">Where the sources differ</h3>
+<div class="spread"><div class="main"><h3 class="t-h3" id="differ-h">Where the sources differ</h3></div></div>
 ${differ}
 </section>
 `);
