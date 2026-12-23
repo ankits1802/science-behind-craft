@@ -1,18 +1,28 @@
 import uuid
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, Claim, ClaimSource, ReviewEvent, Source, SourceMerge
+from app.models import (
+    AuditLog,
+    Claim,
+    ClaimSource,
+    ReviewEvent,
+    Source,
+    SourceMerge,
+    SuppliedSource,
+    User,
+)
+from app.research.fetcher import FetchRefused
 from app.research.named_corrections import CorrectionList
 from app.services.named_corrections import CorrectionTools, apply_corrections
 from app.services.work_grades import DoiRegistries
 
-from ..knowledge_writes.fakes import PAGE_URL, QUOTE, STATEMENT, FakeFetcher, page
+from ..knowledge_writes.fakes import PAGE_TEXT, PAGE_URL, QUOTE, STATEMENT, FakeFetcher, page
 from .claim_holds_seed import FAILING, HOST, SOUND, SOURCES, held_session
 
 pytestmark = pytest.mark.db
@@ -55,9 +65,11 @@ def edit(*, expected: str = STATEMENT, text: str = NEW_TEXT) -> dict[str, Any]:
     return {"key": "edit", "claim": str(SOUND), "expected": expected, "text": text, "sources": [source]}
 
 
-async def applied(session: AsyncSession, entries: CorrectionList, *, write: bool = True) -> list[str]:
+async def applied(
+    session: AsyncSession, entries: CorrectionList, *, write: bool = True, answer: Any = None
+) -> list[str]:
     tools = CorrectionTools(
-        fetcher=FakeFetcher({PAGE_URL: page()}),
+        fetcher=FakeFetcher({PAGE_URL: answer or page()}),
         registries=DoiRegistries(),
         site="https://kalavigyan.example",
         now=NOW,
@@ -147,3 +159,34 @@ async def test_two_records_of_one_work_are_merged_with_an_audit_row(session: Asy
         == SOURCES["one"]
     )
     assert await applied(session, listed(merges=[merge])) == ["ALREADY"]
+
+
+async def test_a_page_that_gives_no_text_is_read_from_the_text_held_for_its_record(
+    session: AsyncSession,
+) -> None:
+    owner = User(id=uuid.uuid4(), name="Owner", email="owner@example.org", role="MASTER_ADMIN")
+    session.add(owner)
+    await session.flush()
+    session.add(
+        SuppliedSource(
+            userId=owner.id,
+            state="READY",
+            citeUrl=PAGE_URL,
+            title="Indigo in Ajrakh",
+            identity={"title": "Indigo in Ajrakh"},
+            accessKind="OWN_COPY",
+            accessedOn=date(2026, 12, 9),
+            grade="A",
+            gradeReason="A copy the contributor holds.",
+            text=PAGE_TEXT,
+            textSha256="0" * 64,
+            sourceIds=[STORED],
+        )
+    )
+    await session.flush()
+    unread = FetchRefused(PAGE_URL, "PARSE_FAILED", "no main text found")
+    before = await fact(session)
+    assert await applied(session, listed(facts=[edit()]), answer=unread) == ["APPLIED"]
+    assert await fact(session) == (NEW_TEXT, before[1], before[2] + 1)
+    cited = await session.scalars(select(ClaimSource.sourceId).where(ClaimSource.quote == QUOTE))
+    assert list(cited) == [STORED]

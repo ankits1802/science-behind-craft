@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
@@ -37,6 +38,8 @@ from .staged_review_apply import apply_decision
 from .work_grades import DoiRegistries
 
 __all__ = ["CORRECTIONS_FILE", "CorrectionRun", "CorrectionTools", "apply_corrections", "correction_list"]
+
+logger = logging.getLogger(__name__)
 
 CORRECTIONS_FILE = Path(__file__).resolve().parents[1] / "data" / "named_corrections.json"
 APPLIED_ACTION = "correction.applied"
@@ -124,6 +127,7 @@ async def _one(work: _Work, run: CorrectionRun, key: str, change: Change) -> Non
         run.owners = merged_owners(run.owners, owners)
     if run.write:
         await session.commit()
+    logger.info("named correction %s: %s %s", key, run.entries[-1]["outcome"], run.entries[-1]["detail"])
 
 
 def _outcome(stopped: Exception) -> str:

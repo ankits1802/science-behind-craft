@@ -1,17 +1,25 @@
 import argparse
 import asyncio
 import json
+import logging
 from datetime import UTC, datetime
-from typing import Any
 
 from app.core.config import get_settings
 from app.core.db import dispose_engine, session_scope
+from app.core.logging import configure_logging
 from app.services.candidate_sources import proposal_fetcher, proposal_registries
-from app.services.named_corrections import CorrectionTools, apply_corrections, correction_list
+from app.services.named_corrections import (
+    CorrectionRun,
+    CorrectionTools,
+    apply_corrections,
+    correction_list,
+)
 from app.services.page_revalidation import refresh_in_batches
 
+logger = logging.getLogger(__name__)
 
-async def run(*, write: bool) -> dict[str, Any]:
+
+async def run(*, write: bool) -> CorrectionRun:
     listed = correction_list()
     try:
         async with (
@@ -28,10 +36,12 @@ async def run(*, write: bool) -> dict[str, Any]:
             applied = await apply_corrections(session, listed, tools, write=write)
     finally:
         await dispose_engine()
-    report = applied.as_dict()
+    print(json.dumps(applied.as_dict(), ensure_ascii=False), flush=True)
     if write and not applied.owners.empty:
-        report["unrefreshed"] = not (await refresh_in_batches(applied.owners)).unrefreshed.empty
-    return report
+        refreshed = await refresh_in_batches(applied.owners)
+        if not refreshed.unrefreshed.empty:
+            logger.warning("some corrected pages were not refreshed; the release refreshes what changed")
+    return applied
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,7 +50,8 @@ def main(argv: list[str] | None = None) -> int:
         "--write", action="store_true", help="apply the named corrections; a dry run without it"
     )
     args = parser.parse_args(argv)
-    print(json.dumps(asyncio.run(run(write=args.write)), ensure_ascii=False))
+    configure_logging(get_settings().log_level)
+    asyncio.run(run(write=args.write))
     return 0
 
 
