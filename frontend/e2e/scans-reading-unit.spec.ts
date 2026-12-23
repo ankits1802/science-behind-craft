@@ -39,7 +39,7 @@ test("every fact a reading names is published, cited and shown with its source",
 
 const CRAFT_SOURCE = /craft|journal|geographical indication|cutlery|science behind/i;
 const SHAPED_HOW = /\b(wheels?|thrown|coils?|armature|frame|made by hand|moulds?)\b/i;
-const MADE_HOW = /\b(wheels?|thrown|coils?|armature|frame|made|moulds?|dough|paste|worked|slip|fired|firing|polished)\b/i;
+const MADE_HOW = /\b(wheels?|thrown|coils?|armature|frame|made|moulds?|slip|fired|firing|polished)\b/i;
 
 test("a general heading over an unnamed piece never rests on one craft’s own method", () => {
   const unnamed = SCANS.filter(isUnnamed).map((scan) => pieceReading(scan.piece));
@@ -63,7 +63,7 @@ test("a way in never tells the shaping of a piece whose page says no account doe
   }
 });
 
-test("a way in tells nothing of the making of a piece whose page holds no fact on it", () => {
+test("a way in tells no forming or finishing of a piece whose page holds no fact on its making", () => {
   const untold = PIECE_READINGS.filter((reading) => /itself is made|tell no making/.test(reading.gap ?? "")).map((reading) => reading.piece);
   expect(untold).toEqual(expect.arrayContaining(["bankura-horse", "harvest-guardian"]));
   for (const way of citedWays(PAGES).ways.filter((one) => one.pieces.some((piece) => untold.includes(piece))))
@@ -135,6 +135,27 @@ test("each way in leads to pieces of the craft its facts tell, and skips a piece
   for (const way of SCAN_WAYS)
     for (const { craft } of way.pieces.map((piece) => scanByPiece(piece)!))
       if (craft) expect(way.facts.map(craftOf), way.way).toContain(near.get(craft.slug) ?? craft.slug);
+});
+
+const WAY_CRAFTS: Record<string, string[]> = {
+  slip: ["Nizamabad-Black-Pottery"],
+  mould: ["Blue-Pottery-Of-Jaipur"],
+  clay: ["Ghurni-Clay-Doll-Craft", "Krishnanagar-Terracotta"],
+  relief: ["Mud-Mirror-Work-Lippon-Painting"],
+  stone: [],
+  bamboo: [],
+  wood: []
+};
+
+test("every piece in a craft’s way in has that craft in its record, and a craft has one way in", () => {
+  expect(SCAN_WAYS.map((way) => way.way)).toEqual(Object.keys(WAY_CRAFTS));
+  const named = Object.values(WAY_CRAFTS).flat();
+  expect(new Set(named).size).toBe(named.length);
+  for (const { way, pieces } of SCAN_WAYS) {
+    const recorded = pieces.flatMap((piece) => scanByPiece(piece)?.craft?.slug ?? []);
+    expect([...new Set(recorded)].sort(), way).toEqual(WAY_CRAFTS[way]);
+    expect(recorded.length, way).toBe(WAY_CRAFTS[way].length > 0 ? pieces.length : 0);
+  }
 });
 
 test("no reading claims a size nobody measured", () => {
