@@ -94,6 +94,11 @@ test("every entry of the bar is in reach with no sideways scroll, with larger te
         expect.soft(Math.min(box.width, box.height), `${await link.textContent()}'s target at ${at}`).toBeGreaterThanOrEqual(TARGET_PX);
       }
       expect.soft(await sideways(page), at).toBeLessThanOrEqual(0);
+      const [first, last] = [(await links.first().boundingBox())!, (await links.last().boundingBox())!];
+      const account = (await page.getByTestId("reading-bar").boundingBox())!;
+      const rowOfBrand = (await page.locator(".kv-bar-brand").boundingBox())!;
+      expect.soft(Math.abs(account.y + account.height / 2 - rowOfBrand.y - rowOfBrand.height / 2), `Sign in beside the brand at ${at}`).toBeLessThan(TARGET_PX / 2);
+      expect.soft(last.y, `one row of entries at ${at}`).toBe(first.y);
       await shot(page, `explore-bar-${width.key}${larger ? "-larger" : ""}`);
       await page.context().close();
     }

@@ -99,7 +99,7 @@ test("Explore is current on its page and on each feature's own pages, and Atlas 
 test("a craft page links each feature that serves the craft, whatever the case of its address, and draws nothing for one none serves", () => {
   const all = [...EXPLORE_DOORS];
   const ajrakh = craftWays("kutch-ajrakh", all);
-  expect([...new Set(ajrakh.map((way) => way.key))]).toEqual(["making", "science", "trails"]);
+  expect([...new Set(ajrakh.map((way) => way.key))]).toEqual(["making", "science", "trails", "sounds"]);
   expect(ajrakh[0].href).toBe("/crafts/Kutch-Ajrakh/made");
   expect(craftWays("Nizamabad-Black-Pottery", all).map((way) => way.href)).toEqual(expect.arrayContaining(["/sounds#place-nizamabad", "/scans"]));
   expect(renderToStaticMarkup(createElement(CraftWaysList, { ways: ajrakh }))).toContain('href="/science/air-turns-the-dye-blue"');

@@ -46,7 +46,12 @@ function Player({ sound, place }: { sound: Sound; place: string }) {
       <p role="alert" className="font-ui text-label text-error empty:hidden">
         {failed === sound.id ? "This sound did not load. Press play again." : ""}
       </p>
-      <SoundText sound={sound} />
+      <details>
+        <summary className="cursor-pointer font-ui text-label text-ink-2 pointer-coarse:min-h-11">The tool and where the sound comes from</summary>
+        <div className="pt-1">
+          <SoundText sound={sound} />
+        </div>
+      </details>
     </div>
   );
 }

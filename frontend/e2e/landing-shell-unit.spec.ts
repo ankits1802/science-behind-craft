@@ -133,7 +133,7 @@ test("the landing's appbar names the atlas, the map and the categories, and the 
   expect(markup).toContain('<div class="kv-bar-end" data-testid="reading-bar"><a href="/login">Sign in</a></div>');
   expect(markup).toContain('aria-current="page"');
   const nav = readFileSync(join(FRONTEND, "components", "nav", "nav.css"), "utf8");
-  expect(nav).toMatch(/@media \(max-width: 639px\) \{\s*\.kv-pnav \{\s*order: 3;\s*flex-basis: 100%;/);
+  expect(nav).toMatch(/@media \(max-width: 767px\) \{\s*\.kv-pnav \{\s*order: 3;\s*flex-basis: 100%;/);
   expect(nav).not.toMatch(/\.kv-pnav \{[^}]*display: none/);
 });
 
