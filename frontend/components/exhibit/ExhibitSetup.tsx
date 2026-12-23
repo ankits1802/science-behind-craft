@@ -3,8 +3,10 @@
 import { useState } from "react";
 
 import { ActionGroup } from "@/components/ui/ActionGroup";
+import { CopyCode } from "@/components/connect/CopyCode";
 import { buttonLook } from "@/components/ui/button";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { SITE_ORIGIN } from "@/lib/siteOrigin";
 
 export type ExhibitChoice = { slug: string; name: string; minutes: number; plays: { name: string; titles: string[] }[] };
 
@@ -33,7 +35,7 @@ function Plays({ choice }: { choice: ExhibitChoice }) {
   );
 }
 
-export function ExhibitSetup({ intro, choices }: { intro: string; choices: readonly ExhibitChoice[] }) {
+export function ExhibitSetup({ intro, choices, offline }: { intro: string; choices: readonly ExhibitChoice[]; offline: boolean }) {
   const [chosen, setChosen] = useState(choices[0]?.slug ?? null);
   const choice = choices.find((entry) => entry.slug === chosen) ?? null;
   return (
@@ -59,6 +61,12 @@ export function ExhibitSetup({ intro, choices }: { intro: string; choices: reado
               Open full screen
             </SiteLink>
           </ActionGroup>
+          {offline ? (
+            <div className="grid gap-2">
+              <p className="font-reading text-body-sm text-ink-2">For a screen that must keep playing without a network, open the show’s own address on it once, then reload it.</p>
+              <CopyCode code={`${SITE_ORIGIN}/exhibit/${choice.slug}`} kind="address" />
+            </div>
+          ) : null}
           <Plays choice={choice} />
         </>
       ) : (
