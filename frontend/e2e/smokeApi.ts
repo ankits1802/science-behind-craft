@@ -20,6 +20,7 @@ export const TEMPLATE_CRAFT = "Bagh-Print";
 export const NATIVE_CRAFT = "Kutch-Ajrakh";
 
 const LOCAL_API = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/;
+const CRAFT_GOLDEN = join(__dirname, "..", "..", "shared", "craft.page.golden.json");
 const REGISTER_GOLDEN = join(__dirname, "..", "..", "shared", "craft.page.register.golden.json");
 const JSON_HEADERS = { "content-type": "application/json", "content-language": "en" };
 
@@ -47,11 +48,13 @@ function answers(): Map<string, Route> {
   const native = goldenText();
   const fragments = fragmentDocumentText(FRAGMENT_VERSION);
   const laterPage = laterBackendPage();
+  const craftPage = readFileSync(CRAFT_GOLDEN, "utf8");
   const template = JSON.stringify(templateDocument());
   const phone = JSON.stringify(phoneFixtureDocument());
   return new Map<string, Route>([
     [nativeDocumentPath(), (query) => ({ status: 200, body: query.get("version") === String(FRAGMENT_VERSION) ? fragments : native })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 404, body: JSON.stringify({ detail: "No monograph" }) })],
+    [`/api${CRAFT_PAGE_PATH(NATIVE_CRAFT)}`, () => ({ status: 200, body: craftPage })],
     [`/api${CRAFT_PAGE_PATH(LATER_BACKEND_CRAFT)}`, () => ({ status: 200, body: laterPage })],
     [`/api${MONOGRAPH_DOCUMENT_PATH(TEMPLATE_CRAFT)}`, () => ({ status: 200, body: template })],
     [`/api${FIELD_VOICES_PATH(LATER_BACKEND_CRAFT, "quotes", null).split("?")[0]}`, noFieldVoices],
