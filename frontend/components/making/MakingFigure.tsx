@@ -37,12 +37,14 @@ const InnerWindow = memo(function InnerWindow({ slug, surface }: { slug: string;
   return <Inner inner={null} surface={surface} />;
 });
 
-export function MakingFrame({ slug, drawing, state, opening }: { slug: string; drawing: MakingDrawing; state: MakingState; opening: MakingSurface }) {
+type Framed = Pick<MakingDrawing, "frame" | "canvas"> & { slug: string; state: MakingState; opening: MakingSurface };
+
+export function MakingFrame({ slug, frame, canvas, state, opening }: Framed) {
   const { Still } = MAKING_SCENES[slug];
   return (
-    <div ref={drawing.frame} className="kv-making-frame" data-testid="making-frame">
+    <div ref={frame} className="kv-making-frame" data-testid="making-frame">
       <Still state={state} />
-      <canvas ref={drawing.canvas} className="kv-making-canvas" />
+      <canvas ref={canvas} className="kv-making-canvas" />
       <InnerWindow slug={slug} surface={opening} />
     </div>
   );

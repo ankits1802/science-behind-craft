@@ -10,6 +10,10 @@ function run(video: HTMLVideoElement): void {
   video.play().catch(() => undefined);
 }
 
+function seek(video: HTMLVideoElement, time: number): void {
+  video.currentTime = time;
+}
+
 function useReleasedOnLeave(video: RefObject<HTMLVideoElement | null>, phase: FilmPhase): void {
   useEffect(() => {
     const node = video.current;
@@ -34,12 +38,12 @@ function useStep(film: MomentFilm, video: RefObject<HTMLVideoElement | null>, { 
       latest.current.show(step);
       return;
     }
-    node.currentTime = steps[step].from;
+    seek(node, steps[step].from);
     run(node);
   }, [step, film.phase, video, steps]);
   useEffect(() => {
     const node = video.current;
-    if (step !== null && node && film.playing && film.at > step) node.currentTime = steps[step].from;
+    if (step !== null && node && film.playing && film.at > step) seek(node, steps[step].from);
   }, [step, film.at, film.playing, video, steps]);
   useEffect(() => {
     const node = video.current;

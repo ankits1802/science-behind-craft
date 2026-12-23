@@ -36,8 +36,7 @@ export function MakingObject({ slug, beats }: { slug: string; beats: readonly Ob
   const [current, setCurrent] = useState(0);
   const [between, setBetween] = useState(false);
   const ids = useMemo(() => beats.map((beat) => beat.id), [beats]);
-  const drawing = useMakingDrawing(slug, beats, moves);
-  const { ready, draw } = drawing;
+  const { frame, canvas, ready, draw } = useMakingDrawing(slug, beats, moves);
   const onProgress = useCallback(
     (shown: number, target: number) => {
       setCurrent(reachedBeat(target, beats.length));
@@ -50,7 +49,7 @@ export function MakingObject({ slug, beats }: { slug: string; beats: readonly Ob
   const beat = beats[current] ?? beats[0];
   return (
     <div className="kv-making-object" aria-hidden data-testid="making-object" data-beat={beat.id} data-drawn={ready}>
-      <MakingFrame slug={slug} drawing={drawing} state={beat.state} opening={beats[0].state.surface} />
+      <MakingFrame slug={slug} frame={frame} canvas={canvas} state={beat.state} opening={beats[0].state.surface} />
       <ObjectCaption beats={beats} current={current} between={between} opening={scene.words.opening} />
     </div>
   );

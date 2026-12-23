@@ -30,12 +30,12 @@ function useTurnedTo(target: number, draw: (progress: number) => void): void {
 type Drawn = { slug: string; beats: readonly DrawingBeat[]; beat: number };
 
 function Turning({ slug, beats, beat }: Drawn) {
-  const drawing = useMakingDrawing(slug, beats, true);
-  useTurnedTo(beat, drawing.draw);
+  const { frame, canvas, ready, draw } = useMakingDrawing(slug, beats, true);
+  useTurnedTo(beat, draw);
   const shown = beats[beat] ?? beats[0];
   return (
-    <div className="kv-making-object" data-drawn={drawing.ready}>
-      <MakingFrame slug={slug} drawing={drawing} state={shown.state} opening={beats[0].state.surface} />
+    <div className="kv-making-object" data-drawn={ready}>
+      <MakingFrame slug={slug} frame={frame} canvas={canvas} state={shown.state} opening={beats[0].state.surface} />
     </div>
   );
 }
