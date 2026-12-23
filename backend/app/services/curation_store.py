@@ -34,6 +34,7 @@ from .claim_holds import with_kept_verdicts
 from .curated_compounds import linked_compounds
 from .curated_index import CuratedPage
 from .curation_claims import craft_curated_claims
+from .curation_keys import CURATION_ACTOR
 from .curation_plan import CurationPlan, PlanParts
 from .curation_structure import CONTRAST_RELATION
 from .curation_writes import delete_rows, insert_missing, keep_only, stored_values, sync_rows, update_rows
@@ -59,7 +60,11 @@ async def write_evidence(
             session, ClaimSource, await with_kept_verdicts(session, plan.part("claimSources"))
         ),
         "droppedQuotes": await delete_rows(
-            session, ClaimSource, ClaimSource.claimId.in_(claim_ids), keep_only(ClaimSource.id, kept)
+            session,
+            ClaimSource,
+            ClaimSource.claimId.in_(claim_ids),
+            ClaimSource.foundBy == CURATION_ACTOR,
+            keep_only(ClaimSource.id, kept),
         ),
     }
 

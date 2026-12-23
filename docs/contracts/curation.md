@@ -664,7 +664,8 @@ Ids are `uuid5(ID_NAMESPACE, "curation:<slug>:<id>")` for claims and sources and
 | the rest | `CuratedCraft {craftId, version, curatedAt, coverage, digest, page, importedAt}`: `page` is `services/curated_index.CuratedPage`, the references the craft page needs (key facts, conflicts, open questions, places, communities, stage details with each stage's `after` and why claim, picture captions with their placement (dossier stage and material keys), focal box, size and stand-in, the native names, the overview's piece ids, environment links; claim ids are the stored claim ids); `digest` is the SHA-256 of the dossier and its check file |
 
 A new version supersedes the old: a curated claim it no longer holds becomes `SUPERSEDED` and
-keeps its citations; a level a person raised or a retraction is never undone; replaced overview
+keeps its citations; on a claim the dossier holds, a quote the dossier no longer gives is deleted,
+while a quote added through the gates (`foundBy` not `curation`) stays (decision 0303); a level a person raised or a retraction is never undone; replaced overview
 pieces are superseded, dropped ones marked stale; curated locations, stage structure, market rows
 and dropped quotes of kept claims are replaced. Claims written by answers are never touched, and
 the facts that differed from a superseded claim keep `sourcesDiffer` only while another live
