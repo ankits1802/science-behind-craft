@@ -13,7 +13,15 @@ from app.research.quotes import normalise_quote_lines
 from app.research.untrusted import clean_untrusted_text
 
 from .polite import Fetched, FetchFailed, PoliteHttp
-from .wayback import SNAPSHOT, latest_snapshot, latest_snapshot_query, raw_snapshot_url
+from .wayback import (
+    SNAPSHOT,
+    capture_digest,
+    capture_digest_query,
+    latest_snapshot,
+    latest_snapshot_query,
+    raw_snapshot_url,
+    same_capture,
+)
 
 __all__ = [
     "PDF_DECOMPRESSED_MAX_BYTES",
@@ -31,6 +39,10 @@ TEXT_MAX_CHARS = 8_000_000
 PDF_DECOMPRESSED_MAX_BYTES = 400 * 1024 * 1024
 PDF_MAGIC = b"%PDF-"
 HTML_TYPE = "text/html"
+UNREADABLE_INDEX = "the Wayback Machine's index answer could not be read"
+DIGEST_UNKNOWN = "the Wayback Machine's index gives no digest for this capture"
+OTHER_FILE = "its archivedUrl {archived} is another file: digest {theirs}, not {ours}"
+OTHER_CAPTURE = "the Wayback Machine served another capture: {served}"
 
 
 @dataclass(frozen=True)
@@ -93,6 +105,8 @@ def content_type_of(fetched: Fetched) -> str:
 
 def read_source(http: PoliteHttp, url: str, *, archived_url: str | None = None) -> SourceText:
     if SNAPSHOT.match(url):
+        if archived_url is not None and raw_snapshot_url(archived_url) != raw_snapshot_url(url):
+            return _read_same_file(http, url, archived_url)
         return _read_or_fail(http, url, raw_snapshot_url(url), "ARCHIVE")
     reasons = []
     try:
@@ -133,12 +147,36 @@ def _read_or_fail(http: PoliteHttp, url: str, read_url: str, route: ReadRoute) -
         raise ReadFailed(url, [f"{route.lower()}: {_reason(error)}"]) from None
 
 
+def _read_same_file(http: PoliteHttp, url: str, archived_url: str) -> SourceText:
+    try:
+        ours, theirs = _digest(http, url), _digest(http, archived_url)
+        if ours != theirs:
+            raise FetchFailed(url, OTHER_FILE.format(archived=archived_url, theirs=theirs, ours=ours))
+        reading = _read(http, url, raw_snapshot_url(archived_url), "ARCHIVE")
+        if not same_capture(reading.final_url, archived_url):
+            raise FetchFailed(archived_url, OTHER_CAPTURE.format(served=reading.final_url))
+    except (FetchFailed, FetchRefused) as error:
+        raise ReadFailed(url, [f"archive: {_reason(error)}"]) from None
+    return reading
+
+
+def _digest(http: PoliteHttp, snapshot: str) -> str:
+    answer = http.get(capture_digest_query(snapshot))
+    try:
+        digest = capture_digest(answer.body.decode("utf-8"), snapshot)
+    except UnicodeDecodeError, json.JSONDecodeError, ValueError, IndexError:
+        raise FetchFailed(answer.url, UNREADABLE_INDEX) from None
+    if digest is None:
+        raise FetchFailed(snapshot, f"{DIGEST_UNKNOWN}: {snapshot}")
+    return digest
+
+
 def _latest_snapshot(http: PoliteHttp, url: str) -> str | None:
     answer = http.get(latest_snapshot_query(url))
     try:
         return latest_snapshot(answer.body.decode("utf-8"))
     except UnicodeDecodeError, json.JSONDecodeError, ValueError, IndexError:
-        raise FetchFailed(answer.url, "the Wayback Machine's index answer could not be read") from None
+        raise FetchFailed(answer.url, UNREADABLE_INDEX) from None
 
 
 def _reason(error: FetchFailed | FetchRefused) -> str:
