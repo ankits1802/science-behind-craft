@@ -352,7 +352,7 @@ async def test_a_dead_host_s_quote_is_read_from_the_recorded_snapshot() -> None:
     fetcher = ScriptedFetcher(pages)
     check = await check_source(fetcher, due)
     assert fetcher.asked == [PAGE_URL, SNAPSHOT_URL]
-    assert (check.outcome, check.verdicts, check.unreachable) == ("FAILED", {LOST: "PASS"}, True)
+    assert (check.outcome, check.verdicts, check.unreachable) == ("FAILED", {LOST: "PASS"}, False)
 
 
 async def test_a_page_with_no_text_of_its_own_asks_the_recorded_snapshot() -> None:
@@ -370,3 +370,32 @@ async def test_a_page_read_whole_that_lacks_one_quote_of_several_asks_no_snapsho
     check = await check_source(fetcher, due)
     assert fetcher.asked == [PAGE_URL]
     assert check.verdicts == {LOST: "PASS", ABSENT.claim_source_id: "FAIL"}
+
+
+async def test_a_supplied_source_s_lone_quote_is_not_failed_by_a_page_holding_none() -> None:
+    fetcher = ScriptedFetcher({CENSUS_URL: fetched_page(CENSUS_URL, SHELL_PAGE)})
+    check = await check_source(fetcher, extract_of(ABSENT))
+    assert (check.outcome, check.problem, check.verdicts, check.undecided) == ("FETCHED", NOT_JUDGED, {}, 1)
+
+
+async def test_a_lone_quote_a_shell_page_fails_passes_from_the_snapshot() -> None:
+    pages = {PAGE_URL: fetched_page(PAGE_URL, SHELL_PAGE), SNAPSHOT_URL: fetched_page(SNAPSHOT_URL, PAGE)}
+    due = DueSource(uuid.UUID(int=26), PAGE_URL, (OUTSIDE,), snapshot=SNAPSHOT_URL)
+    fetcher = ScriptedFetcher(pages)
+    check = await check_source(fetcher, due)
+    assert fetcher.asked == [PAGE_URL, SNAPSHOT_URL]
+    assert check.verdicts == {LOST: "PASS"}
+
+
+async def test_an_outage_night_writes_nothing_for_a_source_with_a_snapshot(
+    recorded: Recorded, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    urls = [PAGE_URL, GONE_URL, ROBOTS_URL]
+    nightly(
+        monkeypatch,
+        [DueSource(uuid.UUID(int=n), url, (OUTSIDE,), snapshot=SNAPSHOT_URL) for n, url in enumerate(urls)],
+    )
+    fetcher = ScriptedFetcher(dict.fromkeys([*urls, SNAPSHOT_URL], fetcher_away()))
+    report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert report.fetcher_unavailable is True
+    assert (recorded.fetches, recorded.verdicts, recorded.commits) == ([], {}, 0)

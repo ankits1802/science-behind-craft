@@ -37,14 +37,16 @@ Date: 2026-12-24. Status: accepted.
    records `SUPPLIED`, as before. Otherwise its page is read and judged as any other, and a quote the
    supplied text holds passes whatever the page says. No supplied text is treated as the whole work.
 2. **An archived copy only passes.** When a page cannot be read, or reads with none of its source's
-   several quotes, and the source records a snapshot
+   quotes, and the source records a snapshot
    (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`), the snapshot is read and a quote found
-   in it passes. A quote not found there keeps its verdict.
+   in it passes. A quote not found there keeps its verdict. A page holding none of a supplied
+   source's quotes, even a lone one, judges none of them, since that page is one the fetcher once
+   could not read; a truly wrong lone quote there stays undecided.
 3. **A re-read closes up what an earlier reading split, and nothing more.** The re-check also finds a
    quote whose text differs from the reading only in these ways (`research/quotes.reread_found`), each
    seen in failed quotes:
    - a space inside a word, where one side has no vowel or is a lone letter other than a, i or o
-     (`re d`, `a nd`, `wi th`, `ki nds`, `Th e`);
+     (`re d`, `a nd`, `wi th`, `ki nds`, `Th e`; y counts as a vowel);
    - a space before punctuation (`colour ,`);
    - a spaced or line-end hyphen between two letters (`pre- existing`, `jewellery -making`,
      `grey - blue` now read `greyblue`).
@@ -52,7 +54,9 @@ Date: 2026-12-24. Status: accepted.
    last words stay whole, hyphenated compounds included. A case that cannot be told apart from
    another meaning stays failed: `sta tes` and `hamm er` (both halves could be words), and
    `producing kalachatty` where the reading says `kalachatty-handcrafted` (as `toxic` would pass
-   `toxic-free`). The QUOTES gate and `read_source` still require the quote as read today.
+   `toxic-free`), and a space after an opening quotation mark (`' Sanjaria'`). One risk is accepted: a
+   real word with no vowel or of one letter (`kg of`) also matches its joined form (`kgof`). The
+   QUOTES gate and `read_source` still require the quote as read today.
 4. **What the old rules judged is read again.** A source holding a `FAIL` quote and last checked before
    `QUOTE_RULES_SINCE` (3 January 2027) is due at once and ahead of every other, within the night's 50.
    The date stands past the release, so until it passes such a source is read again every night, and a

@@ -28,7 +28,7 @@ from app.services.source_titles import RETITLED
 from app.services.static_pages import static_pages
 from app.services.upkeep_archive import archive_sources, sources_at_risk
 from app.services.upkeep_pages import stale_crafts
-from app.services.upkeep_quotes import recheck_quotes, sources_due
+from app.services.upkeep_quotes import QUOTE_RULES_SINCE, recheck_quotes, sources_due
 
 from ..upkeep.fakes import ScriptedArchiver, ScriptedFetcher, fetched_page, gone
 from .accounts import create_user, login, unique_email
@@ -190,6 +190,45 @@ async def test_a_failed_quote_judged_before_the_new_rules_is_due_first_and_read_
     fetcher = ScriptedFetcher({snapshot: fetched_page(snapshot, TEXT)})
     await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
     assert await quote_checks(session, 6) == {claim_source_id(60): "PASS"}
+
+
+async def test_the_one_off_recheck_reads_a_supplied_text_and_a_snapshot(session: AsyncSession) -> None:
+    snapshot_url = f"https://web.archive.org/web/20251106063657id_/{SITE}/sealed"
+    await cited(
+        session,
+        6,
+        ["gives the cloth its first yellow"],
+        url=f"{SITE}/sealed",
+        externalIds={"archivedUrl": snapshot_url},
+    )
+    await cited(session, 7, ["212 households of block printers"], url=CENSUS_URL)
+    user = User(id=uuid.uuid4(), name="Upkeep supplier", email=f"{uuid.uuid4().hex[:12]}@example.org")
+    session.add(user)
+    await session.flush()
+    session.add_all([supplied(user.id, text, [source_id(7)]) for text in SUPPLIED_TEXTS])
+    await session.execute(
+        update(ClaimSource)
+        .where(ClaimSource.id.in_([claim_source_id(60), claim_source_id(70)]))
+        .values(quoteCheck="FAIL")
+    )
+    fetcher = ScriptedFetcher({snapshot_url: fetched_page(snapshot_url, TEXT)})
+    await recheck_failed_quotes(session, fetcher, now=NOW, write=True)
+    assert await quote_checks(session, 6) == {claim_source_id(60): "PASS"}
+    assert await quote_checks(session, 7) == {claim_source_id(70): "PASS"}
+    assert CENSUS_URL not in fetcher.asked
+
+
+async def test_a_failed_quote_judged_since_the_new_rules_waits_its_turn(session: AsyncSession) -> None:
+    await cited(session, 6, ["anything"], url=f"{SITE}/judged")
+    await session.execute(
+        update(ClaimSource).where(ClaimSource.id == claim_source_id(60)).values(quoteCheck="FAIL")
+    )
+    judged = QUOTE_RULES_SINCE + timedelta(days=1)
+    session.add(SourceUpkeep(sourceId=source_id(6), checkedAt=judged, outcome="FETCHED"))
+    await session.flush()
+    due = await sources_due(session, now=judged + timedelta(days=8), limit=100_000)
+    ids = [entry.source_id for entry in due]
+    assert ids.index(source_id(1)) < ids.index(source_id(6))
 
 
 async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession) -> None:

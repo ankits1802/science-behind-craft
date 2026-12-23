@@ -118,9 +118,11 @@ def quote_verdicts(text: str, *, truncated: bool, quotes: Sequence[CitedQuote]) 
     return verdicts
 
 
-def fails_every_quote(verdicts: dict[uuid.UUID, str], quotes: Sequence[CitedQuote]) -> bool:
+def fails_every_quote(
+    verdicts: dict[uuid.UUID, str], quotes: Sequence[CitedQuote], *, supplied: bool = False
+) -> bool:
     failed = sum(1 for verdict in verdicts.values() if verdict == FAIL)
-    return len(quotes) > 1 and failed == len(quotes)
+    return (supplied or len(quotes) > 1) and failed == len(quotes)
 
 
 async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
@@ -129,8 +131,11 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         return SourceCheck(due.source_id, SUPPLIED, verdicts=held)
     check = await _read_page(fetcher, due)
     unread = check.outcome != "FETCHED"
-    if due.snapshot and (unread or check.problem == NO_QUOTE_FOUND):
-        held |= await _archived_passes(fetcher, due.snapshot, due.quotes)
+    if due.snapshot and (unread or PASS not in check.verdicts.values()):
+        archived = await _archived_passes(fetcher, due.snapshot, due.quotes)
+        if archived is not None:
+            held |= archived
+            check = replace(check, unreachable=False)
     if unread and due.supplied is not None:
         check = replace(check, outcome=SUPPLIED)
     verdicts = {**check.verdicts, **held}
@@ -144,11 +149,11 @@ def _passes(text: str, quotes: Sequence[CitedQuote]) -> dict[uuid.UUID, str]:
 
 async def _archived_passes(
     fetcher: Fetcher, snapshot: str, quotes: Sequence[CitedQuote]
-) -> dict[uuid.UUID, str]:
+) -> dict[uuid.UUID, str] | None:
     try:
         page = await fetcher.fetch(FetchRequest(url=snapshot))
     except FetchRefused, ValidationError, ExternalFailure:
-        return {}
+        return None
     return _passes(page.text, quotes)
 
 
@@ -164,7 +169,7 @@ async def _read_page(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         unreachable = failure.kind == UNAVAILABLE and failure.status is None
         return SourceCheck(due.source_id, "FAILED", problem, unreachable=unreachable)
     verdicts = quote_verdicts(page.text, truncated=page.truncated, quotes=due.quotes)
-    if fails_every_quote(verdicts, due.quotes):
+    if fails_every_quote(verdicts, due.quotes, supplied=due.supplied is not None):
         return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND)
     return SourceCheck(due.source_id, "FETCHED", verdicts=verdicts, title=read_title(page))
 
