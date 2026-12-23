@@ -1,5 +1,5 @@
 import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
-import { FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
+import { CARVERS_FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const SPOON = "Udayagiri-Wooden-Cutlery";
 const ROOT = "Bamboo-Root-Carving";
@@ -8,7 +8,7 @@ const RINGAL = "Uttarakhand-Ringal-Craft";
 const BAREILLY = "Bareilly-Cane-Bamboo-Craft";
 const CANE = "Cane-Bamboo-Craft";
 
-const JIYAS = "Photo: Jiyas N. and others, CC BY 4.0";
+const JIYAS = "Photo: Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B., CC BY 4.0";
 
 export const MOISTURE_DEPTH: IdeaDepth = {
   happening: {
@@ -72,7 +72,7 @@ export const MOISTURE_DEPTH: IdeaDepth = {
     ],
     plates: [
       plate(pictureOf("bamboo-root-carving", "barak-bamboo-wall-outer-jiyas-2023-500", [500, 404], "Magnified cut face of bamboo with many small dark bundles packed together", JIYAS), "The outer part of a bamboo wall, cut across. Bamboo has no rays, the lines that run outward in wood, and so it shrinks more through the wall than around it.", "80ab2365-f02d-46a6-8ac4-974f318b0bbb"),
-      plate(pictureOf("udayagiri-wooden-cutlery", "film-final-finishing-960", [960, 486], "Hands finishing a wooden spoon with a pierced handle", FILM_CREDIT), "Finishing a spoon at Udayagiri. One carver wipes on a little coconut oil, and says that an oiled piece does not crack in summer.", "a951bfcf-3c5c-4cf1-8431-5ef75077f0ac")
+      plate(pictureOf("udayagiri-wooden-cutlery", "film-final-finishing-960", [960, 486], "Hands finishing a wooden spoon with a pierced handle", CARVERS_FILM_CREDIT), "Finishing a spoon at Udayagiri. One carver wipes on a little coconut oil, and says that an oiled piece does not crack in summer.", "a951bfcf-3c5c-4cf1-8431-5ef75077f0ac")
     ]
   },
   controls: {

@@ -1,5 +1,5 @@
 import { MOISTURE_DEPTH } from "@/lib/scienceDepths/moisture";
-import { FILM_CREDIT, pictureOf } from "@/lib/scienceDepths/plates";
+import { CARVERS_FILM_CREDIT, pictureOf } from "@/lib/scienceDepths/plates";
 import type { ScienceIdea } from "@/lib/scienceViewIdeas";
 
 export const MOISTURE: ScienceIdea = {
@@ -20,8 +20,8 @@ export const MOISTURE: ScienceIdea = {
           craft: "Udayagiri-Wooden-Cutlery",
           note: "Two stills of one film, not of one spoon.",
           states: [
-            { step: 0, label: "Shaped, then put in water", claim: "40f63b8a-af81-40c5-9545-93a468d26219", words: "It has to stay in the water for four days", picture: pictureOf("udayagiri-wooden-cutlery", "film-primary-shaping-hands-960", [960, 486], "Hands trimming a block of wood with a broad blade", FILM_CREDIT) },
-            { step: 1, label: "Softer to carve", claim: "9e0368ad-ae77-42ef-8a8f-0b579cb5d892", words: "soaking softens the wood", picture: pictureOf("udayagiri-wooden-cutlery", "film-rough-carving-960", [960, 486], "A chisel hollowing the bowl of a wooden spoon", FILM_CREDIT) }
+            { step: 0, label: "Shaped, then put in water", claim: "40f63b8a-af81-40c5-9545-93a468d26219", words: "It has to stay in the water for four days", picture: pictureOf("udayagiri-wooden-cutlery", "film-primary-shaping-hands-960", [960, 486], "Hands trimming a block of wood with a broad blade", CARVERS_FILM_CREDIT) },
+            { step: 1, label: "Softer to carve", claim: "9e0368ad-ae77-42ef-8a8f-0b579cb5d892", words: "soaking softens the wood", picture: pictureOf("udayagiri-wooden-cutlery", "film-rough-carving-960", [960, 486], "A chisel hollowing the bowl of a wooden spoon", CARVERS_FILM_CREDIT) }
           ]
         },
         {

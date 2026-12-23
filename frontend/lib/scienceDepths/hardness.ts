@@ -56,7 +56,7 @@ export const HARDNESS_DEPTH: IdeaDepth = {
         craft: AGATE,
         steps: [
           named("Saw with sand, not teeth", "In 1880 the saw was a plate of iron with no teeth. Ground emery, fine sand and water dripped into the cut.", "5d1353af-26b6-4a10-8816-29f7a4427ca5"),
-          named("Set the diamonds", "Two tiny rounded diamonds sit at the edges of the drill's tip.", "ec775481-b46d-4fe2-8398-c151403e1726"),
+          named("Set the diamonds", "Two tiny diamonds sit at the edges of the drill's tip.", "ec775481-b46d-4fe2-8398-c151403e1726"),
           named("Keep the drill wet", "Water, with grit from earlier drilling, drips down a wire from a small clay pot.", "118d3977-5604-570c-be2a-1244e3a14bb8")
         ]
       },
