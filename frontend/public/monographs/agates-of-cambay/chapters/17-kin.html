@@ -41,18 +41,18 @@
 #fig-kin .b-band-b { fill: var(--dye-akik-white); opacity: 0.55; }
 #fig-kin .b-bore { fill: var(--dye-akik-card); }
 #fig-kin .b-ring { fill: none; stroke: var(--dye-akik-ink); stroke-width: 0.7; }
-#fig-kin .b-edge { fill: none; stroke: var(--dye-akik-line); stroke-width: 1.4; stroke-linejoin: round; }
+#fig-kin .b-edge { fill: none; stroke: var(--dye-akik-ink); stroke-width: 1.4; stroke-linejoin: round; }
 #fig-kin .m-horn { fill: var(--dye-akik-horn); stroke: var(--dye-akik-rim); stroke-width: 2; stroke-linejoin: round; }
 #fig-kin .m-bamboo { fill: var(--dye-akik-bamboo); }
 #fig-kin .m-wood { fill: var(--dye-akik-wood); }
 #fig-kin .m-iron { fill: var(--dye-akik-iron); }
-#fig-kin .m-line { fill: none; stroke: var(--dye-akik-line); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#fig-kin .m-line { fill: none; stroke: var(--dye-akik-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 #fig-kin .m-emery { fill: var(--dye-akik-emery); stroke: var(--dye-akik-rim); stroke-width: 2.6; }
 #fig-kin .hub { fill: var(--dye-akik-ink); }
-#fig-kin .string { fill: none; stroke: var(--dye-akik-line); stroke-width: 1.4; }
+#fig-kin .string { fill: none; stroke: var(--dye-akik-ink); stroke-width: 1.4; }
 #fig-kin .ro { fill: var(--dye-akik-chestnut); }
 #fig-kin .fac { fill: none; stroke: var(--dye-akik-white); stroke-width: 1; }
-#fig-kin .fly, #fig-kin .bow, #fig-kin .needle { fill: none; stroke: var(--dye-akik-line); stroke-width: 1.8; stroke-linecap: round; }
+#fig-kin .fly, #fig-kin .bow, #fig-kin .needle { fill: none; stroke: var(--dye-akik-ink); stroke-width: 1.8; stroke-linecap: round; }
 #fig-kin .tie { fill: none; stroke: var(--dye-akik-ink); stroke-width: 2; }
 #fig-kin .pot { fill: var(--dye-akik-clay-pot); stroke: color-mix(in srgb, var(--dye-akik-clay-pot) 55%, var(--dye-akik-ink)); stroke-width: 2.6; } #fig-kin .holew { fill: var(--dye-akik-ink); } #fig-kin .pb { fill: var(--dye-akik-ember); stroke: var(--dye-akik-raw-dark); stroke-width: 2.6; }
 #fig-kin .cake { fill: color-mix(in srgb, var(--dye-akik-dung) 55%, var(--dye-akik-sawdust)); stroke: color-mix(in srgb, var(--dye-akik-dung) 55%, var(--dye-akik-ink)); stroke-width: 2.6; }
@@ -63,6 +63,7 @@
 #fig-kin .kn { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule-strong); }
 #fig-kin h4, #fig-kin h5, #fig-kin p { margin-block: 0; }
 #fig-kin h5 { font: 600 var(--text-ui)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-kin h5:not(:has(a)) { display: flex; align-items: center; min-height: var(--target); }
 #fig-kin h5 a { display: inline-flex; align-items: center; min-height: var(--target); text-underline-offset: 3px; }
 #fig-kin .kn p { margin-top: 2px; font: 400 var(--text-body-sm)/1.45 var(--font-reading); color: var(--ink-1); }
 @media (min-width: 1024px) { #fig-kin .str { grid-template-columns: repeat(5, minmax(0, 1fr)); } #fig-kin .act { display: block; padding: 0; border-top: 0; } #fig-kin .bx { border-radius: 0; } #fig-kin .act:first-child .bx { border-radius: var(--radius-plate) 0 0 var(--radius-plate); } #fig-kin .act:last-child .bx { border-radius: 0 var(--radius-plate) var(--radius-plate) 0; } #fig-kin .kt { padding: var(--space-3) var(--space-4) 0 0; } }
