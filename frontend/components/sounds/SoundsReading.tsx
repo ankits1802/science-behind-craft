@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
+import { SoundHeard } from "@/components/sounds/SoundHeard";
 import { SoundIndex } from "@/components/sounds/SoundIndex";
 import { SoundMap } from "@/components/sounds/SoundMap";
 import { SoundStage } from "@/components/sounds/SoundStage";
@@ -25,6 +26,7 @@ export function SoundsReading({ view }: { view: SoundsView }) {
             {view.places.length > 0 ? <SoundStage view={view} /> : null}
           </div>
           <SoundIndex places={view.places} />
+          <SoundHeard groups={view.heard} />
           <ListedSources sources={view.sources} idPrefix="sound-source" />
         </div>
       </SoundPlayerProvider>

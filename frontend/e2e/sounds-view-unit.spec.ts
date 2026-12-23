@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 
 import { SOUND_PEAKS } from "@/lib/soundPeaks";
 import { GENERATED_CLIPS, GENERATED_LABEL } from "@/lib/soundsClips";
+import { HEARD_GROUPS } from "@/lib/soundsHeard";
 import { PLACES } from "@/lib/soundsPlaces";
 import { RECORDINGS } from "@/lib/soundsRecorded";
 import { readSounds } from "@/lib/soundsServer";
@@ -69,6 +70,31 @@ test("every generated sound carries its cited sentence, and each source it cites
     expect(sound.claim.citations.length).toBeGreaterThan(0);
     for (const citation of sound.claim.citations) expect(numbers.has(citation.sourceId)).toBe(true);
   }
+});
+
+test("what makers listen for is cited in full, and a lost line takes the note that compares it", () => {
+  const given = reads();
+  const view = soundsView(given);
+  const numbers = soundNumbers(view);
+  expect(view.heard.map((group) => group.claims.length)).toEqual(HEARD_GROUPS.map((group) => group.facts.length));
+  for (const claim of view.heard.flatMap((group) => group.claims)) {
+    expect(claim.citations.length).toBeGreaterThan(0);
+    for (const citation of claim.citations) expect(numbers.has(citation.sourceId)).toBe(true);
+  }
+  const named = HEARD_GROUPS.find((group) => group.note !== null)!;
+  const key = `craft:${named.facts[0].slug}`;
+  const page = given.pages.get(key)!;
+  const claims = page.claims.filter((claim) => claim.id !== named.facts[0].claimId);
+  const changed = soundsView({ ...given, pages: new Map(given.pages).set(key, { ...page, claims }) });
+  expect(changed.heard.find((group) => group.key === named.key)?.note).toBeNull();
+});
+
+test("a report's suggestion never stands under what makers listen for", () => {
+  const under = (part: string) => HEARD_GROUPS.filter((group) => group.part === part).flatMap((group) => group.facts.map((fact) => fact.slug));
+  expect(under("makers")).not.toContain("Udayagiri-Wooden-Cutlery");
+  expect(new Set(under("report"))).toEqual(new Set(["Udayagiri-Wooden-Cutlery"]));
+  for (const group of soundsView(reads()).heard.filter((one) => one.part === "makers"))
+    for (const claim of group.claims) expect(claim.text).not.toMatch(/report suggests|hypothes/i);
 });
 
 test("a withdrawn or hypothetical sentence takes its sound with it, and a place with no sound leaves the map", () => {

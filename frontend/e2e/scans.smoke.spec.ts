@@ -2,7 +2,9 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 
 import { SCANS, isSized } from "../lib/scans";
 import { arPiece } from "../components/scans/useHandoff";
+import { factAddresses, pieceReading } from "../lib/pieceReadings";
 import { KIT_SCRIPTS } from "../lib/scansKit";
+import { SCAN_WAYS } from "../lib/scansWays";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
 
 const SMOKE_PROJECT = "desktop";
@@ -15,6 +17,8 @@ const PIECES = [
   "bamboo-frame-on-table",
   "sf-longpi-teapot"
 ];
+const QUARTER_TURN = 12;
+const LOOK_DOWN = 9;
 const MODEL_TIMEOUT_MS = 45_000;
 
 test.beforeAll(() => {
@@ -88,6 +92,7 @@ for (const width of COLLECTION_WIDTHS) {
     test(`the collection at ${width.key} in ${scheme}`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, scheme), "/scans");
       await expect(page.getByTestId("scan-shelf").locator("li")).toHaveCount(23);
+      await expect(page.getByTestId("scan-ways").locator("ol > li")).toHaveCount(SCAN_WAYS.length);
       await drawn(page);
       await noSidewaysScroll(page);
       await shots(page, `scans-${width.key}-${scheme}`);
@@ -99,21 +104,26 @@ for (const width of COLLECTION_WIDTHS) {
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    test(`pieces at ${width.key} in ${scheme}`, async ({ browser }) => {
-      test.setTimeout(4 * MODEL_TIMEOUT_MS);
-      for (const piece of PIECES) {
+    for (const piece of PIECES) {
+      test(`${piece} at ${width.key} in ${scheme}`, async ({ browser }) => {
+        test.setTimeout(2 * MODEL_TIMEOUT_MS);
         const { page, errors } = await visit(browser, contextOptions(width, scheme), `/scans/${piece}`);
         const said = piece === "bamboo-frame-on-table" ? "Size not known" : "our estimate";
         await expect(page.getByTestId("scan-size")).toContainText(said);
         await expect
           .soft(page.locator("[data-stage]"))
           .toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
+        await expect.soft(page.getByTestId("seen-parts")).toBeVisible();
+        await expect.soft(page.getByTestId("scan-fact").first()).toBeVisible();
+        const stage = (await page.locator("[data-stage]").boundingBox())!;
+        expect.soft(stage.y, "the piece starts on the first screen").toBeLessThan(width.viewport.height);
+        await drawn(page);
         await noSidewaysScroll(page);
         await shots(page, `scan-${piece}-${width.key}-${scheme}`);
         expect.soft(errors, piece).toEqual([]);
         await page.context().close();
-      }
-    });
+      });
+    }
   }
 }
 
@@ -127,6 +137,51 @@ test("without scripts the piece, its size and the drawing to scale are all there
   await expect(page.getByTestId("to-scale")).toBeVisible();
   await shots(page, "scan-no-script");
 });
+
+test("every piece tells its own reading, with all its cited facts, before any script runs", async ({ browser }) => {
+  test.setTimeout(4 * MODEL_TIMEOUT_MS);
+  const page = await (
+    await browser.newContext({ ...contextOptions(DESKTOP, "light"), javaScriptEnabled: false })
+  ).newPage();
+  const words: string[] = [];
+  for (const { piece } of SCANS) {
+    await page.request.get(`/scans/${piece}`);
+    await page.goto(`/scans/${piece}`);
+    await expect.soft(page.getByTestId("seen-parts"), piece).toBeVisible();
+    const cited = factAddresses(pieceReading(piece)).length;
+    await expect.soft(page.getByTestId("scan-fact"), piece).toHaveCount(cited);
+    await expect.soft(page.getByTestId("source-row").first(), piece).toBeVisible({ visible: cited > 0 });
+    await page.getByTestId("seen-parts").screenshot({ path: test.info().outputPath(`seen-${piece}.png`) });
+    const said = await page.locator("main").innerText();
+    words.push(`${piece} ${said.trim().split(/\s+/).length}`);
+  }
+  for (const path of ["/scans", "/sounds"]) {
+    await page.request.get(path);
+    await page.goto(path);
+    words.push(`${path} ${(await page.locator("main").innerText()).trim().split(/\s+/).length}`);
+  }
+  console.log(words.join("\n"));
+});
+
+for (const { piece } of SCANS) {
+  test(`${piece} seen from every side its page describes`, async ({ browser }) => {
+    test.setTimeout(2 * MODEL_TIMEOUT_MS);
+    const { page } = await visit(browser, contextOptions(DESKTOP, "light"), `/scans/${piece}`);
+    const stage = page.locator("[data-stage]");
+    await expect(stage).toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
+    await stage.focus();
+    await page.keyboard.press("Home");
+    const turned = (side: string) => stage.screenshot({ path: test.info().outputPath(`turned-${piece}-${side}.png`) });
+    for (const side of ["left", "back"]) {
+      for (let turn = 0; turn < QUARTER_TURN; turn += 1) await page.keyboard.press("ArrowRight");
+      await turned(side);
+    }
+    if (!pieceReading(piece).parts.some((part) => part.side === "above")) return;
+    await page.keyboard.press("Home");
+    for (let turn = 0; turn < LOOK_DOWN; turn += 1) await page.keyboard.press("ArrowUp");
+    await turned("above");
+  });
+}
 
 test("a desktop piece page carries a code of its own address for a phone", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(DESKTOP, "dark"), "/scans/sunset-shores");
