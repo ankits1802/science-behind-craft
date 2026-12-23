@@ -15,7 +15,7 @@ BP.figure('fig-how-hot', function (fig, kit) {
       bar.classList.toggle('off', !inside);
     });
     needle.style.transform = 'translateX(' + ((heat - 330) * 460 / 300) + 'px)';
-    told.textContent = heat + ' °C. ' + WORDS[held] + (held === 1 ? ' allows it.' : ' allow it.');
+    told.textContent = heat + ' °C. ' + WORDS[held] + (held < 2 ? ' allows it.' : ' allow it.');
     slider.setAttribute('aria-valuetext', told.textContent);
   }
   slider.addEventListener('input', read);
