@@ -1,6 +1,6 @@
 # Agates of Cambay (Khambhat, Gujarat): state
 
-**Phase:** REVIEW 1 MENDED (2026-12-23), waiting for its second review. 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
+**Phase:** LIVE (2026-12-23), after an independent review in two rounds: the first failed on three points, the second passed. 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
 
 ## Held at start
 
