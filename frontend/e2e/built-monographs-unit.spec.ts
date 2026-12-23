@@ -1,12 +1,15 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createElement } from "react";
 
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import Link from "next/link";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import { dynamicParams, generateStaticParams, GET } from "@/app/monographs/[name]/route";
+import { CraftWaysList } from "@/components/explore/CraftWays";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { atlasPlate, hasCuratedCoverage, isMonograph } from "@/lib/atlasCollection";
 import { hasBuiltMonograph, opensAsDocument } from "@/lib/builtMonographs";
@@ -136,6 +139,13 @@ test("a link to a craft with a built page is a plain anchor that loads the page 
   withBuilt("", () => expect(linkType(`/crafts/${SANGANERI}`)).toBe(Link));
 });
 
+test("a link to Explore loads the document, whose doors the server has drawn, and no other page's link does", () => {
+  withBuilt("", () => {
+    for (const href of ["/explore", "/explore/", "/explore?door=sounds", "/explore#explore-source-1"]) expect(linkType(href), href).toBe("a");
+    for (const href of ["/explored", "/science", "/crafts/explore", "https://example.org/explore"]) expect(linkType(href), href).toBe(Link);
+  });
+});
+
 test("a built craft's plate links to its address through a plain anchor that keeps the link's look", () => {
   const crafts = catalogue();
   const plain = crafts.crafts.find((craft) => craft.depth.coverage === null);
@@ -171,6 +181,16 @@ test("every built page takes its craft's links just before its footer and keeps 
     expect(builtPageWithWays(name, file, []) === file, `${name} with no feature`).toBe(true);
   }
   expect(craftWays(FOLDER, EXPLORE_DOORS).map((one) => one.key)).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
+});
+
+test("a built page and a generated page say the same links in the same order", () => {
+  const read = (markup: string) => [...markup.matchAll(/<h2[^>]*>([^<]*)<|<span class="kicker">([^<]*)<|<a [^>]*href="([^"]*)"[^>]*>([^<]*)</g)].map((found) => found.slice(1).filter(Boolean));
+  for (const name of builtMonographs()) {
+    const ways = craftWays(name, EXPLORE_DOORS);
+    const generated = read(renderToStaticMarkup(createElement(CraftWaysList, { ways })));
+    expect(generated, name).toHaveLength(1 + 2 * ways.length);
+    expect(read(waysSection(ways)), name).toEqual(generated);
+  }
 });
 
 test("the links on a built page print their words as text, and a page without its one footer fails the build by name", () => {

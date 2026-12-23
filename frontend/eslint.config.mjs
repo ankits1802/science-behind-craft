@@ -11,7 +11,7 @@ const config = [
     }
   },
   {
-    files: ["components/editorial/**/*.tsx", "components/ui/Lightbox.tsx", "app/design/**/*.tsx"],
+    files: ["components/editorial/**/*.tsx", "components/ui/Lightbox.tsx", "app/design/**/*.tsx", "components/scans/**/*.tsx"],
     rules: {
       "@next/next/no-img-element": "off"
     }

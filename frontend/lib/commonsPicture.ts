@@ -1,3 +1,6 @@
+import { photoCredit } from "@/lib/editorialText";
+import type { MediaRef } from "@/lib/explainerBlockBase";
+
 export const COMMONS_WIDTHS = [330, 500, 960, 1280, 1920] as const;
 
 export type CommonsWidth = (typeof COMMONS_WIDTHS)[number];
@@ -61,4 +64,24 @@ export function focalViewBox(box: FocalBox): string {
   const [x, y, w, h] = box;
   const percent = (value: number) => `${Math.round(Math.min(1, Math.max(0, value)) * 1000) / 10}%`;
   return `inset(${percent(y)} ${percent(1 - x - w)} ${percent(1 - y - h)} ${percent(x)})`;
+}
+
+const CREDITED_WIDTH = 960;
+
+export type CreditedPicture = { src: string; srcSet: string | undefined; width: number | null; height: number | null; alt: string; caption: string; credit: string; creditHref: string | null; rights: string | null; focal?: FocalBox };
+
+export function creditedPicture(media: MediaRef, caption: string): CreditedPicture | null {
+  if (media.display !== "INLINE" || !media.author || !media.licence) return null;
+  const commons = isCommonsFile(media.imageUrl);
+  return {
+    src: commons ? commonsThumb(media.imageUrl, CREDITED_WIDTH) : media.imageUrl,
+    srcSet: commons ? commonsSrcSet(media.imageUrl, [500, 960, 1280], media.width ?? undefined) || undefined : undefined,
+    width: media.width,
+    height: media.height,
+    alt: caption,
+    caption,
+    credit: photoCredit(media.author, media.licence),
+    creditHref: media.pageUrl,
+    rights: null
+  };
 }
