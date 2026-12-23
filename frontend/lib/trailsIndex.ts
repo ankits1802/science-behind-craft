@@ -48,15 +48,17 @@ const placed = (stop: TrailStopView) => project(stop.longitude, stop.latitude);
 
 export const trailLine = (view: TrailView): Projected[] => view.stops.map(placed);
 
-function badgeSpot(row: TrailRow): Projected {
-  if (row.view.kind === "local") return placed(row.view.stops[0]);
-  const from = placed(row.longest.from);
-  const to = placed(row.longest.to);
-  return { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+const roomAt = (spot: Projected, taken: readonly Projected[]) => Math.min(...taken.map((other) => Math.hypot(other.x - spot.x, other.y - spot.y)));
+
+function roomiestStops(rows: readonly TrailRow[]): Projected[] {
+  return rows.reduce<Projected[]>((taken, { view }) => {
+    const roomiest = trailLine(view).reduce((best, spot) => (roomAt(spot, taken) > roomAt(best, taken) ? spot : best));
+    return [...taken, roomiest];
+  }, []);
 }
 
 export function badgeSpots(rows: readonly TrailRow[], frame: MapBox, gapPx: number, widthPx: number): { at: Projected; spot: Projected }[] {
-  const at = rows.map(badgeSpot);
+  const at = roomiestStops(rows);
   return spreadSpots(at, frame, gapPx, widthPx).map((spot, index) => ({ at: at[index], spot }));
 }
 

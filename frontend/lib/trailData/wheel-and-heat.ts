@@ -10,7 +10,7 @@ export const wheelAndHeat: Trail = {
   made: ["Stone", "Glass", "Cane and bamboo"],
   choose: [
     { text: "Choose it for how things are shaped: stone slivers held to an emery wheel, glass wound on a turning rod, and cane bent over a flame.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "57e2282a-213d-5064-bfdd-12f53663b58a", "ea9cfc86-03c6-5ec7-b481-9d62684b11cb"] },
-    { text: "It does not look away from the cost of the work to the people who do it.", claims: ["5da27796-86a0-4aa6-b339-733ee049beab", "cad2bda9-5e21-5a7e-899a-0b6afae8c22a"] }
+    { text: "It does not look away from what the work does to people. A 2016 study lists skin disease, asthma and TB among the troubles of Agra's inlay artisans, and one published in 1987 found severe heat stress in Firozabad's bangle units, though relatively low strain.", claims: ["5da27796-86a0-4aa6-b339-733ee049beab", "cad2bda9-5e21-5a7e-899a-0b6afae8c22a"] }
   ],
   why: [
     { text: "Two tools run through these three crafts: a turning wheel, which shapes the stones at Agra and cuts the grooves in Firozabad's bangles, and heat, which melts the glass and bends the cane.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "21df0b91-5898-5cd7-9964-e143f69feedd", "2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "9ee05160-fa23-5c26-a437-b24596cf5a8d"] },
@@ -23,7 +23,7 @@ export const wheelAndHeat: Trail = {
       town: "agra",
       see: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "e948191f-4b41-58e4-a9e0-6389f9f322df"],
       tell: [
-        { part: "material", title: "White marble from Makrana, colour from many stones", claims: ["7a7ac3b4-5e12-5677-a612-075a1eaef49b", "7ac200e6-f6ad-524e-988f-0c47f9973a2b", "3db396d3-4453-5587-bbd3-bf333f87edc6", "786eb00e-256f-5678-9df1-f334c6d36633"] },
+        { part: "material", title: "Stones of many colours, and the marble of the Taj Mahal", claims: ["7a7ac3b4-5e12-5677-a612-075a1eaef49b", "7ac200e6-f6ad-524e-988f-0c47f9973a2b", "3db396d3-4453-5587-bbd3-bf333f87edc6", "786eb00e-256f-5678-9df1-f334c6d36633"] },
         { part: "makers", title: "Two trades, one that carves and one that sets", claims: ["648a6726-9347-5a67-9356-a9793b3b2c50", "67c4eb1c-a617-57f6-ad63-989fc265f64f", "4baf630f-90b6-4000-ba65-610d87fa6cae", "39432be5-4dc8-4b76-94e9-56404bcbe8bd"] },
         { part: "work", title: "Traced, cut, set, ground smooth and waxed", claims: ["850db42d-6fe3-5679-8ea1-6990d54be0ea", "1e102bac-8790-5c91-92c9-de199b84c9cb", "201daf78-726d-58c7-9b24-0b72c8c453cf", "c3cae0b4-b25c-4827-b98d-71e435df8cd4"] },
         { part: "look", title: "How many stones make one flower", claims: ["a145bdfc-45df-4d87-b9c6-e0e671ff892e", "cad90632-4b67-4001-9c7f-ccaab40317d8", "dd6ea1de-613d-54ee-a41e-17777a0daa7a"] },
@@ -38,8 +38,8 @@ export const wheelAndHeat: Trail = {
       change: {
         from: "Agra-Marble-Inlay",
         said: [
-          { text: "The wheel stays and the material changes: stone is pressed to an emery wheel at Agra, and a glass bangle is turned against a wheel until it is grooved all round.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "21df0b91-5898-5cd7-9964-e143f69feedd"] },
-          { text: "Heat joins in. Agra's stones are fitted into grooves in the marble, but a bangle's two ends are joined over a flame.", claims: ["e948191f-4b41-58e4-a9e0-6389f9f322df", "f8e53ebb-849e-5ab1-ae7a-1636675c7565"] }
+          { text: "A wheel works at both. Stone is cut and shaped on an emery wheel at Agra, and a glass bangle is turned against a wheel until it is grooved all round.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "21df0b91-5898-5cd7-9964-e143f69feedd"] },
+          { text: "The joining differs. At Agra the stones go into carved grooves with glue, by traditional methods using charcoal or modern ones using araldite; at Firozabad a bangle's two ends are heated over a kerosene lamp.", claims: ["e948191f-4b41-58e4-a9e0-6389f9f322df", "786eb00e-256f-5678-9df1-f334c6d36633", "f8e53ebb-849e-5ab1-ae7a-1636675c7565"] }
         ]
       },
       see: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "f526f046-ed7c-5058-b4cb-e8db76e063fc"],
@@ -50,7 +50,7 @@ export const wheelAndHeat: Trail = {
         { part: "look", title: "Grooves, bands of colour, and a dozen that means 24", claims: ["21df0b91-5898-5cd7-9964-e143f69feedd", "2cb1d829-03bb-50c4-a3e3-c701aaf862f0", "dbb1ba50-d64c-59be-a39e-000d4dc56c07", "8c72ebc5-1119-5e03-b914-5dee2b3a4ba8"] },
         { part: "place", title: "A glass town in the Taj's protected zone", claims: ["8553d3eb-0a06-5fec-9c04-f142cfb1e4ea", "a03f5545-d41f-50bb-ab68-107b7fa4fed3"] }
       ],
-      season: { claim: "cad2bda9-5e21-5a7e-899a-0b6afae8c22a", tag: "A 1987 study measured heat stress on bangle workers in summer" },
+      season: { claim: "cad2bda9-5e21-5a7e-899a-0b6afae8c22a", tag: "A 1987 study found severe heat stress in summer, but relatively low strain" },
       photo: { id: "5b98d23a-8505-5af5-b67b-b7352502dc9a", caption: "Hands sort through a heap of broken coloured glass in Firozabad, 1955.", focal: [0, 0.57, 1, 0.43] },
       detail: { id: "753c9415-a5e8-5ee2-b72d-5bc13716fa6b", caption: "Baskets and carts loaded with bangles in a Firozabad street, 1955." }
     },
@@ -60,7 +60,7 @@ export const wheelAndHeat: Trail = {
       change: {
         from: "Firozabad-Glass",
         said: [
-          { text: "The heat drops from a furnace to a lamp: glass is melted at more than 1,200°C, while a bamboo stick is heated with a kerosene lamp.", claims: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"] },
+          { text: "Heat works here too. Glass is melted at more than 1,200°C at Firozabad, while a bamboo stick is heated with a kerosene lamp.", claims: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"] },
           { text: "What is made grows from a ring for the wrist to a sofa or a swing.", claims: ["26b627e0-068b-513a-8f22-5dc61a153d62", "bdab5ba3-b54a-5cf9-838d-2a0f4143de46"] }
         ]
       },
@@ -111,14 +111,14 @@ export const wheelAndHeat: Trail = {
     {
       ask: "What does it cost the maker?",
       cells: [
-        { text: "Poor eyesight, broken fingertips and lung disease are among the troubles listed", claims: ["5da27796-86a0-4aa6-b339-733ee049beab"] },
-        { text: "Severe heat stress was measured in bangle units one summer", claims: ["cad2bda9-5e21-5a7e-899a-0b6afae8c22a"] },
-        { text: "Low incomes and little credit for many women", claims: ["8d501a64-ae7a-5c72-8d06-50104be96d0e"] }
+        { text: "Skin disease, asthma, TB, poor eyesight and broken fingertips are on one 2016 study's list", claims: ["5da27796-86a0-4aa6-b339-733ee049beab"] },
+        { text: "In eight bangle units in summer, a 1987 study found severe heat stress but relatively low strain", claims: ["cad2bda9-5e21-5a7e-899a-0b6afae8c22a"] },
+        { text: "Low incomes and little access to credit for many women, in a 2025 field study", claims: ["8d501a64-ae7a-5c72-8d06-50104be96d0e"] }
       ]
     }
   ],
   leaves: [
-    { text: "Firozabad also blows flasks and makes beads and machine-pressed ware; the trail keeps to its bangles.", claims: ["8e70283f-d46a-5131-9a95-6867e59a96e2"] },
+    { text: "Firozabad also makes mouth-blown ware, beads and machine-made ware; the trail keeps to its bangles.", claims: ["8e70283f-d46a-5131-9a95-6867e59a96e2"] },
     { text: "The Taj Mahal's own inlay is a subject by itself, and is touched on here only through the craft that followed it.", claims: ["7996925f-1a1b-5668-a901-4dca72ee3ece"] },
     { text: "Agra and Firozabad lie close together and Bareilly farther off; the trail gives straight-line distances and no route.", claims: [] },
     { text: "No workshop is named as open to visitors, and no address or price is given.", claims: [] }

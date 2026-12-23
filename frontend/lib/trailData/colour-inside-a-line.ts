@@ -13,7 +13,7 @@ export const colourInsideALine: Trail = {
     { text: "It is also the trail for colours made by hand, from conch shell, turmeric and fermented iron.", claims: ["8bde7d61-e57a-5786-99da-e624081bddd3", "724b0d23-3a4c-5740-8bc7-439920d3e075", "e4413868-86a8-52e3-890f-9cf385188518"] }
   ],
   why: [
-    { text: "In all three, line holds the picture. Fine black strokes finish a patta painting, a double line usually makes a Madhubani outline, and at Machilipatnam the outlines are printed first, in black, red or both.", claims: ["cbd56c0c-910e-500a-a5e2-368ffc5b873f", "d73be482-fa11-52ed-8583-fe6b00a93c0c", "da30364a-773a-5a64-abae-ed1cd17f4531", "25204bfb-9bb2-532d-9742-9f869bfd29b4"] },
+    { text: "In all three, line holds the picture. Fine black strokes finish a patta painting, a double line usually makes a Madhubani outline, and at Machilipatnam, in the 1961 Census account, the outlines are printed first, in black, red or both.", claims: ["cbd56c0c-910e-500a-a5e2-368ffc5b873f", "d73be482-fa11-52ed-8583-fe6b00a93c0c", "da30364a-773a-5a64-abae-ed1cd17f4531", "25204bfb-9bb2-532d-9742-9f869bfd29b4"] },
     { text: "Indigo has given the blue at two of them, in Madhubani painting and in the 1961 Census account of the Krishna district dyers.", claims: ["8a3e31de-899a-518d-8481-f05d3c728edf", "07db7a59-00d5-525e-b420-71e985a8a0a7"] },
     { text: "At each, accounts also report modern or chemical colours.", claims: ["bae8cd0e-0dfd-5efb-8c66-747eca59eb83", "cb448436-03fc-54a7-8f3e-2ddda6fe361e", "0983803d-b9c4-5872-80eb-9cf294b89e2f"] }
   ],
@@ -39,7 +39,7 @@ export const colourInsideALine: Trail = {
         from: "Orissa-Pattachitra",
         said: [
           { text: "The ground changes from cloth built up with glue and chalk to the wall of a house. Madhubani painting was traditionally done on freshly plastered mud, and has since moved to cloth, handmade paper and canvas.", claims: ["f395c728-6b5f-5dc8-9aa8-b758aafc068a", "f1cdc81a-5e0a-58fd-a22a-83d15175f88d", "598c0843-47a7-5df3-b0a7-edf792e1547c"] },
-          { text: "The background is treated differently as well. A patta’s is coloured first, while in Madhubani painting the gaps are generally filled with flowers, animals, birds and geometric designs.", claims: ["b983d8c7-d0b4-5fb3-83ef-30805fb2deaa", "713d6111-7bbb-5265-9815-9fe5ec3e9c6f"] }
+          { text: "Neither leaves the background bare. A patta’s is coloured first and then given trees and foliage in yellow and white; in Madhubani painting the gaps are generally filled with flowers, animals, birds and geometric designs.", claims: ["b983d8c7-d0b4-5fb3-83ef-30805fb2deaa", "2930b7aa-3125-540f-9bd7-c89397ed2363", "713d6111-7bbb-5265-9815-9fe5ec3e9c6f"] }
         ]
       },
       see: ["598c0843-47a7-5df3-b0a7-edf792e1547c", "d73be482-fa11-52ed-8583-fe6b00a93c0c"],
@@ -59,8 +59,8 @@ export const colourInsideALine: Trail = {
       change: {
         from: "Madhubani-Paintings",
         said: [
-          { text: "The bamboo brush gives way to the carved block, and each colour of a motif needs a block of its own.", claims: ["c360d30e-f210-5315-ba77-80c0c309af3c", "088b2e99-02f7-5731-82b9-b4414e0a5969"] },
-          { text: "The colour now has to survive water. Printed cloth is washed and boiled for hours, where the old wall paintings were made to be impermanent.", claims: ["59683f2a-c352-5ad4-8f73-73aaeb7a448e", "8bbc2781-5c48-5a59-9698-8959ec969bfa", "d201c8ee-9870-5187-98db-4ac71c84563e"] }
+          { text: "Madhubani’s outlines were drawn with bamboo; here they are printed from a carved block. Each colour of a motif needs a block of its own, though the 1961 Census has the colours painted in with a pen after the printing.", claims: ["c360d30e-f210-5315-ba77-80c0c309af3c", "da30364a-773a-5a64-abae-ed1cd17f4531", "088b2e99-02f7-5731-82b9-b4414e0a5969", "25204bfb-9bb2-532d-9742-9f869bfd29b4"] },
+          { text: "Water comes into it as well. Printed cloth is washed, then boiled for two hours, while Madhubani’s wall paintings were made to be impermanent.", claims: ["59683f2a-c352-5ad4-8f73-73aaeb7a448e", "8bbc2781-5c48-5a59-9698-8959ec969bfa", "d201c8ee-9870-5187-98db-4ac71c84563e"] }
         ]
       },
       see: ["25204bfb-9bb2-532d-9742-9f869bfd29b4", "088b2e99-02f7-5731-82b9-b4414e0a5969"],
@@ -69,9 +69,9 @@ export const colourInsideALine: Trail = {
         { part: "makers", title: "Under one roof", claims: ["6459fe3d-994f-5ec7-b0ef-9e11d1428c6e", "213b38f1-516c-53ee-81bd-ee7b5b607766", "873d392d-f7c8-5898-9d54-e97dc53bb793", "746865c8-9b46-58a5-b42a-371ca90496f5"] },
         { part: "work", title: "Print, wash, boil, wax", claims: ["9c16ca66-9f3f-5231-967a-5ea5aa091725", "7cba58a7-8586-5f89-b985-e286e1c09ed2", "8bbc2781-5c48-5a59-9698-8959ec969bfa", "711cdb85-9aa6-516c-93da-c3e92c73c69c", "f41bb175-0a7f-567a-b43f-86d6621ed25d", "633714e9-221a-57f8-b008-4dc5afe47028"] },
         { part: "look", title: "Five colours and their mixtures", claims: ["71a93bb1-710e-54c9-9c04-04fb8e953c45", "486b3019-681d-508c-a087-a10f1d7e18cf", "64f7da3f-ad7f-5827-ae78-cfd59e8bb4ee", "48b4ebf8-5415-5023-99bf-337ecd3ac089"] },
-        { part: "place", title: "Pedana, next door", claims: ["6158ecc9-591c-5fd3-b2ab-2df0f971e2c3", "0983803d-b9c4-5872-80eb-9cf294b89e2f"] }
+        { part: "place", title: "Pedana, a small town nearby", claims: ["6158ecc9-591c-5fd3-b2ab-2df0f971e2c3", "0983803d-b9c4-5872-80eb-9cf294b89e2f"] }
       ],
-      season: { claim: "ee6825e0-2eee-5997-b71b-51a8a7a8423c", tag: "Little work during the monsoon" },
+      season: { claim: "ee6825e0-2eee-5997-b71b-51a8a7a8423c", tag: "At Pedana, little work during the monsoon" },
       photo: { id: "9806d215-cc7d-5251-b4f2-7adb1354c1eb", caption: "An 18th-century table cloth from Machilipatnam in red and blue, at the Bapu Museum, Vijayawada." }
     }
   ],
@@ -81,7 +81,7 @@ export const colourInsideALine: Trail = {
       cells: [
         { text: "Old cotton cloth, pasted in layers", claims: ["f395c728-6b5f-5dc8-9aa8-b758aafc068a"] },
         { text: "Mud walls, and now cloth, paper and canvas", claims: ["598c0843-47a7-5df3-b0a7-edf792e1547c"] },
-        { text: "Mill cloth in pieces of 10 to 15 metres", claims: ["6ef695bf-bd43-5862-88c4-f73b805a8c57"] }
+        { text: "Mill cloth in pieces of 10 to 15 metres, by the GI application", claims: ["6ef695bf-bd43-5862-88c4-f73b805a8c57"] }
       ]
     },
     {
@@ -89,7 +89,7 @@ export const colourInsideALine: Trail = {
       cells: [
         { text: "The soot of an oil lamp", claims: ["0430065e-2578-513e-8f6f-27c28e077ae3"] },
         { text: "Soot, once gathered from the night lamp", claims: ["d4313ee0-1ead-5f95-b1a3-fafd9ab1af0a"] },
-        { text: "Iron fermented with jaggery, in one account", claims: ["e4413868-86a8-52e3-890f-9cf385188518"] }
+        { text: "Iron fermented with jaggery", claims: ["e4413868-86a8-52e3-890f-9cf385188518"] }
       ]
     },
     {
@@ -103,6 +103,7 @@ export const colourInsideALine: Trail = {
   ],
   leaves: [
     { text: "Srikalahasti’s kalamkari, painted entirely with pens, would belong to this idea and is not on the trail.", claims: ["25204bfb-9bb2-532d-9742-9f869bfd29b4"] },
-    { text: "The trail does not settle where Mithila painting began. Its link with tantric culture, which some scholars suggest, is still debated.", claims: ["00bfae92-bd5c-509d-804d-225aa8dd259d"] }
+    { text: "The trail does not settle where Mithila painting began. Its link with tantric culture, which some scholars suggest, is still debated.", claims: ["00bfae92-bd5c-509d-804d-225aa8dd259d"] },
+    { text: "Two accounts differ on the gum added to the coating in the rains: one says it is increased by 5%, the other to 5%.", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "2c09e27c-2445-51d2-b3bf-8dbce910229d"] }
   ]
 };

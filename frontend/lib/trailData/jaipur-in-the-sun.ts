@@ -10,12 +10,12 @@ export const jaipurInTheSun: Trail = {
   made: ["Cloth", "Pottery"],
   choose: [
     { text: "Choose it to see one sun do three jobs: drying a glaze, whitening cotton, and drying the mud that keeps a dye off.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "8461eb35-27a5-52c2-af23-c3b342ad5fbc"] },
-    { text: "Its pottery is not made of clay in the usual way, for the dough is mostly ground quartz.", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed"] }
+    { text: "Its pottery is made from ground quartz and glass. In one family workshop's dough there are 40 parts of quartz to 7 of glass and 1 of fuller's earth.", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed", "d17e84b4-ee39-57d4-8a0a-3a968d0a6bde"] }
   ],
   why: [
     { text: "Each of these three crafts has a step that waits for the sun: glazed pottery is set in it to dry, Sanganer's cloth is bleached white in it, and Bagru's mud-printed cloth is left in it before the indigo.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "8461eb35-27a5-52c2-af23-c3b342ad5fbc"] },
     { text: "The two printing towns share a community as well, for the printers of both are Chhipas.", claims: ["5c9867b9-1574-585b-8ffe-51a1e17b34ff", "3616371d-dc7e-5baa-b480-ccb198578db0"] },
-    { text: "Clay runs through the trail too, in small amounts: a little fuller's earth goes into the potter's dough, and at Bagru black clay is printed on cloth to keep the dye off.", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed", "b417d622-a62b-5258-9da3-64cbb7e83dca", "8e519d5c-d248-5ebe-9485-eb96fa6760a7"] }
+    { text: "Clay has a part at both ends of the trail: fuller's earth goes into the potter's dough, one part beside 40 of quartz in one family workshop, and at Bagru black clay is printed on cloth to keep the dye off.", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed", "d17e84b4-ee39-57d4-8a0a-3a968d0a6bde", "b417d622-a62b-5258-9da3-64cbb7e83dca", "8e519d5c-d248-5ebe-9485-eb96fa6760a7"] }
   ],
   stops: [
     {
@@ -39,18 +39,18 @@ export const jaipurInTheSun: Trail = {
         from: "Blue-Pottery-Of-Jaipur",
         said: [
           { text: "The brush gives way to the block: the potter outlines a design in cobalt and fills it in with a brush, while the Sanganer printer keeps one block for the outline and others for the fill, as many as there are colours.", claims: ["3fe08915-d921-5325-bcea-77632f137580", "5f9e5900-4551-546a-a366-70f59e4104fb", "76c52386-ea1a-54d5-bc7a-6a27c01af451"] },
-          { text: "The sun changes its job too, from drying a glaze to whitening the ground of the cloth.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0"] }
+          { text: "The sun dries the glaze at Jaipur; at Sanganer it whitens the ground of the cloth.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0"] }
         ]
       },
       see: ["631e3ec3-08a1-4925-a715-d039f502a585", "edfd7fe9-6ab9-53b6-9b02-358eec8c3424"],
       tell: [
-        { part: "material", title: "Fine cotton, and dyes that are mostly synthetic now", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d", "866fa179-74ff-5313-b23c-2cb5b90bdd36", "cc912cde-a1df-565a-aa87-b42268df395d"] },
+        { part: "material", title: "Fine cotton, and by 2012 mostly synthetic dyes", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d", "866fa179-74ff-5313-b23c-2cb5b90bdd36", "cc912cde-a1df-565a-aa87-b42268df395d"] },
         { part: "makers", title: "Chhipa printers, and the washers before them", claims: ["5c9867b9-1574-585b-8ffe-51a1e17b34ff", "f61cea41-1777-4971-9deb-671e987ff387"] },
         { part: "work", title: "Printed, aged, dyed, then bleached", claims: ["e7418df8-4e00-599d-9481-a602195fc166", "82c80046-5239-5841-9c79-ac52621cd1bc", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "997943d7-eea6-5612-996d-d2d9b16f0f6b"] },
         { part: "look", title: "Small sprigs at measured distances", claims: ["41ead7a7-360a-5b42-935f-3561562ae868", "c02fad24-5123-5c99-a923-e04555afcf94", "4fd58283-fb61-53bf-93e1-abac3fbeab42"] },
         { part: "place", title: "A river once prized by dyers", claims: ["d6f80df0-fcf8-57c9-a5ba-d7254d6243f1", "e11211da-8580-429f-997a-2deddb2b7bd7", "7cfefa4b-09c6-41e3-a546-ca198598b529"] }
       ],
-      season: { claim: "391cd3bc-8866-4e8f-af68-12146be85994", tag: "Summer suits printing; the monsoon does not" },
+      season: { claim: "391cd3bc-8866-4e8f-af68-12146be85994", tag: "In a 2009 study, summer suits printing and the monsoon does not" },
       photo: { id: "monograph:two-printers-one-motif", caption: "Two printers work one length of cloth in Sanganer, filling a row of red flowers." }
     },
     {
@@ -69,7 +69,7 @@ export const jaipurInTheSun: Trail = {
         { part: "makers", title: "Printers by name, and the turners who cut their blocks", claims: ["9f2bc879-9094-5029-9a9d-b0c50975860d", "4473f752-bb5d-5ea8-bcd8-3f1eb6a8355d", "ff32f1b8-055d-57d2-8b5f-e4be34d365b3"] },
         { part: "work", title: "Mud, sawdust, sun, indigo, and a beating", claims: ["8461eb35-27a5-52c2-af23-c3b342ad5fbc", "771d90d6-a878-5798-bf67-49a51b01de4d", "890892bd-cc4a-55b0-9970-18f91f0b73b1", "88c0f2d5-9223-5adc-b6ed-2fdc6a9f3ee7"] },
         { part: "look", title: "Red and black on cream", claims: ["5e2ee059-505a-5b66-8b31-47551c0ac0bc", "75441376-50a1-5023-8cdd-146505a86e2f", "80f03197-75fd-51b1-ac08-1f5fd57da3bd"] },
-        { part: "place", title: "The river that drew the printers has run dry", claims: ["548d7321-f1b3-5d7c-9b93-e8175a34cbf2", "728c9180-709b-569c-937c-46e2b99f04fa"] }
+        { part: "place", title: "A river that suited printing, dry by 2011", claims: ["548d7321-f1b3-5d7c-9b93-e8175a34cbf2", "728c9180-709b-569c-937c-46e2b99f04fa"] }
       ],
       season: { claim: "c01b8191-7c8c-5f2d-92ea-82d59afc8e28", tag: "No mud-resist work in the rainy season" },
       photo: { id: "8a9bcf2b-2efd-54f5-8b74-6c844a10d43a", caption: "A printer presses a carved block on cream cloth at a long table in Bagru." },
@@ -112,9 +112,9 @@ export const jaipurInTheSun: Trail = {
     {
       ask: "What do the rains do?",
       cells: [
-        { text: "Leave potters without work, and some may not come back", claims: ["33509731-bbfd-469a-857f-26a67d4b48ac"] },
-        { text: "Make a season that does not suit block printing", claims: ["391cd3bc-8866-4e8f-af68-12146be85994"] },
-        { text: "Stop the mud-resist work, since the cloth must dry first", claims: ["c01b8191-7c8c-5f2d-92ea-82d59afc8e28"] }
+        { text: "Leave potters without work, and some may not come back, one craft documentation says", claims: ["33509731-bbfd-469a-857f-26a67d4b48ac"] },
+        { text: "Make a season that does not suit block printing, by a 2009 assessment", claims: ["391cd3bc-8866-4e8f-af68-12146be85994"] },
+        { text: "Stop the mud-resist work, since the cloth must dry first, writes one author", claims: ["c01b8191-7c8c-5f2d-92ea-82d59afc8e28"] }
       ]
     }
   ],

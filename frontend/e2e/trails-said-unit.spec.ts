@@ -5,7 +5,7 @@ import { allSeen, covers, landSeen } from "@/lib/landSeen";
 import { coverLand, trailLand } from "@/lib/server/trailsLand";
 import { TOWNS } from "@/lib/trailPlaces";
 import { TRAILS, type Trail } from "@/lib/trails";
-import { badgeSpots, indexSources, kmRange, madeRows, seasonRows, trailRows } from "@/lib/trailsIndex";
+import { badgeSpots, indexSources, kmRange, madeRows, seasonRows, trailLine, trailRows } from "@/lib/trailsIndex";
 import { trailView } from "@/lib/trailsView";
 
 import { long, named, reads, withdraw } from "./trailsReads";
@@ -91,10 +91,13 @@ test("the index sums each trail and sorts it by what is made and by season", () 
   expect(rows.every((row) => row.view.totalKm >= least && row.view.totalKm <= most)).toBe(true);
 });
 
-test("the numbers on the map of all trails never touch and never leave it", () => {
-  const badges = badgeSpots(trailRows(allViews()), WHOLE_MAP, 26, 300);
+test("the numbers on the map of all trails stand at a stop, never touch and never leave it", () => {
+  const rows = trailRows(allViews());
+  const badges = badgeSpots(rows, WHOLE_MAP, 26, 300);
   const px = 300 / WHOLE_MAP.width;
-  for (const [index, { spot }] of badges.entries()) {
+  for (const [index, { at, spot }] of badges.entries()) {
+    expect(trailLine(rows[index].view)).toContainEqual(at);
+    expect(Math.hypot(at.x - spot.x, at.y - spot.y) * px).toBeLessThan(1);
     expect(spot.x * px).toBeGreaterThan(12);
     expect(spot.x * px).toBeLessThan(288);
     expect(spot.y * px).toBeGreaterThan(12);

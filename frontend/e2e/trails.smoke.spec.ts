@@ -12,6 +12,7 @@ const WALKED = TRAILS[0];
 const DARK = TRAILS.filter((trail) => trail.kind === "local" || trail.slug === "printing-and-the-rains");
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const SETTLE_MS = 1_200;
+const PHONE_LIMIT_KB = 3_600;
 
 test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
@@ -154,6 +155,7 @@ for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))])
     for (const { type, bytes } of await Promise.all(sizes)) byType.set(type, (byType.get(type) ?? 0) + bytes);
     const total = [...byType.values()].reduce((sum, bytes) => sum + bytes, 0);
     console.log(`WORDS ${path} ${words.all} in main, ${words.all - words.sources} without the list of sources\nPHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    expect(total / 1024, `KB a phone downloads for ${path}`).toBeLessThan(PHONE_LIMIT_KB);
     await page.context().close();
   });
 }

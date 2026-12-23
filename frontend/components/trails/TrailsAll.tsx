@@ -58,7 +58,7 @@ export function TrailsAll({ rows }: { rows: readonly TrailRow[] }) {
         <figure className="grid min-w-0 content-start gap-2">
           <AllMap rows={rows} />
           <figcaption className="font-ui text-caption text-ink-3">
-            A dot is a stop, a line joins the stops of one trail, and the number is the trail&rsquo;s place in the list. The lines are straight and follow no road. <MapSourceLine caption={rows[0].view.boundaryCaption} counts={false} />
+            A dot is a stop, a line joins the stops of one trail, and the number, set at one of a trail&rsquo;s stops, is its place in the list. The lines are straight and follow no road. <MapSourceLine caption={rows[0].view.boundaryCaption} counts={false} />
           </figcaption>
         </figure>
         <ol className="grid min-w-0 content-start">
