@@ -147,6 +147,11 @@ test("what a phone downloads for the index and each trail", async ({ browser }) 
     await page.goto(path, { waitUntil: "networkidle" });
     await picturesDrawn(page);
     await page.waitForLoadState("networkidle");
+    const words = await page.locator("main").evaluate((main) => {
+      const count = (node: Element | null) => ((node as HTMLElement | null)?.innerText.match(/\S+/g) ?? []).length;
+      return { all: count(main), sources: count(main.querySelector('[data-testid="sources-list"]')) };
+    });
+    lines.push(`WORDS ${path} ${words.all} in main, ${words.all - words.sources} without the list of sources`);
     const measured = await Promise.all(sizes);
     const byType = new Map<string, number>();
     for (const { type, bytes } of measured) byType.set(type, (byType.get(type) ?? 0) + bytes);
