@@ -76,7 +76,7 @@ const toolbar = (label, choices) => `<div class="kv-pick" role="toolbar" aria-la
 
 const SHORT = [
   ["What turns black?", "5daf44e5", "Dipped in hot fort earth and sal ammoniac, the zinc alloy turns black and the silver keeps its colour.", "fig-bath"],
-  ["What is the metal?", "ba429e0f", "Sixteen parts of zinc to one of copper, by the census and the GI papers."],
+  ["What is the metal?", "ba429e0f", "Sixteen parts of zinc to one of copper, by the census and the GI papers.", "fig-ruler"],
   ["Why any copper?", "50559522", "The black forms on zinc with 2 to 10 per cent copper, and not on pure zinc or on brass.", "fig-bath"],
   ["What is the black?", "4d03f226 9f1f3308 3021ebdb", "Three teams give three answers: tiny needles that swallow light, a finely spread zinc oxide, or two oxides of copper.", "fig-three-answers"],
   ["Why the fort’s earth?", "6dbcdd56", "A Bidar master wants it from deep in the fort’s old buildings, where neither sun nor rain has reached for hundreds of years."],
