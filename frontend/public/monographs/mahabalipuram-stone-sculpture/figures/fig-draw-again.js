@@ -40,7 +40,8 @@ BP.figure('fig-draw-again', function (fig, kit) {
   buttons[1].addEventListener('click', function () {
     begin();
     if (!drawn) { paint(); kit.say('There is no line to follow. Draw before you strike.'); return; }
-    if (depth < strata.length - 1) depth += 1;
+    if (depth === strata.length - 1) { kit.say('Fifteen drawings. This one is the figure: put the chisel down.'); return; }
+    depth += 1;
     drawn = false;
     paint();
     kit.say('The blow took the line with the stone. Draw it again, one layer down.');

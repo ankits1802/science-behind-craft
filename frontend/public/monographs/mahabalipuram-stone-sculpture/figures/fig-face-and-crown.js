@@ -10,7 +10,7 @@ BP.figure('fig-face-and-crown', function (fig, kit) {
     lines.forEach(function (line) {
       var y = Number(line.getAttribute('data-rim')) - share * Number(line.getAttribute('data-face'));
       Array.prototype.forEach.call(line.querySelectorAll('path'), function (path) {
-        path.setAttribute('d', path.getAttribute('d').replace(/^(M[\d.]+ )[-\d.]+/, '$1' + Math.max(2, y).toFixed(1)));
+        path.setAttribute('d', path.getAttribute('d').replace(/^(M[\d.]+ )[-\d.]+/, function (whole, start) { return start + Math.max(2, y).toFixed(1); }));
       });
     });
     out.textContent = share.toFixed(2) + ' faces: ' + (share > 1.5 ? 'over the ceiling. The rule stops the carver here.' : share > 1.44 ? 'touching the ceiling.' : share > 1.27 ? 'where these two carvers stopped, or close to it.' : 'room to spare.');

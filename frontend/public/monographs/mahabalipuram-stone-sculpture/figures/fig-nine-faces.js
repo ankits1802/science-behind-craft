@@ -41,7 +41,7 @@ BP.figure('fig-nine-faces', function (fig, kit) {
     button.addEventListener('click', function () {
       var key = button.getAttribute('data-k');
       pick(key);
-      kit.say(key === '9' ? 'Nine parts from crown to sole.' : 'The same height in ' + button.textContent + ', every tenth line longer.');
+      kit.say(key === '9' ? 'Nine parts from crown to sole.' : 'The same height in ' + button.textContent + ', dark and light by turns, every tenth part longer.');
     });
   });
   input.addEventListener('input', function () {
