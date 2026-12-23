@@ -11,8 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.core.roles import decides_own
-from app.core.system_actor import permits
+from app.core.roles import can, decides_own
 from app.models import ImageContribution, User
 from app.models.science import READING_APPROVED, READING_REJECTED
 from app.research.open_work import REVIEW_QUEUE_LABELS
@@ -109,7 +108,7 @@ async def retract_fact(
 
 
 def _allowed(reviewer: User, kind: str, action: str) -> None:
-    if not permits(reviewer, decision_capability(kind, action)):
+    if not can(reviewer, decision_capability(kind, action)):
         raise NotYourQueue(f"Your account does not review {REVIEW_QUEUE_LABELS[kind]}.")
 
 

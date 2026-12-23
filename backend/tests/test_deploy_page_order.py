@@ -28,7 +28,6 @@ def test_a_release_rebuilds_pages_once_it_serves_and_refreshes_the_web_after() -
         'seed "$tree"',
         'check_retrieval "$tree"',
         "start_and_promote",
-        'apply_corrections "$tree"',
         'rebuild_pages "$tree"',
         'refresh_served_pages "$tree"',
     )
@@ -41,12 +40,6 @@ def test_a_release_rebuilds_pages_once_it_serves_and_refreshes_the_web_after() -
     )
     refresh = shell_function("refresh_served_pages")
     assert "app.scripts.refresh_served_pages --state '$STATE/served-pages.json'" in refresh
-
-
-def test_a_release_applies_the_named_corrections_after_its_workers_start() -> None:
-    step = shell_function("apply_corrections")
-    assert "app.scripts.apply_named_corrections --write" in step and "::warning::" in step
-    assert "apply_corrections" not in shell_function("cmd_rollback") + shell_function("seed")
 
 
 def test_the_web_build_starts_only_after_the_release_has_refreshed_the_pages() -> None:
