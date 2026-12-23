@@ -112,7 +112,7 @@ test("blank cloth is one scene, and in the whole show each craft's film comes ea
   expect(order).toHaveLength(made.scenes.length + 4);
 });
 
-test("every film of a moment has the exhibit's own cut, both shapes, both formats and a still for each step, within 25 MB", () => {
+test("every film of a moment has the exhibit's own cut, both shapes, both formats and a still for each step, within 30 MB", () => {
   let bytes = 0;
   for (const moment of MOMENTS.filter((entry): entry is FilmDefinition => entry.kind === "film")) {
     for (const shape of ["landscape", "portrait"] as ExhibitShape[]) {
@@ -124,7 +124,7 @@ test("every film of a moment has the exhibit's own cut, both shapes, both format
       }
     }
   }
-  expect(bytes).toBeLessThan(25 * 1024 * 1024);
+  expect(bytes).toBeLessThan(30 * 1024 * 1024);
 });
 
 test("a scene too long for its screen is shown in parts that lose no word and keep their own sources", () => {

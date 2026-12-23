@@ -53,6 +53,10 @@ async function stepped(page: Page): Promise<void> {
   await expect(player(page)).not.toHaveAttribute("data-scene", before);
 }
 
+async function atStart(page: Page): Promise<boolean> {
+  return (await page.locator(".kv-exhibit-place").textContent())?.startsWith("1 of ") ?? false;
+}
+
 async function problems(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const found: string[] = [];
@@ -83,7 +87,7 @@ async function photographEach(page: Page, width: Width, settleMs: number): Promi
     await page.screenshot({ path: test.info().outputPath(name), fullPage: width.viewport.width < 640 });
     await stepped(page);
     at += 1;
-  } while (!(await page.locator(".kv-exhibit-place").textContent())?.startsWith("1 of "));
+  } while (!(await atStart(page)));
   return faults;
 }
 
@@ -151,9 +155,8 @@ test("with the network gone what has loaded keeps playing", async ({ browser }) 
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.context().setOffline(true);
-  const total = await sceneCount(page);
   const kinds = new Set<string>();
-  for (let at = 0; at < total + 2; at += 1) {
+  do {
     await stepped(page);
     const kind = (await player(page).getAttribute("data-kind")) ?? "";
     if (kinds.has(kind)) continue;
@@ -161,7 +164,7 @@ test("with the network gone what has loaded keeps playing", async ({ browser }) 
     await page.waitForTimeout(TURN_MS);
     if (kind === "film") await expect.poll(() => page.locator(".kv-exhibit-film img").first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     await page.screenshot({ path: test.info().outputPath(`exhibit-offline-${kind}.png`) });
-  }
+  } while (!(await atStart(page)));
   expect([...kinds].sort()).toEqual(["film", "made", "vat"]);
   await expect(player(page)).toBeVisible();
   expect(errors).toEqual([]);
@@ -194,21 +197,20 @@ async function held(session: CDPSession): Promise<Record<string, number>> {
   return Object.fromEntries(metrics.map(({ name, value }) => [name, value]));
 }
 
-async function round(page: Page, total: number): Promise<void> {
-  for (let at = 0; at < total; at += 1) {
+async function round(page: Page): Promise<void> {
+  do {
     await stepped(page);
     await page.waitForTimeout(150);
-  }
+  } while (!(await atStart(page)));
 }
 
 test("round after round it holds no more than it did", async ({ browser }) => {
   const page = await openedShow(browser, DESKTOP);
   const session = await page.context().newCDPSession(page);
   await session.send("Performance.enable");
-  const total = await sceneCount(page);
-  await round(page, total);
+  await round(page);
   const before = await held(session);
-  for (let at = 1; at < ROUNDS; at += 1) await round(page, total);
+  for (let at = 1; at < ROUNDS; at += 1) await round(page);
   const after = await held(session);
   console.log(JSON.stringify({ before, after }));
   expect(after.Nodes).toBeLessThan(before.Nodes * 1.5);
@@ -222,7 +224,7 @@ test("the setup page offers all crafts or one and says what will play", async ({
   const context = await browser.newContext(contextOptions(SMALL_PHONE, "light"));
   const page = await context.newPage();
   await page.goto("/exhibit");
-  await expect(page.getByRole("radio")).toHaveCount(5);
+  await expect(page.getByRole("radio")).toHaveCount(6);
   await page.getByRole("radio", { name: "Agra Marble Inlay" }).check();
   await expect(page.getByTestId("exhibit-plays")).toContainText("Grooves cut");
   await expect(page.getByRole("link", { name: "Open full screen" })).toHaveAttribute("href", "/exhibit/Agra-Marble-Inlay");
