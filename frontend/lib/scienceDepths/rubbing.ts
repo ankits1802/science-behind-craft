@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const MIRROR = "Aranmula-Kannadi";
@@ -83,7 +83,7 @@ export const RUBBING_DEPTH: IdeaDepth = {
       ofCraft(ROOT, "Two papers", "Number 150 comes first. A coat of glue and water dries on it, then 320 follows, then varnish.", "5728ddd6-30a8-42de-ba86-2bab49ed71be"),
       ofCraft(AGATE, "What the wheel is made of", "In 1880 a medium plate held two and a half pounds of emery to one of lac. The finest was lac with carnelian dust, half and half.", "e4b7145a-8b0c-4076-a722-7751b37fa7e9"),
       ofCraft(BLACK, "Oil, and clean hands", "Mustard oil goes on and a soft cloth follows. Fingers must not touch the pot, or the high shine is marked.", "ff3601f1-a2e0-4c7a-b882-ff76b542e294"),
-      ofCraft(BLACK, "What presses", "An older account lists a shell, a smooth stone, a peeled stick and a piece of cloth, each held against the turning pot.", "80b1995b-2823-4ca9-84a8-7c312c2f44ad"),
+      inGeneral("The North-Western Provinces and Oudh", "What presses", "An older account of potters there lists a shell, a smooth stone, a peeled stick and a piece of cloth, each held against the turning pot.", "80b1995b-2823-4ca9-84a8-7c312c2f44ad"),
       ofCraft(AGRA, "The last powder", "Marble is rubbed with powder on moist muslin, and zinc powder finishes it.", "f011cc7e-27c7-54a5-b076-74cc759b7ffe")
     ]
   },
@@ -91,12 +91,12 @@ export const RUBBING_DEPTH: IdeaDepth = {
     title: "Pits, tarnish and dust",
     rows: [
       ofCraft(MIRROR, "Most blanks fail", "One maker says three mirrors are often cast to get one that is fit to polish.", "d8bbc8ca-09be-5477-ba81-d70ba2708f1c"),
-      ofCraft(MIRROR, "It goes dull", "The metal stains and tarnishes easily. It needs cleaning and polishing again from time to time.", "ff0d7756-4e6d-5f68-9b00-a68741a252a6"),
+      ofCraft(MIRROR, "It goes dull", "One magazine writes that the metal stains and tarnishes easily, and needs cleaning and polishing again from time to time.", "ff0d7756-4e6d-5f68-9b00-a68741a252a6"),
       ofCraft(KONARK, "Pits from thick paper", "Sanding is done with great care and thin paper. Thick paper would leave the whole face pitted.", "e1fdbbdd-797f-43a0-b8c7-161a60462248"),
       ofCraft(BIDRI, "Water spoils it", "Tests on bidri metal found wet polishing unsuitable. It left a grey oxide that hinders the black finish.", "3b504b8f-6b15-402a-8785-d128fba5953e"),
-      ofCraft(AGRA, "Rain undoes the work", "Rain is a weak acid. It dissolves marble and pits it, so marble outdoors in a wet climate always loses its polish.", "7233c2f2-80a2-48b3-aede-f60264d41403"),
-      ofCraft(AGATE, "The dust is dangerous", "Of baking, chipping, grinding, drilling and polishing, grinding is the most hazardous to the worker.", "921242a7-db73-4eb7-afb9-d1efb95de3d4"),
-      ofCraft(AGATE, "Silicosis", "At a clinic in Shakarpur, where homes are also polishing shops, 85 of 123 patients with symptoms had the lung disease.", "792b9130-a9b7-4a91-a077-06144fd022a2")
+      inGeneral("Marble outdoors", "Rain undoes the work", "Rain is a weak acid. It dissolves marble and pits it, so marble monuments in a humid climate always lose their polish.", "7233c2f2-80a2-48b3-aede-f60264d41403"),
+      inGeneral("Khambhat's agate trade", "The dust is dangerous", "Of baking, chipping, grinding, drilling and polishing, grinding is the most hazardous to the worker.", "921242a7-db73-4eb7-afb9-d1efb95de3d4"),
+      inGeneral("Khambhat's agate trade", "Silicosis", "At a clinic in Shakarpur, where homes are also polishing shops, 85 of 123 patients with symptoms had the lung disease.", "792b9130-a9b7-4a91-a077-06144fd022a2")
     ]
   },
   found: {
@@ -108,7 +108,7 @@ export const RUBBING_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "Which cloth, and which powder",
+    title: "Which cloth, how big a load, and whether the mirror tarnishes",
     questions: [
       {
         question: "What polishes an Aranmula mirror?",
@@ -116,6 +116,13 @@ export const RUBBING_DEPTH: IdeaDepth = {
           said("A newspaper saw burnt clay powder and castor oil on jute cloth.", "8254c53f-e882-5578-992f-be2b24955541"),
           said("A magazine saw oil on velvet, then plain cotton T-shirts.", "996f60fc-2425-5ef5-ac71-c6a5c203ec49"),
           said("A metallurgist was told of crushed crucible and mirror metal, with oil.", "74d90022-77fe-5fab-b92f-1b2c2d10b8fc")
+        ]
+      },
+      {
+        question: "Does the mirror metal tarnish?",
+        readings: [
+          said("Easily, a magazine writes.", "ff0d7756-4e6d-5f68-9b00-a68741a252a6"),
+          said("Not easily, say the researchers who examined the metal. They call its main crystal stable.", "ab87ee30-1cd2-571e-bb8e-8ab015b75db8")
         ]
       },
       {

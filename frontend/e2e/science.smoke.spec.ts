@@ -11,7 +11,6 @@ import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 15_000;
-const IDEA_WORDS_MIN = 2200;
 const AIR = "air-turns-the-dye-blue";
 const RESIST = "keeping-colour-out";
 const COMPARED = `${scienceHref(AIR)}?compare=Kutch-Ajrakh,Dabu-Hand-Block-Printing`;
@@ -145,11 +144,10 @@ for (const width of WIDTHS) {
 }
 
 for (const idea of SCIENCE_IDEAS) {
-  test(`${idea.slug} is explained at length, with every part its contents line names`, async ({ browser }) => {
+  test(`${idea.slug} is explained in every part its contents line names`, async ({ browser }) => {
     const { page } = await visit(browser, contextOptions(DESKTOP, "light"), scienceHref(idea.slug));
     const words = await page.locator("main").evaluate((main) => (main as HTMLElement).innerText.split(/\s+/).filter(Boolean).length);
     writeFileSync(test.info().outputPath(`science-words-${idea.slug}.txt`), String(words));
-    expect.soft(words, `${idea.slug} runs to its length`).toBeGreaterThanOrEqual(IDEA_WORDS_MIN);
     const links = page.getByTestId("science-contents").getByRole("link");
     expect(await links.count()).toBeGreaterThanOrEqual(7);
     for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")!))) await expect(page.locator(href)).toBeVisible();

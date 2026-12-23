@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const BLACK = "Nizamabad-Black-Pottery";
@@ -10,7 +10,7 @@ export const FIRING_DEPTH: IdeaDepth = {
     title: "Water leaves twice",
     figure: {
       title: "A piece of clay, very much enlarged",
-      note: "Drawn by us as a guide, not to scale. Clay is made of flat plates far too small to see.",
+      note: "Drawn by us as a guide, not to scale. Clay is made of minute flat plates. The short strokes inside the plates of the last drawing stand for the disorder in the mineral.",
       keys: [
         { swatch: "var(--dye-red-ochre)", label: "Clay plates" },
         { swatch: "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))", label: "Water" },
@@ -28,14 +28,15 @@ export const FIRING_DEPTH: IdeaDepth = {
         said("If the fire rises too fast the steam is trapped, and the pot shatters.", "54a19232-52a6-4056-8c44-2f18b26f7f9d")
       ],
       [
-        said("The second water is part of the mineral itself. Sources put its loss from kaolinite at 400 to 700 °C.", "9ca5d20b-31d8-50a3-a0e4-c95d07fe4a91")
+        said("The second water is part of the mineral itself. Sources put its loss from kaolinite at 400 to 700 °C.", "9ca5d20b-31d8-50a3-a0e4-c95d07fe4a91"),
+        said("Krishnanagar's dolls are baked at 500 °C. That is inside this range, but below the 550 °C at which another source has the loss begin.", "62b493ca-ea10-5e64-9870-9803a606e92e", "9ca5d20b-31d8-50a3-a0e4-c95d07fe4a91", "7687cf86-9ccf-5fcc-9cd0-85f76c30a8dc")
       ],
       [
-        said("Quartz in the clay has a trick of its own. At about 572 °C its crystals change form at once and their volume changes by 2 per cent.", "9d68830f-5fd1-44ea-98b4-37c0c12e3f0b"),
+        said("Quartz in the clay has a trick of its own. At about 572 °C, or 573 °C in another source, its crystals change form. One book puts the change in volume at 2 per cent.", "9d68830f-5fd1-44ea-98b4-37c0c12e3f0b", "3f5a6fab-c815-4f8b-b082-d005a5eede94"),
         said("The change happens again on the way down, so a pot is at risk as it cools. A cooling rate of no more than 50 °C an hour has been advised.", "7d61c66c-261c-40d9-b8ef-aaf7ddcd4bc9", "9d68830f-5fd1-44ea-98b4-37c0c12e3f0b")
       ],
       [
-        said("Jaipur's blue pottery hardens in another way. Everything in it melts but the quartz, and the 80 per cent of quartz that is left keeps the vessel in shape.", "a3012896-b216-542d-af9e-478ba32957d2")
+        said("In Jaipur's blue pottery 80 per cent of the quartz is left after the firing, and it keeps the vessel in shape.", "a3012896-b216-542d-af9e-478ba32957d2")
       ]
     ]
   },
@@ -75,22 +76,20 @@ export const FIRING_DEPTH: IdeaDepth = {
     ]
   },
   controls: {
-    title: "Sand, dryness, speed and soak",
+    title: "Grit, speed, heat and fuel",
     rows: [
-      ofCraft(BLACK, "How much temper", "Grit is mixed into clay in proportion. With too much, the clay no longer sticks together. With too little, pots may crack.", "74a88adb-10f0-46a1-9a62-6cc48f9c70c5"),
-      ofCraft(BLACK, "When to beat", "A thrown pot is beaten when it is leather-hard, neither very hard nor very wet. In dry weather that takes 4 to 6 hours.", "b796d455-c9f6-4826-93f7-a6bc2182f605"),
-      ofCraft(BLACK, "A slow start", "In a method common in Madhya Pradesh the fire stays low for an hour or two. Several hours of strong fire follow.", "73ae328a-de09-46ce-b186-ec0bbae92958"),
+      inGeneral("Village pottery in India", "How much temper", "Grit is mixed into clay in proportion. With too much, the clay no longer sticks together. With too little, pots may crack.", "74a88adb-10f0-46a1-9a62-6cc48f9c70c5"),
+      inGeneral("Village pottery in Madhya Pradesh", "A slow start", "In one common method the fire stays low for an hour or two. Several hours of strong fire follow.", "73ae328a-de09-46ce-b186-ec0bbae92958"),
       ofCraft(BLACK, "How hot", "In a 1998 study the pots made from local clays were strongest when fired at about 850 °C.", "e939a6b5-53fb-5135-9cd6-3298a7cc9695"),
       ofCraft(BLUE, "One fire or two", "Clay pottery is baked once and glazed in a second fire. Blue pottery does both in one.", "a7d96aab-858b-5074-b0ab-2e5f334a7f04"),
       ofCraft(BLUE, "Fuel", "Diesel and gas furnaces have replaced wood and charcoal in some places.", "e14320d4-a730-5e80-9002-f16c45592d3f")
     ]
   },
   faults: {
-    title: "Cracks, warps and pots that explode",
+    title: "Cracks, warps and waste",
     rows: [
       ofCraft(BLACK, "Not dry enough", "A pot with water left in it breaks and cracks in the furnace.", "642f3c2b-56d9-482d-9cd2-2c4af369d91f"),
-      ofCraft(BLACK, "Bent out of shape", "Uneven heating makes one side shrink more than another. Drying can do the same.", "87082ed9-7f28-49e5-a553-b5dbc92f72cc"),
-      ofCraft(BLACK, "A cold draught", "Potters have a word, dunting, for a pot that cracks when cold air reaches it in the fire.", "5c44c93c-ada4-49d5-842f-bcebff2df7f2"),
+      inGeneral("Village pottery in India", "Bent out of shape", "Uneven heating makes one side shrink more than another. Drying can do the same.", "87082ed9-7f28-49e5-a553-b5dbc92f72cc"),
       ofCraft(BLACK, "Baked too little", "A drinking tumbler fired low gives trouble after some time.", "35dae65d-4c1b-47df-a65b-3f0a87880710"),
       ofCraft(BLUE, "No second chance", "A finished piece cannot be reworked, and a small mistake can crack it or turn it black.", "d97aef30-8aca-509b-8644-4f9090697d0c"),
       ofCraft(BLUE, "Nothing to use again", "A piece that cracks is thrown away. None of it can be recycled.", "9c0b0a89-2c22-457c-b8e9-0ed7b697ea58")
@@ -101,11 +100,11 @@ export const FIRING_DEPTH: IdeaDepth = {
     lines: [
       said("Potters test by ear. They strike the pot, and a well-baked one gives a different sound from a cracked one.", "38c3f8ff-3e38-42b2-a346-586797a10264"),
       said("Anna Shepard's book for archaeologists gives a test anyone can try. Press two wet sheets of glass together: they slide, but are hard to pull apart.", "b47451a8-fb88-4f5a-a1df-afa93ebef7e3"),
-      said("Two researchers who studied the dolls ask for a way to find cracks and defects before a doll goes into the kiln.", "457d18c3-4a1e-5d66-930d-3a9c9d9d420f")
+      said("Two researchers who studied the clay and pottery trade of Ghurni, the dolls' home, ask for a way to find cracks and defects before a piece is fired.", "457d18c3-4a1e-5d66-930d-3a9c9d9d420f")
     ]
   },
   differ: {
-    title: "How hot Jaipur's kilns run",
+    title: "How hot, how long, and why a cooling pot cracks",
     questions: [
       {
         question: "What heat does blue pottery need?",
@@ -118,7 +117,15 @@ export const FIRING_DEPTH: IdeaDepth = {
         question: "How long does Nizamabad's fire take?",
         readings: [
           said("Fifteen to sixteen days for a kiln of 250 to 300 black pieces, a news site reports.", "0e0257b3-8bd1-474a-a94b-c9468099248c"),
+          said("Six to eight hours at 750 °C, says a ceramics magazine.", "d01365f2-a487-5cf9-8a16-d74be4808ef6"),
           said("A little over two hours, then a night under ash, in the firing one writer watched.", "b9a38981-da65-4ac7-bab3-95c80970e371")
+        ]
+      },
+      {
+        question: "What is dunting, the crack potters fear?",
+        readings: [
+          said("A handbook of Indian village pottery blames a cold draught of air during the firing.", "5c44c93c-ada4-49d5-842f-bcebff2df7f2"),
+          said("An encyclopaedia blames quartz: ware cracks if it cools too fast through the heat at which the crystals change.", "7d61c66c-261c-40d9-b8ef-aaf7ddcd4bc9")
         ]
       }
     ]
@@ -126,6 +133,6 @@ export const FIRING_DEPTH: IdeaDepth = {
   related: [
     { slug: "heat-changes-colour", why: "what the same fire does to colour." },
     { slug: "wood-and-bamboo-move-with-water", why: "wood, too, cracks when it dries too fast." },
-    { slug: "melted-metal-takes-the-mould", why: "a clay mould has to survive a hotter guest." }
+    { slug: "melted-metal-takes-the-mould", why: "clay in the fire again, this time as a mould for metal." }
   ]
 };

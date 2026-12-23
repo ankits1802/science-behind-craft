@@ -25,14 +25,6 @@ export const MOISTURE: ScienceIdea = {
           ]
         },
         {
-          craft: "Bamboo-Root-Carving",
-          note: "Drawing: the cut end of a bamboo stem.",
-          states: [
-            { step: 0, label: "Green, and full of water", claim: "3dd51786-a13b-4ab2-832b-2dce22ff3f71", words: "Green bamboo may have up to 150% moisture", drawing: { kind: "scene", scene: "bamboo-green" } },
-            { step: 1, label: "Dried in a hurry", claim: "f8cfddc2-95b9-40dc-8af5-640b5b950cdd", words: "stresses caused by sudden drying", drawing: { kind: "scene", scene: "bamboo-cracked" } }
-          ]
-        },
-        {
           craft: "Uttarakhand-Ringal-Craft",
           note: "Drawing.",
           states: [
@@ -50,8 +42,9 @@ export const MOISTURE: ScienceIdea = {
     unit: "% moisture",
     max: 150,
     lines: [
-      { craft: "Udayagiri-Wooden-Cutlery", claim: "8faceca6-a235-4a70-a4ce-e3459a30d31c", quote: "12.6 13.9 15.4", label: "12.6 to 15.4%, wood in air at 70 to 80 per cent humidity", low: 12.6, high: 15.4 },
-      { craft: "Bamboo-Root-Carving", claim: "9b927c37-b3e6-46b9-91bf-1ec4d318bdc1", quote: "97% to 146%", label: "97 to 146%, green Barak bamboo", low: 97, high: 146 }
+      { general: "Wood in air at 32.2 °C, at 70 to 80 per cent humidity", claim: "8faceca6-a235-4a70-a4ce-e3459a30d31c", quote: "12.6 13.9 15.4", label: "12.6 to 15.4%", low: 12.6, high: 15.4 },
+      { general: "Bambusa tulda cut in Jorhat, month by month", claim: "0923db48-3cdf-4886-b068-d6504c851a0d", quote: "(38.86%) and lowest was recorded in the month of November (25.19%)", label: "25.19 to 38.86%", low: 25.19, high: 38.86 },
+      { general: "Green Barak bamboo, 2 to 5 years old", claim: "9b927c37-b3e6-46b9-91bf-1ec4d318bdc1", quote: "97% to 146%", label: "97 to 146%", low: 97, high: 146 }
     ]
   },
   crafts: [
@@ -59,7 +52,6 @@ export const MOISTURE: ScienceIdea = {
     { slug: "Bamboo-Root-Carving", states: "done", cells: { in: ["1ea98426-360d-4abe-99eb-3be46cac4708"], done: ["a94cc574-c5c8-4e67-a55f-74239eb0288e"], differs: ["21da047e-aa28-4e74-84d4-0058c5c8dc0a"] } },
     { slug: "Channapatna-Toys-Dolls", states: "done", cells: { done: ["6d053b71-5a03-548d-9e52-d71f6d4a0abe"], out: ["660ccc9b-7f6e-5450-9812-72e2b7f06117"] } },
     { slug: "Uttarakhand-Ringal-Craft", states: "done", cells: { done: ["2517cbb5-4a67-59bf-89eb-924a759df027"] } },
-    { slug: "Bareilly-Cane-Bamboo-Craft", states: "done", cells: { done: ["2bba60b1-94a0-536c-bffd-0ea11eb228a0"], out: ["e5913f0e-87ef-5539-970f-69ba27168e2a"] } },
-    { slug: "Cane-Bamboo-Craft", states: "done", cells: { in: ["edbf528f-9a5e-547c-9c15-8f4d22ef9cc9"], done: ["0476cd63-822f-5a17-8855-c96e18b3614a"], differs: ["7dcafea1-5bc2-5870-8a1c-96db667254b7"] } }
+    { slug: "Bareilly-Cane-Bamboo-Craft", states: "done", cells: { done: ["2bba60b1-94a0-536c-bffd-0ea11eb228a0"], out: ["e5913f0e-87ef-5539-970f-69ba27168e2a"] } }
   ]
 };

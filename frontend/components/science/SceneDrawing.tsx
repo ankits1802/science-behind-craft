@@ -7,6 +7,10 @@ export const SCENE_HEIGHT = 160;
 const WHOLE: SceneBox = [0, 0, SCENE_WIDTH, SCENE_HEIGHT];
 const STEP_X = 0.7548776662;
 const STEP_Y = 0.5698402909;
+const ARROW_COATS = [
+  { stroke: "var(--raised)", width: 5 },
+  { stroke: "var(--ink-1)", width: 1.8 }
+] as const;
 const EDGE = { stroke: "var(--ink-1)", strokeWidth: 0.9, strokeLinejoin: "round" } as const;
 
 type Specks = Extract<SceneLayer, { kind: "specks" }>;
@@ -61,9 +65,13 @@ function Layer({ layer }: { layer: SceneLayer }) {
     return layer.lines.map(([x1, y1, x2, y2]) => {
       const turn = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
       return (
-        <g key={`${x1} ${y1} ${x2} ${y2}`} stroke="var(--ink-1)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d={`M${x1} ${y1} L${x2} ${y2}`} />
-          <path d="M-7 -4 L0 0 L-7 4" transform={`translate(${x2} ${y2}) rotate(${turn.toFixed(1)})`} />
+        <g key={`${x1} ${y1} ${x2} ${y2}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {ARROW_COATS.map(({ stroke, width }) => (
+            <g key={stroke} stroke={stroke} strokeWidth={width}>
+              <path d={`M${x1} ${y1} L${x2} ${y2}`} />
+              <path d="M-7 -4 L0 0 L-7 4" transform={`translate(${x2} ${y2}) rotate(${turn.toFixed(1)})`} />
+            </g>
+          ))}
         </g>
       );
     });

@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const AGATE = "Agates-Of-Cambay";
@@ -20,13 +20,13 @@ export const HEAT_DEPTH: IdeaDepth = {
       ],
       panels: [
         panel("heat-iron-dries", "Agate: water leaves the iron", "Heat more or less drives the water out of iron compounds in the stone, and what is left is the red ferric oxide.", "3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"),
-        panel("heat-iron-loses-oxygen", "Black pottery: the iron changes", "With oxygen the iron in the slip and clay is Fe2O3 and the ware is red. In a reducing fire it becomes Fe3O4.", "bdb177bb-062b-4d61-93b1-32d5ea2c18df"),
+        panel("heat-iron-loses-oxygen", "Black pottery: iron, and soot", "With oxygen the iron in the slip and clay is Fe2O3 and the ware is red. In a reducing fire it becomes Fe3O4. Carbon that settles on the pot is credited too.", "bdb177bb-062b-4d61-93b1-32d5ea2c18df", "9a542636-b646-410d-80a1-fb20cb07ea1c"),
         panel("heat-cobalt-in-glass", "Blue pottery: glass holds the colour", "Cobalt silicate in a glaze absorbs yellow light. The light we see is what is left over, and that is blue.", "cc232bcf-1dbb-4013-9b63-1119534ae9f8")
       ]
     },
     paragraphs: [
       [
-        said("Khambhat's raw stones are yellow chalcedony, and one study puts their reddening down to the iron particles inside them.", "fff2bb73-607f-4c12-8adc-b1cd8179daec"),
+        said("Khambhat's raw stones are yellow chalcedony, and one study says their colour changes as the iron particles inside them oxidise.", "fff2bb73-607f-4c12-8adc-b1cd8179daec"),
         said("The mineral goethite colours chalcedony yellow to brown; hematite colours it red.", "5ce37108-f5b0-45b6-8189-b51addc9ff56"),
         said("In a laboratory, goethite turned to hematite between 300 and 325 °C. It was sitting inside corundum crystals, not in Khambhat's agate, so the figure is a guide and not a recipe.", "5ce37108-f5b0-45b6-8189-b51addc9ff56")
       ],
@@ -78,14 +78,13 @@ export const HEAT_DEPTH: IdeaDepth = {
     ]
   },
   controls: {
-    title: "Fuel, air, speed and what is in the glaze",
+    title: "Fuel, dung and the speed of the fire",
     rows: [
       ofCraft(AGATE, "The fuel", "Sawdust gives a low heat; dried cow dung or charcoal gives a high one.", "3622ceb6-e6ec-4aab-ba04-7c4c7d8a898f"),
       ofCraft(AGATE, "Pot or trench", "The 1961 Census survey says makers prefer the trench. The pot gets hotter and wastes more stone.", "b82e04e3-def7-492e-b8b9-b6a2bbf9c034"),
       ofCraft(BLACK, "More fuel, or enough", "One potter says they have no way to measure the kiln's heat. They open it again and again to see if it needs another dung cake.", "d9159deb-18e2-434b-91b3-e178ff7408b9"),
       ofCraft(BLACK, "The dung, and when", "In one account the lid is lifted after two and a quarter hours and dried goat dung thrown in to deepen the black.", "b9a38981-da65-4ac7-bab3-95c80970e371"),
-      ofCraft(BLUE, "The speed of the fire", "The heat is raised gradually, because sudden changes can crack the ware.", "d4d26f09-ee70-5020-bd62-b3442457eff6"),
-      ofCraft(BLUE, "What the glaze is made of", "Copper gives a bluish to turquoise shade where a glaze has much alkali or tin, and green where it has much lead.", "42cb4a21-ccce-45c7-871c-03e3ea0be82e")
+      ofCraft(BLUE, "The speed of the fire", "The heat is raised gradually, because sudden changes can crack the ware.", "d4d26f09-ee70-5020-bd62-b3442457eff6")
     ]
   },
   faults: {
@@ -93,7 +92,7 @@ export const HEAT_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(AGATE, "The stone breaks", "Misjudged heat and flaws in the nodule cause significant breakage.", "76f367f1-82e5-413b-a916-5ff64df511e0"),
       ofCraft(BLUE, "Cracked or blackened", "The smallest mistake can crack a piece or turn it black, and it cannot be reworked.", "d97aef30-8aca-509b-8644-4f9090697d0c"),
-      ofCraft(BLUE, "A crack while cooling", "Quartz changes its crystal form at 573 °C. Ware cooled too fast through that point can crack, a fault potters call dunting.", "3f5a6fab-c815-4f8b-b082-d005a5eede94"),
+      inGeneral("Quartz in any ware", "A crack while cooling", "Quartz changes its crystal form at 573 °C, or 572 °C in another book. Ware cooled too fast through that point can crack.", "3f5a6fab-c815-4f8b-b082-d005a5eede94", "9d68830f-5fd1-44ea-98b4-37c0c12e3f0b"),
       ofCraft(BLACK, "Bubbles and a lost shape", "Too much heat and the pot loses its shape, starts to melt and bubbles. It is then of no use, a potter says.", "b6990317-f7ac-46a7-9da0-f8c3721e7b2e"),
       ofCraft(BLACK, "Too light", "Potters read a mistake from the colour. A light pot means the slip, called kavish, must go on thicker.", "46b26eed-61ba-45ed-8fdc-97ec5cf61a96"),
       ofCraft(BLACK, "Peeling slip", "Slip put on a wet pot peels off in the fire and leaves an uneven surface.", "54ed7281-950f-4a26-b3d0-4d06f8d48f9c")
@@ -103,12 +102,12 @@ export const HEAT_DEPTH: IdeaDepth = {
     title: "Read from old sherds, old glass and a slow oven",
     lines: [
       said("The corundum in the goethite test was heated step by step, to a maximum of 1000 °C.", "5ce37108-f5b0-45b6-8189-b51addc9ff56"),
-      said("Electron microscopes and X-ray analysis have compared Nizamabad's slip with ancient black wares of Uttar Pradesh. They found carbon in black slipped ware, a mean of 32 to 53%, and none in the older northern black polished ware.", "24bd9793-482e-457d-b068-cfd1b4e76b78"),
+      said("Electron microscopes and X-ray analysis have compared Nizamabad's slip with ancient black wares of Uttar Pradesh. They found carbon in black slipped ware, a mean of 32 to 53%, and none in the northern black polished ware.", "24bd9793-482e-457d-b068-cfd1b4e76b78"),
       said("X-ray work on cobalt in old stained glass found it in two kinds of site. Only one of them, the tetrahedral site, colours the glass well.", "02d27601-a044-4156-954b-6ec1bf47cfd6")
     ]
   },
   differ: {
-    title: "How hot, and what makes the black",
+    title: "How hot, how long, and what makes the colour",
     questions: [
       {
         question: "At what heat does agate turn?",
@@ -118,8 +117,15 @@ export const HEAT_DEPTH: IdeaDepth = {
         ]
       },
       {
+        question: "What does heat do to the iron in agate?",
+        readings: [
+          said("An old encyclopaedia says it drives water out of the iron compound.", "3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"),
+          said("The study of Khambhat's bead makers says the iron oxidises.", "fff2bb73-607f-4c12-8adc-b1cd8179daec")
+        ]
+      },
+      {
         question: "How long is blue pottery fired?",
-        readings: [said("One account of the process says 4 to 5 hours.", "d4d26f09-ee70-5020-bd62-b3442457eff6"), said("A report from one workshop says 8 hours.", "6dbbd10d-3f3c-57dd-902a-dd367edad6b3")]
+        readings: [said("Six hours at 800 to 850 °C, says the craft's own statement of case.", "58c49cfa-ce54-5ba3-8331-b618ac7e586b"), said("One account of the process says 4 to 5 hours.", "d4d26f09-ee70-5020-bd62-b3442457eff6"), said("A report from one workshop says 8 hours.", "6dbbd10d-3f3c-57dd-902a-dd367edad6b3")]
       },
       {
         question: "What makes Nizamabad's pots black?",
@@ -136,7 +142,7 @@ export const HEAT_DEPTH: IdeaDepth = {
   },
   related: [
     { slug: "fire-turns-clay-to-pottery", why: "the same kilns, and what the heat does to the body of the pot." },
-    { slug: "iron-and-tannin-make-black", why: "iron makes a black on cloth too, with no fire at all." },
-    { slug: "heat-softens-for-shaping", why: "what heat does to glass, lacquer and cane." }
+    { slug: "iron-and-tannin-make-black", why: "iron makes a black on cloth too, with the help of a plant." },
+    { slug: "heat-softens-for-shaping", why: "what heat does to glass, lac and bamboo." }
   ]
 };

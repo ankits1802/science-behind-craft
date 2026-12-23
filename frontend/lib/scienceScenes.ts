@@ -103,12 +103,11 @@ export const SCENES = {
   ],
   "mordant-ring": [
     { kind: "fill", fill: AIR },
-    { kind: "path", d: "M20 80 L43 40 H89 L112 80 L89 120 H43 Z", fill: "color-mix(in srgb, var(--dye-madder) 25%, var(--raised))", width: 2 },
-    { kind: "path", d: "M89 40 L128 30 L168 80 L132 118 L112 80", width: 2 },
-    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [128, 30, 0, 0] },
-    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [132, 118, 0, 0] },
-    { kind: "specks", mark: "dot", count: 1, size: 14, fill: ALUMINIUM, box: [168, 80, 0, 0] },
-    { kind: "path", d: "M182 80 H214 M178 70 L200 44 M178 90 L200 116", dash: "3 4" }
+    { kind: "path", d: "M94 83 L120 98 V128 L94 143 L68 128 V98 Z M146 83 L172 98 V128 L146 143 L120 128 V98 Z", fill: "color-mix(in srgb, var(--dye-madder) 25%, var(--raised))", width: 2 },
+    { kind: "path", d: "M94 83 L120 98 L146 83 V51 L120 36 L94 51 Z", fill: "color-mix(in srgb, var(--atom-al) 30%, var(--raised))", width: 3 },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [146, 51, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [94, 51, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 14, fill: ALUMINIUM, box: [120, 36, 0, 0] }
   ],
   "iron-tannin-waits": [
     { kind: "fill", fill: AIR },

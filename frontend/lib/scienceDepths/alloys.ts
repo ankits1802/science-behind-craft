@@ -88,8 +88,8 @@ export const ALLOYS_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(MIRROR, "Brittle", "The answer to brittleness was not to add lead, but to cast a very thin mirror.", "c4360c64-32c9-5315-893b-8f5399c4d729"),
       ofCraft(MIRROR, "Not quite in balance", "The metal sets so fast that its crystals are not quite those of slow cooling.", "d5c9be5d-dc59-5f08-b980-908be0cdba94"),
-      ofCraft(BIDRI, "Strong enough to use", "Bidri breaks if beaten hard, an old account says, but it is far from brittle.", "379e1804-c2bc-45f6-8d57-d99c312728e9"),
-      ofCraft(BIDRI, "Zinc burns off", "At Puraniya resin and beeswax were thrown into the crucible to keep the metal from turning to ash.", "ee5a30b5-000b-4ce2-b57c-7dbbc3562ba0"),
+      ofCraft(BIDRI, "Strong enough to use", "An old account of bidri made at Puraniya says it breaks if beaten hard, but is far from brittle.", "379e1804-c2bc-45f6-8d57-d99c312728e9"),
+      ofCraft(BIDRI, "Resin in the crucible", "At Puraniya resin and beeswax were thrown into the crucible to keep the metal from turning to ash.", "ee5a30b5-000b-4ce2-b57c-7dbbc3562ba0"),
       ofCraft(BIDRI, "Metals near the hand", "Workers may be exposed to copper, silver and lead.", "3c372ea7-1d69-4783-ba06-598a5df08348")
     ]
   },
@@ -102,13 +102,20 @@ export const ALLOYS_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "What goes into the pot",
+    title: "What goes into the pot, and whether it tarnishes",
     questions: [
       {
         question: "How much tin is in an Aranmula mirror?",
         readings: [
           said("Around 33%, by laboratory tests.", "99d248c3-f8d4-500c-9c3d-ccd794795965"),
           said("Close to 50%, a maker hinted, though he would not give the exact mix.", "25f51676-d179-503a-af99-100cb5b253a6")
+        ]
+      },
+      {
+        question: "Does an Aranmula mirror stay bright?",
+        readings: [
+          said("The team that studied its crystals writes that the metal did not corrode or tarnish easily.", "ab87ee30-1cd2-571e-bb8e-8ab015b75db8"),
+          said("A magazine writes that it will stain and tarnish, and must be polished at regular intervals.", "ff0d7756-4e6d-5f68-9b00-a68741a252a6")
         ]
       },
       {

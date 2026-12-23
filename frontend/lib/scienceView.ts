@@ -2,7 +2,7 @@ import { UUID, sourceRefShape } from "@/lib/answerShapes";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
 import { changeViews, coverCitations, stateClaims, type ChangeLaneView, type IdeaChangeView } from "@/lib/scienceChange";
 import { depthLines, depthSentences, depthView, type DepthView } from "@/lib/scienceDepth";
-import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
+import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine, StripLine } from "@/lib/scienceViewIdeas";
 import { list, object, oneOf, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
 
@@ -72,14 +72,15 @@ export function ideaRows(crafts: readonly IdeaCraftView[]): IdeaRow[] {
   return ROWS.filter((row) => crafts.some((craft) => craft.cells[row]));
 }
 
-function stripRows<T extends { craft: string; claim: string }>(lines: readonly T[], crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): StripRow<T>[] {
-  return crafts.flatMap((craft) => {
-    const entries = lines.filter((line) => line.craft === craft.slug).flatMap((line) => {
+function stripRows<T extends StripLine>(lines: readonly T[], crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): StripRow<T>[] {
+  const heldOf = (kept: readonly T[]): StripEntry<T>[] =>
+    kept.flatMap((line) => {
       const sentence = sentences.get(line.claim);
       return sentence ? [{ ...line, sentence }] : [];
     });
-    return entries.length > 0 ? [{ slug: craft.slug, name: craft.name, entries }] : [];
-  });
+  const ofCrafts = crafts.map(({ slug, name }) => ({ slug, name, entries: heldOf(lines.filter((line) => "craft" in line && line.craft === slug)) }));
+  const inGeneral = lines.flatMap((line) => ("general" in line ? [{ slug: line.claim, name: line.general, entries: heldOf([line]) }] : []));
+  return [...ofCrafts, ...inGeneral].filter((row) => row.entries.length > 0);
 }
 
 export function stripView(strip: IdeaStripData, crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): IdeaStripView | null {

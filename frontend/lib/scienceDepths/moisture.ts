@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { CARVERS_FILM_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const SPOON = "Udayagiri-Wooden-Cutlery";
@@ -6,7 +6,6 @@ const ROOT = "Bamboo-Root-Carving";
 const TOY = "Channapatna-Toys-Dolls";
 const RINGAL = "Uttarakhand-Ringal-Craft";
 const BAREILLY = "Bareilly-Cane-Bamboo-Craft";
-const CANE = "Cane-Bamboo-Craft";
 
 const JIYAS = "Photo: Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B., CC BY 4.0";
 
@@ -83,8 +82,8 @@ export const MOISTURE_DEPTH: IdeaDepth = {
       ofCraft(SPOON, "With the grain or across", "A cut along the grain is clean, but the blade may run off after a fibre. A cut across needs more control and may tear.", "bff091f7-fc67-4217-b9c9-30de341a90c4"),
       ofCraft(RINGAL, "Give the water back", "Splits that have dried out are soaked before they are woven into a winnowing tray.", "2517cbb5-4a67-59bf-89eb-924a759df027"),
       ofCraft(BAREILLY, "Damp enough to slice", "Bamboo slices smoothly down its fibres, so long as the stem has the moisture it needs.", "e5913f0e-87ef-5539-970f-69ba27168e2a"),
-      ofCraft(CANE, "Smoke", "Stems kept over the hearth dry out until rot cannot live in them, and the smoke leaves a coat on the skin.", "0476cd63-822f-5a17-8855-c96e18b3614a"),
-      ofCraft(CANE, "Hot oil", "Rattan is dipped in hot oil. That drives out moisture and turns the skin ivory white.", "7dcafea1-5bc2-5870-8a1c-96db667254b7")
+      inGeneral("Any bamboo", "Smoke", "Stems kept over the hearth dry out until rot cannot live in them, and the smoke leaves a coat on the skin.", "0476cd63-822f-5a17-8855-c96e18b3614a"),
+      inGeneral("Rattan", "Hot oil", "Rattan is dipped in hot oil. That drives out moisture and turns the skin ivory white.", "7dcafea1-5bc2-5870-8a1c-96db667254b7")
     ]
   },
   faults: {
@@ -92,18 +91,19 @@ export const MOISTURE_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(SPOON, "Never soaked", "Wood that is not put in water cracks, a carver says.", "40f63b8a-af81-40c5-9545-93a468d26219"),
       ofCraft(SPOON, "Too wet or too dry", "The Centre's report offers two likely causes. Wood that stays soft may hold too much water; wood that turns hard under the knife has dried too far.", "a144211d-c3bc-4bf5-9ec5-e7c1648ccbeb"),
-      ofCraft(SPOON, "Round a knot", "The fibres bend aside there, and cracks often start as the wood dries.", "36bc9742-5d59-4f2e-8f5a-6a955043a29c"),
-      ofCraft(SPOON, "Rough again when wet", "Fibres crushed by a plane spring back when they are wetted. Sanding after that makes the wood smooth.", "f3f3312f-8276-48ee-8154-6c4d24dc1452"),
+      inGeneral("Any wood", "Round a knot", "The fibres bend aside there, and cracks often start as the wood dries.", "36bc9742-5d59-4f2e-8f5a-6a955043a29c"),
+      inGeneral("Any wood", "Rough again when wet", "Fibres crushed by a plane spring back when they are wetted. Sanding after that makes the wood smooth.", "f3f3312f-8276-48ee-8154-6c4d24dc1452"),
       ofCraft(ROOT, "Raw bamboo", "Pieces carved from it shrink as they dry and are ruined.", "4a46aafc-7ae3-4dd6-bc42-63f06a5b0595"),
       ofCraft(ROOT, "A crack found late", "Sometimes a flaw shows only when most of the carving is done, and all of it is thrown away.", "d6190de9-ec59-481b-b59a-11e329e15a19"),
-      ofCraft(ROOT, "Rot", "Fungus grows fastest in bamboo at 40 to 80% moisture. Below 20% it does not grow.", "6369c0b1-4ad1-4795-a93f-99f3a9994533"),
-      ofCraft(CANE, "Too young", "Stems under 3 years old usually cave in as they dry.", "edbf528f-9a5e-547c-9c15-8f4d22ef9cc9")
+      inGeneral("Any bamboo", "Rot", "Fungus grows fastest in bamboo at 40 to 80% moisture. Below 20% it does not grow.", "6369c0b1-4ad1-4795-a93f-99f3a9994533"),
+      inGeneral("Any bamboo", "Too young", "Stems under 3 years old usually cave in as they dry.", "edbf528f-9a5e-547c-9c15-8f4d22ef9cc9")
     ]
   },
   found: {
     title: "Weighed month by month",
     lines: [
       said("In Jorhat, Assam, one kind of bamboo was cut every month and its moisture measured. July was the wettest, at 38.86%, and November the driest, at 25.19%.", "0923db48-3cdf-4886-b068-d6504c851a0d"),
+      said("That is far less than the 97 to 146% that a book of plants gives for green Barak bamboo. The two were not measured alike: Jorhat's are monthly averages for another kind, Bambusa tulda, and the book's is the range for green stems 2 to 5 years old.", "0923db48-3cdf-4886-b068-d6504c851a0d", "9b927c37-b3e6-46b9-91bf-1ec4d318bdc1"),
       said("Bamboo cannot be hurried in a kiln, since even mild heat makes more of it crack. In the open air it takes 6 to 12 weeks.", "a959f354-09e9-4602-998c-fd240140582e"),
       said("Udayagiri's carvers judge by experience, without instruments. The Centre's report guesses at the signs, such as weight, coolness or the feel of the first cut.", "e4ae4f60-28f4-4936-ae85-01703b5d4e42")
     ]

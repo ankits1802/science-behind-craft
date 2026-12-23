@@ -12,11 +12,12 @@ export const MORDANT_DEPTH: IdeaDepth = {
     title: "A metal holds the dye to the cotton",
     figure: {
       title: "Print two metals, dip in one dye",
-      note: "Drawn by us as a guide, not to scale. The left half of each thread was printed with alum, the right half with iron.",
+      note: "Drawn by us as a guide, not to scale. In the first two drawings the left half of each thread was printed with alum, the right half with iron.",
       keys: [
         { swatch: "var(--dye-harda)", label: "Tannin from harda" },
         { swatch: "var(--atom-al)", label: "Aluminium, from alum" },
         { swatch: "var(--atom-fe)", label: "Iron" },
+        { swatch: "var(--atom-o)", label: "Oxygen" },
         { swatch: "var(--dye-madder)", label: "Red complex" },
         { swatch: "var(--dye-kut)", label: "Black complex" }
       ],
@@ -134,6 +135,6 @@ export const MORDANT_DEPTH: IdeaDepth = {
   related: [
     { slug: "iron-and-tannin-make-black", why: "the black half of this story, close up." },
     { slug: "keeping-colour-out", why: "a paste can hold a resist and a mordant at once." },
-    { slug: "air-turns-the-dye-blue", why: "indigo needs no mordant at all." }
+    { slug: "air-turns-the-dye-blue", why: "how a blue is made by air, and whether it needs alum too." }
   ]
 };

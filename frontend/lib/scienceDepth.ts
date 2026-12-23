@@ -6,6 +6,8 @@ import type { SceneName } from "@/lib/scienceScenes";
 export type CitedLine = { text?: string; claims: readonly string[] };
 export type NamedLine = CitedLine & { name: string };
 export type CraftLine = NamedLine & { craft: string };
+export type GeneralLine = NamedLine & { general: string };
+export type RowLine = CraftLine | GeneralLine;
 export type FigurePanel = NamedLine & { scene: SceneName };
 export type SceneKey = { swatch: string; label: string };
 export type DepthFigure = { title: string; note: string; keys: readonly SceneKey[]; panels: readonly FigurePanel[] };
@@ -16,8 +18,8 @@ export type RelatedIdea = { slug: string; why: string };
 export type IdeaDepth = {
   happening: { title: string; paragraphs: readonly (readonly CitedLine[])[]; figure: DepthFigure };
   steps: { title: string; crafts: readonly { craft: string; steps: readonly NamedLine[] }[]; plates?: readonly DepthPlate[] };
-  controls: { title: string; rows: readonly CraftLine[] };
-  faults: { title: string; rows: readonly CraftLine[] };
+  controls: { title: string; rows: readonly RowLine[] };
+  faults: { title: string; rows: readonly RowLine[] };
   found: { title: string; lines: readonly CitedLine[] };
   differ?: { title: string; questions: readonly Disagreement[] };
   unknown?: { title: string; lines: readonly CitedLine[] };
@@ -26,13 +28,13 @@ export type IdeaDepth = {
 
 type Held = { sentence: ExplainerSentence };
 export type NamedView = Held & { name: string };
-export type CraftLineView = NamedView & { craftName: string };
+export type RowView = NamedView & { about: string; craft: string | null };
 export type PanelView = NamedView & { scene: SceneName };
 export type DepthView = {
   happening: { title: string; paragraphs: ExplainerSentence[][]; figure: Omit<DepthFigure, "panels"> & { panels: PanelView[] } };
   steps: { title: string; crafts: { slug: string; name: string; steps: NamedView[] }[]; plates: (Held & { picture: ChangePicture })[] };
-  controls: { title: string; rows: CraftLineView[] };
-  faults: { title: string; rows: CraftLineView[] };
+  controls: { title: string; rows: RowView[] };
+  faults: { title: string; rows: RowView[] };
   found: { title: string; lines: ExplainerSentence[] };
   differ: { title: string; questions: { question: string; readings: ExplainerSentence[] }[] };
   unknown: { title: string; lines: ExplainerSentence[] };
@@ -42,6 +44,7 @@ export type DepthView = {
 export const said = (text: string, ...claims: string[]): CitedLine => ({ text, claims });
 export const named = (name: string, text: string, ...claims: string[]): NamedLine => ({ name, text, claims });
 export const ofCraft = (craft: string, name: string, text: string, ...claims: string[]): CraftLine => ({ craft, name, text, claims });
+export const inGeneral = (general: string, name: string, text: string, ...claims: string[]): GeneralLine => ({ general, name, text, claims });
 export const panel = (scene: SceneName, name: string, text: string, ...claims: string[]): FigurePanel => ({ scene, name, text, claims });
 
 export function depthLines(depth: IdeaDepth): CitedLine[] {
@@ -57,6 +60,11 @@ export function depthLines(depth: IdeaDepth): CitedLine[] {
     ...(differ?.questions.flatMap((one) => one.readings) ?? []),
     ...(unknown?.lines ?? [])
   ];
+}
+
+export function craftLines({ steps, controls, faults }: IdeaDepth): { craft: string; claims: readonly string[] }[] {
+  const stepped = steps.crafts.flatMap(({ craft, steps: listed }) => listed.map(({ claims }) => ({ craft, claims })));
+  return [...stepped, ...[...controls.rows, ...faults.rows].flatMap((row) => ("craft" in row ? [{ craft: row.craft, claims: row.claims }] : []))];
 }
 
 type Reader = (line: CitedLine) => ExplainerSentence[];
@@ -78,7 +86,12 @@ export function depthView(depth: IdeaDepth, { sentences, crafts, titles }: Depth
   const read = lineReader(sentences);
   const nameOf = new Map(crafts.map((craft) => [craft.slug, craft.name]));
   const namedOf = (line: NamedLine): NamedView[] => read(line).map((sentence) => ({ name: line.name, sentence }));
-  const rowsOf = (rows: readonly CraftLine[]): CraftLineView[] => rows.flatMap((row) => (nameOf.has(row.craft) ? namedOf(row).map((line) => ({ ...line, craftName: nameOf.get(row.craft)! })) : []));
+  const rowsOf = (rows: readonly RowLine[]): RowView[] =>
+    rows.flatMap((row) => {
+      const craft = "craft" in row ? row.craft : null;
+      const about = "craft" in row ? nameOf.get(row.craft) : row.general;
+      return about ? namedOf(row).map((line) => ({ ...line, about, craft })) : [];
+    });
   const { happening, steps, controls, faults, found, differ, unknown, related } = depth;
   return {
     happening: {

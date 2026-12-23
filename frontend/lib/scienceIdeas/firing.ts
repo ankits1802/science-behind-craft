@@ -5,7 +5,7 @@ import type { ScienceIdea } from "@/lib/scienceViewIdeas";
 export const FIRING: ScienceIdea = {
   slug: "fire-turns-clay-to-pottery",
   title: "Fire turns clay into pottery",
-  question: "Why does a baked pot not turn back into mud?",
+  question: "What does the fire take out of clay?",
   lede: "d7e5806b-cf4d-5d54-8910-17b7df387427",
   wording: {
     text: "Unfired clay is called kachcha, uncooked. Once the fire has baked it, it is pakka, cooked.",
@@ -26,7 +26,7 @@ export const FIRING: ScienceIdea = {
         },
         {
           craft: "Blue-Pottery-Of-Jaipur",
-          note: "Two different pieces. This ware is made of quartz, not of clay.",
+          note: "Two different pieces.",
           states: [
             { step: 0, label: "Glazed, then dried in the sun", claim: "60036253-ab41-5260-84d6-6ebbe2e34e11", words: "set in the sun to dry", picture: pictureOf("blue-pottery-of-jaipur", "painted-piece-before-firing-960", [960, 1280], "A painted pot, its colours dull, before it goes into the furnace", "Photo: Neek-Theri, CC BY-SA 4.0, via Wikimedia Commons") },
             { step: 1, label: "Baked at 750 to 850 °C", claim: "f4cf5943-a414-51c7-98b4-63fc337c52c4", words: "baked at 750 to 850 degrees Celsius", picture: pictureOf("blue-pottery-of-jaipur", "field-wall-plate-8d0b957011e0-960", [960, 723], "A shining white plate painted with lotus flowers", `Photo: Nandkishor Kumawat, ${FIELD_CREDIT}`) }

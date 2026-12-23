@@ -1,11 +1,10 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { FIELD_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const AJRAKH = "Kutch-Ajrakh";
 const BAGRU = "Bagru-Hand-Block-Print";
 const SANGANER = "Sanganeri-Hand-Block-Printing";
 const MACHILI = "Machilipatnam-Kalamkari";
-const BAGH = "Bagh-Prints-Of-Madhya-Pradesh";
 
 export const IRON_DEPTH: IdeaDepth = {
   happening: {
@@ -16,8 +15,7 @@ export const IRON_DEPTH: IdeaDepth = {
       keys: [
         { swatch: "var(--dye-harda)", label: "Tannin from harda" },
         { swatch: "var(--atom-fe)", label: "Iron from the paste" },
-        { swatch: "var(--dye-kut)", label: "Iron tannate, black" },
-        { swatch: "var(--atom-o)", label: "Oxygen" }
+        { swatch: "var(--dye-kut)", label: "Iron tannate, black" }
       ],
       panels: [
         panel("iron-tannin-waits", "Cloth with tannin", "The myrobalan tannin has gone into the cotton fibres before any printing starts.", "5feb2829-74ac-5426-9893-8c9f80059de1"),
@@ -49,7 +47,7 @@ export const IRON_DEPTH: IdeaDepth = {
         steps: [
           named("Feed the iron", "Scrap such as horseshoes goes into jaggery or molasses with gram flour, and ferments for ten to fifteen days.", "294632cc-4f46-543a-8397-442645bc92c1"),
           named("Watch for the scum", "A yellowish scum on top means that it is ready.", "38564577-3b35-5c78-82ee-6a37666bea8d"),
-          named("Cook and thicken", "The printing paste is made up with tamarind seed powder. It once used ferrous sulphate and fuller's earth.", "ba5e756e-abc0-593e-9cd0-3852bc0c86b0"),
+          named("Thicken it", "The printing paste is made up with tamarind seed powder. It once used ferrous sulphate and fuller's earth.", "ba5e756e-abc0-593e-9cd0-3852bc0c86b0"),
           named("Print the outlines", "This is the black of the design, and in ajrakh the stage is called kat.", "ba5e756e-abc0-593e-9cd0-3852bc0c86b0")
         ]
       },
@@ -77,11 +75,12 @@ export const IRON_DEPTH: IdeaDepth = {
     ]
   },
   controls: {
-    title: "Days, sugar, season and evenness",
+    title: "Days, season, rust and thickness",
     rows: [
-      ofCraft(SANGANER, "Days in the pot", "In a 2025 study cotton came out darker as the pot aged. With one jaggery the deepest colour came on the 11th day, with cane juice on the 7th.", "47ae82c4-c053-4e08-b73b-6c8b991f0673"),
+      inGeneral("A 2025 study of the paste", "Days in the pot", "Cotton came out darker as the pot aged. With one jaggery the deepest colour came on the 11th day, with cane juice on the 7th.", "47ae82c4-c053-4e08-b73b-6c8b991f0673"),
       ofCraft(AJRAKH, "The season", "The mixture is ready in about one week in the hot months, and takes two weeks in the cold ones.", "38564577-3b35-5c78-82ee-6a37666bea8d"),
       ofCraft(BAGRU, "Thickening", "Gum and tamarind starch turn the liquid into a paste that can be printed.", "b135b1a6-fa18-5f34-b5ab-1863721c079b"),
+      ofCraft(BAGRU, "Rusty iron", "The black is made from old rusted horseshoe nails.", "c552eda4-6687-52d7-b1d8-15897904733e"),
       ofCraft(MACHILI, "Straining", "After fermenting, gum arabic is stirred in and the liquid is filtered before use.", "e4413868-86a8-52e3-890f-9cf385188518"),
       ofCraft(MACHILI, "Myrobalan first", "It helps the cloth take up and keep dye, black above all, the craft's registration says.", "e5e24da3-2436-5aac-a88c-7e776c5c602c")
     ]
@@ -91,8 +90,8 @@ export const IRON_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(AJRAKH, "Spots on the ground", "Iron in the washing water blackens cloth that holds harda, and the off-white background is lost.", "f6c7ddb3-483f-5014-bf9f-46c0ccf456d1"),
       ofCraft(AJRAKH, "Dull colours", "After the 2001 earthquake Dhamadka's water held more iron. It “saddens” the dyes and makes the prints look dull.", "9720923b-d389-57fa-9568-c1305a60aa20"),
-      ofCraft(BAGH, "Holes in old cloth", "On an old Indian print in the Metropolitan Museum, iron acetate and myrobalan made a corrosive dye that ate away fibre.", "6401aedc-bb18-5c46-914b-c614fdec277e"),
-      ofCraft(BAGH, "Brittle fibre", "Dyeing with iron and tannin is acidic. Acid breaks down the cotton, and under some conditions the iron itself weakens the fibre.", "3a88c78f-23a4-508f-8d9b-cbeaa3e3f6fb")
+      inGeneral("A print in the Metropolitan Museum", "Holes in old cloth", "On this old Indian cloth, iron acetate and myrobalan made a corrosive dye that ate away fibre.", "6401aedc-bb18-5c46-914b-c614fdec277e"),
+      inGeneral("Black-dyed cotton", "Brittle fibre", "Dyeing with iron and tannin is acidic, and that breaks down the cotton. Under some conditions the iron itself makes the fibre weak.", "3a88c78f-23a4-508f-8d9b-cbeaa3e3f6fb")
     ]
   },
   found: {
@@ -105,22 +104,13 @@ export const IRON_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "How long to ferment, and what the black is made of",
+    title: "How long the iron stands in Kutch",
     questions: [
       {
-        question: "How long does the iron stand?",
+        question: "How long does the iron ferment?",
         readings: [
-          said("Ajrakh's registration: ten to fifteen days.", "294632cc-4f46-543a-8397-442645bc92c1"),
-          said("Sanganer, in one craft archive: eight to twelve days.", "bd12e979-b8e1-4476-8668-8ff1c721ed74"),
-          said("Machilipatnam's registration: three weeks.", "e4413868-86a8-52e3-890f-9cf385188518"),
-          said("The 2025 study gives a range of 15 to 45 days for the crafts it covers.", "d7aa16c6-612a-42fd-8910-81ab93c6b18a")
-        ]
-      },
-      {
-        question: "Is rust wanted in the pot?",
-        readings: [
-          said("Bagru's registration says the black is made from old rusted horseshoe nails.", "c552eda4-6687-52d7-b1d8-15897904733e"),
-          said("Machilipatnam's says the rust must be removed completely.", "e4413868-86a8-52e3-890f-9cf385188518")
+          said("Ten to fifteen days, says the craft's registration.", "294632cc-4f46-543a-8397-442645bc92c1"),
+          said("About one week in the hot season and two in the cold, says a study of the trade.", "38564577-3b35-5c78-82ee-6a37666bea8d")
         ]
       }
     ]

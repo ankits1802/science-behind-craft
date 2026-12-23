@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const AJRAKH = "Kutch-Ajrakh";
@@ -7,7 +7,6 @@ const DABU = "Dabu-Hand-Block-Printing";
 const SANGANER = "Sanganeri-Hand-Block-Printing";
 const MACHILI = "Machilipatnam-Kalamkari";
 const AKOLA = "Block-Printing-Of-Akola";
-const BAGH = "Bagh-Prints-Of-Madhya-Pradesh";
 
 export const AIR_DEPTH: IdeaDepth = {
   happening: {
@@ -81,14 +80,14 @@ export const AIR_DEPTH: IdeaDepth = {
   controls: {
     title: "Dips, air, feeding the vat and the choice of dye",
     rows: [
-      ofCraft(DABU, "How many dips", "One dyer's account repeats the dip and the airing half a dozen times, then spreads the cloth in the sun.", "18da2714-86a7-5abe-b0bb-3838d2205fbd"),
+      ofCraft(DABU, "How many dips", "One paper repeats the dip and the airing half a dozen times, then spreads the cloth in the sun.", "18da2714-86a7-5abe-b0bb-3838d2205fbd"),
       ofCraft(AKOLA, "When to stop", "The dye bath is cold. The cloth goes back in until it reaches the shade that is wanted.", "075ddcaa-8ea6-508d-a378-cb4b1139569f"),
       ofCraft(BAGRU, "Feeding the vat", "Once ready, a vat is kept “alive” by adding indigo, lime and jaggery all the time.", "ce32ea1f-8d6c-5512-861c-9d5acfdd5e6c"),
       ofCraft(BAGRU, "The dyer's eye", "A practised dyer reads the vat by its colour. There is no written recipe, and each family has its own way.", "17acc968-5872-573e-adae-4d531d12f277"),
       ofCraft(BAGRU, "A second dye on top", "After indigo, a bath of pomegranate peel and then one of alum give Bagru its green.", "4f5ca2b5-07ab-55fb-9a8d-8b999cfc06d9"),
-      ofCraft(BAGRU, "More than one blue", "More mud can be printed after a dip and an airing. Where it goes, the blue stays as it is while the rest grows deeper.", "47a437ea-1831-5091-88ce-bb16f8a459d4"),
+      inGeneral("Mud resists", "More than one blue", "More mud can be printed after a dip and an airing. Where it goes, the blue stays as it is while the rest grows deeper.", "47a437ea-1831-5091-88ce-bb16f8a459d4"),
       ofCraft(AJRAKH, "A quicker vat", "Synthetic indigo with sodium hydrosulphite and caustic soda is ready in 3 to 4 days.", "94ec92f4-70e4-53be-80e9-ac0128ee0c10"),
-      ofCraft(AKOLA, "Which indigo", "Indigo made by chemists is now used more often than the plant dye, even where the rest of the process is traditional.", "0d470d0d-15b3-566b-95e7-baa03b8b9c6c")
+      inGeneral("Indian block prints today", "Which indigo", "Indigo made by chemists is now used more often than the plant dye, even where the rest of the process is traditional.", "0d470d0d-15b3-566b-95e7-baa03b8b9c6c")
     ]
   },
   faults: {
@@ -96,8 +95,8 @@ export const AIR_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(SANGANER, "Too pale", "Indigo has a poor hold on cloth in water, so one dip gives only a pale sky blue.", "11b0e788-dd1f-5e48-8d15-dab89883092b"),
       ofCraft(DABU, "Lines in the pattern", "If the mud cracks while the cloth is dyed or dried, the pattern suffers. Skilled dyers open the pleats gently for this reason.", "e96d4cf2-05d7-5120-99ea-106bcb39c6e3"),
-      ofCraft(BAGRU, "Lines that tell", "Dye that slips through cracks in the mud leaves fine lines. They are often a sign of cloth resisted with dabu.", "f76db589-05a3-5109-b505-20c0cf693d84"),
-      ofCraft(AKOLA, "Mud lost in the bath", "Clay stays on only because the indigo bath is cold and the dip is quick.", "a6e84c65-0bb2-5384-a0c2-7c4625068b3d"),
+      ofCraft(DABU, "Lines that tell", "Dye that slips through cracks in the mud leaves fine lines. They are often a sign of cloth resisted with dabu.", "f76db589-05a3-5109-b505-20c0cf693d84"),
+      inGeneral("Clay on cloth", "Mud lost in the bath", "One dye workshop's notes say clay stays on because the indigo vat is cold and the dip is quick.", "a6e84c65-0bb2-5384-a0c2-7c4625068b3d"),
       ofCraft(MACHILI, "A vat past its time", "After those days the vat should not be used, and a new one of the right strength takes about a fortnight.", "5d86c37a-48df-568a-ac4e-e1d6d04d7e02")
     ]
   },
@@ -110,20 +109,21 @@ export const AIR_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "How long the vat takes, and how many dips",
+    title: "How long the vat takes, and what alum is for",
     questions: [
       {
-        question: "How long must a natural vat stand?",
+        question: "How long must a natural vat stand in Kutch?",
         readings: [
-          said("In Kutch, one study says about one month.", "4ef4fac0-91be-5422-9c81-d84347f21a3c"),
-          said("Another account of Kutch says months, for the bacteria to grow.", "6b70f138-fea8-5f60-b970-db7107beb21f"),
-          said("For Bagh, the craft's registration says 3 days in a pot set in a pit.", "03be06e6-f77e-5974-a0f4-b55b9222b869"),
-          said("For Machilipatnam, the Census says a fortnight.", "5d86c37a-48df-568a-ac4e-e1d6d04d7e02")
+          said("About one month, says one study.", "4ef4fac0-91be-5422-9c81-d84347f21a3c"),
+          said("Months, says another account, for the bacteria to grow.", "6b70f138-fea8-5f60-b970-db7107beb21f")
         ]
       },
       {
-        question: "How many dips make the darkest blue?",
-        readings: [said("Kutch: three or four.", "9950e260-3a8a-5510-9c1d-75666c16d5e4"), said("Bagru: 6 at most.", "c57da5a0-cca4-5735-ab7b-19f16aa241f4")]
+        question: "Does indigo need alum?",
+        readings: [
+          said("A paper on Bagru puts the blue cloth in alum and water, to fix the colour.", "c57da5a0-cca4-5735-ab7b-19f16aa241f4"),
+          said("A museum's note on a painted cotton from the Coromandel Coast says indigo dye needs no mordant.", "516b7045-162d-5de5-8b3f-57e32ee2398b")
+        ]
       }
     ]
   },

@@ -9,7 +9,8 @@ const CHALCEDONY = "color-mix(in srgb, var(--dye-cobalt) 35%, var(--dye-quartz-w
 const CLAY = "var(--dye-red-ochre)";
 const DAMP_CLAY = "color-mix(in srgb, var(--dye-cobalt) 12%, var(--dye-cloth))";
 const DRY_CLAY = "color-mix(in srgb, var(--dye-red-ochre) 16%, var(--dye-cloth))";
-const SODA = "var(--dye-turmeric)";
+const LIGNIN = "var(--dye-turmeric)";
+const WARMED = "color-mix(in srgb, var(--dye-kesari) 22%, var(--raised))";
 const LAC = "var(--dye-madder)";
 const HOT_GLASS = "var(--dye-kesari)";
 const COLD_GLASS = "color-mix(in srgb, var(--dye-cobalt) 28%, var(--dye-quartz-white))";
@@ -25,9 +26,12 @@ const TIN = "color-mix(in srgb, var(--atom-sn) 30%, var(--dye-quartz-white))";
 const INK = "var(--ink-1)";
 
 const ENDGRAIN = "M120 26 C152 26 174 50 174 80 C174 110 152 134 120 134 C88 134 66 110 66 80 C66 50 88 26 120 26 Z";
-const HOLLOW = "M120 52 C136 52 148 64 148 80 C148 96 136 108 120 108 C104 108 92 96 92 80 C92 64 104 52 120 52 Z";
 const LAMP_BODY = "M66 152 L72 130 H92 L98 152 Z";
 const LAMP_FLAME = "M82 128 C70 114 80 104 84 90 C92 104 96 116 82 128 Z";
+
+function rounds(centres: readonly (readonly [number, number])[], radius: number): string {
+  return centres.map(([x, y]) => `M${x - radius} ${y} a${radius} ${radius} 0 1 0 ${radius * 2} 0 a${radius} ${radius} 0 1 0 ${-radius * 2} 0 Z`).join(" ");
+}
 
 export const WORKED_SCENES = {
   "hard-cuts": [
@@ -70,17 +74,43 @@ export const WORKED_SCENES = {
   ],
   "clay-fired": [
     { kind: "fill", fill: "color-mix(in srgb, var(--dye-red-ochre) 38%, var(--dye-cloth))" },
-    { kind: "specks", mark: "plate", count: 26, size: 9, fill: CLAY },
-    { kind: "specks", mark: "grain", count: 6, size: 10, fill: QUARTZ, seed: 5 }
+    { kind: "specks", mark: "plate", count: 18, size: 11, fill: CLAY, level: true },
+    { kind: "specks", mark: "needle", count: 18, size: 1.7, fill: QUARTZ },
+    { kind: "specks", mark: "ring", count: 9, size: 3, fill: WATER, seed: 3 },
+    { kind: "specks", mark: "grain", count: 4, size: 8, fill: QUARTZ, seed: 5 }
   ],
-  "soft-silica": [
+  "soft-glass-bonds": [
     { kind: "fill", fill: AIR },
-    { kind: "atoms", rows: ["sssssss", "ssssss", "sssssss", "ssssss", "sssssss"], size: 13, fills: { s: QUARTZ } }
+    { kind: "fill", fill: WARMED, box: [120, 0, 120, 160] },
+    { kind: "path", d: "M120 0 V160", dash: "4 4" },
+    { kind: "path", d: "M20 26 L58 18 L98 30 L90 70 L52 58 L14 66 Z M58 18 L52 58 L62 98 L24 104 L14 66 M90 70 L102 108 L62 98 L56 136 L16 140 L24 104 M56 136 L94 144 L102 108", stroke: INK, width: 2.4 },
+    { kind: "path", d: "M146 24 L180 16 M212 76 L222 34 M178 60 L136 70 M150 102 L138 142 M184 104 L226 112 M176 138 L216 146", stroke: INK, width: 2.4 },
+    { kind: "path", d: "M180 16 L222 34 M146 24 L136 70 M180 16 L178 60 L212 76 L226 112 M136 70 L150 102 L184 104 L178 60 M184 104 L176 138 L138 142 M226 112 L216 146", stroke: INK, width: 1.2, dash: "2 6" },
+    { kind: "path", d: rounds([[20, 26], [58, 18], [98, 30], [14, 66], [52, 58], [90, 70], [24, 104], [62, 98], [102, 108], [16, 140], [56, 136], [94, 144]], 8), fill: QUARTZ },
+    { kind: "path", d: rounds([[146, 24], [180, 16], [222, 34], [136, 70], [178, 60], [212, 76], [150, 102], [184, 104], [226, 112], [138, 142], [176, 138], [216, 146]], 8), fill: QUARTZ }
   ],
-  "soft-flux": [
+  "soft-lac-flows": [
     { kind: "fill", fill: AIR },
-    { kind: "specks", mark: "dot", count: 24, size: 12, fill: QUARTZ, box: [12, 12, 216, 136] },
-    { kind: "specks", mark: "dot", count: 12, size: 7, fill: SODA, box: [12, 12, 216, 136], seed: 4 }
+    { kind: "fill", fill: WARMED, box: [120, 0, 120, 160] },
+    { kind: "path", d: "M120 0 V160", dash: "4 4" },
+    { kind: "path", d: "M0 132 H240" },
+    { kind: "path", d: "M20 132 L16 66 L40 40 L56 72 L48 100 L58 132 Z M62 38 L96 54 L104 132 H66 L56 100 L64 72 L48 40 Z", fill: LAC },
+    { kind: "path", d: "M134 132 C132 116 146 108 158 104 C166 78 178 60 190 60 C202 60 206 82 212 104 C224 110 232 118 230 132 Z", fill: LAC },
+    { kind: "arrows", lines: [[164, 118, 146, 124], [202, 118, 220, 124]] }
+  ],
+  "soft-lignin-flows": [
+    { kind: "fill", fill: AIR },
+    { kind: "fill", fill: WARMED, box: [120, 0, 120, 160] },
+    { kind: "path", d: "M120 0 V160", dash: "4 4" },
+    { kind: "path", d: "M38 12 H82 V148 H38 Z", fill: WOOD },
+    { kind: "path", d: "M52 12 V148 M67 12 V148", stroke: WOOD_LINE },
+    { kind: "specks", mark: "dot", count: 16, size: 3.6, fill: LIGNIN, box: [42, 18, 36, 124] },
+    { kind: "path", d: "M134 148 V84 C134 40 162 16 228 16 V60 C190 60 178 68 178 92 V148 Z", fill: WOOD },
+    { kind: "path", d: "M149 148 V87 C149 52 172 31 228 31 M164 148 V90 C164 60 182 46 228 46", stroke: WOOD_LINE },
+    { kind: "specks", mark: "dot", count: 8, size: 3.6, fill: LIGNIN, box: [138, 86, 36, 58] },
+    { kind: "specks", mark: "dot", count: 4, size: 3.6, fill: LIGNIN, box: [152, 40, 30, 34], seed: 2 },
+    { kind: "specks", mark: "dot", count: 5, size: 3.6, fill: LIGNIN, box: [186, 22, 38, 32], seed: 1 },
+    { kind: "arrows", lines: [[196, 96, 214, 72]] }
   ],
   "soft-lac-stick": [
     { kind: "fill", fill: AIR },
@@ -124,12 +154,6 @@ export const WORKED_SCENES = {
     { kind: "path", d: "M92 30 H148 C156 62 132 74 130 104 V160 H110 V104 C108 74 84 62 92 30 Z", fill: HOT_GLASS },
     { kind: "arrows", lines: [[154, 96, 154, 140]] }
   ],
-  "soft-cane-stem": [
-    { kind: "fill", fill: BAMBOO },
-    { kind: "specks", mark: "ring", count: 70, size: 4, fill: "color-mix(in srgb, var(--plate-wood) 45%, var(--dye-cloth))", box: [4, 16, 232, 142] },
-    { kind: "path", d: "M29 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M69 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M109 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M149 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M189 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M9 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M49 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M89 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M129 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M169 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M209 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M29 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M69 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M109 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M149 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M189 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M9 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M49 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M89 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M129 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M169 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M209 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z", fill: WOOD },
-    { kind: "path", d: "M0 0 H240 V12 H0 Z", fill: WOOD_LINE }
-  ],
   "alloy-dissolved": [
     { kind: "fill", fill: AIR },
     { kind: "atoms", rows: ["zzzzzzz", "zzzzzz", "zzzczzz", "zzzzzz", "zzzzzzz"], size: 13, fills: { z: ZINC, c: COPPER } }
@@ -172,22 +196,6 @@ export const WORKED_SCENES = {
     { kind: "path", d: "M120 54 C136 54 146 66 146 80 C146 94 136 106 120 106 C104 106 94 94 94 80 C94 66 104 54 120 54 Z", stroke: WOOD_LINE },
     { kind: "path", d: "M116 36 L120 80 L125 36 Z M76 90 L104 86 L79 98 Z M158 106 L136 90 L152 113 Z", fill: AIR },
     { kind: "arrows", lines: [[190, 80, 168, 80], [50, 80, 72, 80]] }
-  ],
-  "bamboo-green": [
-    { kind: "fill", fill: AIR },
-    { kind: "path", d: ENDGRAIN, fill: GREEN_BAMBOO },
-    { kind: "path", d: HOLLOW, fill: AIR },
-    { kind: "specks", mark: "ring", count: 6, size: 3.5, fill: WATER, box: [96, 32, 50, 14] },
-    { kind: "specks", mark: "ring", count: 6, size: 3.5, fill: WATER, box: [96, 114, 50, 14] },
-    { kind: "specks", mark: "ring", count: 5, size: 3.5, fill: WATER, box: [72, 60, 14, 42] },
-    { kind: "specks", mark: "ring", count: 5, size: 3.5, fill: WATER, box: [154, 60, 14, 42] }
-  ],
-  "bamboo-cracked": [
-    { kind: "fill", fill: AIR },
-    { kind: "path", d: ENDGRAIN, dash: "4 4" },
-    { kind: "path", d: "M120 32 C148 32 168 54 168 80 C168 106 148 128 120 128 C92 128 72 106 72 80 C72 54 92 32 120 32 Z", fill: BAMBOO },
-    { kind: "path", d: HOLLOW, fill: AIR },
-    { kind: "path", d: "M114 32 L120 53 L128 32 Z M74 94 L93 86 L78 104 Z M160 104 L144 94 L154 112 Z", fill: AIR }
   ],
   "ringal-dry": [
     { kind: "fill", fill: AIR },

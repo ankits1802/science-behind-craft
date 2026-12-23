@@ -6,7 +6,7 @@ import { SceneDrawing } from "@/components/science/SceneDrawing";
 import { TextLink } from "@/components/ui/TextLink";
 import type { ExplainerSentence as Sentence } from "@/lib/explainerBlockBase";
 import { pictureSources } from "@/lib/pictureSources";
-import type { CraftLineView, DepthView } from "@/lib/scienceDepth";
+import type { RowView, DepthView } from "@/lib/scienceDepth";
 import { scienceHref } from "@/lib/scienceView";
 
 export const DEPTH_PARTS = {
@@ -146,14 +146,14 @@ function Steps({ steps }: { steps: DepthView["steps"] }) {
   );
 }
 
-function Rows({ rows }: { rows: readonly CraftLineView[] }) {
+function Rows({ rows }: { rows: readonly RowView[] }) {
   return (
     <dl className="m-0 grid min-w-0">
-      {rows.map(({ name, craftName, sentence }) => (
+      {rows.map(({ name, about, sentence }) => (
         <div key={sentence.id} className="kv-part-row">
           <dt className="grid content-start gap-0.5">
             <span className="font-reading text-body text-ink-1">{name}</span>
-            <span className="font-ui text-label font-normal text-ink-3">{craftName}</span>
+            <span className="font-ui text-label font-normal text-ink-3">{about}</span>
           </dt>
           <dd className="m-0 max-w-measure font-reading text-body-sm text-ink-1">
             <ExplainerSentence sentence={sentence} />

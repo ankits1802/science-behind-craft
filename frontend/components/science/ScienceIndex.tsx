@@ -100,7 +100,7 @@ export function ScienceIndex({ cards }: { cards: readonly IdeaCard[] }) {
               </h2>
               <p className="max-w-measure font-reading text-body text-ink-1">{group.says}</p>
             </div>
-            <ul className="grid min-w-0 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            <ul className={`grid min-w-0 gap-x-6 gap-y-10 md:grid-cols-2 ${group.cards.length % 2 === 0 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
               {group.cards.map((card, index) => (
                 <Card key={card.slug} card={card} priority={at === 0 && index === 0} />
               ))}

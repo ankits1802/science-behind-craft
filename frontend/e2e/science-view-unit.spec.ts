@@ -27,7 +27,8 @@ import {
 } from "@/lib/scienceView";
 import { HERO_PICTURE } from "@/components/landing/heroPicture";
 import { changeStatus, changeViews, coverCitations, coverSummary, laneCaption, restingStep, shownState, stateClaims } from "@/lib/scienceChange";
-import { depthLines, depthView, factBatches, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { depthLines, depthView, factBatches, inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { strayCraftClaims, type HeldFacts } from "@/lib/scienceCraftSources";
 import { IDEA_GROUPS } from "@/lib/scienceGroups";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
@@ -109,6 +110,8 @@ test("a strip draws the crafts whose facts are still held, and nothing for one c
   const sentences = (ids: readonly string[]) => new Map(read(ids).facts.map((fact) => [fact.claimId, fact.sentence]));
   expect(stripView(strip, crafts, sentences(["a1", "b1"]))?.rows.map((row) => row.slug)).toEqual(["A", "B"]);
   expect(stripView(strip, crafts, sentences(["a1"]))).toBeNull();
+  const general = { general: "Any wood", claim: "c1", quote: "q", label: "2 days", low: 2, high: 2 };
+  expect(stripView({ ...strip, lines: [general, span("A")] }, crafts, sentences(["a1", "c1"]))?.rows.map((row) => row.name)).toEqual(["Craft A", "Any wood"]);
 });
 
 test("a craft that loses the fact stating the idea leaves it, and its lane with it", () => {
@@ -242,7 +245,7 @@ test("a worded opening sentence keeps to its quotes, cites each fact and gives w
 const DEPTH: IdeaDepth = {
   happening: { title: "Inside", figure: { title: "Drawn", note: "Not to scale.", keys: [], panels: [panel("heat-iron-dries", "One", "Panel.", "a1"), panel("heat-cobalt-in-glass", "Two", "Lost.", "gone")] }, paragraphs: [[said("Two facts.", "a1", "b1"), said("Half held.", "a1", "gone")], [said("All gone.", "gone")]] },
   steps: { title: "Steps", crafts: [{ craft: "A", steps: [named("First", "Do it.", "a1")] }, { craft: "Unknown", steps: [named("First", "Do it.", "a1")] }, { craft: "B", steps: [named("First", "Gone.", "gone")] }] },
-  controls: { title: "Controls", rows: [ofCraft("A", "Time", "Longer.", "a2"), ofCraft("Unknown", "Time", "Longer.", "a2")] },
+  controls: { title: "Controls", rows: [ofCraft("A", "Time", "Longer.", "a2"), ofCraft("Unknown", "Time", "Longer.", "a2"), inGeneral("Any clay", "Time", "Longer still.", "b1")] },
   faults: { title: "Faults", rows: [] },
   found: { title: "Found", lines: [{ claims: ["b2"] }] },
   differ: { title: "Differ", questions: [{ question: "Kept?", readings: [said("Yes.", "a1"), said("No.", "a2")] }, { question: "One side?", readings: [said("Yes.", "a1"), said("No.", "gone")] }] },
@@ -256,7 +259,7 @@ test("a deeper line is shown only while every fact it rests on is held", () => {
   expect(view.happening.paragraphs[0][0].citations.map((citation) => citation.sourceId)).toEqual(["source-a1", "source-b1"]);
   expect(view.happening.figure.panels.map((one) => one.name)).toEqual(["One"]);
   expect(view.steps.crafts.map((craft) => craft.slug)).toEqual(["A"]);
-  expect(view.controls.rows.map((row) => row.craftName)).toEqual(["Craft A"]);
+  expect(view.controls.rows.map(({ about, craft }) => [about, craft])).toEqual([["Craft A", "A"], ["Any clay", null]]);
   expect(view.found.lines.map((line) => line.text)).toEqual(["Text b2"]);
   expect(view.differ.questions.map((one) => one.question)).toEqual(["Kept?"]);
   expect(view.related.map((idea) => idea.title)).toEqual(["Other idea"]);
@@ -281,9 +284,41 @@ test("every deeper line rests on held facts, and its numbers and colours are the
       if (line.text) expect(said.has(line.text), `said twice: ${line.text}`).toBe(false);
       if (line.text) said.add(line.text);
     }
-    expect(depth.steps.crafts.length, `${slug} goes step by step in three crafts`).toBeGreaterThanOrEqual(3);
-    expect(depth.happening.figure.panels.length, `${slug} draws what is happening`).toBeGreaterThanOrEqual(2);
   }
+});
+
+test("every idea explains itself in all its parts, whatever its length", () => {
+  for (const { slug, depth } of SCIENCE_IDEAS) {
+    const { happening, steps, controls, faults, found, differ, unknown, related } = depth!;
+    expect(happening.figure.panels.length, `${slug} draws what is happening`).toBe(3);
+    expect(happening.paragraphs.length, `${slug} says why`).toBeGreaterThanOrEqual(3);
+    expect(steps.crafts.length, `${slug} goes step by step in three crafts`).toBeGreaterThanOrEqual(3);
+    for (const craft of steps.crafts) expect(craft.steps.length, `${slug}: ${craft.craft}`).toBeGreaterThanOrEqual(3);
+    expect(controls.rows.length, `${slug} says what the maker controls`).toBeGreaterThanOrEqual(4);
+    expect(faults.rows.length, `${slug} says what goes wrong`).toBeGreaterThanOrEqual(3);
+    expect(found.lines.length, `${slug} says how it is known`).toBeGreaterThanOrEqual(3);
+    expect((differ?.questions.length ?? 0) + (unknown?.lines.length ?? 0), `${slug} says what is not settled`).toBeGreaterThanOrEqual(1);
+    expect(related.length, `${slug} leads on`).toBeGreaterThanOrEqual(3);
+  }
+});
+
+function heldFacts(): HeldFacts {
+  const { facts, sources, heldBy } = scienceFixture();
+  return { facts, heldBy, titles: new Map(sources.map((source) => [source.id, source.title])) };
+}
+
+test("a fact under a craft's name is held on that craft, and names it or comes from a work about it", () => {
+  const held = heldFacts();
+  for (const idea of SCIENCE_IDEAS) expect(strayCraftClaims(idea, held), idea.slug).toEqual([]);
+});
+
+test("a handbook's general fact set under a craft's name is reported", () => {
+  const held = heldFacts();
+  const firing = SCIENCE_IDEAS.find((idea) => idea.slug === "fire-turns-clay-to-pottery")!;
+  const temper = "74a88adb-10f0-46a1-9a62-6cc48f9c70c5";
+  const faults = { title: "Faults", rows: [ofCraft("Nizamabad-Black-Pottery", "Temper", "Too much.", temper)] };
+  expect(strayCraftClaims({ ...firing, depth: { ...firing.depth!, faults } }, held)).toEqual([{ craft: "Nizamabad-Black-Pottery", claim: temper }]);
+  expect(strayCraftClaims(firing, { ...held, heldBy: {} }).length).toBeGreaterThan(0);
 });
 
 test("every idea is in one group of the index, and every craft leads to its ideas", () => {

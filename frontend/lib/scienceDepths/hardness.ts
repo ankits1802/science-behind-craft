@@ -1,4 +1,4 @@
-import { named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { inGeneral, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
 import { FIELD_CREDIT, pictureOf, plate } from "@/lib/scienceDepths/plates";
 
 const AGRA = "Agra-Marble-Inlay";
@@ -65,7 +65,7 @@ export const HARDNESS_DEPTH: IdeaDepth = {
         steps: [
           named("Strike to find out", "Carvers learn if a stone is hard or soft the moment a tool strikes it.", "7687427a-6063-4098-95ab-ada1b7ebeb3c"),
           named("Saw the block", "Soft stone is cut to size with a hand saw. The rough block is called a khutto.", "1d5f8637-9eae-42a5-bec0-52fa968640e9"),
-          named("Refine with teeth", "A claw chisel comes next, with a shallower stroke and usually a wooden mallet. Rifflers make folds of cloth and locks of hair.", "989843ee-7d45-4ed4-9117-bda1a74b7b2c"),
+          named("Mark, then carve", "A belt is marked on the figure first. What lies round it is carved out slowly, and each design is carved after that.", "5dc81a87-4f31-4ba5-aca0-1f0ccd4011dd"),
           named("Bring back the edge", "A chisel that has lost its sharpness goes back to the ghasa, the sharpening stone.", "8dac3ee7-7c8c-49bf-adb0-3358ab684161")
         ]
       }
@@ -93,7 +93,7 @@ export const HARDNESS_DEPTH: IdeaDepth = {
       ofCraft(KONARK, "Hard stone chips", "It breaks easily under a blow, and a face loses some of its natural expression.", "7e4e9aa0-94a5-4b56-a6b6-49685d780956"),
       ofCraft(KONARK, "Hidden veins", "However careful the carver is, a stone can split along a water vein where the vein is thin.", "8968cb01-89e5-40ea-9df6-2eb499060ec2"),
       ofCraft(KONARK, "Even soft stone blunts", "The sand that comes out of soft stone takes away a tool's sharpness completely, a Puri carver says.", "5ed98bd1-c086-415f-b685-f17c02cc2fa3"),
-      ofCraft(MAHABALIPURAM, "Chisels that last minutes", "At a granite temple yard near Bangalore smiths sharpened 3,500 chisels a day. Some went dull in two or three minutes.", "a6443d98-5033-40a9-9b1c-eb023022efb1"),
+      inGeneral("A temple yard near Bangalore", "Chisels that last minutes", "Smiths at this granite site sharpened 3,500 chisels a day. Some went dull in two or three minutes.", "a6443d98-5033-40a9-9b1c-eb023022efb1"),
       ofCraft(MAHABALIPURAM, "Lost at the end", "A figure can break when it is nearly complete, and then all of it is lost.", "4b152b6d-1c22-494c-98d0-72e063f0233c"),
       ofCraft(KONARK, "Dust", "A carver calls dust the biggest problem and says many die of TB. A cutter that runs with water would help.", "5183470f-8c11-42b6-995a-a25103525582")
     ]

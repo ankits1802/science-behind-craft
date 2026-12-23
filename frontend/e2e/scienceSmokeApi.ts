@@ -11,6 +11,7 @@ export type ScienceFixture = {
   catalogue: unknown;
   facts: Record<string, ExplainerSentence>;
   sources: SourceRef[];
+  heldBy: Record<string, string[]>;
 };
 
 export const UNREADABLE_IDEA = "melted-metal-takes-the-mould";

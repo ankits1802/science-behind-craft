@@ -4,13 +4,13 @@ export const IDEA_GROUPS: readonly IdeaGroup[] = [
   {
     key: "colour",
     title: "Colour on cloth",
-    says: "Four ideas from the dye house. Start here to follow one cloth from the vat to the wash.",
+    says: "Four ideas from the dye house: how air turns a dye blue, how a metal decides a colour, how iron makes black, and how part of a cloth is kept pale.",
     ideas: ["air-turns-the-dye-blue", "the-mordant-decides-the-colour", "iron-and-tannin-make-black", "keeping-colour-out"]
   },
   {
     key: "fire",
     title: "Fire and metal",
-    says: "Five ideas from the kiln, the furnace and the flame: what heat does to a colour, to clay, to glass and bamboo, and to metal.",
+    says: "Five ideas from the kiln, the furnace and the flame: what heat does to a colour, to clay, to glass, lac and bamboo, and to metal.",
     ideas: ["heat-changes-colour", "fire-turns-clay-to-pottery", "heat-softens-for-shaping", "two-metals-make-a-third", "melted-metal-takes-the-mould"]
   },
   {

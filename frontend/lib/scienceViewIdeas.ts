@@ -17,7 +17,7 @@ import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienc
 export type IdeaRow = "in" | "done" | "out" | "differs";
 export type IdeaCells = Partial<Record<IdeaRow, readonly string[]>>;
 export type IdeaCraft = { slug: string; states: IdeaRow; cells: IdeaCells };
-export type StripLine = { craft: string; claim: string; quote: string };
+export type StripLine = ({ craft: string } | { general: string }) & { claim: string; quote: string };
 export type SpanLine = StripLine & { label: string; low: number; high: number };
 export type MarkLine = StripLine & { marks: readonly string[]; note?: string };
 export type IdeaStripData =
@@ -52,7 +52,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
       ]
     },
     crafts: [
-      { slug: "Agates-Of-Cambay", states: "done", cells: { in: ["ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8"], done: ["06917dd6-df48-59f2-9fe3-d1d9fd121cc1", "a22b71fe-f819-5b86-b288-9b56a9d588f9"], out: ["5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713"], differs: ["3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"] } },
+      { slug: "Agates-Of-Cambay", states: "done", cells: { in: ["fff2bb73-607f-4c12-8adc-b1cd8179daec"], done: ["06917dd6-df48-59f2-9fe3-d1d9fd121cc1", "a22b71fe-f819-5b86-b288-9b56a9d588f9"], out: ["5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713"], differs: ["756e5819-eddb-5039-8d32-2b10aeea131f"] } },
       { slug: "Blue-Pottery-Of-Jaipur", states: "done", cells: { in: ["37b8d58a-7a2d-5c8e-975c-8bc250a8bb04"], done: ["58c49cfa-ce54-5ba3-8331-b618ac7e586b"], differs: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04"] } },
       { slug: "Nizamabad-Black-Pottery", states: "done", cells: { done: ["366c1697-ea97-5158-a028-46711b74a7c5"], out: ["f12eb825-405d-5cde-a584-dea34bc5ca3c"], differs: ["3d543291-c049-5af3-828a-5e79362c2728", "db3b6553-83cc-5097-976e-b39d86e7146d"] } }
     ]
@@ -67,7 +67,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     crafts: [
       { slug: "Kutch-Ajrakh", states: "out", cells: { out: ["8b628467-f530-5780-a7f3-c1661ca25abc"], differs: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"] } },
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { done: ["03e5459b-9432-59b3-88c1-e581710c7900"], out: ["07d5f632-a10c-5b24-9104-be86f63d0b98"] } },
-      { slug: "Dabu-Hand-Block-Printing", states: "done", cells: { done: ["789c7a7a-f670-5a69-9739-c25d4711784a"], differs: ["8718b8f3-d1d3-5a12-adbb-11b82931ab90"] } },
+      { slug: "Dabu-Hand-Block-Printing", states: "done", cells: { done: ["18da2714-86a7-5abe-b0bb-3838d2205fbd"], differs: ["8718b8f3-d1d3-5a12-adbb-11b82931ab90"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { done: ["7d40a328-3302-5222-9efd-7f4c8f9b8f4d"], out: ["11b0e788-dd1f-5e48-8d15-dab89883092b"] } },
       { slug: "Block-Printing-Of-Akola", states: "done", cells: { done: ["00cde00d-2520-55d8-8c7c-6c903e73a428"] } }
     ]

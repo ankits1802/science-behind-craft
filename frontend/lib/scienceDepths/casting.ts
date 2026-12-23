@@ -9,7 +9,7 @@ export const CASTING_DEPTH: IdeaDepth = {
     title: "Metal runs where the wax has been",
     figure: {
       title: "One mould, cut through, at three moments",
-      note: "Drawn by us as a guide, not to scale. The mould is shown the right way up; makers often turn it over to pour.",
+      note: "Drawn by us as a guide, not to scale. The mould is shown the right way up; in Dhokra it is held upside down for the pouring.",
       keys: [
         { swatch: "var(--dye-kesari)", label: "Wax" },
         { swatch: "var(--dye-mud)", label: "Clay mould" },
@@ -28,7 +28,7 @@ export const CASTING_DEPTH: IdeaDepth = {
       ],
       [
         said("In a closed mould the wax does not come back. It turns to vapour and burns, or it soaks into the clay.", "03e7bd26-45bd-54ef-a3fa-aea9560ce658"),
-        said("How easily the liquid moves matters as much as its heat. Brass by itself is sticky and slow to fill a mould, the Dhokra registration says.", "4dc046eb-3fa2-5ebc-8584-b3194827909c")
+        said("Metals do not all run alike. Brass by itself is thick and does not flow easily into a mould, the Dhokra registration says.", "4dc046eb-3fa2-5ebc-8584-b3194827909c")
       ],
       [
         said("Cooling writes its own record. Under a microscope an Aranmula mirror shows branching crystals, called dendrites, which tell that it was cast and never heated again.", "6653b56b-11f2-529c-aeec-3d3890b20960")
@@ -103,7 +103,7 @@ export const CASTING_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "How old bidri was cast",
+    title: "How old bidri was cast, and where Bastar melts its metal",
     questions: [
       {
         question: "Was bidri once cast from wax?",
