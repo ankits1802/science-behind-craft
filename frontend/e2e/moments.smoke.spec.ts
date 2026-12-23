@@ -1,9 +1,11 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 
+import { stillFile } from "../components/landing/moments/filmFiles";
 import { momentHref } from "../components/landing/moments/momentLinks";
 import { MOMENTS } from "../components/landing/moments/momentList";
 import { REVALIDATE_ROUTE, REVALIDATE_SECRET_HEADER } from "../lib/server/revalidation";
 
+import { headPreloads } from "./firstScreenFonts";
 import { SMOKE_REVALIDATE_SECRET } from "./momentFixtures";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Scheme, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
@@ -64,6 +66,22 @@ async function hold(page: Page, at: number): Promise<void> {
   }, at);
   await landed(page, at);
 }
+
+test("a film day's page asks for its last step's still before any face, and loads only the still its screen draws", async ({ browser, request }) => {
+  for (const { slug, folder, steps } of FILMS) {
+    for (const [width, drawn, other] of [[SMALL_PHONE, "phone", "desktop"], [LANDSCAPE_PHONE, "desktop", "phone"], [TABLET, "desktop", "phone"], [DESKTOP, "desktop", "phone"]] as const) {
+      const page = await opened(browser, width, "light", { reducedMotion: "reduce" });
+      await openMoment(page, slug);
+      await photographed(page);
+      const loaded = await page.evaluate(() => performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname));
+      expect(loaded, `${slug} at ${width.viewport.width}`).toContain(stillFile(folder, drawn, steps.length - 1));
+      expect(loaded, `${slug} at ${width.viewport.width}`).not.toContain(stillFile(folder, other, steps.length - 1));
+      await page.context().close();
+    }
+    const html = await (await request.get(momentHref(slug))).text();
+    expect(headPreloads(html)[0], slug).toBe("photograph");
+  }
+});
 
 test("each film plays once on its own, without sound, and rests on its last step", async ({ browser }) => {
   for (const slug of FILM_SLUGS) {

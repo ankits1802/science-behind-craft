@@ -1,14 +1,16 @@
 "use client";
 
 import { useId } from "react";
+import { preload } from "react-dom";
 
-import { PHONE_FILM_MEDIA, STILL_SIZE, stillFile } from "@/components/landing/moments/filmFiles";
+import { PHONE_FILM_MEDIA, STILL_SIZE, STILL_SIZES, stillFile, stillSet } from "@/components/landing/moments/filmFiles";
 import type { MomentStep } from "@/components/landing/moments/resolveMoment";
 import type { FilmParts, MomentFilm } from "@/components/landing/moments/useMomentFilm";
 import { buttonLook } from "@/components/ui/button";
 
 function Still({ folder, step, alt, first, shown }: { folder: string; step: number; alt: string; first: boolean; shown: boolean }) {
   const [width, height] = STILL_SIZE.desktop;
+  if (first) preload(stillFile(folder, "desktop", step), { as: "image", fetchPriority: "high", imageSrcSet: stillSet(folder, step), imageSizes: STILL_SIZES });
   return (
     <picture className="kv-moment-still" data-shown={shown ? "" : undefined}>
       <source media={PHONE_FILM_MEDIA} srcSet={stillFile(folder, "phone", step)} width={STILL_SIZE.phone[0]} height={STILL_SIZE.phone[1]} />
