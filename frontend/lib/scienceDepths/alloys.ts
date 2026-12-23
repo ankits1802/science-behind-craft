@@ -14,7 +14,7 @@ export const ALLOYS_DEPTH: IdeaDepth = {
       keys: [
         { swatch: "var(--atom-cu)", label: "Copper" },
         { swatch: "var(--atom-zn)", label: "Zinc" },
-        { swatch: "var(--atom-sn)", label: "Tin" }
+        { swatch: "color-mix(in srgb, var(--atom-sn) 30%, var(--dye-quartz-white))", label: "Tin" }
       ],
       panels: [
         panel("alloy-dissolved", "A little copper hides in zinc", "In solid zinc a maximum of about 2.7% copper can dissolve.", "679e34c5-0248-4f49-ae9f-42b223db83c7"),
