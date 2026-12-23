@@ -13,7 +13,7 @@ export const FIRING_DEPTH: IdeaDepth = {
       note: "Drawn by us as a guide, not to scale. Clay is made of flat plates far too small to see.",
       keys: [
         { swatch: "var(--dye-red-ochre)", label: "Clay plates" },
-        { swatch: "var(--atom-o)", label: "Water" },
+        { swatch: "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))", label: "Water" },
         { swatch: "var(--dye-quartz-white)", label: "Quartz grain" }
       ],
       panels: [

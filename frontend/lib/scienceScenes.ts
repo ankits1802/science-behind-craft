@@ -12,7 +12,8 @@ export type SceneLayer =
 const STONE = "color-mix(in srgb, var(--dye-cloth) 80%, var(--dye-kesari))";
 const CLAY = "color-mix(in srgb, var(--dye-red-ochre) 45%, var(--dye-cloth))";
 const GLASS = "color-mix(in srgb, var(--dye-cobalt) 28%, var(--dye-quartz-white))";
-const WATER = "var(--atom-o)";
+const WATER = "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))";
+const OXYGEN = "var(--atom-o)";
 const YELLOW_IRON = "var(--dye-turmeric)";
 const RED_IRON = "var(--dye-red-ochre)";
 const SOOT = "var(--dye-lamp-black)";
@@ -81,7 +82,7 @@ export const SCENES = {
     { kind: "fibres", fill: COTTON, rows: 3, box: [0, 60, 240, 84] },
     { kind: "specks", mark: "grain", count: 14, size: 5, fill: INDIGO, box: [4, 66, 232, 34] },
     { kind: "specks", mark: "dot", count: 14, size: 4, fill: LEUCO, box: [4, 104, 232, 34] },
-    { kind: "specks", mark: "ring", count: 14, size: 3.5, fill: WATER, box: [4, 4, 232, 30] },
+    { kind: "specks", mark: "ring", count: 14, size: 3.5, fill: OXYGEN, box: [4, 4, 232, 30] },
     { kind: "arrows", lines: [[50, 38, 50, 62], [120, 38, 120, 62], [190, 38, 190, 62]] }
   ],
   "mordant-tannin-and-metal": [
@@ -104,8 +105,8 @@ export const SCENES = {
     { kind: "fill", fill: AIR },
     { kind: "path", d: "M20 80 L43 40 H89 L112 80 L89 120 H43 Z", fill: "color-mix(in srgb, var(--dye-madder) 25%, var(--raised))", width: 2 },
     { kind: "path", d: "M89 40 L128 30 L168 80 L132 118 L112 80", width: 2 },
-    { kind: "specks", mark: "dot", count: 1, size: 8, fill: WATER, box: [128, 30, 0, 0] },
-    { kind: "specks", mark: "dot", count: 1, size: 8, fill: WATER, box: [132, 118, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [128, 30, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: OXYGEN, box: [132, 118, 0, 0] },
     { kind: "specks", mark: "dot", count: 1, size: 14, fill: ALUMINIUM, box: [168, 80, 0, 0] },
     { kind: "path", d: "M182 80 H214 M178 70 L200 44 M178 90 L200 116", dash: "3 4" }
   ],

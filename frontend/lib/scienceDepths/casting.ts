@@ -76,7 +76,9 @@ export const CASTING_DEPTH: IdeaDepth = {
       ofCraft(MIRROR, "Hot cup, cooler gap", "The cup where the metal melts is at least 300 °C hotter than the part that forms the mirror.", "a694b33b-26ee-5f98-a875-97b2a949e38a"),
       ofCraft(DHOKRA, "The kind of wax", "Candle wax can stand in for beeswax. It breaks easily, so damar and incense powder are mixed in.", "ee168c3c-a3cc-5f4d-891a-6b7fe72790ef"),
       ofCraft(DHOKRA, "Solid or hollow", "A solid piece has no clay core. The whole figure is made in wax.", "d960aad9-f56d-58e2-9fa8-5e5956b608a0"),
-      ofCraft(BIDRI, "One piece or two", "Vases and other hollow things can be cast in two parts and soldered.", "5554d73a-422e-5de2-8c92-3a526d119ac1")
+      ofCraft(BIDRI, "One piece or two", "Vases and other hollow things can be cast in two parts and soldered.", "5554d73a-422e-5de2-8c92-3a526d119ac1"),
+      ofCraft(BIDRI, "Weight on the box", "The worker stands on the mould box while pouring, because it takes a strong press to hold what is inside in place.", "82abaa98-bc8d-471c-819c-8be7ad6c2ad3"),
+      ofCraft(BIDRI, "Nothing thrown away", "Alloy lost in smoothing and engraving goes back into the crucible for the next cast.", "8b8519b4-767b-414b-9616-e77464e9a8bb")
     ]
   },
   faults: {
@@ -86,6 +88,7 @@ export const CASTING_DEPTH: IdeaDepth = {
       ofCraft(MIRROR, "Pores in the face", "Trapped gas leaves holes and an uneven face. The fine clay layer can take up some of that gas.", "2fe764d4-fe57-5987-a8ae-9b1027f1e7e0"),
       ofCraft(MIRROR, "The mirror snaps", "The metal is as easy to break as glass.", "c955a8ea-b430-5593-8764-c9193ba7e169"),
       ofCraft(BIDRI, "Cracks in plain clay", "Dry clay alone may crack. Resin and castor oil in fine clay prevent it.", "fc51a842-7f08-56d8-a283-3f544d189f09"),
+      ofCraft(BIDRI, "A mould that does not hold", "Mohammed Abdul Bari of Bidar calls the mould the hardest stage. Soil, oil and resin must bind perfectly, or they cannot hold the molten metal.", "020f892c-a74e-44f6-a2d4-7b70e878ea91"),
       ofCraft(DHOKRA, "Harm to the maker", "One study of small workshops in Kondagaon lists hazardous materials and missing safety measures as a weakness.", "509aac6f-87f4-47b0-9f35-627239499849")
     ]
   },

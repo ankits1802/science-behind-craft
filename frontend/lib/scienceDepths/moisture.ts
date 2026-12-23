@@ -18,7 +18,7 @@ export const MOISTURE_DEPTH: IdeaDepth = {
       note: "Drawn by us as a guide, not to scale. The tubes are the wood's own cells, seen from the side.",
       keys: [
         { swatch: "var(--plate-wood)", label: "Wood" },
-        { swatch: "var(--atom-o)", label: "Water" }
+        { swatch: "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))", label: "Water" }
       ],
       panels: [
         panel("wood-along", "Water runs along the grain", "Water held in the walls of the cells moves about 10 to 15 times faster along the grain than across it.", "e28c617c-fd6f-441d-9161-283789f036ab"),

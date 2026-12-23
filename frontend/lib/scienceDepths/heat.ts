@@ -16,7 +16,7 @@ export const HEAT_DEPTH: IdeaDepth = {
         { swatch: "var(--dye-red-ochre)", label: "Red iron oxide" },
         { swatch: "var(--dye-lamp-black)", label: "Carbon" },
         { swatch: "var(--dye-cobalt)", label: "Cobalt in the glaze" },
-        { swatch: "var(--atom-o)", label: "Water" }
+        { swatch: "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))", label: "Water" }
       ],
       panels: [
         panel("heat-iron-dries", "Agate: water leaves the iron", "Heat more or less drives the water out of iron compounds in the stone, and what is left is the red ferric oxide.", "3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"),

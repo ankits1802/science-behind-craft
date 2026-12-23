@@ -86,7 +86,8 @@ export const AIR_DEPTH: IdeaDepth = {
       ofCraft(BAGRU, "Feeding the vat", "Once ready, a vat is kept “alive” by adding indigo, lime and jaggery all the time.", "ce32ea1f-8d6c-5512-861c-9d5acfdd5e6c"),
       ofCraft(BAGRU, "The dyer's eye", "A practised dyer reads the vat by its colour. There is no written recipe, and each family has its own way.", "17acc968-5872-573e-adae-4d531d12f277"),
       ofCraft(BAGRU, "A second dye on top", "After indigo, a bath of pomegranate peel and then one of alum give Bagru its green.", "4f5ca2b5-07ab-55fb-9a8d-8b999cfc06d9"),
-      ofCraft(AJRAKH, "A quicker vat", "Synthetic indigo with sodium hydrosulphite and caustic soda is ready in 3 to 4 days.", "94ec92f4-70e4-53be-80e9-ac0128ee0c10")
+      ofCraft(AJRAKH, "A quicker vat", "Synthetic indigo with sodium hydrosulphite and caustic soda is ready in 3 to 4 days.", "94ec92f4-70e4-53be-80e9-ac0128ee0c10"),
+      ofCraft(AKOLA, "Which indigo", "Indigo made by chemists is now used more often than the plant dye, even where the rest of the process is traditional.", "0d470d0d-15b3-566b-95e7-baa03b8b9c6c")
     ]
   },
   faults: {
@@ -94,6 +95,7 @@ export const AIR_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(SANGANER, "Too pale", "Indigo has a poor hold on cloth in water, so one dip gives only a pale sky blue.", "11b0e788-dd1f-5e48-8d15-dab89883092b"),
       ofCraft(DABU, "Lines in the pattern", "If the mud cracks while the cloth is dyed or dried, the pattern suffers. Skilled dyers open the pleats gently for this reason.", "e96d4cf2-05d7-5120-99ea-106bcb39c6e3"),
+      ofCraft(BAGRU, "Lines that tell", "Dye that slips through cracks in the mud leaves fine lines. They are often a sign of cloth resisted with dabu.", "f76db589-05a3-5109-b505-20c0cf693d84"),
       ofCraft(AKOLA, "Mud lost in the bath", "Clay stays on only because the indigo bath is cold and the dip is quick.", "a6e84c65-0bb2-5384-a0c2-7c4625068b3d"),
       ofCraft(MACHILI, "A vat past its time", "After those days the vat should not be used, and a new one of the right strength takes about a fortnight.", "5d86c37a-48df-568a-ac4e-e1d6d04d7e02")
     ]

@@ -39,15 +39,17 @@ export const SOFTENING_DEPTH: IdeaDepth = {
     ]
   },
   steps: {
-    title: "Heat, shape, hold, in four workshops",
+    title: "Heat, shape, hold, in three workshops",
     crafts: [
       {
         craft: GLASS,
         steps: [
           named("Melt overnight", "The charge melts in pots at 1250 to 1280 °C, for about 16 to 18 hours.", "2e033bd5-bfa3-5a7c-a235-93a5fec1493e"),
           named("Gather and shape", "A glob on an iron pole is worked until it looks rather like an ice-cream bar.", "4a92e382-52d4-510e-b87a-8b6858194cf7"),
+          named("Even it out", "At a coal furnace the sekaiwalla turns the rod until the half-soft glass is roughly a cylinder. Three workers at another furnace then draw it into a spiral.", "4a1156e6-bc97-57a8-a153-dd78e6e5ce98", "2a953cc9-f113-503f-b07a-a3f879339c16"),
           named("Cut the spiral", "The glass spiral is cut along one side with a diamond, and falls into open rings.", "26b627e0-068b-513a-8f22-5dc61a153d62"),
-          named("Straighten each ring", "A raw bangle is warmed over a small flame and pressed on an iron plate. The step is called sedhai.", "65cd8987-0dc7-5479-9b1c-463d94bab1d0")
+          named("Straighten each ring", "A raw bangle is warmed over a small flame and pressed on an iron plate. The step is called sedhai.", "65cd8987-0dc7-5479-9b1c-463d94bab1d0"),
+          named("Join the ends", "The two ends, now level, are heated over a kerosene lamp until they are one. This is judai, joining.", "f8e53ebb-849e-5ab1-ae7a-1636675c7565")
         ]
       },
       {
@@ -73,9 +75,12 @@ export const SOFTENING_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(GLASS, "Reading heat by colour", "Firemen once had no instruments. They judged the furnace by its glow, from first red at 500 to 550 °C to full white at 1500 °C.", "df3a49ff-1b86-5893-8404-654c598753fd"),
       ofCraft(GLASS, "Is the melt ready?", "A steel rod is dipped into the pot, and the glass on it is judged by eye.", "75463759-2f25-58e2-8652-e187a312805a"),
+      ofCraft(GLASS, "Where the heat goes", "In a pot furnace hot gas rises to the roof, sweeps down over the pots and leaves by a channel under the floor.", "ae96f7af-879c-5bd4-a17f-abe865c0e0a6"),
+      ofCraft(GLASS, "Open pot or closed", "Bangle glass melts in open pots. A closed one, called a Japanese pot, keeps furnace dust out of small batches of better glass.", "6975e1f9-63b8-54f5-a785-2d25deb9c38b"),
       ofCraft(GLASS, "Cooling under control", "Slow, planned heating and cooling takes the strain out of glass, so that it is not brittle.", "305d78bd-5562-500b-b25e-4ecf0560baea"),
       ofCraft(LAC, "Freshness", "A lac stick is good for one month. After that it is too hard to use.", "a2a73a0f-2577-53e6-b803-865076f48e74"),
       ofCraft(CANE, "Keep it turning", "A crooked bamboo is straightened over an open flame, and turned all the while so that no one spot gets too hot.", "4758e914-da3f-5ed2-92e5-b9734cdacfd0"),
+      ofCraft(CANE, "Bake for longer life", "Strong heat also destroys the starch and sugar in bamboo and kills the insects already in it.", "924abed4-74b5-5729-8146-b95e5406449b"),
       ofCraft(BAREILLY, "Damp first", "Thin cane is soaked, and bamboo lies in water for 2 hours.", "2bba60b1-94a0-536c-bffd-0ea11eb228a0")
     ]
   },
@@ -86,7 +91,8 @@ export const SOFTENING_DEPTH: IdeaDepth = {
       ofCraft(CANE, "Scraping after the torch", "Villagers who use a blowtorch on rattan have to scrape away the burns.", "6c624afd-d23c-5e7b-8d8e-190818f7b379"),
       ofCraft(GLASS, "Seeds and blisters", "Gas comes off as the glass melts. Bubbles left behind are called seeds if small and blisters if large.", "0f25b2ff-0b4e-5655-8cf3-8d829a8f963b"),
       ofCraft(GLASS, "Warm glass that cools too fast", "Flasks ride slowly through a long chamber as their heat falls, so that they do not break.", "bbd3f329-2e84-59fe-9885-b4a5390d8db3"),
-      ofCraft(GLASS, "The pot gives way", "Furnace pots lasted around 20 days before they cracked, visitors were told, and glass and fuel were lost with them.", "1031bdf1-c234-5e93-a0a9-f16f2c5bd5aa")
+      ofCraft(GLASS, "The pot gives way", "When a furnace pot cracks, the glass inside and the fuel that melted it are wasted.", "1031bdf1-c234-5e93-a0a9-f16f2c5bd5aa"),
+      ofCraft(GLASS, "Harm to the workers", "A survey of 2019 found people close to great heat and fumes, with little safety equipment and at risk of silicosis.", "2756759d-56e3-5a21-849d-9cc6d6828b3f")
     ]
   },
   found: {
@@ -95,6 +101,18 @@ export const SOFTENING_DEPTH: IdeaDepth = {
       said("The energy institute TERI wrote the firemen's skill down as a table that sets the colour inside the furnace beside a temperature.", "df3a49ff-1b86-5893-8404-654c598753fd"),
       said("Broken bangles are a raw material too. They are sorted by colour, pounded to powder and sent back to be melted.", "966364fd-3a75-50e8-a9e9-babf79a944a7"),
       said("On the lathe the lac goes on dry. The heat of friction is enough to lay it on the wood.", "7fee6004-37be-50ae-9cac-54807ee91807")
+    ]
+  },
+  differ: {
+    title: "How long a furnace pot lasts",
+    questions: [
+      {
+        question: "When does a glass pot crack?",
+        readings: [
+          said("Around 20 days on average, a survey was told.", "1031bdf1-c234-5e93-a0a9-f16f2c5bd5aa"),
+          said("Up to 75 days in one furnace of a single works. In the furnace beside it, which melts red glass, no pot passed 52. The selenium in that glass eats into the pot.", "e5e33bd3-0919-5a78-addf-5955fc0c1b20")
+        ]
+      }
     ]
   },
   related: [

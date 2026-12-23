@@ -1,13 +1,13 @@
 import type { SceneLayer } from "@/lib/scienceScenes";
 
 const AIR = "var(--raised)";
-const WATER = "var(--atom-o)";
+const WATER = "color-mix(in srgb, var(--dye-cobalt) 60%, var(--dye-quartz-white))";
 const STONE = "var(--plate-stone)";
 const HARD = "var(--dye-kesari)";
 const QUARTZ = "var(--dye-quartz-white)";
 const CHALCEDONY = "color-mix(in srgb, var(--dye-cobalt) 35%, var(--dye-quartz-white))";
 const CLAY = "var(--dye-red-ochre)";
-const DAMP_CLAY = "color-mix(in srgb, var(--atom-o) 14%, var(--dye-cloth))";
+const DAMP_CLAY = "color-mix(in srgb, var(--dye-cobalt) 12%, var(--dye-cloth))";
 const DRY_CLAY = "color-mix(in srgb, var(--dye-red-ochre) 16%, var(--dye-cloth))";
 const SODA = "var(--dye-turmeric)";
 const LAC = "var(--dye-madder)";
