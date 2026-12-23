@@ -127,13 +127,10 @@ test("expanding shows the head and the full report, and collapsing returns the c
   await expect(toggle(page)).toHaveText("Minimise the preview");
   await expect(page.getByText("The checklist, rule by rule")).toBeVisible();
   await expect(page.getByText("Open the page as it stands")).toBeVisible();
-  const open = await lastHeight(page);
-  expect(open).toBeGreaterThan(line * 4);
+  await expect.poll(() => lastHeight(page)).toBeGreaterThan(line * 4);
   await toggle(page).click();
   await expect(page.locator("#kv-full")).toBeHidden();
-  const closed = await lastHeight(page);
-  expect(closed).toBeLessThan(open);
-  expect(closed).toBe(line);
+  await expect.poll(() => lastHeight(page)).toBe(line);
 });
 
 test("the open card lists what the craft's facts could show and sets the page beside Kutch Ajrakh in one quiet line", async ({ page }) => {
