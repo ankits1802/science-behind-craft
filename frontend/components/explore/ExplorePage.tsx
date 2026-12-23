@@ -26,6 +26,20 @@ const COLUMNS: Readonly<Record<DoorCover["kind"], Columns>> = { making: NARROW, 
 function Door({ view, lead = false, side = "start", kicker }: { view: DoorView; lead?: boolean; side?: Side; kicker: string }) {
   const { door, cover } = view;
   const columns = (lead ? EVEN : COLUMNS[cover.kind])[side];
+  const wordsFirst = cover.kind === "science";
+  const picture = (
+    <div className={cn("min-w-0 lg:row-span-2 lg:row-start-1", columns.picture)}>
+      <DoorPicture view={view} priority={lead} />
+    </div>
+  );
+  const words = (
+    <div className={cn("grid min-w-0 content-start justify-items-start gap-3 lg:row-start-2", columns.words)}>
+      <p className="max-w-[44ch] font-reading text-body text-ink-2">{door.line}</p>
+      <SiteLink href={door.href} {...buttonLook({ variant: lead ? "primary" : "quiet", className: "max-sm:w-full" })} data-testid="door-link">
+        {door.action}
+      </SiteLink>
+    </div>
+  );
   return (
     <section
       aria-labelledby={`door-${door.key}`}
@@ -40,15 +54,8 @@ function Door({ view, lead = false, side = "start", kicker }: { view: DoorView; 
           {door.title}
         </h2>
       </div>
-      <div className={cn("min-w-0 lg:row-span-2 lg:row-start-1", columns.picture)}>
-        <DoorPicture view={view} priority={lead} />
-      </div>
-      <div className={cn("grid min-w-0 content-start justify-items-start gap-3 lg:row-start-2", columns.words)}>
-        <p className="max-w-[44ch] font-reading text-body text-ink-2">{door.line}</p>
-        <SiteLink href={door.href} {...buttonLook({ variant: lead ? "primary" : "quiet", className: "max-sm:w-full" })} data-testid="door-link">
-          {door.action}
-        </SiteLink>
-      </div>
+      {wordsFirst ? words : picture}
+      {wordsFirst ? picture : words}
     </section>
   );
 }
