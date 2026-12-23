@@ -29,6 +29,7 @@ from app.research.contribution_queue import (
 from app.research.knowledge_writes import FactProposal, ProposalReply
 
 from .claim_pages import published_claims, refresh_claim_pages
+from .contribution_queue_turns import in_turn
 from .cost_ledger import stream_spend
 from .fact_proposals import ProposalAdapters, ProposalRun, embed_sources, propose_fact_run
 
@@ -65,11 +66,7 @@ async def claim_next(session: AsyncSession, *, now: datetime) -> uuid.UUID | Non
         and_(QueuedProposal.state == CHECKING, QueuedProposal.leaseUntil <= now),
     )
     picked = await session.scalar(
-        select(QueuedProposal.id)
-        .where(ready, ~busy)
-        .order_by(QueuedProposal.availableAt, QueuedProposal.createdAt, QueuedProposal.id)
-        .limit(1)
-        .with_for_update(skip_locked=True, of=QueuedProposal)
+        in_turn(ready).where(ready, ~busy).limit(1).with_for_update(skip_locked=True, of=QueuedProposal)
     )
     if picked is not None:
         await session.execute(

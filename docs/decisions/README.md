@@ -333,6 +333,7 @@ flowchart LR
 | [0292](0292-a-stored-copy-is-deleted-before-its-row-the-public-photo-link-is-short-and-a-picture-keeps-only-what-is-listed.md) | A stored copy is deleted before its row, the public photo link is short, and a picture keeps only what is listed | · |
 | [0293](0293-personal-details-in-the-field-record-are-no-reason-to-hide-it.md) | Personal details in the field record are no reason to hide it: everyone in it consented, and an identity document stays under the legal floor | · |
 | [0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) | A field fact is held or erased, never deleted, and its quote is judged against the whole transcript | · |
+| [0295](0295-the-proposers-of-one-subject-take-turns-in-the-contribution-queue.md) | The proposers of one subject take turns in the contribution queue | · |
 
 ## How this document is kept true
 

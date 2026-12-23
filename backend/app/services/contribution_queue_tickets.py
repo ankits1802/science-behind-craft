@@ -4,7 +4,7 @@ import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select, tuple_
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
@@ -21,7 +21,9 @@ from app.research.contribution_queue import (
 )
 from app.research.knowledge_writes import FactProposal, ProposalReply
 
-__all__ = ["NOT_YOURS", "own_ticket", "queue_position", "recent_tickets", "ticket_of"]
+from .contribution_queue_turns import queue_position
+
+__all__ = ["NOT_YOURS", "own_ticket", "recent_tickets", "ticket_of"]
 
 NOT_YOURS = "No proposal of this account has the id {proposal_id}; propose_facts, propose_page and my_work give the ids."
 QUEUED_WORDS = (
@@ -65,17 +67,6 @@ async def ticket_of(
         message=_said(row, position, reply),
         notices=list(notices),
     )
-
-
-async def queue_position(session: AsyncSession, row: QueuedProposal) -> int:
-    ahead = await session.scalar(
-        select(func.count(QueuedProposal.id)).where(
-            QueuedProposal.state == QUEUED,
-            tuple_(QueuedProposal.availableAt, QueuedProposal.createdAt, QueuedProposal.id)
-            < tuple_(row.availableAt, row.createdAt, row.id),
-        )
-    )
-    return int(ahead or 0)
 
 
 async def own_ticket(session: AsyncSession, user: User, proposal_id: uuid.UUID) -> ProposalTicket:
