@@ -72,7 +72,7 @@ export const RUBBING_DEPTH: IdeaDepth = {
       }
     ],
     plates: [
-      plate(pictureOf("konark-stone-carving", "workshop-film-sanding-carved-face-960", [960, 640], "A hand rubbing sandpaper over a carved stone face", `${FILM_CREDIT}; filmed by Epictetus Photography`), "Konark: thin paper is used, and with care. Thick paper would leave the surface pitted.", "e1fdbbdd-797f-43a0-b8c7-161a60462248"),
+      plate(pictureOf("agra-marble-inlay", "marble-grinding-near-taj-2006-960", [960, 720], "Workers seated on the ground grind pieces of marble on small wheels turned with bows", "Photo: JJ Harrison, CC BY-SA 3.0, via Wikimedia Commons"), "Agra: marble is ground in several stages with graded hard grits, then rubbed on and on with pigments and wax.", "63b5ec3e-c171-5326-88c0-f90993dd5501"),
       plate(pictureOf("nizamabad-black-pottery", "workshop-film-hands-holding-turned-bottle-500", [450, 450], "Hands holding a smooth, unfired clay bottle", FILM_CREDIT), "Nizamabad: a pot turned smooth is burnished with a stone and rubbed with muslin, then dried in the sun.", "ca3c9e28-d304-4b6a-b132-e18eebc724bd")
     ]
   },
@@ -92,6 +92,7 @@ export const RUBBING_DEPTH: IdeaDepth = {
     rows: [
       ofCraft(MIRROR, "Most blanks fail", "One maker says three mirrors are often cast to get one that is fit to polish.", "d8bbc8ca-09be-5477-ba81-d70ba2708f1c"),
       ofCraft(MIRROR, "It goes dull", "The metal stains and tarnishes easily. It needs cleaning and polishing again from time to time.", "ff0d7756-4e6d-5f68-9b00-a68741a252a6"),
+      ofCraft(KONARK, "Pits from thick paper", "Sanding is done with great care and thin paper. Thick paper would leave the whole face pitted.", "e1fdbbdd-797f-43a0-b8c7-161a60462248"),
       ofCraft(BIDRI, "Water spoils it", "Tests on bidri metal found wet polishing unsuitable. It left a grey oxide that hinders the black finish.", "3b504b8f-6b15-402a-8785-d128fba5953e"),
       ofCraft(AGRA, "Rain undoes the work", "Rain is a weak acid. It dissolves marble and pits it, so marble outdoors in a wet climate always loses its polish.", "7233c2f2-80a2-48b3-aede-f60264d41403"),
       ofCraft(AGATE, "The dust is dangerous", "Of baking, chipping, grinding, drilling and polishing, grinding is the most hazardous to the worker.", "921242a7-db73-4eb7-afb9-d1efb95de3d4"),

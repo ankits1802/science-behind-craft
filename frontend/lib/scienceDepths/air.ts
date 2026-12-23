@@ -34,7 +34,7 @@ export const AIR_DEPTH: IdeaDepth = {
         said("By our count of the two formulas, that is two more atoms of hydrogen and nothing else.", "c41f6810-4a58-41dc-8dc2-dc58a75566fd", "50e31a09-c235-4a3f-a3af-1cc09f3a1b19")
       ],
       [
-        said("Two atoms are enough to take the colour away. Indigo is a flat molecule whose double bonds run on from one to the next, and that is what makes it so blue. Leucoindigo is not flat, the run is broken, and it is called indigo white.", "8e48953e-248f-4948-93d8-7a2e3c8da0f7")
+        said("The shape of the molecule makes the colour. Indigo is flat, and its double bonds run on from one to the next, which gives it such a deep colour. Leucoindigo is not flat, so the run is broken and the colour is gone. That form is called indigo white.", "8e48953e-248f-4948-93d8-7a2e3c8da0f7")
       ],
       [
         said("In a fermented vat living things do the work: bacteria change the indigo into its soluble form.", "512daf80-9d3a-5bf4-ab93-572f0072a85b"),
