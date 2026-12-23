@@ -165,7 +165,7 @@ test("the vat rests on blue in the air, and a GI day reads in words", () => {
 
 test("the institution footer is one line naming IIT Kharagpur and the citation promise", () => {
   const markup = renderToStaticMarkup(createElement(InstitutionFooter));
-  expect(markup).toContain("KalaVigyan, from IIT Kharagpur and its Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform. Every reader sentence is cited to a verbatim quote.");
+  expect(markup).toContain("KalaVigyan, from IIT Kharagpur and its Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform. Every fact is cited to a verbatim quote.");
   expect(markup.match(/<p/g)).toHaveLength(1);
 });
 

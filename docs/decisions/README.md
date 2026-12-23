@@ -336,6 +336,8 @@ flowchart LR
 | [0295](0295-the-proposers-of-one-subject-take-turns-in-the-contribution-queue.md) | The proposers of one subject take turns in the contribution queue | · |
 | [0296](0296-an-idea-page-may-show-a-change-by-photographs-of-its-two-states.md) | A page about one idea across crafts may show the change with photographs of its two states, and says when they are not one object | · |
 | [0297](0297-a-generated-workshop-sound-is-labelled-where-it-plays-and-never-stands-for-a-recording.md) | A generated workshop sound is labelled wherever it appears and never stands for a recording | · |
+| [0298](0298-a-scan-s-size-is-our-estimate-until-it-is-measured-and-only-its-own-page-may-open-the-camera.md) | A 3D scan's size is called an estimate until it is measured, and only the scan's own page may open the camera view | · |
+| [0299](0299-explore-has-a-door-only-to-what-exists-and-built-craft-pages-get-their-links-as-they-are-served.md) | Explore has a door only to what exists, and built craft pages get their feature links as they are served | · |
 
 ## How this document is kept true
 
