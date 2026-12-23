@@ -25,8 +25,8 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     claimId: "f2b5ac95-cdb7-5c93-ad86-18a99dc5cb84",
     title: "Chisel on marble",
     tool: "Diamond-tipped chisel",
-    photoId: "FIELD_REPOSITORY:cmwejqgby03c0cbta12jqpw7i",
-    seconds: 7,
+    photoId: null,
+    seconds: 5.5,
     prompt: "Close dry recording: a fine diamond-tipped chisel cutting into a marble slab, light careful taps and short scrapes on hard stone, no music, no voices"
   }),
   generated("konark-chisel-split", "bhubaneswar", { kind: "craft", slug: "Konark-Stone-Carving", name: "Konark Stone Carving" }, {
@@ -65,7 +65,7 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     claimId: "80b1995b-2823-4ca9-84a8-7c312c2f44ad",
     title: "Polishing on the wheel",
     tool: "Wheel and polishing stone",
-    photoId: "FIELD_REPOSITORY:cmu2ajql1005912ynmq13s2uv",
+    photoId: null,
     seconds: 7,
     prompt: "Close dry recording: a potter's wheel turning while a smooth stone is pressed against the revolving clay pot, soft steady whirr and gentle rubbing, no music, no voices"
   }),
@@ -82,8 +82,8 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     title: "Roughing out a root",
     tool: "Khail and plain chisels",
     photoId: "FIELD_REPOSITORY:cmxkte2sq0gmiuv1dze1dk50e",
-    seconds: 7,
-    prompt: "Close dry recording: a small steel chisel carving a dense bamboo root, quick short cuts and light hammer taps on the chisel, chips falling, no music, no voices"
+    seconds: 6.4,
+    prompt: "Close dry recording: a steel chisel cutting and paring a dense bamboo root by hand, quick continuous scraping cuts one after another from the first moment to the last, no hammer, no music, no voices"
   }),
   generated("bamboo-dao", "tripura", { kind: "craft", slug: "Bamboo-Root-Carving", name: "Bamboo Root Carving" }, {
     claimId: "9b06e749-418b-42cc-9f38-b341a4099f31",
@@ -93,13 +93,13 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     seconds: 7,
     prompt: "Close dry recording: a machete chopping the thick side roots off a bamboo root, separate sharp woody chops, no music, no voices"
   }),
-  generated("tripura-mat-loom", "tripura", { kind: "craft", slug: "Cane-Bamboo-Craft", name: "Tripura bamboo mats" }, {
+  generated("tripura-mat-loom", "tripura", { kind: "craft", slug: "Cane-Bamboo-Craft", name: "Cane and bamboo crafts" }, {
     claimId: "2bfd7ff9-05d5-5b2b-a1fe-669f4b793c3c",
     title: "Weaving bamboo strips",
     tool: "Hand-operated loom",
     photoId: null,
     seconds: 8,
-    prompt: "Close dry recording: a hand-operated loom weaving fine rigid bamboo strips into a mat, strips sliding and clicking, regular wooden knocks of the loom, no music, no voices"
+    prompt: "Close dry recording: wooden handloom at work, sharp rhythmic wooden clacks about one and a half per second without stopping, between clacks a stiff thin bamboo strip scraping as it is pushed across the threads, no music, no voices"
   }),
   generated("blue-sandpaper", "jaipur", { kind: "craft", slug: "Blue-Pottery-Of-Jaipur", name: "Blue Pottery of Jaipur" }, {
     claimId: "edfe5ed5-5668-5aef-90c5-0d149a06e084",
@@ -115,7 +115,7 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     tool: "Stones and a chakki",
     photoId: null,
     seconds: 8,
-    prompt: "Close dry recording: glass pieces crushed with a stone, brittle cracking, then a hand-turned stone quern grinding the glass to powder, gritty low rumble, no music, no voices"
+    prompt: "Close dry recording: glass pieces cracked with a stone for two seconds, then a stone quern grinding the broken glass to powder, loud continuous gritty crunching and stone rumble without pause until the end, no music, no voices"
   }),
   generated("sanganeri-block-fist", "jaipur", { kind: "craft", slug: "Sanganeri-Hand-Block-Printing", name: "Sanganeri Hand Block Printing" }, {
     claimId: "b2870436-8a45-41a5-8869-ca40b67742c2",
@@ -162,15 +162,7 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     title: "Burnishing on the lathe",
     tool: "Lathe and screw pine leaf",
     photoId: null,
-    seconds: 8,
+    seconds: 6.7,
     prompt: "Close dry recording: a small wood lathe turning while a dry stiff leaf is held against the spinning lacquered wood, motor hum and soft buffing hiss, no music, no voices"
-  }),
-  generated("madur-loom", "bengal", { kind: "category", slug: "Natural-Fibre-Grass-Work", name: "Madur mats" }, {
-    claimId: "0b660cac-ae32-5926-8e56-efc9b80ed401",
-    title: "Weaving reeds",
-    tool: "Bamboo frame loom",
-    photoId: null,
-    seconds: 8,
-    prompt: "Close dry recording: a hand-worked bamboo frame loom weaving a reed mat, stiff reeds slid between the threads, wooden beater knocking them into place, no music, no voices"
   })
 ];

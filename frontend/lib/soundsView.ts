@@ -1,7 +1,7 @@
 import { citationShape, sourceRefShape } from "@/lib/answerShapes";
 import { listedSourceNumbers } from "@/lib/citations";
-import { pageFieldPhotoShape, pageVoiceShape, type PageFieldPhoto, type PageVoice } from "@/lib/fieldVoicesContract";
-import { list, nullable, object, text, type Shape } from "@/lib/shape";
+import type { PageFieldPhoto, PageVoice } from "@/lib/fieldVoicesContract";
+import { list, number, object, text, type Shape } from "@/lib/shape";
 import { SOUND_PEAKS } from "@/lib/soundPeaks";
 import { GENERATED_CLIPS, type GeneratedClip, type SoundSource } from "@/lib/soundsClips";
 import { PLACES, type Place, type PlaceKey } from "@/lib/soundsPlaces";
@@ -16,18 +16,20 @@ export type SoundClaim = { id: string; text: string; level: string; citations: C
 export type SoundPage = { claims: SoundClaim[]; sources: SourceRef[] };
 export type FieldPage = { nextCursor: string | null; quotes: PageVoice[]; images: PageFieldPhoto[] };
 
+export type MapSpot = { key: string; latitude: number; longitude: number };
+
 export const soundPageShape: Shape<SoundPage> = object<SoundPage>({
   claims: list(object<SoundClaim>({ id: text, text, level: text, citations: list(citationShape) })),
   sources: list(sourceRefShape)
 });
-export const fieldPageShape: Shape<FieldPage> = object<FieldPage>({ nextCursor: nullable(text), quotes: list(pageVoiceShape), images: list(pageFieldPhotoShape) });
+export const mapSpotsShape: Shape<MapSpot[]> = list(object<MapSpot>({ key: text, latitude: number, longitude: number }));
 
-export type SoundPhoto = { src: string; kind: string; alt: string; credit: string; width: number; height: number };
+export type SoundPhoto = { src: string; alt: string; note: string; width: number; height: number };
 type Shared = { id: string; craft: { name: string; href: string }; title: string; tool: string; seconds: number; files: readonly { src: string; type: string }[]; peaks: readonly number[] };
 export type RecordedSound = Shared & { origin: "RECORDED"; caption: string; credit: string; creditHref: string };
 export type GeneratedSound = Shared & { origin: "GENERATED"; claim: SoundClaim; photo: SoundPhoto | null };
 export type Sound = RecordedSound | GeneratedSound;
-export type SoundPlace = Place & { key: PlaceKey; sounds: Sound[]; words: PageVoice[] };
+export type SoundPlace = Place & { key: PlaceKey; latitude: number; longitude: number; sounds: Sound[]; words: PageVoice[] };
 export type SoundsView = { places: SoundPlace[]; sources: SourceRef[]; recorded: number; generated: number; outlineCaption: string | null };
 
 export type SoundReads = {
@@ -35,11 +37,13 @@ export type SoundReads = {
   photos: ReadonlyMap<string, PageFieldPhoto>;
   words: ReadonlyMap<string, PageVoice>;
   outlineCaption: string | null;
+  spots: readonly MapSpot[];
 };
 
 export const pageKey = (source: Pick<SoundSource, "kind" | "slug">) => `${source.kind}:${source.slug}`;
 export const sourceHref = (source: Pick<SoundSource, "kind" | "slug">) => `/${source.kind === "craft" ? "crafts" : "categories"}/${source.slug}`;
 export const CATEGORY_PAGE_PATH = (slug: string) => `/categories/${encodeURIComponent(slug)}`;
+export const MAP_SPOTS_PATH = "/map/crafts";
 export const placeAnchor = (key: PlaceKey) => `place-${key}`;
 
 function recordedSound({ place: _place, craft, ...recording }: Recording): RecordedSound {
@@ -47,13 +51,14 @@ function recordedSound({ place: _place, craft, ...recording }: Recording): Recor
 }
 
 function photoOf(photo: PageFieldPhoto | undefined): SoundPhoto | null {
-  return photo ? { src: photo.imageUrl, kind: pictureKind(photo), alt: photo.alt, credit: photo.credit, width: photo.width, height: photo.height } : null;
+  return photo ? { src: photo.imageUrl, alt: photo.alt, note: pictureNote(photo), width: photo.width, height: photo.height } : null;
 }
 
-function pictureKind(photo: PageFieldPhoto): string {
-  const shown = /line drawing/i.test(photo.caption ?? photo.alt) ? "Line drawing from a workshop\u2019s tool table" : "Workshop photograph";
+function pictureNote(photo: PageFieldPhoto): string {
+  const shown = /line drawing/i.test(photo.caption ?? photo.alt) ? "Line drawing" : "Photograph";
   const label = photo.groups.find((group) => group.kind === "TOOL")?.label;
-  return label ? `${shown}, recorded as \u201c${label}\u201d` : shown;
+  const labelled = label ? `, labelled \u201c${label}\u201d` : "";
+  return `${shown} from the workshop\u2019s tool table${labelled}. Held by ${photo.rightsHolder}.`;
 }
 
 export function generatedSound(clip: GeneratedClip, reads: SoundReads): GeneratedSound | null {
@@ -73,14 +78,14 @@ export function generatedSound(clip: GeneratedClip, reads: SoundReads): Generate
   };
 }
 
-function placeOf(key: PlaceKey, reads: SoundReads): SoundPlace {
+function placeOf(key: PlaceKey, reads: SoundReads): SoundPlace[] {
+  const spot = reads.spots.find((one) => one.key === PLACES[key].mapKey);
   const real = RECORDINGS.filter((one) => one.place === key).map(recordedSound);
   const made = GENERATED_CLIPS.filter((clip) => clip.place === key).flatMap((clip) => generatedSound(clip, reads) ?? []);
   const words = MAKER_WORDS.filter((one) => one.place === key).flatMap((one) => reads.words.get(one.itemId) ?? []);
-  return { ...PLACES[key], key, sounds: [...real, ...made], words };
+  const sounds = [...real, ...made];
+  return spot && sounds.length > 0 ? [{ ...PLACES[key], key, latitude: spot.latitude, longitude: spot.longitude, sounds, words }] : [];
 }
-
-const recordedFirst = (place: SoundPlace) => (place.sounds.some((sound) => sound.origin === "RECORDED") ? 0 : 1);
 
 function sourcesOf(places: readonly SoundPlace[], reads: SoundReads): SourceRef[] {
   const cited = new Set(places.flatMap((place) => place.sounds).flatMap((sound) => (sound.origin === "GENERATED" ? sound.claim.citations.map((one) => one.sourceId) : [])));
@@ -89,13 +94,17 @@ function sourcesOf(places: readonly SoundPlace[], reads: SoundReads): SourceRef[
 }
 
 export function soundsView(reads: SoundReads): SoundsView {
-  const places = (Object.keys(PLACES) as PlaceKey[])
-    .map((key) => placeOf(key, reads))
-    .filter((place) => place.sounds.length > 0)
-    .sort((a, b) => recordedFirst(a) - recordedFirst(b) || b.latitude - a.latitude);
+  const places = (Object.keys(PLACES) as PlaceKey[]).flatMap((key) => placeOf(key, reads));
   const sounds = places.flatMap((place) => place.sounds);
   const recorded = sounds.filter((sound) => sound.origin === "RECORDED").length;
   return { places, sources: sourcesOf(places, reads), recorded, generated: sounds.length - recorded, outlineCaption: reads.outlineCaption };
+}
+
+export function steppedSound(view: SoundsView, id: string, step: number): { sound: Sound; place: SoundPlace; number: number; count: number } {
+  const all = view.places.flatMap((place) => place.sounds.map((sound) => ({ sound, place })));
+  const at = Math.max(0, all.findIndex((one) => one.sound.id === id));
+  const next = (at + step + all.length) % all.length;
+  return { ...all[next], number: next + 1, count: all.length };
 }
 
 export const soundNumbers = (view: SoundsView) => listedSourceNumbers(view.sources);

@@ -4,26 +4,13 @@ const PITCH = 4;
 const BAR = 2.6;
 const HEIGHT = 40;
 
-export function Wave({ peaks, recorded, progress = 0, className }: { peaks: readonly number[]; recorded: boolean; progress?: number; className?: string }) {
-  const played = Math.round(progress * peaks.length);
+export function Wave({ peaks, recorded, played = false, className }: { peaks: readonly number[]; recorded: boolean; played?: boolean; className?: string }) {
+  const tone = recorded ? (played ? "fill-indigo" : "fill-ink-2") : played ? "fill-indigo stroke-indigo" : "fill-none stroke-ink-2";
   return (
     <svg viewBox={`0 0 ${peaks.length * PITCH} ${HEIGHT}`} preserveAspectRatio="none" className={cn("block h-10 w-full", className)} aria-hidden="true" focusable="false" data-testid="sound-wave">
       {peaks.map((peak, index) => {
         const height = Math.max(2, (peak / 100) * (HEIGHT - 2));
-        const on = index < played;
-        const tone = recorded ? (on ? "fill-indigo" : "fill-ink-2") : on ? "fill-none stroke-indigo" : "fill-none stroke-ink-2";
-        return (
-          <rect
-            key={index}
-            x={index * PITCH + (PITCH - BAR) / 2}
-            y={(HEIGHT - height) / 2}
-            width={BAR}
-            height={height}
-            className={tone}
-            strokeWidth={1}
-            vectorEffect="non-scaling-stroke"
-          />
-        );
+        return <rect key={index} x={index * PITCH + (PITCH - BAR) / 2} y={(HEIGHT - height) / 2} width={BAR} height={height} className={tone} strokeWidth={1} vectorEffect="non-scaling-stroke" />;
       })}
     </svg>
   );

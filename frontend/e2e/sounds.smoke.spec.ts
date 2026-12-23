@@ -2,6 +2,7 @@ import { join } from "node:path";
 
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
+import { PREFERENCES_KEY } from "../lib/preferences";
 import { GENERATED_LABEL } from "../lib/soundsClips";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE } from "./production/matrix";
 
@@ -15,86 +16,120 @@ async function capture(page: Page, info: TestInfo, name: string, fullPage: boole
 async function opened(page: Page) {
   await page.goto(PATH);
   await expect(page.getByRole("heading", { level: 1, name: "Sounds of the workshop" })).toBeVisible();
-  await expect(page.getByTestId("sound")).toHaveCount(21);
-  await expect(page.getByTestId("sound-pin")).toHaveCount(10);
+  await expect(page.getByTestId("sound")).toHaveCount(20);
+  await expect(page.getByTestId("sound-pin")).toHaveCount(9);
 }
 
 const noSidewaysScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+const playing = (page: Page) => page.getByTestId("sound-stage");
+const clipped = (page: Page) => page.getByTestId("sound-progress").evaluate((overlay: HTMLElement) => overlay.style.clipPath);
+const withPictures = (page: Page) => page.route("**/api/field-voices/images/**", (route) => route.fulfill({ path: PICTURE, contentType: "image/jpeg" }));
 
 for (const [name, viewport] of [["360", SMALL_PHONE], ["1440", DESKTOP]] as const) {
   for (const scheme of SCHEMES) {
     test(`sounds at ${name} in ${scheme}`, async ({ browser }, info) => {
       const context = await browser.newContext(contextOptions(viewport, scheme));
       const page = await context.newPage();
+      await withPictures(page);
       await opened(page);
       await noSidewaysScroll(page);
+      await expect(page.getByTestId("sound-map")).toBeInViewport();
+      await expect(page.getByTestId("stage-play")).toBeInViewport({ ratio: 1 });
       await capture(page, info, `sounds-${name}-${scheme}`, true);
+      await capture(page, info, `sounds-${name}-${scheme}-first`, false);
+      await page.getByRole("link", { name: /^Play Bhubaneswar, 3 sounds/ }).click();
+      await expect(playing(page)).toContainText("Splitting a rock");
+      await expect(playing(page)).toContainText(GENERATED_LABEL);
+      const picture = playing(page).locator("img");
+      await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      expect(await page.evaluate(() => window.scrollY)).toBeLessThan(200);
+      await capture(page, info, `sounds-${name}-${scheme}-playing`, false);
       await context.close();
     });
   }
 }
 
-test("nothing loads until a press, then one clip plays with its label and a stop", async ({ page }, info) => {
+test("nothing loads until a press, then the player walks round with one clip and a stop that keeps focus", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (request) => {
     if (/\.(mp3|m4a|webm)$/.test(request.url())) asked.push(request.url());
   });
   await opened(page);
   expect(asked).toEqual([]);
-  await page.route("**/api/field-voices/images/**", (route) => route.fulfill({ path: PICTURE, contentType: "image/jpeg" }));
-  await page.getByRole("button", { name: "Play: Splitting a rock, Konark Stone Carving" }).click();
-  const picture = page.locator("#sound-konark-chisel-split img");
-  await picture.scrollIntoViewIfNeeded();
-  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  const bar = page.getByTestId("sounds-playing");
-  await expect(bar).toContainText(GENERATED_LABEL);
-  await capture(page, info, "sounds-playing", false);
-  expect(asked.every((url) => url.endsWith("konark-chisel-split.mp3"))).toBe(true);
-  expect(asked.length).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Play: Trimming side roots, Bamboo Root Carving" }).click();
-  await expect(bar).toContainText("Trimming side roots");
-  await expect(page.locator("[data-playing]")).toHaveCount(1);
-  await bar.getByRole("button", { name: "Stop" }).click();
-  await expect(bar).toHaveCount(0);
+  const play = page.getByTestId("stage-play");
+  await play.click();
+  await page.getByRole("button", { name: "Next sound" }).click();
+  await page.getByRole("button", { name: "Next sound" }).click();
+  await expect(playing(page)).toContainText("Trimming side roots");
+  await expect(playing(page)).toContainText(GENERATED_LABEL);
+  await expect.poll(() => asked.some((url) => url.endsWith("bamboo-dao.mp3"))).toBe(true);
+  await expect(page.locator('[data-playing][data-testid="stage-play"]')).toHaveCount(1);
+  await play.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-playing]")).toHaveCount(0);
+  await expect(play).toBeFocused();
+  await page.getByRole("button", { name: "Previous sound" }).click();
+  await expect(playing(page)).toContainText("Roughing out a root");
 });
 
-test("a map pin is reached by keyboard and plays its place, the recording first", async ({ page }) => {
+test("a map pin plays in place by keyboard and stops on a second press, the recording first", async ({ page }) => {
   await opened(page);
-  const pin = page.getByRole("link", { name: /^Nizamabad, 4 sounds\. First: A fired black plate, flicked\. Recorded$/ });
+  const pin = page.getByRole("link", { name: /^Play Nizamabad, 4 sounds\. First: A fired black plate, flicked\. Recorded$/ });
+  await page.getByRole("link", { name: /^Play Agra/ }).click();
+  await expect(playing(page)).toContainText("Emery wheel on a gemstone");
   await pin.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#place-nizamabad$/);
-  await expect(page.locator("[data-playing]")).toHaveCount(1);
+  await expect(playing(page)).toContainText("A fired black plate, flicked");
+  await expect(page).not.toHaveURL(/#/);
 });
 
-test("a clip that fails to load says so beside it", async ({ page }) => {
+test("a row in the index plays where it is pressed, with its label beside it", async ({ page }) => {
+  await opened(page);
+  const row = page.locator("#sound-bidri-wire-hammer");
+  await row.getByTestId("sound-play").click();
+  await expect(row.locator("[data-playing]")).toHaveCount(1);
+  await expect(row).toContainText(GENERATED_LABEL);
+  await row.getByTestId("sound-play").click();
+  await expect(page.locator("[data-playing]")).toHaveCount(0);
+  for (const made of await page.locator('[data-testid="sound"][data-origin="GENERATED"]').all()) await expect(made.getByTestId("sound-origin")).toHaveText(GENERATED_LABEL);
+});
+
+test("a clip that fails to load says so in the player", async ({ page }) => {
   await page.route("**/sounds/**/*.mp3", (route) => route.abort());
   await opened(page);
-  await page.getByRole("button", { name: "Play: Setting silver wire, Bidriware" }).click();
-  await expect(page.getByText("This sound did not load. Press play again.")).toBeVisible();
-  await expect(page.getByTestId("sounds-playing")).toHaveCount(0);
+  await page.getByRole("link", { name: /^Play Bidar/ }).click();
+  await expect(playing(page).getByText("This sound did not load. Press play again.")).toBeVisible();
+  await expect(page.locator("[data-playing]")).toHaveCount(0);
 });
 
 test("without script every sound has its own controls and its label", async ({ browser }, info) => {
   const context = await browser.newContext({ ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(PATH);
-  await expect(page.locator("audio[controls]")).toHaveCount(21);
-  await expect(page.getByTestId("sound-origin").filter({ hasText: GENERATED_LABEL })).toHaveCount(20);
+  await expect(page.locator("audio[controls]")).toHaveCount(20);
+  await expect(page.locator('[data-testid="sound"] [data-testid="sound-origin"]').filter({ hasText: GENERATED_LABEL })).toHaveCount(19);
+  await expect(page.getByTestId("sound-stage")).toBeHidden();
   await expect(page.getByTestId("sound-play").first()).toBeHidden();
   await noSidewaysScroll(page);
   await capture(page, info, "sounds-no-script", true);
   await context.close();
 });
 
-test("under reduced motion a clip still plays and stops", async ({ browser }, info) => {
-  const context = await browser.newContext({ ...contextOptions(DESKTOP, "dark"), reducedMotion: "reduce" });
+test("the wave sweeps while a clip plays, and stands still under either reduced-motion switch", async ({ browser }, info) => {
+  const context = await browser.newContext(contextOptions(DESKTOP, "dark"));
   const page = await context.newPage();
   await opened(page);
-  await page.getByRole("button", { name: "Play: Pounding dry clay, Nizamabad Black Pottery" }).click();
-  await expect(page.getByTestId("sounds-playing")).toContainText(GENERATED_LABEL);
-  await capture(page, info, "sounds-reduced-motion", false);
-  await page.getByRole("button", { name: "Stop: Pounding dry clay, Nizamabad Black Pottery" }).click();
-  await expect(page.locator("[data-playing]")).toHaveCount(0);
+  await page.getByRole("link", { name: /^Play Bidar/ }).click();
+  await expect.poll(() => clipped(page)).toMatch(/^inset\(0px? (?!100%)/);
   await context.close();
+  for (const reduced of ["system", "site"] as const) {
+    const still = await browser.newContext({ ...contextOptions(DESKTOP, "dark"), ...(reduced === "system" ? { reducedMotion: "reduce" as const } : {}) });
+    const quiet = await still.newPage();
+    if (reduced === "site") await quiet.addInitScript(([key]) => window.localStorage.setItem(key, JSON.stringify({ reducedMotion: true })), [PREFERENCES_KEY]);
+    await opened(quiet);
+    await quiet.getByRole("link", { name: /^Play Bidar/ }).click();
+    await expect.poll(() => clipped(quiet)).toBe("none");
+    await capture(quiet, info, `sounds-reduced-motion-${reduced}`, false);
+    await still.close();
+  }
 });

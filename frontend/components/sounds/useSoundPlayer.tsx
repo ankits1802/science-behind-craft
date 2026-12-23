@@ -4,12 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import type { Sound } from "@/lib/soundsView";
 
-export type Playing = { sound: Sound; place: string; progress: number };
 export type SoundPlayer = {
-  playing: Playing | null;
+  selected: string;
+  playing: string | null;
   failed: string | null;
-  play: (sound: Sound, place: string) => void;
+  play: (sound: Sound) => void;
   stop: () => void;
+  toggle: (sound: Sound) => void;
+  progressNow: () => number;
 };
 
 const PlayerContext = createContext<SoundPlayer | null>(null);
@@ -22,9 +24,7 @@ export function useSoundPlayer(): SoundPlayer {
 
 function useOneAudio() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const frameRef = useRef(0);
   const release = useCallback(() => {
-    cancelAnimationFrame(frameRef.current);
     const held = audioRef.current;
     audioRef.current = null;
     if (!held) return;
@@ -33,12 +33,17 @@ function useOneAudio() {
     held.pause();
   }, []);
   useEffect(() => release, [release]);
-  return { audioRef, frameRef, release };
+  const progressNow = useCallback(() => {
+    const audio = audioRef.current;
+    return audio && audio.duration > 0 ? Math.min(1, audio.currentTime / audio.duration) : 0;
+  }, []);
+  return { audioRef, release, progressNow };
 }
 
-export function SoundPlayerProvider({ children }: { children: ReactNode }) {
-  const { audioRef, frameRef, release } = useOneAudio();
-  const [playing, setPlaying] = useState<Playing | null>(null);
+export function SoundPlayerProvider({ first, children }: { first: string; children: ReactNode }) {
+  const { audioRef, release, progressNow } = useOneAudio();
+  const [selected, setSelected] = useState(first);
+  const [playing, setPlaying] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
   const stop = useCallback(() => {
@@ -47,32 +52,27 @@ export function SoundPlayerProvider({ children }: { children: ReactNode }) {
   }, [release]);
 
   const play = useCallback(
-    (sound: Sound, place: string) => {
+    (sound: Sound) => {
       release();
       setFailed(null);
+      setSelected(sound.id);
       const next = new Audio();
       audioRef.current = next;
-      const file = sound.files.find((one) => next.canPlayType(one.type) !== "") ?? sound.files[0];
-      next.src = file.src;
+      next.src = (sound.files.find((one) => next.canPlayType(one.type) !== "") ?? sound.files[0]).src;
       const fail = () => {
         if (audioRef.current !== next) return;
         stop();
         setFailed(sound.id);
       };
-      const follow = () => {
-        if (audioRef.current !== next) return;
-        const progress = next.duration > 0 ? Math.min(1, next.currentTime / next.duration) : 0;
-        setPlaying({ sound, place, progress });
-        frameRef.current = requestAnimationFrame(follow);
-      };
       next.onended = stop;
       next.onerror = fail;
-      setPlaying({ sound, place, progress: 0 });
-      next.play().then(follow, fail);
+      setPlaying(sound.id);
+      next.play().catch(fail);
     },
-    [audioRef, frameRef, release, stop]
+    [audioRef, release, stop]
   );
 
-  const player = useMemo(() => ({ playing, failed, play, stop }), [playing, failed, play, stop]);
+  const toggle = useCallback((sound: Sound) => (playing === sound.id ? stop() : play(sound)), [playing, play, stop]);
+  const player = useMemo(() => ({ selected, playing, failed, play, stop, toggle, progressNow }), [selected, playing, failed, play, stop, toggle, progressNow]);
   return <PlayerContext.Provider value={player}>{children}</PlayerContext.Provider>;
 }
