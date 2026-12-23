@@ -8,6 +8,7 @@ import { PUBLIC_REVALIDATE_SECONDS, partOrAbsent, publicFetch, type ServerFetchD
 import { parseShape, type Shape } from "@/lib/shape";
 import { MAP_LAYERS_PATH, mapLayerListShape } from "@/lib/regionContract";
 import { GENERATED_CLIPS, type SoundSource } from "@/lib/soundsClips";
+import { HEARD_GROUPS, heardSource } from "@/lib/soundsHeard";
 import { CATEGORY_PAGE_PATH, MAP_SPOTS_PATH, mapSpotsShape, pageKey, soundPageShape, soundsView, type SoundPage, type SoundsView } from "@/lib/soundsView";
 import { MAKER_WORDS } from "@/lib/soundsWords";
 
@@ -53,7 +54,8 @@ async function listed<T extends { itemId: string }>(read: (page: FieldVoicesList
 }
 
 export async function readSounds(deps?: Partial<ServerFetchDeps>): Promise<SoundsView> {
-  const sources = new Map(GENERATED_CLIPS.map((clip) => [pageKey(clip.source), clip.source]));
+  const heard = HEARD_GROUPS.flatMap((group) => group.facts.map(heardSource));
+  const sources = new Map([...GENERATED_CLIPS.map((clip) => clip.source), ...heard].map((source) => [pageKey(source), source]));
   const photographs = GENERATED_CLIPS.flatMap((clip) => (clip.photoId ? [{ slug: clip.source.slug, itemId: clip.photoId }] : []));
   const [pages, photos, words, layers, spots] = await Promise.all([
     Promise.all([...sources].map(async ([key, source]) => [key, await sourcePage(source, deps)] as const)),
