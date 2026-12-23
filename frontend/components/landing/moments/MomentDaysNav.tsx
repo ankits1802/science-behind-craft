@@ -35,7 +35,7 @@ export function MomentDaysNav<T>({ shown }: { shown: ShownMoment<T> }) {
         </a>
         {shown.isToday ? null : (
           <TextLink onClick={shown.today} className="text-inherit">
-            Today<span className="sr-only">’s moment</span>
+            <span className="sr-only">Back to </span>Today
           </TextLink>
         )}
       </p>

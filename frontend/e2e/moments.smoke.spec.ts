@@ -234,7 +234,7 @@ test("Back shows the craft its address names: a moment at its own address, today
   await expect(name).toHaveText(next);
   await page.goto(address, { waitUntil: "networkidle" });
   await expect(name).toHaveText(next);
-  await page.getByRole("button", { name: "Today’s moment" }).click();
+  await page.getByRole("button", { name: "Back to Today" }).click();
   await expect(name).toHaveText(today);
   await away();
   await expect(page).toHaveURL("/");
