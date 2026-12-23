@@ -26,7 +26,7 @@ export interface IndiaMapProps {
   className?: string;
 }
 
-export function IndiaMapBase({ underlay, frame = WHOLE_MAP, states, coast }: { underlay?: ReactNode; frame?: MapBox; states?: ReactNode; coast?: ReactNode }) {
+export function IndiaMapBase({ underlay, frame = WHOLE_MAP, states }: { underlay?: ReactNode; frame?: MapBox; states?: ReactNode }) {
   return (
     <>
       <MapPatterns />
@@ -34,7 +34,7 @@ export function IndiaMapBase({ underlay, frame = WHOLE_MAP, states, coast }: { u
       {underlay}
       {states === undefined ? <StateLines /> : states}
       <SaltFlats />
-      {coast === undefined ? <MapCoast /> : coast}
+      <MapCoast />
     </>
   );
 }
