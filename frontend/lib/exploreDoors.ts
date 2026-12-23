@@ -1,6 +1,6 @@
 export const EXPLORE_PATH = "/explore";
 
-export type DoorStill = { src: string; width: number; height: number; crop: readonly [number, number, number, number]; alt: string; name: string; credit: string };
+export type DoorStill = { src: string; width: number; height: number; crop: readonly [number, number, number, number]; alt: string; name: string; credit: string; creditHref?: string };
 export type ExploreDoor = {
   key: string;
   route: string;
@@ -68,6 +68,44 @@ export const EXPLORE_DOORS: readonly ExploreDoor[] = [
       credit: "Scan: the Centre’s workshop team, of a piece from the Centre’s workshops"
     },
     crafts: ["Nizamabad-Black-Pottery", "Blue-Pottery-Of-Jaipur", "Ghurni-Clay-Doll-Craft", "Krishnanagar-Terracotta", "Mud-Mirror-Work-Lippon-Painting"]
+  },
+  {
+    key: "real",
+    route: "/real",
+    href: "/real",
+    opens: "Is it real?",
+    title: "Check a piece before you buy",
+    line: "See what to look at on a piece, and how the making leaves that mark.",
+    action: "See what to look at",
+    still: {
+      src: "/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-960.jpg",
+      width: 960,
+      height: 720,
+      crop: [0, 0, 960, 720],
+      alt: "White marble coasters inlaid with small coloured stones, one leaning on their round box.",
+      name: "A parchinkari coaster set from Agra",
+      credit: "Photo: William Tunstall-Pedoe, CC BY-SA 4.0, via Wikimedia Commons",
+      creditHref: "https://commons.wikimedia.org/wiki/File:Parchinkari_white_marble_coaster_set_from_Agra_India.jpg"
+    },
+    crafts: ["Kutch-Bandhani", "Blue-Pottery-Of-Jaipur", "Bidriware", "Agra-Marble-Inlay"]
+  },
+  {
+    key: "exhibit",
+    route: "/exhibit",
+    href: "/exhibit",
+    opens: "Exhibition mode",
+    title: "Put a craft on a big screen",
+    line: "For a museum, a school or a workshop hall. It plays by itself and in silence, with every statement cited.",
+    action: "Set up a screen",
+    still: {
+      src: "/landing/film/nizamabad-black-pottery/desktop-3.webp",
+      width: 1920,
+      height: 1080,
+      crop: [800, 0, 1100, 1080],
+      alt: "A hand lifts a deep black dish out of the opened clay pot, over more black pottery.",
+      name: "Nizamabad Black Pottery",
+      credit: "Still from a film made at the Centre’s 2026 workshop, IIT Kharagpur"
+    }
   }
 ];
 
@@ -81,6 +119,10 @@ function routePattern(route: string): RegExp {
 }
 
 const EXPLORED = [EXPLORE_PATH, ...EXPLORE_DOORS.map((door) => door.route)].map(routePattern);
+
+export function opensExplore(href: string): boolean {
+  return /^\/explore\/?(?:[?#]|$)/.test(href);
+}
 
 export function withinExplore(pathname: string): boolean {
   return EXPLORED.some((pattern) => pattern.test(pathname));

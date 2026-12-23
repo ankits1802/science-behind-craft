@@ -7,6 +7,7 @@ import { soundPageShape } from "@/lib/soundsView";
 import { trailPageShape } from "@/lib/trailsView";
 
 import { momentPages } from "./momentFixtures";
+import { realPages } from "./realSmokeApi";
 import { NATIVE_CRAFT, smokeCraftPages } from "./smokeApi";
 import { soundsPages } from "./soundsSmokeApi";
 import { trailsFixture } from "./trailsSmokeApi";
@@ -20,7 +21,7 @@ for (const slug of WHOLE_CRAFTS) {
 
   test(`the smoke API's ${slug} page holds every feature's facts`, () => {
     const held = new Set(smokeCraftPages().get(slug)?.claims.map((claim) => claim.id));
-    const features = [momentPages(), trailsFixture().pages, soundsPages()] as Record<string, { claims: { id: string }[] }>[];
+    const features = [momentPages(), trailsFixture().pages, soundsPages(), realPages()] as Record<string, { claims: { id: string }[] }>[];
     const wanted = features.flatMap((pages) => pages[slug]?.claims ?? []);
     expect(wanted.filter((claim) => !held.has(claim.id))).toEqual([]);
   });

@@ -15,6 +15,7 @@ BINARY_SUFFIXES = frozenset(
         ".jpeg",
         ".gif",
         ".webp",
+        ".usdz",
         ".ico",
         ".avif",
         ".woff",
