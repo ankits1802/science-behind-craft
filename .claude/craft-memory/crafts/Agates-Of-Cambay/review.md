@@ -1,3 +1,58 @@
+# Review, round 2
+
+Render: run 51343069534 (1440 light and dark, 360 light and dark, with Figs. 13, 15, 17, 50, 57, 60 and 62 pressed). Gates: page 0b4129141eb5f5a5. Words: the page at commit 9a48859d, which has seven lines of words changed after the screens were taken; those I read as words and could not see on a screen.
+
+Read: every changed line of words in all chapters; the pressed states of the seven changed figures at 1440 light and at 360, and Figs. 13, 15, 50, 60 and 62 in dark; every changed chapter (2 to 17) whole at 1440 light, at half size, to see that nothing broke. The changed or newly cited sentences were laid beside their quotes: 28 facts through get_facts in this round (23 by id, five by search, one of those on the page of Bagh Prints; the dust measurement cited after the screens among them), the Nizamabad fact in round 1's pass and again from the craft's citations file, and two facts that belong to Agra's page from that file, since get_facts does not serve them under this craft. Every piece of chapter text that carries no citation was listed and read, down to twelve characters and in every kind of container, so that a short sentence such as round 1's "Water first, wheels later" could not slip by. Chapters whose words and figures did not change were not judged again.
+
+## Gates
+
+The gates ran on the page the screens show (0b4129141eb5f5a5), before the seven later lines of words; the coordinator's run on 9a48859d must confirm them. Every hard gate passes: 71 figures; 646 of 646 cited sentences resolve, to 83 sources; no console errors; no overflow; accessibility clean in four variants; 1,337,694 bytes at first paint and 1,971,938 after scroll, under the budget. Advisory: no blank columns, panel blanks, small labels, clipped labels or small targets. Seven dark strokes are named: two on the photograph of the toy cannon, which fade only on its white ground, and five thin lines in Fig. 15, which I looked at in dark at both widths and read without trouble.
+
+## The defects of round 1
+
+Must be fixed, all three mended:
+
+- D1, mended. Fig. 57 now prints both quotes whole: the Gazetteer's skilled workers are “all grown men, as women and children do not help”, and Possehl's grinders are men and women, “generally young”. Both match their quotes word for word. Fig. 60 prints “of whom 739 are workers”, 707 males and 32 females, and names the 134 children; a box, "The 134 children of 1961", gives the monograph's own words and a box, "What is not published", says that no fact gives their ages, their tasks or a count for today. Chapter 14 says the same of the young grinders, and the what-if chapter lists it among what nobody has measured. The quote reads "739 are workers707 males, 32 females and 134 children"; 707 and 32 make 739, so the page's sum is right. See N1 for the one clause that goes a step past the quote.
+- D2, mended. Fig. 13 is now "Two accounts of one red": two panels of equal size, "Water leaves" under Britannica 1911 and "Oxygen joins" under Matarasso and Roux 2000, each with its own citations, each stepped through Raw, In the heat and Fired. The caption says where the drawing goes past the sources, and the text says "We do not choose between the two" and points to what would settle it. The sentence on ancient beads says they are not Khambhat's and matches its quote.
+- D3, mended. Of the six sentences, "The mounts are London work" and "Water first, wheels later" are gone; "47 and a half times" and "about ten metres" are marked "by our sum"; the abrasive sentence is replaced by three that match their quotes (lac and carnelian dust in equal parts, grit from past drillings, chalcedony dust in the lustring drum); the opener of chapter 13 is cited to the karkhanedar fact and matches it.
+
+Should be fixed:
+
+- D4, mended. The three chemistry sentences now say "by an unsigned web summary", "reporting two studies we have not read".
+- D5, mended. Fig. 17's labels sit above their bars and the ranges stand clear at the right, at both widths.
+- D6, mended. Fig. 15 names every layer: dung cake, ash, stones, hole, pot, sawdust, lid, brick wall.
+- D7, mended. Fig. 50 shows Rs. 2.00, Rs. 4.00 and Rs. 5.00 as coins beside each job, and says what the rate does not say.
+- D8, mended. Chapter 13 opens with "None is of today: we found no present price, wage or turnover."
+- D9, mended. Fig. 21 now reads "By weight, of every 100 kg of nodules: 70 kg are waste, 30 kg go on"; the goats can be made out.
+- D10, mended. Fig. 42's map shares its row with the account of each period and no longer stands in an empty panel.
+- D11, mended. Fig. 62 says what was searched for and not found (another living Indian craft that drills stone beads, or fires agate), and Bagh's block maker replaces Chanhu-daro as kin of the bow drill. The screens show the older wording ("bores through wood"); the words at 9a48859d read "drills out the larger gaps of the pattern, in wood and not stone, with a hand drill and a bow called kamthi", which matches the quote.
+- D12, mended. No blank run remains beside Figs. 6, 17, 24 or 45.
+- D13, mended. The Nizamabad sentence now says what its quote says: red in an oxidising fire, Fe3O4 in a reducing one.
+
+Small:
+
+- D14, not seen again. The Listen button belongs to the frame every monograph shares and no changed word touches it; I did not open it on a screen this round. It may follow.
+- D15, eased, judged at half size. Fig. 44's labels read; one or two still sit on a grid line. It may follow.
+- D16, not mended. Fig. 33's panorama is still a short strip at 1440. It reads; it may follow.
+
+## New faults looked for
+
+Sentences that stop short of their quotes: one found, N2, and it is small because the same figure's "By water" state gives the qualifier. Statements with no citation: the uncited pieces are all headings, captions that say what is drawn, questions, feedback lines whose fact is cited in the same figure, lines marked as the page's own ("by our sum", "our reading", "we found no"), or figures read off a credited dataset (the rain and heat of Fig. 36). "The claim that it is comes with no test", in the what-if list, is a statement that something is absent, set beside the cited dust measurement; it stands. Three small things, none of which holds the page back:
+
+- N1 (small, may follow). Fig. 60: "The men and the women alone make 739, by our sum, so the children are counted on top." The sum is right and is marked as ours, and the quote is printed whole beside it. But the monograph does not say what the 134 children did, and the what-if heading "How young the workers are" leans the same way. Better: "so the 134 children are not among the 739; the monograph does not say here what they did."
+- N2 (small). Fig. 38: "The books printed in 1880 and 1964 write of boats." The monograph of 1964 says the stones "were in former times moved by country craft". "The book of 1964 writes of boats as the former way" would be exact. The "By water" state of the same figure already says the monograph "remembers only small coasting craft", so a reader who presses it is not misled.
+- N3 (note). Seven lines of words were changed after the screens (akik, the what-if list, Bagh). I judged them as words only. Each is one sentence in a text column that the screens show holding longer sentences, so I do not expect a change of layout, but no screen proves it.
+
+## Chapters
+
+Chapters 5 and 15, which failed, now pass. The other changed chapters (2, 3, 4, 6 to 14, 16, 17) pass as before: their changes are marks of the page's own reading, exact quotes, and the figure mends above, and nothing in them broke. The unchanged sections stand as judged in round 1. All 21 sections pass, every gate passes, and the new idea of the page stands as round 1 found it.
+
+## Verdict
+
+Every defect that had to be fixed is mended, and the changes brought in no fault that must be fixed. D14, D16, N1 and N2 may follow.
+
+---
+
 # Review, round 1
 
 Render: 51323520265 (at rest), 51322719227 (controls worked), 51325225141 (gates), page 9cb1a265.
@@ -170,4 +225,11 @@ Not judged: a real phone, a screen reader, the Hindi itself; 1440 dark; the phon
 
 19 of 21 sections pass. Chapter 5 does not, on D2; chapter 15 does not, on D1. D3 is spread over four chapters that otherwise pass. All three are mended with words and one redrawn figure; none needs new research.
 
-Verdict: FAIL
+Round 1 ended in the failing verdict, for D1, D2 and D3. Round 2, at the top of this file, replaces it.
+
+---
+
+# The verdict, round 2
+
+Verdict: PASS
+Page: 80b04172b49763aa
