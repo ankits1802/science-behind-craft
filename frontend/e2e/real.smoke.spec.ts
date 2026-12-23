@@ -107,7 +107,7 @@ for (const scheme of SCHEMES) {
       const name = `real-${craft.slug}-${DESKTOP.key}-${scheme}`;
       await picturesDrawn(page);
       await expect(page.getByTestId("real-mark").first()).toBeInViewport();
-      await expect(page.getByTestId("real-stage")).toBeInViewport();
+      await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 1 });
       await page.screenshot({ path: test.info().outputPath(`${name}-first-screen.png`) });
       for (const [index, mark] of (await page.getByTestId("real-mark").all()).entries()) {
         await mark.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3, behavior: "instant" }));
