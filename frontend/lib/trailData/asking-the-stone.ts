@@ -30,7 +30,7 @@ export const askingTheStone: Trail = {
         { part: "place", title: "Beside the bay", claims: ["723082ec-105f-5391-b6f6-cbdc69235ac3"] }
       ],
       season: { claim: "978f7fba-157b-4a7d-a87c-f182323950d8", tag: "Little stone can be stored for the rains" },
-      photo: { id: "ef6c6f68-d746-5344-ac0f-468426515da3", caption: "A carved wheel of the Sun Temple’s chariot at Konark." },
+      photo: { id: "93b6d239-5a93-58fb-809e-e211c72b6d3b", caption: "Figures in dancing poses on the Sun Temple at Konark." },
       detail: { id: "224d7006-231c-5774-a2b4-dd8d781ad939", caption: "A stone Ganesha, a handicraft of Odisha, photographed in Bhubaneswar." }
     },
     {
@@ -51,7 +51,7 @@ export const askingTheStone: Trail = {
         { part: "look", title: "A long eye and a wide forehead", claims: ["3b0f7f53-b42e-5e69-ab36-b9cd29407d54", "5c3a063a-c171-5dbc-b06c-999412b5440f", "be40f88d-d812-5ae9-b5d7-f3d5588340f0", "84a78366-6d1d-46a1-a901-6348f370d000"] }
       ],
       season: { claim: "716d165d-07d7-440e-b108-ac49a96417c6", tag: "In summer heat, carving needs shade" },
-      photo: { id: "eb921fb0-892a-5ca7-a4c3-01d0041a22fc", caption: "A statue of the goddess Lakshmi made by a Mamallapuram sculptor and kept for sale." },
+      photo: { id: "eb921fb0-892a-5ca7-a4c3-01d0041a22fc", caption: "A statue of the goddess Lakshmi made by a Mamallapuram sculptor and kept for sale.", focal: [0, 0, 1, 0.3] },
       detail: { id: "c73c2cc9-1348-5ed3-a576-adce871d539c", caption: "The Bhima and Dharmaraja rathas at Mahabalipuram." }
     },
     {
