@@ -144,7 +144,8 @@ def test_a_natural_earth_zip_is_unpacked_only_when_it_holds_its_shapefile(tmp_pa
 
 def test_the_extract_and_the_mineral_sites_are_checked_for_their_format(tmp_path: Path) -> None:
     osm, mrds = map_downloads(["osm", "mrds"])
-    assert osm.addresses == (OSM_WATERS.url, *OSM_WATERS.mirrors) and mrds.addresses == (MRDS.url, *MRDS.mirrors)
+    assert osm.addresses == (OSM_WATERS.url, *OSM_WATERS.mirrors)
+    assert mrds.addresses == (MRDS.url, *MRDS.mirrors)
     assert osm.check(_written(tmp_path / "a.pbf", PBF)) is None
     assert osm.check(_written(tmp_path / "b.pbf", HTML)) == "not an OpenStreetMap PBF file"
     assert mrds.check(_written(tmp_path / "c.zip", HTML)) == "not a zip archive"
