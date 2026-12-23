@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 
-import nextConfig, { APPROVED_MONOGRAPHS, CONTENT_SECURITY_POLICY, MEDIA_BUCKET_ORIGIN, WEB_PICTURE_SOURCE } from "../next.config";
+import nextConfig, { APPROVED_MONOGRAPHS, CONTENT_SECURITY_POLICY, MEDIA_BUCKET_ORIGIN, SCAN_ROUTES, WEB_PICTURE_SOURCE } from "../next.config";
 
 const COMPONENTS = join(__dirname, "..", "components");
 
