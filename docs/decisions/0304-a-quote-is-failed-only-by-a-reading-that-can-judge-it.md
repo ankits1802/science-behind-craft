@@ -36,12 +36,14 @@ Date: 2026-12-24. Status: accepted.
 1. **Supplied text only passes.** A source whose supplied text holds all its quotes is not fetched and
    records `SUPPLIED`, as before. Otherwise its page is read and judged as any other, and a quote the
    supplied text holds passes whatever the page says. No supplied text is treated as the whole work.
-2. **An archived copy only passes.** When a page cannot be read, or reads with none of its source's
-   quotes, and the source records a snapshot
-   (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`), the snapshot is read and a quote found
-   in it passes. A quote not found there keeps its verdict. A page holding none of a supplied
-   source's quotes, even a lone one, judges none of them, since that page is one the fetcher once
-   could not read; a truly wrong lone quote there stays undecided.
+2. **An archived copy only passes, and never overrides a live page read whole.** The snapshot the
+   source records (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`) is read only when the
+   page cannot be reached, is refused (a page with no main text is one refusal), or is a shell: fewer
+   than `SHELL_PAGE_WORDS` = 20 words, holding none of the quotes. A quote found there passes; one not
+   found keeps its verdict. A longer live page that no longer says what was quoted fails the quote,
+   whatever an older snapshot says. A page holding none of a supplied source's quotes, even a lone
+   one, judges none of them, since that page is one the fetcher once could not read; a truly wrong
+   lone quote there stays undecided.
 3. **A re-read closes up what an earlier reading split, and nothing more.** The re-check also finds a
    quote whose text differs from the reading only in these ways (`research/quotes.reread_found`), each
    seen in failed quotes:
@@ -50,7 +52,8 @@ Date: 2026-12-24. Status: accepted.
    - a space before punctuation (`colour ,`);
    - a spaced or line-end hyphen between two letters (`pre- existing`, `jewellery -making`,
      `grey - blue` now read `greyblue`).
-   No space is added, none beside a figure or a decimal point is dropped, and the quote's first and
+   No space is added, none beside a figure or a decimal point is dropped, no spacing changes in the word
+   next to a figure or its unit (`5 g old` is not `5 gold`), and the quote's first and
    last words stay whole, hyphenated compounds included. A case that cannot be told apart from
    another meaning stays failed: `sta tes` and `hamm er` (both halves could be words), and
    `producing kalachatty` where the reading says `kalachatty-handcrafted` (as `toxic` would pass
@@ -80,11 +83,16 @@ verdict (a migration for one night's work).
   pass them.
 - A supplied source whose extract misses a quote is now fetched, so it can count towards a night when
   the fetcher is away, and can be re-titled from its page.
+- A shell of 20 words or more is read as a page: its lone quote fails, and its several quotes stay
+  unjudged.
+- Once the night's first `FETCHER_OUTAGE_MIN` reads are all unreachable, no further snapshot is asked
+  until a page reads.
 - A later library upgrade that changes letters, not spacing, would fail quotes again. The night's
   `quotesFailed` count is where that shows.
 
 ## How this record is kept true
 
 It is not edited after acceptance except to mark it superseded. Its rules are tested by
-`backend/tests/upkeep/test_quote_recheck.py`, `backend/tests/db/test_nightly_upkeep_db.py` and
-`backend/tests/db/test_claim_holds_db.py`.
+`backend/tests/upkeep/test_quote_recheck.py`, `test_quote_recheck_archive.py` and
+`test_reread_found.py` beside it, `backend/tests/db/test_quote_recheck_db.py`,
+`backend/tests/db/test_nightly_upkeep_db.py` and `backend/tests/db/test_claim_holds_db.py`.

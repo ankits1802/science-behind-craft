@@ -106,7 +106,8 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   that answered 200 without its content), so no verdict is written that night, the source records
   `FETCHED` with the problem `no quote found; not judged on one reading`, its quotes count in
   `quotesUndecided`, and no title is read from that page. Another source with one quote, or one with
-  at least one quote found, is judged as above. A recorded snapshot may still pass a quote.
+  at least one quote found, is judged as above. A shell of fewer than
+  `SHELL_PAGE_WORDS` = 20 words has its recorded snapshot read, which may pass a quote.
 - **A supplied source.** When a `READY` `SuppliedSource` links it (its `sourceIds` holds the source's
   id, written by `supplied_sources_gate.keep_supplied`), its quotes are first looked for in the text
   supplied, every linked row's text joined with `PASSAGE_SEPARATOR` in the order they were supplied
@@ -116,11 +117,13 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   extract's passes standing; when the page cannot be read the source records `SUPPLIED` with the
   reason as its problem, `failures` returns to 0, and each quote the extract does not hold keeps its
   verdict.
-- **An archived copy.** When a page cannot be read, or reads with none of its source's quotes,
-  and the source records a snapshot
-  (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`), the snapshot is read and a quote found
-  in it is `PASS`. It fails none. So a night makes at most two fetches a source, 100 in all, about 58 minutes if every one
-  ran to 35 seconds, inside the job's 60; the night commits once, at its end.
+- **An archived copy.** The recorded snapshot (`externalIds.archivedUrl`, else
+  `SourceUpkeep.archiveUrl`) is read only when the page cannot be reached, is refused, or is a shell
+  of fewer than 20 words holding none of the quotes; a live page read whole is never overridden. A
+  quote found in the snapshot is `PASS`. It fails none. So a night makes at most two fetches a source,
+  100 in all, and the night commits once, at its end. When the first `FETCHER_OUTAGE_MIN` = 3 reads are
+  all unreachable, no further snapshot is asked, so an outage night makes at most 53 fetches, about 31
+  minutes at 35 seconds each, inside the job's 60, and writes nothing.
 - **A fetch that fails** fails no quote; only an extract or a snapshot can pass one then. A refusal (robots, content type, size, an address the
   fetcher will not read) records `REFUSED` and its reason; a failure (gone, unreachable, rate
   limited) records `FAILED` with its kind and status and adds one to `failures`, which returns to

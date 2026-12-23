@@ -32,6 +32,7 @@ __all__ = [
     "QUOTE_RECHECK_AFTER",
     "QUOTE_RULES_SINCE",
     "QUOTE_SOURCES_PER_NIGHT",
+    "SHELL_PAGE_WORDS",
     "CitedQuote",
     "DueSource",
     "QuotesReport",
@@ -47,6 +48,7 @@ QUOTE_SOURCES_PER_NIGHT = 50
 QUOTE_RECHECK_AFTER = timedelta(days=30)
 FAILING_RECHECK_AFTER = timedelta(days=7)
 FETCHER_OUTAGE_MIN = 3
+SHELL_PAGE_WORDS = 20
 QUOTE_RULES_SINCE = datetime(2027, 1, 3, tzinfo=UTC)
 HTTPS_PREFIX = "https://"
 PASS = "PASS"
@@ -80,6 +82,7 @@ class SourceCheck:
     undecided: int = 0
     unreachable: bool = False
     title: str | None = None
+    shell: bool = False
 
 
 @dataclass
@@ -125,13 +128,13 @@ def fails_every_quote(
     return (supplied or len(quotes) > 1) and failed == len(quotes)
 
 
-async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
+async def check_source(fetcher: Fetcher, due: DueSource, *, archive: bool = True) -> SourceCheck:
     held = {} if due.supplied is None else _passes(due.supplied, due.quotes)
     if due.supplied is not None and len(held) == len(due.quotes):
         return SourceCheck(due.source_id, SUPPLIED, verdicts=held)
     check = await _read_page(fetcher, due)
     unread = check.outcome != "FETCHED"
-    if due.snapshot and (unread or PASS not in check.verdicts.values()):
+    if archive and due.snapshot and (unread or check.shell):
         archived = await _archived_passes(fetcher, due.snapshot, due.quotes)
         if archived is not None:
             held |= archived
@@ -169,9 +172,10 @@ async def _read_page(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         unreachable = failure.kind == UNAVAILABLE and failure.status is None
         return SourceCheck(due.source_id, "FAILED", problem, unreachable=unreachable)
     verdicts = quote_verdicts(page.text, truncated=page.truncated, quotes=due.quotes)
+    shell = len(page.text.split()) < SHELL_PAGE_WORDS and PASS not in verdicts.values()
     if fails_every_quote(verdicts, due.quotes, supplied=due.supplied is not None):
-        return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND)
-    return SourceCheck(due.source_id, "FETCHED", verdicts=verdicts, title=read_title(page))
+        return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND, shell=shell)
+    return SourceCheck(due.source_id, "FETCHED", verdicts=verdicts, title=read_title(page), shell=shell)
 
 
 def fetcher_down(checks: Sequence[SourceCheck]) -> bool:
@@ -228,7 +232,8 @@ async def recheck_quotes(
 ) -> QuotesReport:
     report = QuotesReport()
     for due in await sources_due(session, now=now, limit=limit):
-        report.checks.append(await check_source(fetcher, due))
+        away = fetcher_down(report.checks)
+        report.checks.append(await check_source(fetcher, due, archive=not away))
     if fetcher_down(report.checks):
         report.fetcher_unavailable = True
         return report

@@ -71,6 +71,10 @@ SPLIT_HYPHEN = re.compile(r"(?<=[^\W\d_])(?: - |- | -)(?=[^\W\d_])")
 SPACE_BEFORE_PUNCTUATION = re.compile(r"(?<=[^\W\d_]) (?=[,;:.!?](?!\d))")
 SPLIT_WORD = re.compile(r"(?<![^\W_'])([a-z]+) (?=([a-z]+)(?![^\W_]))")
 VOWEL = re.compile("[aeiouy]")
+LETTERS_AT_END = re.compile(r"[^\W\d_]*\Z")
+LETTERS_AT_START = re.compile(r"\A[^\W\d_]*")
+FIGURE_BEFORE = re.compile(r"\d[^\w]*\Z")
+FIGURE_AFTER = re.compile(r"\A[^\w]*\d")
 ONE_LETTER_WORDS = frozenset("aio")
 STOP_WORDS = frozenset(
     {
@@ -171,14 +175,25 @@ def reread_found(quote: str, key: str) -> bool:
 
 
 def _earlier_spacings(needle: str) -> list[tuple[int, int, str]]:
-    hyphens = [(*found.span(), "(?: ?- ?)?") for found in SPLIT_HYPHEN.finditer(needle)]
+    hyphens = [
+        (*found.span(), "(?: ?- ?)?")
+        for found in SPLIT_HYPHEN.finditer(needle)
+        if not _beside_a_figure(
+            LETTERS_AT_END.sub("", needle[: found.start()]), LETTERS_AT_START.sub("", needle[found.end() :])
+        )
+    ]
     punctuation = [(*found.span(), " ?") for found in SPACE_BEFORE_PUNCTUATION.finditer(needle)]
     words = [
         (found.end(1), found.end(1) + 1, " ?")
         for found in SPLIT_WORD.finditer(needle)
-        if _fragment(found[1]) or _fragment(found[2])
+        if (_fragment(found[1]) or _fragment(found[2]))
+        and not _beside_a_figure(needle[: found.start(1)], needle[found.end(2) :])
     ]
     return [*hyphens, *punctuation, *words]
+
+
+def _beside_a_figure(before: str, after: str) -> bool:
+    return FIGURE_BEFORE.search(before) is not None or FIGURE_AFTER.search(after) is not None
 
 
 def _fragment(letters: str) -> bool:
