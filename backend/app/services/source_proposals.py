@@ -20,7 +20,7 @@ from app.research.source_proposals import ADDED, REFUSED, SourceProposal, Source
 from . import audit
 from .candidate_gates import first_gates
 from .candidate_sources import ReadSource, read_source
-from .claim_holds import is_held
+from .claim_holds import FAILED_QUOTE, is_held
 from .open_work import open_task
 from .proposal_writes import cite_proposal
 from .task_reservations import complete_task, give_back_task
@@ -64,7 +64,9 @@ async def propose_source(
         ]
     )
     outcomes = first_gates(
-        Candidate(ref=SOURCE_REF, statement=claim.text, field=claim.field), [r.cited for r in read]
+        Candidate(ref=SOURCE_REF, statement=claim.text, field=claim.field),
+        [r.cited for r in read],
+        await _standing_quotes(session, claim.id),
     )
     passed = all(outcome.passed for outcome in outcomes)
     added = await _added(session, claim.id, read, ask) if passed else 0
@@ -109,6 +111,17 @@ async def _cited(session: AsyncSession, claim_id: uuid.UUID) -> list[tuple[uuid.
         select(ClaimSource.sourceId, ClaimSource.quote).where(ClaimSource.claimId == claim_id)
     )
     return [(source_id, quote) for source_id, quote in rows.all()]
+
+
+async def _standing_quotes(session: AsyncSession, claim_id: uuid.UUID) -> list[str]:
+    rows = await session.scalars(
+        select(ClaimSource.quote).where(
+            ClaimSource.claimId == claim_id,
+            ClaimSource.quote.is_not(None),
+            ClaimSource.quoteCheck != FAILED_QUOTE,
+        )
+    )
+    return [str(quote) for quote in rows.all()]
 
 
 def _refuse_cited_quotes(proposal: SourceProposal, quoted: Collection[str | None]) -> None:

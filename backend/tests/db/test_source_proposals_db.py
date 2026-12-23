@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.models import AuditLog, ClaimSource, TaskReservation, User
+from app.models import AuditLog, Claim, ClaimSource, TaskReservation, User
 from app.research.open_work import TaskSubject, task_key
 from app.research.source_proposals import SourceProposal
 from app.services.claim_holds import held_claim_ids
@@ -17,7 +17,7 @@ from app.services.task_reservations import claim_task
 from app.services.work_grades import DoiRegistries
 
 from ..knowledge_writes.fakes import PAGE_URL, QUOTE, FakeFetcher, page
-from .claim_holds_seed import HELD, SLUG, SOUND, held_session
+from .claim_holds_seed import HELD, SLUG, SOUND, SOURCES, held_session
 
 pytestmark = pytest.mark.db
 
@@ -106,3 +106,36 @@ async def test_an_unknown_fact_a_cited_quote_and_another_fact_s_task_are_refused
         await propose_source(session, proposal(claim_id=SOUND, quote=str(cited)), ask(researcher))
     with pytest.raises(InvalidInput, match="lists other facts than"):
         await propose_source(session, proposal(claim_id=SOUND, taskKey=RESOURCE_KEY), ask(researcher))
+
+
+FIGURED = "The cloth is dipped in the vat 40 times."
+
+
+async def figured_fact(session: AsyncSession, *, held_check: str) -> None:
+    fact = await session.get(Claim, SOUND)
+    assert fact is not None
+    fact.text = FIGURED
+    session.add(
+        ClaimSource(
+            claimId=SOUND,
+            sourceId=SOURCES["one"],
+            quote="Printers count 40 dips in the vat",
+            quoteCheck=held_check,
+            relation="DIRECT",
+        )
+    )
+    await session.flush()
+
+
+async def test_a_quote_without_the_figure_joins_a_fact_whose_held_quote_carries_it(
+    session: AsyncSession, researcher: User
+) -> None:
+    await figured_fact(session, held_check="PASS")
+    reply = await propose_source(session, proposal(SOUND), ask(researcher))
+    assert (reply.outcome, reply.quotes_added) == ("ADDED", 1)
+
+
+async def test_a_failed_held_quote_carries_no_figure(session: AsyncSession, researcher: User) -> None:
+    await figured_fact(session, held_check="FAIL")
+    reply = await propose_source(session, proposal(SOUND), ask(researcher))
+    assert (reply.outcome, reply.quotes_added) == ("REFUSED", 0)
