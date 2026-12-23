@@ -3,7 +3,7 @@ from collections.abc import AsyncIterator
 from datetime import timedelta
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import AuditLog, Claim, Craft, Source, SourceUpkeep
@@ -25,7 +25,7 @@ from app.services.open_work_subjects import subject_by_key
 from app.services.review_queue_select import QueueScope, pending_conditions
 from app.services.upkeep_healing import CLAIMS_HELD, heal
 from app.services.upkeep_links import rotten_source_ids
-from app.services.upkeep_quotes import FAILING_RECHECK_AFTER, sources_due
+from app.services.upkeep_quotes import FAILING_RECHECK_AFTER, QUOTE_RULES_SINCE, sources_due
 
 from .claim_holds_seed import (
     ARCHIVED_ONLY,
@@ -133,11 +133,11 @@ async def test_the_nightly_healing_records_holds_and_attaches_archives(session: 
 async def test_a_failing_source_is_checked_again_after_a_week(session: AsyncSession) -> None:
     session.add(SourceUpkeep(sourceId=SOURCES["two"], checkedAt=CHECKED, outcome="FETCHED"))
     await session.flush()
-    soon = {
-        due.source_id for due in await sources_due(session, now=CHECKED + timedelta(days=3), limit=100_000)
-    }
+    ruled = QUOTE_RULES_SINCE + timedelta(days=1)
+    await session.execute(update(SourceUpkeep).values(checkedAt=ruled))
+    soon = {due.source_id for due in await sources_due(session, now=ruled + timedelta(days=3), limit=100_000)}
     later = {
-        due.source_id for due in await sources_due(session, now=CHECKED + timedelta(days=8), limit=100_000)
+        due.source_id for due in await sources_due(session, now=ruled + timedelta(days=8), limit=100_000)
     }
     assert SOURCES["two"] not in soon and SOURCES["rotten"] not in soon
     assert SOURCES["two"] in later and SOURCES["rotten"] in later

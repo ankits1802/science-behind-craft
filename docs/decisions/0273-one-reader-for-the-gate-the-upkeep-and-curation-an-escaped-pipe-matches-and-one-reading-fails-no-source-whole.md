@@ -21,6 +21,7 @@ tool's table rows are read and how quotes match), [decision 0101](0101-knowledge
 | The curation tool's reader and its table rows | [decision 0051](0051-curation-tooling.md), item 3 |
 | The nightly re-check and the hold it drives | [decision 0101](0101-knowledge-architecture-for-every-craft.md), items 5 and 11 |
 | A table row holding a list, read line by line | [decision 0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
+| What later amended it | [decision 0304](0304-a-quote-is-failed-only-by-a-reading-that-can-judge-it.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

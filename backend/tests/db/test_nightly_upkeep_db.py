@@ -169,6 +169,29 @@ async def test_the_one_off_recheck_passes_only_the_failing_quotes_now_found_and_
     assert written.lifted == [claim_id] and claim_id in refreshed
 
 
+async def test_a_failed_quote_judged_before_the_new_rules_is_due_first_and_read_from_its_snapshot(
+    session: AsyncSession,
+) -> None:
+    snapshot = f"https://web.archive.org/web/20251106063657id_/{SITE}/sealed"
+    await cited(
+        session,
+        6,
+        ["gives the cloth its first yellow"],
+        url=f"{SITE}/sealed",
+        externalIds={"archivedUrl": snapshot},
+    )
+    await session.execute(
+        update(ClaimSource).where(ClaimSource.id == claim_source_id(60)).values(quoteCheck="FAIL")
+    )
+    session.add(SourceUpkeep(sourceId=source_id(6), checkedAt=LATELY, outcome="REFUSED"))
+    await session.flush()
+    due = await sources_due(session, now=NOW, limit=100_000)
+    assert (due[0].source_id, due[0].snapshot) == (source_id(6), snapshot)
+    fetcher = ScriptedFetcher({snapshot: fetched_page(snapshot, TEXT)})
+    await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
+    assert await quote_checks(session, 6) == {claim_source_id(60): "PASS"}
+
+
 async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession) -> None:
     fetcher = ScriptedFetcher({f"{SITE}/gone": gone(SITE)})
     await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
@@ -195,7 +218,7 @@ def supplied(user_id: uuid.UUID, text: str, linked: list[uuid.UUID]) -> Supplied
     )
 
 
-async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetched(
+async def test_a_supplied_extract_passes_its_quotes_and_fails_none_it_does_not_hold(
     session: AsyncSession,
 ) -> None:
     quotes = ["four times before it dries", "212 households of block printers", "fixes the indigo blue"]
@@ -208,7 +231,7 @@ async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetc
     await session.flush()
     fetcher = ScriptedFetcher({})
     await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
-    assert CENSUS_URL not in fetcher.asked
+    assert CENSUS_URL in fetcher.asked
     checks = dict(
         (
             await session.execute(
@@ -216,10 +239,15 @@ async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetc
             )
         ).all()
     )
-    assert checks == {claim_source_id(60): "PASS", claim_source_id(61): "PASS", claim_source_id(62): "FAIL"}
+    assert checks == {claim_source_id(60): "PASS", claim_source_id(61): "PASS", claim_source_id(62): "NA"}
     kept = await session.get(SourceUpkeep, source_id(6))
     assert kept is not None
-    assert (kept.outcome, kept.failures, kept.problem, kept.checkedAt) == ("SUPPLIED", 0, None, NOW)
+    assert (kept.outcome, kept.failures, kept.problem, kept.checkedAt) == (
+        "SUPPLIED",
+        0,
+        "ROBOTS_DISALLOWED",
+        NOW,
+    )
 
 
 async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_title_stays(

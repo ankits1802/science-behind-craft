@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
+from itertools import pairwise
 
 from .stated_figures import (
     StatedQuantity,
@@ -32,7 +33,9 @@ __all__ = [
     "quote_key",
     "quote_occurs",
     "quote_overlap",
+    "reread_found",
     "rounded_figures",
+    "spacing_free",
     "spans_in_key",
     "states_value",
     "trivial_quote",
@@ -66,6 +69,8 @@ WORD_HYPHEN = re.compile(r"(?<=[^\W\d_])-(?=[^\W\d_])")
 CONTENT_WORD = re.compile(r"[^\W\d_]{4,}")
 OPEN_BOUNDARY = r"(?<!\w)(?<!\d[.,])"
 CLOSE_BOUNDARY = r"(?!\w)(?![.,]\d)"
+ANY_GAP = " ?"
+LETTER_GAP = "(?: ?-)? ?"
 STOP_WORDS = frozenset(
     {
         "about",
@@ -149,6 +154,21 @@ def quote_occurs(quote: str, text: str) -> bool:
     return occurs_in_key(quote, quote_key(text))
 
 
+def spacing_free(key: str) -> str:
+    return WORD_HYPHEN.sub("", WHITESPACE.sub("", key))
+
+
+def reread_found(quote: str, key: str, unspaced: str) -> bool:
+    if quote_found(quote, key):
+        return True
+    needle = spacing_free(match_key(quote))
+    if not needle or needle not in unspaced:
+        return False
+    gaps = (LETTER_GAP if a.isalpha() and b.isalpha() else ANY_GAP for a, b in pairwise(needle))
+    body = "".join(re.escape(char) + gap for char, gap in zip(needle, gaps, strict=False))
+    return _within_words(needle, body + re.escape(needle[-1])).search(key) is not None
+
+
 def occurs_in_key(quote: str, key: str) -> bool:
     needle = quote_key(quote)
     start = key.find(needle) if needle else -1
@@ -161,9 +181,13 @@ def spans_in_key(quote: str, key: str) -> list[tuple[int, int]]:
 
 
 def _bounded(needle: str) -> re.Pattern[str]:
+    return _within_words(needle, re.escape(needle))
+
+
+def _within_words(needle: str, body: str) -> re.Pattern[str]:
     opening = OPEN_BOUNDARY if needle[0].isalnum() else ""
     closing = CLOSE_BOUNDARY if needle[-1].isalnum() else ""
-    return re.compile(opening + re.escape(needle) + closing)
+    return re.compile(opening + body + closing)
 
 
 def trivial_quote(quote: str) -> bool:

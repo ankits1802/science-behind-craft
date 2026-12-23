@@ -10,6 +10,11 @@ Date: 2026-12-23. Status: accepted. It amends [decision 0072](0072-field-voices-
 chunks only.
 The contract is `docs/contracts/field-voices.md` (How KalaVigyan withdraws).
 
+| For | Read |
+|---|---|
+| What later amended it | [decision 0304](0304-a-quote-is-failed-only-by-a-reading-that-can-judge-it.md) |
+| Every decision, by group | [README.md](README.md) |
+
 ## Context
 
 On 22 December 2026 the field voices sync failed with `ReviewEvent is append-only`. The recheck

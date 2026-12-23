@@ -3,23 +3,24 @@ from __future__ import annotations
 import uuid
 from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from pydantic import ValidationError
-from sqlalchemy import ColumnElement, and_, exists, or_, select, update
+from sqlalchemy import ColumnElement, and_, case, exists, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
 from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
-from app.research.quotes import match_key, quote_found
+from app.research.quotes import match_key, reread_found, spacing_free
 from app.retrieval.field_scope import portal_field_sources
 
 from .candidate_sources import read_title
 from .source_titles import retitle_misread
 from .supplied_sources_gate import supplied_texts
+from .upkeep_archive import snapshot_column
 from .upkeep_records import FAILED, SUPPLIED, record_fetch
 
 __all__ = [
@@ -29,6 +30,7 @@ __all__ = [
     "NO_QUOTE_FOUND",
     "PASS",
     "QUOTE_RECHECK_AFTER",
+    "QUOTE_RULES_SINCE",
     "QUOTE_SOURCES_PER_NIGHT",
     "CitedQuote",
     "DueSource",
@@ -45,6 +47,7 @@ QUOTE_SOURCES_PER_NIGHT = 50
 QUOTE_RECHECK_AFTER = timedelta(days=30)
 FAILING_RECHECK_AFTER = timedelta(days=7)
 FETCHER_OUTAGE_MIN = 3
+QUOTE_RULES_SINCE = datetime(2026, 12, 27, tzinfo=UTC)
 HTTPS_PREFIX = "https://"
 PASS = "PASS"
 FAIL = "FAIL"
@@ -65,6 +68,7 @@ class DueSource:
     url: str
     quotes: tuple[CitedQuote, ...]
     supplied: str | None = None
+    snapshot: str | None = None
 
 
 @dataclass(frozen=True)
@@ -105,9 +109,10 @@ class QuotesReport:
 
 def quote_verdicts(text: str, *, truncated: bool, quotes: Sequence[CitedQuote]) -> dict[uuid.UUID, str]:
     key = match_key(text)
+    unspaced = spacing_free(key)
     verdicts: dict[uuid.UUID, str] = {}
     for cited in quotes:
-        if quote_found(cited.quote, key):
+        if reread_found(cited.quote, key, unspaced):
             verdicts[cited.claim_source_id] = PASS
         elif not truncated:
             verdicts[cited.claim_source_id] = FAIL
@@ -120,9 +125,34 @@ def fails_every_quote(verdicts: dict[uuid.UUID, str], quotes: Sequence[CitedQuot
 
 
 async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
-    if due.supplied is not None:
-        verdicts = quote_verdicts(due.supplied, truncated=False, quotes=due.quotes)
-        return SourceCheck(due.source_id, SUPPLIED, verdicts=verdicts)
+    held = {} if due.supplied is None else _passes(due.supplied, due.quotes)
+    if due.supplied is not None and len(held) == len(due.quotes):
+        return SourceCheck(due.source_id, SUPPLIED, verdicts=held)
+    check = await _read_page(fetcher, due)
+    if check.outcome != "FETCHED":
+        if due.snapshot and not check.unreachable:
+            held |= await _archived_passes(fetcher, due.snapshot, due.quotes)
+        if due.supplied is not None:
+            check = replace(check, outcome=SUPPLIED)
+    verdicts = {**check.verdicts, **held}
+    return replace(check, verdicts=verdicts, undecided=len(due.quotes) - len(verdicts))
+
+
+def _passes(text: str, quotes: Sequence[CitedQuote]) -> dict[uuid.UUID, str]:
+    return quote_verdicts(text, truncated=True, quotes=quotes)
+
+
+async def _archived_passes(
+    fetcher: Fetcher, snapshot: str, quotes: Sequence[CitedQuote]
+) -> dict[uuid.UUID, str]:
+    try:
+        page = await fetcher.fetch(FetchRequest(url=snapshot))
+    except FetchRefused, ValidationError, ExternalFailure:
+        return {}
+    return _passes(page.text, quotes)
+
+
+async def _read_page(fetcher: Fetcher, due: DueSource) -> SourceCheck:
     try:
         page = await fetcher.fetch(FetchRequest(url=due.url))
     except FetchRefused as refused:
@@ -135,24 +165,18 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         return SourceCheck(due.source_id, "FAILED", problem, unreachable=unreachable)
     verdicts = quote_verdicts(page.text, truncated=page.truncated, quotes=due.quotes)
     if fails_every_quote(verdicts, due.quotes):
-        return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND, undecided=len(due.quotes))
-    return SourceCheck(
-        due.source_id,
-        "FETCHED",
-        verdicts=verdicts,
-        undecided=len(due.quotes) - len(verdicts),
-        title=read_title(page),
-    )
+        return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND)
+    return SourceCheck(due.source_id, "FETCHED", verdicts=verdicts, title=read_title(page))
 
 
 def fetcher_down(checks: Sequence[SourceCheck]) -> bool:
-    fetched = [check for check in checks if check.outcome != SUPPLIED]
+    fetched = [check for check in checks if check.outcome != SUPPLIED or check.unreachable]
     return len(fetched) >= FETCHER_OUTAGE_MIN and all(check.unreachable for check in fetched)
 
 
 async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> list[DueSource]:
     statement = (
-        select(Source.id, Source.url)
+        select(Source.id, Source.url, snapshot_column().label("snapshot"))
         .outerjoin(SourceUpkeep, SourceUpkeep.sourceId == Source.id)
         .where(
             Source.url.startswith(HTTPS_PREFIX),
@@ -160,24 +184,37 @@ async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> li
             exists().where(ClaimSource.sourceId == Source.id),
             _due(now),
         )
-        .order_by(SourceUpkeep.checkedAt.asc().nulls_first(), Source.id)
+        .order_by(
+            case((_judged_by_old_rules(), 0), else_=1),
+            SourceUpkeep.checkedAt.asc().nulls_first(),
+            Source.id,
+        )
         .limit(limit)
     )
     rows = (await session.execute(statement)).all()
     ids = [row.id for row in rows]
     quotes, supplied = await _quotes_of(session, ids), await supplied_texts(session, ids)
-    return [DueSource(row.id, row.url, tuple(quotes.get(row.id, ())), supplied.get(row.id)) for row in rows]
+    return [
+        DueSource(row.id, row.url, tuple(quotes.get(row.id, ())), supplied.get(row.id), row.snapshot)
+        for row in rows
+    ]
+
+
+def _holds_a_failed_quote() -> ColumnElement[bool]:
+    return exists().where(ClaimSource.sourceId == Source.id, ClaimSource.quoteCheck == FAIL)
+
+
+def _judged_by_old_rules() -> ColumnElement[bool]:
+    return and_(SourceUpkeep.checkedAt < QUOTE_RULES_SINCE, _holds_a_failed_quote())
 
 
 def _due(now: datetime) -> ColumnElement[bool]:
-    failing = or_(
-        SourceUpkeep.outcome == FAILED,
-        exists().where(ClaimSource.sourceId == Source.id, ClaimSource.quoteCheck == FAIL),
-    )
+    failing = or_(SourceUpkeep.outcome == FAILED, _holds_a_failed_quote())
     return or_(
         SourceUpkeep.checkedAt.is_(None),
         SourceUpkeep.checkedAt < now - QUOTE_RECHECK_AFTER,
         and_(failing, SourceUpkeep.checkedAt < now - FAILING_RECHECK_AFTER),
+        _judged_by_old_rules(),
     )
 
 

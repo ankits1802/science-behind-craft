@@ -194,13 +194,15 @@ async def test_a_night_reads_a_supplied_source_in_its_text_and_fetches_only_the_
     )
     fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE)})
     report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
-    assert fetcher.asked == [PAGE_URL]
-    outcomes = [(source_id, outcome) for source_id, outcome, _ in recorded.fetches]
-    assert outcomes == [(uuid.UUID(int=17), "SUPPLIED"), (uuid.UUID(int=10), "FETCHED")]
-    assert recorded.verdicts == {KEPT: "PASS", LOST: "FAIL", fetched: "PASS"}
+    assert fetcher.asked == [CENSUS_URL, PAGE_URL]
+    assert recorded.fetches == [
+        (uuid.UUID(int=17), "SUPPLIED", "ROBOTS_DISALLOWED"),
+        (uuid.UUID(int=10), "FETCHED", None),
+    ]
+    assert recorded.verdicts == {KEPT: "PASS", fetched: "PASS"}
     counts = report.as_dict()
-    named = ("supplied", "fetched", "quotesPassed", "quotesFailed")
-    assert [counts[name] for name in named] == [1, 1, 2, 1]
+    named = ("supplied", "fetched", "quotesPassed", "quotesFailed", "quotesUndecided")
+    assert [counts[name] for name in named] == [1, 1, 2, 0, 1]
 
 
 async def test_a_supplied_source_does_not_hide_a_night_when_the_fetcher_is_away(
@@ -244,3 +246,85 @@ async def test_a_night_writes_no_verdict_for_a_page_that_holds_none_of_its_sourc
     assert recorded.verdicts == {}
     counts = report.as_dict()
     assert [counts[name] for name in ("fetched", "quotesFailed", "quotesUndecided")] == [1, 0, 2]
+
+
+FOUND = CitedQuote(KEPT, "212 households")
+OUTSIDE = CitedQuote(LOST, "binds the madder red")
+ABSENT = CitedQuote(uuid.UUID(int=5), "fixes the indigo blue")
+SNAPSHOT_URL = (
+    "https://web.archive.org/web/20251106063657id_/https://censusindia.gov.in/nada/index.php/catalog/1234"
+)
+
+
+def extract_of(*quotes: CitedQuote, snapshot: str | None = None) -> DueSource:
+    return DueSource(uuid.UUID(int=22), CENSUS_URL, quotes, CENSUS, snapshot)
+
+
+async def test_a_quote_outside_a_supplied_extract_is_judged_by_the_page_itself() -> None:
+    fetcher = ScriptedFetcher({CENSUS_URL: fetched_page(CENSUS_URL, PAGE)})
+    check = await check_source(fetcher, extract_of(FOUND, OUTSIDE, ABSENT))
+    assert check.verdicts == {KEPT: "PASS", LOST: "PASS", ABSENT.claim_source_id: "FAIL"}
+    assert (check.outcome, check.undecided) == ("FETCHED", 0)
+
+
+async def test_an_extract_never_fails_a_quote_when_the_page_is_a_shell() -> None:
+    fetcher = ScriptedFetcher({CENSUS_URL: fetched_page(CENSUS_URL, SHELL_PAGE)})
+    check = await check_source(fetcher, extract_of(FOUND, OUTSIDE, ABSENT))
+    assert (check.verdicts, check.undecided, check.problem) == ({KEPT: "PASS"}, 2, NOT_JUDGED)
+
+
+async def test_an_extract_that_holds_every_quote_asks_for_no_page() -> None:
+    fetcher = ScriptedFetcher({})
+    check = await check_source(fetcher, extract_of(FOUND))
+    assert (fetcher.asked, check.outcome, check.verdicts) == ([], "SUPPLIED", {KEPT: "PASS"})
+
+
+async def test_an_archived_copy_passes_a_quote_of_an_unreadable_page_and_never_fails_one() -> None:
+    fetcher = ScriptedFetcher({SNAPSHOT_URL: fetched_page(SNAPSHOT_URL, PAGE)})
+    check = await check_source(fetcher, extract_of(FOUND, OUTSIDE, ABSENT, snapshot=SNAPSHOT_URL))
+    assert fetcher.asked == [CENSUS_URL, SNAPSHOT_URL]
+    assert (check.verdicts, check.undecided) == ({KEPT: "PASS", LOST: "PASS"}, 1)
+    assert (check.outcome, check.problem) == ("SUPPLIED", "ROBOTS_DISALLOWED")
+
+
+async def test_a_night_when_the_fetcher_is_away_writes_nothing_for_extracts(
+    recorded: Recorded, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    away = fetcher_away()
+    urls = [CENSUS_URL, PAGE_URL, GONE_URL]
+    nightly(
+        monkeypatch, [extract_of(FOUND, OUTSIDE), *(DueSource(uuid.UUID(int=n), urls[n], ()) for n in (1, 2))]
+    )
+    fetcher = ScriptedFetcher(dict.fromkeys(urls, away))
+    report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert report.fetcher_unavailable is True
+    assert (recorded.fetches, recorded.verdicts, recorded.commits) == ([], {}, 0)
+
+
+RESPACED = [
+    ("Dying with alizarin develops a rich re d colour", "Dying with alizarin develops a rich red colour."),
+    ("the alteration of pre- existing rocks", "the alteration of pre-existing rocks under heat"),
+    ("retained the original colour , like stars", "had retained the original colour, like stars"),
+    ("to attain a uniform grey - blue tone", "to attain a uniform greyblue tone,"),
+    ("a kind of lime stones found here", "a ki nd of lime stones found here"),
+]
+
+
+@pytest.mark.parametrize(("stored", "reread"), RESPACED)
+def test_a_reading_that_spaces_the_same_words_otherwise_still_holds_the_quote(
+    stored: str, reread: str
+) -> None:
+    assert quote_verdicts(reread, truncated=False, quotes=[CitedQuote(KEPT, stored)]) == {KEPT: "PASS"}
+
+
+@pytest.mark.parametrize(
+    ("stored", "reread"),
+    [
+        ("a rich red colour in the cloth", "a rich rod colour in the cloth"),
+        ("kept for 80-110 days after felling", "kept for 80110 days after felling"),
+        ("the dye vat holds indigo", "the dye vat holds indigotin"),
+        ("lime thickens the paste", "slime thickens the paste"),
+    ],
+)
+def test_another_word_or_figure_is_still_not_found(stored: str, reread: str) -> None:
+    assert quote_verdicts(reread, truncated=False, quotes=[CitedQuote(LOST, stored)]) == {LOST: "FAIL"}
