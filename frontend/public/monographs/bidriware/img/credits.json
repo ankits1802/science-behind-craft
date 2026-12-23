@@ -358,19 +358,18 @@
       "retrieved": "2026-12-23",
       "changes": "resized"
     },
-    "covered-bowl-auckland": {
+    "covered-bowl-detail-auckland": {
       "files": [
-        "covered-bowl-auckland-500.jpg",
-        "covered-bowl-auckland-960.jpg"
+        "covered-bowl-detail-auckland-480.jpg"
       ],
-      "shows": "Covered bidri bowl, dull black, AM 565528",
+      "shows": "Detail of the covered bowl’s lid: silver flowers above a band of slanting lines, AM 565528",
       "author": "Auckland Museum",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-1).jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
-      "changes": "cropped to the subject; resized"
+      "changes": "cropped to a detail of the lid"
     },
     "covered-bowl-underside-auckland": {
       "files": [
@@ -456,20 +455,6 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "cropped to the subject; resized"
-    },
-    "maker-with-hammer": {
-      "files": [
-        "maker-with-hammer-500.jpg",
-        "maker-with-hammer-960.jpg"
-      ],
-      "shows": "An older maker with a hammer and an engraved ewer",
-      "author": "Shivapriya Sulgante",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Craftsman.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "resized"
     },
     "bidri-shops-bidar": {
       "files": [
@@ -986,20 +971,6 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-10",
       "changes": "cropped from the full-size original to the pot; resized"
-    },
-    "nizamabad-black-clay-pottery-commons": {
-      "files": [
-        "nizamabad-black-clay-pottery-commons-500.jpg",
-        "nizamabad-black-clay-pottery-commons-960.jpg"
-      ],
-      "shows": "Black lidded pots and jars with silver patterns, set among plants; the Commons file describes them as Nizamabad black clay pottery, 2020",
-      "author": "Aishik Rehman",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Nizamabad_black_clay_pottery.png",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-09",
-      "changes": "converted from PNG to JPEG; resized"
     }
   }
 }

@@ -73,11 +73,9 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | P37 | `tsuba-shakudo-fitzwilliam` | fig-inlay-kin | 3 | 500 × 534 | SpeakingArch, CC BY-SA 4.0 |
 | P37b | `betel-box-marwar` | fig-inlay-kin | 3 | 500 × 375, 960 × 720 | Wolfgang Sauber, CC BY-SA 4.0 |
 | P36 | `workshop-decorative-pot-vase` | fig-mirror | 3 | 500 × 659, 960 × 1265 | the Centre, IIT Kharagpur, 2026; piece by a Nizamabad potter, IIT Kharagpur project documentation |
-| P36b | `nizamabad-black-clay-pottery-commons` | fig-mirror | 3 | 500 × 262, 960 × 503 | Aishik Rehman, CC BY 4.0 |
-| P32 | `covered-bowl-auckland` | fig-real | 3 | 500 × 494, 960 × 948 | Auckland Museum, CC BY 4.0 |
+| P32 | `covered-bowl-detail-auckland` | fig-mirror | 3 | 480 × 630 | Auckland Museum, CC BY 4.0 |
 | P32b | `covered-bowl-underside-auckland` | fig-real | 3 | 500 × 423, 960 × 813 | Auckland Museum, CC BY 4.0 |
 | W1 | `bidri-stall-2021` | fig-real or chapter 15 | 3 | 500 × 362, 960 × 695, 1600 × 1158 | Sumita Roy Dutta, CC BY-SA 4.0 |
 | P32c | `covered-bowl-whole-auckland` | fig-real, spare | 3 | 500 × 515, 960 × 989 | Auckland Museum, CC BY 4.0 |
 | P19 | `maker-at-bench-bidar` | opener of The makers | 3 | 500 × 578, 896 × 1036 | Abhinaba Basu, CC BY 2.0 |
 | P31 | `bidri-shops-bidar` | opener of What a piece costs | 3 | 500 × 394, 960 × 757 | Abhinaba Basu, CC BY 2.0 |
-| P18b | `maker-with-hammer` | spare | 3 | 500 × 214, 960 × 411 | Shivapriya Sulgante, CC BY-SA 4.0 |
