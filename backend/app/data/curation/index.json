@@ -370,7 +370,7 @@
       "file": "Bidriware.json",
       "version": 2,
       "coverage": "FULL",
-      "curatedAt": "2026-12-23T13:56:00Z",
+      "curatedAt": "2026-12-23T14:15:00Z",
       "counts": {
         "sources": 19,
         "claims": 150,
@@ -411,7 +411,7 @@
       "check": {
         "status": "PASS",
         "problems": 0,
-        "verifiedAt": "2026-12-23T14:02:38.825276Z"
+        "verifiedAt": "2026-12-23T14:19:07.611808Z"
       }
     },
     {

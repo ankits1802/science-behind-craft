@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "craftSlug": "Bidriware",
  "version": 2,
- "curatedAt": "2026-12-23T13:56:00+00:00",
+ "curatedAt": "2026-12-23T14:15:00+00:00",
  "curator": "claude-code",
  "coverage": "FULL",
  "searched": [
@@ -2033,17 +2033,12 @@
     "type": "MATERIAL",
     "ref": "M06"
    },
-   "text": "La Niece (2015) says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
+   "text": "La Niece says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
    "quotes": [
     {
      "sourceId": "S19",
      "locator": "p. 187",
      "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients."
-    },
-    {
-     "sourceId": "S19",
-     "locator": "imprint page of the volume",
-     "quote": "© National Institute of Advanced Studies 2015"
     },
     {
      "sourceId": "S07",
@@ -2598,17 +2593,12 @@
     "type": "MATERIAL",
     "ref": "M09"
    },
-   "text": "La Niece (2015) says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
+   "text": "La Niece says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
    "quotes": [
     {
      "sourceId": "S19",
      "locator": "p. 188",
      "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine."
-    },
-    {
-     "sourceId": "S19",
-     "locator": "imprint page of the volume",
-     "quote": "© National Institute of Advanced Studies 2015"
     },
     {
      "sourceId": "S07",
