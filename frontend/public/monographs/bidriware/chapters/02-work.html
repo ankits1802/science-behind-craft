@@ -1,0 +1,226 @@
+<section class="kv-ch" id="work" data-label="The work: night and silver" data-rail="The work" aria-labelledby="work-h">
+<style>
+#work .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#work .kv-pick button { min-height: var(--target); }
+#work .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#work [hidden] { display: none; }
+#work .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#work .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#work .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#work .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#work .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#work .edge { stroke: var(--dye-bdr-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#work .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#work .m-alloy { fill: var(--dye-bidri-white); } #work .m-black { fill: var(--dye-bidri-black); } #work .m-silver { fill: var(--dye-bidri-silver); } #work .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #work .m-brass { fill: var(--dye-bdr-brass); } #work .m-gold { fill: var(--dye-bdr-gold); } #work .m-copper { fill: var(--dye-bdr-copper); } #work .m-cup { fill: var(--dye-bdr-cuprite); } #work .m-earth { fill: var(--dye-bdr-earth); } #work .m-bath { fill: var(--dye-bdr-bath); } #work .m-lead { fill: var(--dye-bdr-lead); } #work .m-card { fill: var(--dye-bdr-card); }
+#work .on-card { fill: var(--dye-bdr-ink); }
+#work svg[data-fit] .lab.on-card { fill: var(--dye-bdr-ink); }
+#work .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#work .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-pandan .pn { display: grid; gap: var(--space-5); margin-bottom: var(--space-7); }
+#fig-pandan .kv-pick, #fig-huqqa .kv-pick { margin-top: var(--space-3); }
+#fig-motifs .mt .ah { margin-block: var(--space-3) var(--space-1); }
+#fig-pandan .pn-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+#fig-pandan .pt { pointer-events: none; }
+#fig-pandan .pt image { display: none; }
+#fig-pandan [data-light="silver"] .pt-s, #fig-pandan [data-light="black"] .pt-b { display: inline; }
+#fig-huqqa .hq { display: grid; gap: var(--space-6); margin-bottom: var(--space-6); }
+#fig-huqqa .hq-a { width: 100%; max-width: 480px; margin-inline: auto; }
+#fig-huqqa .hq-d { background: var(--dye-bdr-card); }
+#fig-huqqa .hq-d .lab { fill: var(--dye-bdr-ink); }
+#fig-huqqa .hq-b > .an { margin-top: var(--space-4); }
+#fig-huqqa .hq-b svg { max-width: 460px; margin-top: var(--space-5); }
+#fig-huqqa .stem { fill: var(--dye-bidri-silver); stroke: var(--dye-bdr-ink); stroke-width: 5; }
+#fig-huqqa .cupf { fill: var(--dye-bidri-black); }
+#fig-huqqa .ember { fill: var(--dye-bdr-cuprite); }
+#fig-huqqa .hose { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 22; }
+#fig-huqqa .mouthp { fill: var(--dye-bidri-black); }
+#fig-huqqa .smoke { fill: none; stroke: var(--dye-bdr-gold); stroke-width: 8; stroke-dasharray: 18 16; }
+#fig-huqqa .stemin { fill: none; stroke: var(--photo-ink-1); stroke-width: 5; stroke-dasharray: 12 10; }
+#fig-huqqa .water { fill: none; stroke: var(--photo-ink-1); stroke-width: 8; }
+#fig-huqqa .rimc { stroke: var(--dye-bdr-card); stroke-width: 2.6; }
+#fig-huqqa .arw { stroke-width: 2.2; }
+#fig-huqqa [data-step="cup"] [data-p="mouth"], #fig-huqqa [data-step="cup"] .water, #fig-huqqa [data-step="water"] [data-p], #fig-huqqa [data-step="mouth"] [data-p="cup"], #fig-huqqa [data-step="mouth"] .water { opacity: 0.25; }
+#fig-motifs .mt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+#fig-motifs .mt { margin-bottom: var(--space-6); gap: var(--space-6) var(--space-5); }
+#fig-motifs .mt .ph { aspect-ratio: auto; }
+#fig-motifs .hb { display: flex; justify-content: center; margin-bottom: var(--space-5); }
+#fig-motifs .hb[hidden] { display: none; }
+#fig-motifs .hb button { min-height: var(--target); }
+#fig-motifs .hf { fill: transparent; }
+#fig-motifs .hl { fill: none; stroke: var(--dye-bdr-gold); stroke-width: 7; stroke-dasharray: 18 10; pointer-events: none; }
+#fig-motifs .hunting .ph > svg { pointer-events: auto; }
+#fig-motifs .hunting .hl { opacity: 0; }
+#fig-motifs .hunting .is-found .hl { opacity: 1; }
+#fig-now .v3 { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+#fig-now .v3 .ph { aspect-ratio: 3 / 4; }
+#fig-now .v3 img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 639px) {
+#fig-motifs .mt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 640px) {
+#fig-now .v3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+#fig-huqqa .hq { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); }
+}
+@media (min-width: 1024px) {
+#fig-pandan .pn { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+#fig-pandan .pn-b { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+#fig-motifs .mt { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-5); }
+#fig-motifs .mt > li:nth-child(1) { flex: 0 0 calc(30% - 12px); }
+#fig-motifs .mt > li:nth-child(2) { flex: 0 0 calc(70% - 12px); }
+#fig-motifs .mt > li:nth-child(3) { flex: 0 0 calc(61.3% - 12px); }
+#fig-motifs .mt > li:nth-child(4) { flex: 0 0 calc(38.7% - 12px); }
+}
+#fig-table .sh { font: 500 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink-1); margin-bottom: var(--space-4); }
+#fig-table .sf { display: grid; gap: var(--space-6) var(--space-5); margin-bottom: var(--space-7); }
+#fig-table .sf img { width: 100%; height: 100%; object-fit: cover; }
+#fig-table .sf .ah { margin-block: var(--space-3) var(--space-1); }
+#fig-table .sf .ph { aspect-ratio: 1; }
+#fig-table .sf .ph-w .ph { aspect-ratio: 4 / 3; }
+@media (min-width: 640px) {
+#fig-table .sf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#fig-table .sf-2 { grid-template-columns: minmax(0, 2.02fr) minmax(0, 1fr); }
+#fig-table .sf-2 .ph-t .ph { aspect-ratio: 2 / 3; }
+}
+</style>
+<div class="kv-wrap kv-chapter">
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="work-h">The work: night and silver</h2>
+<p class="t-lede">Look at a bidri piece twice: once as a vessel, and once as a drawing. This chapter shows what to look for, and what the vessels were for.</p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+<div class="spread"><figure class="kv-fig wide" id="fig-pandan" data-script="/monographs/bidriware/figures/fig-pandan.js" data-facts="c96ffd62 e275a3c4 e6f4f7db" aria-labelledby="fig-pandan-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-pandan-t">Read one box</h3>
+<p class="chart-dek">Three photographs of one betel box in Cleveland, taken apart.</p>
+</figcaption>
+<div class="fig-body"><div class="pn"><div class="pn-a"><figure class="plate " id="pic-pandan-chevrons-cleveland">
+<div class="ph"><img src="/monographs/bidriware/img/pandan-chevrons-cleveland-960.jpg" srcset="/monographs/bidriware/img/pandan-chevrons-cleveland-500.jpg 500w, /monographs/bidriware/img/pandan-chevrons-cleveland-960.jpg 960w, /monographs/bidriware/img/pandan-chevrons-cleveland-1600.jpg 1600w" sizes="(min-width: 1200px) 640px, 100vw" width="960" height="794" alt="A domed eight-sided box. Broad zigzags of silver alternate with narrow black zigzags filled with a creeping leaf in silver." loading="lazy" decoding="async"><svg class="pt" viewBox="0 0 960 794" aria-hidden="true" focusable="false"><defs><filter id="fig-pandan-fs" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.08 0.12 0.62 0.86 0.95 1"/><feFuncG type="table" tableValues="0.08 0.1 0.46 0.66 0.76 0.86"/><feFuncB type="table" tableValues="0.08 0.09 0.14 0.24 0.36 0.52"/></feComponentTransfer></filter><filter id="fig-pandan-fb" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.9 0.9 0.46 0.5 0.56 0.62"/><feFuncG type="table" tableValues="0.7 0.7 0.46 0.5 0.56 0.62"/><feFuncB type="table" tableValues="0.24 0.24 0.47 0.51 0.57 0.63"/></feComponentTransfer></filter><clipPath id="fig-pandan-cp"><path d="M94 366Q100 320 110 296Q125 262 155 236Q190 203 230 181Q280 153 334 134Q400 118 472 113Q540 120 603 137Q660 156 708 177Q760 205 799 234Q830 262 847 294Q864 330 870 366V644L760 708L479 744L207 714L94 644Z"/></clipPath></defs><g clip-path="url(#fig-pandan-cp)"><image class="pt-s" data-href="/monographs/bidriware/img/pandan-chevrons-cleveland-960.jpg" width="960" height="794" filter="url(#fig-pandan-fs)"/><image class="pt-b" data-href="/monographs/bidriware/img/pandan-chevrons-cleveland-960.jpg" width="960" height="794" filter="url(#fig-pandan-fb)"/></g></svg><svg viewBox="0 0 960 794" data-fit aria-hidden="true" focusable="false"><path class="pd" d="M540 215L520 84"/><path class="pw" d="M540 215L520 84"/><path class="pd" d="M206 330L120 110"/><path class="pw" d="M206 330L120 110"/><path class="pd" d="M848 384L880 150"/><path class="pw" d="M848 384L880 150"/><text class="pl" x="516" y="70" text-anchor="middle">silver</text><text class="pl" x="24" y="94" text-anchor="start">black skin</text><text class="pl" x="942" y="136" text-anchor="end">lid meets base</text></svg></div>
+<div class="kv-pick" role="toolbar" aria-label="Light one material" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">As it is</button><button class="kv-btn sm" type="button" data-c="silver" aria-pressed="false">The silver</button><button class="kv-btn sm" type="button" data-c="black" aria-pressed="false">The black</button></div><figcaption><p class="cap">A pandan, or betel box: eight sides, a domed lid, silver in zigzags.</p><p class="credit" data-credit="pandan-chevrons-cleveland"></p></figcaption>
+</figure></div>
+<div class="pn-b"><figure class="plate " id="pic-pandan-base-cleveland">
+<div class="ph"><img src="/monographs/bidriware/img/pandan-base-cleveland-960.jpg" srcset="/monographs/bidriware/img/pandan-base-cleveland-500.jpg 500w, /monographs/bidriware/img/pandan-base-cleveland-960.jpg 960w" sizes="(min-width: 1200px) 320px, 50vw" width="960" height="694" alt="The base of the box without its lid. Its inside is rough and dark brown; its outside carries the silver zigzags." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Lid off: the dark, plain metal of the body.</p><p class="credit" data-credit="pandan-base-cleveland"></p></figcaption>
+</figure><figure class="plate " id="pic-pandan-lid-cleveland">
+<div class="ph"><img src="/monographs/bidriware/img/pandan-lid-cleveland-960.jpg" srcset="/monographs/bidriware/img/pandan-lid-cleveland-500.jpg 500w, /monographs/bidriware/img/pandan-lid-cleveland-960.jpg 960w" sizes="(min-width: 1200px) 320px, 50vw" width="960" height="928" alt="The lid seen from above: an eight-pointed star of silver zigzags round a small leafed centre." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The lid from above: the zigzags close into a star.</p><p class="credit" data-credit="pandan-lid-cleveland"></p></figcaption>
+</figure></div></div>
+<div class="fig-notes"><div class="keep"><h4>Where the black comes from</h4><p><span class="s" data-src="e275a3c4">One paper puts the deep matt finish down to three steps together: the alloy, the engraving and an oxidising bath.</span></p></div><div class="keep"><h4>What the eye gets</h4><p><span class="s" data-src="c96ffd62">Matt black against bright silver: its beauty is in that contrast, the GI application says.</span></p></div><div class="keep"><h4>Its name</h4><p><span class="s" data-src="e6f4f7db">Bidri is called after the city of Bidar, where the technique is thought to have begun.</span></p></div><div class="keep"><h4>No brass here</h4><p>Only silver shows on this box. Two-metal pieces are in <a class="kv-figref inline" href="#fig-brass" data-fig-ref></a>.</p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-huqqa" data-script="/monographs/bidriware/figures/fig-huqqa.js" data-facts="1b7b66a8 4089928d 309a7c8c e5f363ac" aria-labelledby="fig-huqqa-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-huqqa-t">Water, smoke, silver</h3>
+<p class="chart-dek">Many old pieces on this page are only the lowest part of a water pipe. The rest of the pipe is gone, so it is drawn back on.</p>
+</figcaption>
+<div class="fig-body"><div class="hq"><div class="hq-a"><div class="hq-d"><svg viewBox="0 0 960 640" data-fit role="img" aria-labelledby="fig-huqqa-d-st fig-huqqa-d-sd"><title id="fig-huqqa-d-st">The parts of the pipe that stood on the base</title><desc id="fig-huqqa-d-sd">Drawn above the photograph on the same centre line: a fire cup at the top of a tall stem, and a long bent tube that leaves the stem near its foot and ends in a mouthpiece at the right.</desc><g class="hp" data-p="cup"><path class="cupf" d="M385 70H585L560 170Q530 200 485 200Q440 200 410 170Z"/><path class="ember" d="M405 70Q430 30 455 62Q480 18 510 60Q540 34 565 70Z"/></g><path class="stem" d="M462 200H508V640H462Z"/><path class="stem" d="M440 300Q485 270 530 300Q540 340 508 352H462Q430 340 440 300Z"/><path class="stem" d="M446 520H524V548H446Z"/><g class="hp" data-p="mouth"><path class="hose" d="M508 580Q640 600 690 480T760 260Q790 170 880 190"/><path class="mouthp" d="M868 170L936 192L868 212Z"/></g><path class="smoke" d="M485 90V640"/><path class="smoke" d="M520 578Q640 596 690 480T760 260Q790 170 880 190"/><text class="lab strong" x="350" y="120" text-anchor="end">1. fire cup</text><text class="lab strong" x="920" y="130" text-anchor="end">3. mouthpiece</text><text class="lab" x="400" y="440" text-anchor="end">stem, drawn</text></svg></div><figure class="plate " id="pic-huqqa-base-poppies-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/huqqa-base-poppies-lacma-960.jpg" srcset="/monographs/bidriware/img/huqqa-base-poppies-lacma-500.jpg 500w, /monographs/bidriware/img/huqqa-base-poppies-lacma-960.jpg 960w, /monographs/bidriware/img/huqqa-base-poppies-lacma-1600.jpg 1600w" sizes="(min-width: 768px) 460px, 100vw" width="960" height="1104" alt="A dark bell-shaped vessel with a flared neck and a flat spreading foot. Tall poppy plants in pale metal stand round its body." loading="lazy" decoding="async"><svg viewBox="0 0 960 1104" data-fit aria-hidden="true" focusable="false"><path class="stemin" d="M462 0V640M508 0V640"/><path class="water" d="M218 560q22 -16 44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t22 0"/><path class="smoke" d="M485 0V650"/><path class="smoke" d="M540 640Q600 540 560 420Q530 300 512 140"/><path class="pd" d="M700 560L850 470"/><path class="pw" d="M700 560L850 470"/><text class="pl" x="948" y="440" text-anchor="end">2. water</text><path class="pd" d="M130 890L90 1010"/><path class="pw" d="M130 890L90 1010"/><text class="pl" x="24" y="1050" text-anchor="start">flat foot</text><path class="pd" d="M560 200L720 160"/><path class="pw" d="M560 200L720 160"/><text class="pl" x="730" y="166" text-anchor="start">neck</text></svg></div>
+<div class="kv-pick" role="toolbar" aria-label="Follow the smoke" hidden><button class="kv-btn sm" type="button" data-c="cup" aria-pressed="false">1. Fire</button><button class="kv-btn sm" type="button" data-c="water" aria-pressed="false">2. Water</button><button class="kv-btn sm" type="button" data-c="mouth" aria-pressed="false">3. Mouth</button><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All</button></div><figcaption><p class="cap">The real part: a flat-bottomed base with poppies. Everything over its neck is drawn.</p><p class="credit" data-credit="huqqa-base-poppies-lacma"></p></figcaption>
+</figure></div>
+<div class="hq-b"><figure class="plate " id="pic-hookah-base-ribbed-louvre">
+<div class="ph"><img src="/monographs/bidriware/img/hookah-base-ribbed-louvre-960.jpg" srcset="/monographs/bidriware/img/hookah-base-ribbed-louvre-500.jpg 500w, /monographs/bidriware/img/hookah-base-ribbed-louvre-960.jpg 960w" sizes="(min-width: 768px) 440px, 100vw" width="960" height="1012" alt="A round ribbed vessel with a short flared neck, silver flowering stems running down between its ribs." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The shape before it: a round, ribbed base of 1700 to 1750.</p><p class="credit" data-credit="hookah-base-ribbed-louvre"></p></figcaption>
+</figure><svg viewBox="0 0 328 152" data-fit role="img" aria-labelledby="fig-huqqa-s-st fig-huqqa-s-sd"><title id="fig-huqqa-s-st">Three shapes of huqqa base in order</title><desc id="fig-huqqa-s-sd">Three dark outlines: an egg with a neck, a round pot with a neck, and a bell on a wide flat foot.</desc><path class="m-black rimc" transform="translate(54 0)" d="M-10 6H10L7 24Q30 40 26 70Q20 104 0 108Q-20 104 -26 70Q-30 40 -7 24Z"/><text class="lab strong" x="54" y="128" text-anchor="middle">egg</text><text class="lab" x="54" y="144" text-anchor="middle">first</text><path class="ln arw" d="M96 62H116M110 56L116 62L110 68"/><path class="m-black rimc" transform="translate(164 0)" d="M-11 6H11L8 26Q40 32 40 68Q40 100 14 106H-14Q-40 100 -40 68Q-40 32 -8 26Z"/><text class="lab strong" x="164" y="128" text-anchor="middle">round</text><text class="lab" x="164" y="144" text-anchor="middle">then</text><path class="ln arw" d="M212 62H232M226 56L232 62L226 68"/><path class="m-black rimc" transform="translate(276 0)" d="M-11 6H11L8 26Q32 30 32 60Q32 88 48 98V106H-48V98Q-32 88 -32 60Q-32 30 -8 26Z"/><text class="lab strong" x="276" y="128" text-anchor="middle">bell</text><text class="lab" x="276" y="144" text-anchor="middle">from 1730–40</text></svg><p class="an"><span class="s" data-src="1b7b66a8">The bases went from egg-shaped to round to a bell with a flat bottom, whose making started between 1730 and 1740.</span> <span class="s" data-src="4089928d">That last form is the farshi huqqa, from farsh, the Persian word for carpet.</span></p></div></div>
+<div class="fig-notes"><div class="keep"><h4>The words</h4><p><span class="s" data-src="309a7c8c">A chilam is the fire cup and a mohnal the mouthpiece; both were made in bidri too.</span></p></div><div class="keep"><h4>Oldest picture</h4><p><span class="s" data-src="e5f363ac">An encyclopedia names a Deccani painting of about 1625, of an officer of African descent smoking a bidri hookah, as the earliest evidence of any bidri object.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The drawn parts follow their names, and the smoke’s path is that of any water pipe: no source used here describes this one whole. The photograph shows the metal browner than bidri black.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-table" data-facts="04612586 29cf25dd 99f29a8f 1a63600b 1f4b8e37 c2ef3eec 00120c9d" aria-labelledby="fig-table-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-table-t">From betel box to cufflink</h3>
+<p class="chart-dek">Five pieces, each with what the sources say of its kind. Below them, eight more that have no picture free to show.</p>
+</figcaption>
+<div class="fig-body"><p class="sh">For the house and the dowry</p><ul class="sf"><li><figure class="plate " id="pic-betel-box-above-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/betel-box-above-lacma-960.jpg" srcset="/monographs/bidriware/img/betel-box-above-lacma-500.jpg 500w, /monographs/bidriware/img/betel-box-above-lacma-960.jpg 960w" sizes="(min-width: 640px) 320px, 100vw" width="960" height="937" alt="A round betel box from above: eight round silver plants circle a many-petalled flower." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A betel box, about 1800.</p><p class="credit" data-credit="betel-box-above-lacma"></p></figcaption>
+</figure><p class="ah">For the betel leaf</p><p class="an"><span class="s" data-src="302f6546">Lime, one of the things a pan is made with, had a box of its own: a mango inlaid with silver.</span></p></li>
+<li><figure class="plate " id="pic-basin-cleveland">
+<div class="ph"><img src="/monographs/bidriware/img/basin-cleveland-960.jpg" srcset="/monographs/bidriware/img/basin-cleveland-500.jpg 500w, /monographs/bidriware/img/basin-cleveland-960.jpg 960w" sizes="(min-width: 640px) 320px, 100vw" width="960" height="679" alt="A basin with a very wide rim on a round body, covered in silver flowers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A basin with a wide rim.</p><p class="credit" data-credit="basin-cleveland"></p></figcaption>
+</figure><p class="ah">For the hands: the sailabchi</p><p class="an"><span class="s" data-src="1a63600b">It caught the water poured from a pitcher over the hands before prayer, and before and after meals.</span></p></li>
+<li><figure class="plate " id="pic-spittoon-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/spittoon-lacma-960.jpg" srcset="/monographs/bidriware/img/spittoon-lacma-500.jpg 500w, /monographs/bidriware/img/spittoon-lacma-960.jpg 960w" sizes="(min-width: 640px) 320px, 100vw" width="960" height="1286" alt="A spittoon shaped like two bells set mouth to mouth, with silver flowers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A spittoon, about 1850.</p><p class="credit" data-credit="spittoon-lacma"></p></figcaption>
+</figure><p class="ah">The last thing in the set</p><p class="an"><span class="s" data-src="29cf25dd">In the better class of Muslim families no dowry was thought complete without a full set, from bed-legs to a spittoon.</span> <span class="s" data-src="dc4d6aae">At those prices a father might begin to collect years ahead.</span></p></li></ul>
+<p class="sh">For the shop and the shelf</p><ul class="sf sf-2"><li class="ph-w"><figure class="plate " id="pic-vases-on-shelf">
+<div class="ph"><img src="/monographs/bidriware/img/vases-on-shelf-960.jpg" srcset="/monographs/bidriware/img/vases-on-shelf-500.jpg 500w, /monographs/bidriware/img/vases-on-shelf-960.jpg 960w" sizes="(min-width: 640px) 640px, 100vw" width="960" height="720" alt="Five long-necked round vases on a shelf, each covered from lip to foot in a fine diagonal net of silver over black." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Five vases on a shop’s shelf.</p><p class="credit" data-credit="vases-on-shelf"></p></figcaption>
+</figure><p class="ah">New things</p><p class="an"><span class="s" data-src="04612586">Under colonial rule bidri went on to flower vases, picture frames, chairs, buttons, walking sticks and cigar boxes.</span> <span class="s" data-src="2caed856">So, at times, did the handles of swords and daggers.</span></p></li>
+<li class="ph-t"><figure class="plate " id="pic-wine-decanter">
+<div class="ph"><img src="/monographs/bidriware/img/wine-decanter-960.jpg" srcset="/monographs/bidriware/img/wine-decanter-500.jpg 500w, /monographs/bidriware/img/wine-decanter-960.jpg 960w" sizes="(min-width: 640px) 320px, 100vw" width="960" height="1280" alt="A tall slender ewer with a long curved spout, covered in a silver net." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A modern ewer.</p><p class="credit" data-credit="wine-decanter"></p></figcaption>
+</figure><p class="ah">An old form</p><p class="an"><span class="s" data-src="662ad26d">Ewers are on the list of earlier wares, with bowls, boxes for betel, legs for cots, candelabra and rosewater sprinklers.</span></p></li></ul>
+<div class="fig-notes"><div class="keep"><h4>Made to order</h4><p><span class="s" data-src="1f4b8e37">One huqqa base bears the initials, crest and motto of William Kelso, of the Madras Army from 1803 to 1833.</span></p></div><div class="keep"><h4>Signed by a shop</h4><p><span class="s" data-src="c2ef3eec">“From the Purnea shop of Loodoo Lall”, says the underside of a basin, in English.</span></p></div><div class="keep"><h4>Calcutta taste</h4><p><span class="s" data-src="7eab2a52">Hamilton &amp; Co. made a huqqa there with lotus flowers twining up its stem, half Indian and half high Victorian.</span></p></div><div class="keep"><h4>For the bridegroom</h4><p><span class="s" data-src="99f29a8f">It sold widely in Hyderabad because a set was given to the bridegroom.</span></p></div><div class="keep"><h4>For the floor</h4><p><span class="s" data-src="b45fdd96">Small domes held down light floor cloths on breezy terraces.</span></p></div><div class="keep"><h4>Cufflinks</h4><p><span class="s" data-src="00120c9d">Shirt buttons and cufflinks were a common gift in Hyderabad, Mr Sajjat of INTACH recalls.</span></p></div><div class="keep"><h4>On the footpath</h4><p><span class="s" data-src="93e837ae">Jagdish Mittal first met bidri in 1951, among discarded household things on sale beside a Hyderabad street.</span></p></div><div class="keep"><h4>Not known for what it was</h4><p><span class="s" data-src="e41b1f2a">A bidri basin at SOAS in London was once listed as a “stone basin”.</span> <span class="s" data-src="810bc7d7">A zinc mirror in Prague is engraved, not inlaid: mirrors are no part of the old range.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The words are about each kind of object, not about the one piece in the photograph. The photographs are not to one scale.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-motifs" data-script="/monographs/bidriware/figures/fig-motifs.js" data-facts="14869229 6f6806d7 0a27a0f7 64616ba3 eebd9924" aria-labelledby="fig-motifs-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-motifs-t">Find the poppy</h3>
+<p class="chart-dek">Four motifs, each outlined by us on a real piece.</p>
+</figcaption>
+<div class="fig-body"><div class="hb" hidden><button class="kv-btn sm" type="button" aria-pressed="false">Hide the outlines and hunt</button></div>
+<ul class="mt"><li><figure class="plate " id="pic-poppy-spray-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/poppy-spray-lacma-566.jpg" srcset="/monographs/bidriware/img/poppy-spray-lacma-500.jpg 500w, /monographs/bidriware/img/poppy-spray-lacma-566.jpg 566w" sizes="(min-width: 640px) 480px, 100vw" width="566" height="818" alt="A single poppy plant in pale metal: seven open flowers over feathered leaves on one stem." loading="lazy" decoding="async"><svg viewBox="0 0 566 818" data-fit aria-hidden="true" focusable="false"><path class=hf d="M300 45Q200 60 150 140Q90 280 105 420Q90 620 130 690Q250 800 440 740Q500 560 490 420Q500 240 430 100Q380 40 300 45Z" data-n="The poppy"/><path class=hl d="M300 45Q200 60 150 140Q90 280 105 420Q90 620 130 690Q250 800 440 740Q500 560 490 420Q500 240 430 100Q380 40 300 45Z"/></svg></div>
+<figcaption><p class="cap">One of the poppies on the base above.</p><p class="credit" data-credit="poppy-spray-lacma"></p></figcaption>
+</figure><p class="ah">The poppy</p><p class="an"><span class="s" data-src="14869229">A Mughal flower said to have come in about 1740, and used all through that century.</span> <span class="s" data-src="df7029d3">An account of 1813 has hookahs and betel dishes with festoons, fanciful flowers and leaves, and now and then a little gold.</span></p></li>
+<li><figure class="plate " id="pic-tray-fish-boxes-mumbai">
+<div class="ph"><img src="/monographs/bidriware/img/tray-fish-boxes-mumbai-960.jpg" srcset="/monographs/bidriware/img/tray-fish-boxes-mumbai-500.jpg 500w, /monographs/bidriware/img/tray-fish-boxes-mumbai-960.jpg 960w, /monographs/bidriware/img/tray-fish-boxes-mumbai-1600.jpg 1600w" sizes="(min-width: 640px) 480px, 100vw" width="960" height="598" alt="An oval tray, thick with silver leaves, on which lie three curled fish whose scales are drawn in silver." loading="lazy" decoding="async"><svg viewBox="0 0 960 598" data-fit aria-hidden="true" focusable="false"><path class=hf d="M170 230Q180 120 300 110Q400 60 445 95V250L330 220Q345 330 290 375Q180 350 170 230ZM500 130Q520 70 600 75Q735 85 738 220Q745 320 735 355L605 305Q690 290 690 240Q640 200 525 195ZM345 240Q430 210 440 260Q520 320 600 320Q655 380 635 415Q560 455 490 430Q410 390 385 300Z" data-n="The fish"/><path class=hl d="M170 230Q180 120 300 110Q400 60 445 95V250L330 220Q345 330 290 375Q180 350 170 230ZM500 130Q520 70 600 75Q735 85 738 220Q745 320 735 355L605 305Q690 290 690 240Q640 200 525 195ZM345 240Q430 210 440 260Q520 320 600 320Q655 380 635 415Q560 455 490 430Q410 390 385 300Z"/></svg></div>
+<figcaption><p class="cap">Three fish boxes for betel on their tray, in Mumbai.</p><p class="credit" data-credit="tray-fish-boxes-mumbai"></p></figcaption>
+</figure><p class="ah">The fish</p><p class="an"><span class="s" data-src="64616ba3">Boxes shaped as fish are common to Lucknow and Bidar, but fish as ornament belong to Lucknow alone.</span> <span class="s" data-src="71a0c8f9">Mahi-pusht is the fish scale pattern, and kairi the mango.</span></p></li>
+<li><figure class="plate " id="pic-star-net-detail">
+<div class="ph"><img src="/monographs/bidriware/img/star-net-detail-960.jpg" srcset="/monographs/bidriware/img/star-net-detail-500.jpg 500w, /monographs/bidriware/img/star-net-detail-960.jpg 960w" sizes="(min-width: 640px) 480px, 100vw" width="960" height="641" alt="The round body of a black vase, with oval panels filled by a diagonal net of tiny silver stars." loading="lazy" decoding="async"><svg viewBox="0 0 960 641" data-fit aria-hidden="true" focusable="false"><path class=hf d="M235 85Q90 100 75 300Q90 510 260 520Q390 500 395 300Q390 110 235 85Z" data-n="Phooljhadi, star work"/><path class=hl d="M235 85Q90 100 75 300Q90 510 260 520Q390 500 395 300Q390 110 235 85Z"/></svg></div>
+<figcaption><p class="cap">The body of a long-necked vase.</p><p class="credit" data-credit="star-net-detail"></p></figcaption>
+</figure><p class="ah">Phooljhadi, star work</p><p class="an"><span class="s" data-src="0a27a0f7">The best known design in wire, also called star work; phooljhadi is a fountain.</span> <span class="s" data-src="e06e97d6">In 1903 silver wire in tiny crosses or stars, set on the diagonal, came second only to the poppy in Hyderabad.</span></p></li>
+<li><figure class="plate " id="pic-bidri-huqqa-base-met">
+<div class="ph"><img src="/monographs/bidriware/img/bidri-huqqa-base-met-960.jpg" srcset="/monographs/bidriware/img/bidri-huqqa-base-met-500.jpg 500w, /monographs/bidriware/img/bidri-huqqa-base-met-960.jpg 960w" sizes="(min-width: 640px) 480px, 100vw" width="960" height="1017" alt="A round black vessel with slanting bands: Persian writing in brass alternates with silver flowers." loading="lazy" decoding="async"><svg viewBox="0 0 960 1017" data-fit aria-hidden="true" focusable="false"><path class=hf d="M272 440Q380 402 505 418L560 470Q420 465 290 482ZM660 425Q740 430 770 468Q690 470 650 468Z" data-n="Writing"/><path class=hl d="M272 440Q380 402 505 418L560 470Q420 465 290 482ZM660 425Q740 430 770 468Q690 470 650 468Z"/></svg></div>
+<figcaption><p class="cap">A round huqqa base at the Met.</p><p class="credit" data-credit="bidri-huqqa-base-met"></p></figcaption>
+</figure><p class="ah">Writing</p><p class="an">Bands of script in brass between silver flowers. This is read off the photograph, and what the bands say is not given here.</p></li></ul>
+<div class="fig-notes"><div class="keep"><h4>Words and creatures</h4><p><span class="s" data-src="eebd9924">A list of Hyderabad’s themes has elephants, horses, camels, peacocks and swans, and verses of the Quran.</span></p></div><div class="keep"><h4>Words added later</h4><p><span class="s" data-src="2a3eed05">An ewer of the mid 17th century bears a line tying it to Timur, probably put there in the 19th.</span></p></div><div class="keep"><h4>After the poppy</h4><p><span class="s" data-src="6f6806d7">From about 1850 the coriander leaf, kothmir, took over and lasted into the 20th century.</span></p></div><div class="keep"><h4>From Persia</h4><p><span class="s" data-src="d69139ca">Ashrafi-ki-booti, teenpatti-ki-booti, stars, vine creepers and the stylised poppy are traced to Persian influence.</span></p></div><div class="keep"><h4>Borders</h4><p><span class="s" data-src="f4b610aa">Feather borders were very common; the census likens them to those on Egyptian mummy cases.</span> <span class="s" data-src="fc71098d">Another popular design runs like a railway track over its sleepers.</span></p></div><div class="keep"><h4>From Ajanta</h4><p><span class="s" data-src="c9832791">The census found motifs from the Ajanta murals in new designs.</span> <span class="s" data-src="76a9ba89">Zodiac signs came in as well, late in the 20th century.</span></p></div><div class="keep"><h4>Rare</h4><p><span class="s" data-src="12b676c9">A forest with deer, cut on a bell-shaped base in the Indian Museum, Kolkata.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-now" data-facts="a14eaf44 0abbf9aa 1d992176 52ad30f2 85a792f4" aria-labelledby="fig-now-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-now-t">Three vases of 2022</h3>
+<p class="chart-dek">All three are in the Victoria and Albert Museum. The flowers have gone; the black and the silver have not.</p>
+</figcaption>
+<div class="fig-body"><div class="v3"><figure class="plate " id="pic-vase-one-line-vam">
+<div class="ph"><img src="/monographs/bidriware/img/vase-one-line-vam-576.jpg" srcset="/monographs/bidriware/img/vase-one-line-vam-500.jpg 500w, /monographs/bidriware/img/vase-one-line-vam-576.jpg 576w" sizes="(min-width: 640px) 320px, 100vw" width="576" height="768" alt="A tall plain black vase with a single jagged silver line round it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">One line.</p><p class="credit" data-credit="vase-one-line-vam"></p></figcaption>
+</figure><figure class="plate " id="pic-vase-trickling-lines-vam">
+<div class="ph"><img src="/monographs/bidriware/img/vase-trickling-lines-vam-768.jpg" srcset="/monographs/bidriware/img/vase-trickling-lines-vam-500.jpg 500w, /monographs/bidriware/img/vase-trickling-lines-vam-768.jpg 768w" sizes="(min-width: 640px) 320px, 100vw" width="768" height="576" alt="A broad black vase with a small neck; broken silver lines run down its sides." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Many broken lines.</p><p class="credit" data-credit="vase-trickling-lines-vam"></p></figcaption>
+</figure><figure class="plate " id="pic-vase-dots-vam">
+<div class="ph"><img src="/monographs/bidriware/img/vase-dots-vam-576.jpg" srcset="/monographs/bidriware/img/vase-dots-vam-500.jpg 500w, /monographs/bidriware/img/vase-dots-vam-576.jpg 576w" sizes="(min-width: 640px) 320px, 100vw" width="576" height="768" alt="A tall black vase with a drift of small silver dots." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A drift of dots.</p><p class="credit" data-credit="vase-dots-vam"></p></figcaption>
+</figure></div>
+<div class="fig-notes"><div class="keep"><h4>Water</h4><p><span class="s" data-src="0abbf9aa">The museum reads the broken lines as water trickling down.</span></p></div><div class="keep"><h4>Stars</h4><p><span class="s" data-src="a14eaf44">The dots, set at random, are the evening sky; the museum bought the vase new from a London shop.</span></p></div><div class="keep"><h4>Drawn on a screen</h4><p><span class="s" data-src="1d992176">The family of the master craftsman M. A. Rauf Siddiqui works out patterns in software such as Autocad.</span></p></div><div class="keep"><h4>Underfoot</h4><p><span class="s" data-src="52ad30f2">Mohammed Abdul Bari and his father spent four months making and laying bidri tiles for Bengaluru’s airport.</span></p></div><div class="keep"><h4>Furniture</h4><p><span class="s" data-src="85a792f4">Nolwa Studio puts bidri into lamps, coffee tables and cabinets in limited editions.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+</div>
+</section>
