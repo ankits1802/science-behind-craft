@@ -19,16 +19,18 @@ BP.figure('fig-spike', function (fig, kit) {
     });
     flies.forEach(function (mark) { mark.style.opacity = share; });
   }
-  function rest() { hammer(0); chipped(1); waves.forEach(function (wave) { wave.style.opacity = ''; }); }
+  function tell(shown) { fig.classList.toggle('is-asking', !shown); }
+  function rest() { tell(true); hammer(0); chipped(1); waves.forEach(function (wave) { wave.style.opacity = ''; }); }
   function strike(then) {
     cancelAnimationFrame(frame);
+    ask.hidden = true;
     if (kit.reduced()) { rest(); then(); return; }
     var began = 0;
     chipped(0);
     function step(time) {
       if (!began) began = time;
       var t = time - began;
-      hammer(t < 500 ? -34 * Math.sin(Math.min(1, t / 500) * Math.PI / 2) : -34 * Math.max(0, 1 - (t - 500) / 130));
+      hammer(t < 500 ? -20 * Math.sin(Math.min(1, t / 500) * Math.PI / 2) : -20 * Math.max(0, 1 - (t - 500) / 130));
       waves.forEach(function (wave, at) { wave.style.opacity = t > 630 + at * 90 ? 1 : 0; });
       if (t > 1000) chipped(Math.min(1, (t - 1000) / 420));
       if (t < 1420) frame = requestAnimationFrame(step);
@@ -39,9 +41,10 @@ BP.figure('fig-spike', function (fig, kit) {
   keys.strike.addEventListener('click', function () { strike(function () { kit.say('Struck on the left. On the iron point the chip leaves on the right; on the anvil it leaves under the hammer.'); }); });
   keys.guess.addEventListener('click', function () {
     cancelAnimationFrame(frame);
-    hammer(-34);
+    hammer(-20);
     chipped(0);
     waves.forEach(function (wave) { wave.style.opacity = 0; });
+    tell(false);
     ask.hidden = false;
     kit.say('The chips are hidden. Make your guess.');
     keys.under.focus();

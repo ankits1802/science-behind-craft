@@ -20,12 +20,11 @@ BP.figure('fig-horn', function (fig, kit) {
   }
 
   var button = fig.querySelector('[data-act="bend"]');
-  var handles = fig.querySelectorAll('.handle');
   var bent = false;
   button.addEventListener('click', function () {
     bent = !bent;
     button.setAttribute('aria-pressed', String(bent));
-    handles.forEach(function (handle) { handle.setAttribute('transform', bent ? 'skewY(8)' : ''); });
+    fig.classList.toggle('is-bent', bent);
     kit.say(bent ? 'The handle is thin and gives.' : 'The handle is straight again.');
   });
   toolbar('horn', function (at) {

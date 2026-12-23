@@ -5,7 +5,7 @@ BP.figure('fig-hood', function (fig, kit) {
   button.addEventListener('click', function () {
     on = !on;
     fig.classList.toggle('bare', !on);
-    button.setAttribute('aria-pressed', String(!on));
+    button.textContent = on ? 'Take the hood off' : 'Fit the hood';
     fig.querySelectorAll('[data-left]').forEach(function (word) { word.textContent = on ? '7' : '100'; });
     kit.say(on ? 'Hood on: seven parts in a hundred of the dust still reach the grinder.' : 'Hood off: all hundred.');
   });
