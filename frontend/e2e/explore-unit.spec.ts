@@ -44,7 +44,10 @@ test("a door is in the build only when its page file is, in a route group or out
 test("the site's own build offers each door whose page exists and no other", () => {
   const built = doorsInBuild(join(FRONTEND, "app"));
   expect(built).toEqual(expect.arrayContaining(["making", "science", "trails", "sounds"]));
-  expect(built.includes("scans")).toBe(existsSync(join(FRONTEND, "app", "(reading)", "scans", "page.tsx")));
+  for (const key of ["scans", "real", "exhibit"]) {
+    const { route } = EXPLORE_DOORS.find((one) => one.key === key)!;
+    expect(built.includes(key), key).toBe(["(reading)", ""].some((group) => existsSync(join(FRONTEND, "app", group, route, "page.tsx"))));
+  }
 });
 
 test("a feature missing from the release has no door on the page and no link from a craft", () => {
@@ -72,6 +75,13 @@ test("the leading door changes at midnight in India, comes round again, and a na
   expect(lead("2026-12-23T06:00:00Z", "three")).toBe(2);
   expect(lead("2026-12-23T06:00:00Z", "nowhere")).toBe(lead("2026-12-23T06:00:00Z"));
   expect(leadIndex([], new Date(), null)).toBe(-1);
+});
+
+test("a picture under a licence that asks for its author links the page the picture comes from", () => {
+  for (const { key, still } of EXPLORE_DOORS) if (still?.credit.includes("CC BY")) expect(still.creditHref, key).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  const real = EXPLORE_DOORS.find((one) => one.key === "real")!;
+  const view = exploreView([{ door: real, found: { cover: { kind: "still", still: real.still! }, sources: [] } }], new Date(), null);
+  expect(renderToStaticMarkup(createElement(ExplorePage, { view }))).toContain(`href="${real.still!.creditHref}"`);
 });
 
 test("a door whose picture cannot be read is left out, and the page still offers a way on with none", () => {

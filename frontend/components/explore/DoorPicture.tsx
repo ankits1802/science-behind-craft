@@ -55,7 +55,15 @@ export function StillPicture({ still, href, priority }: { still: DoorStill; href
         <span className="font-reading text-body-sm text-ink-1">
           {still.name}. {still.alt}
         </span>
-        <span className={NOTE}>{still.credit}</span>
+        <span className={NOTE}>
+          {still.creditHref ? (
+            <a href={still.creditHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-indigo-hover">
+              {still.credit}
+            </a>
+          ) : (
+            still.credit
+          )}
+        </span>
       </figcaption>
     </figure>
   );

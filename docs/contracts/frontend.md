@@ -150,7 +150,7 @@ Follow-ups and versions, saved explainers and notifications, lesson packs, the P
 
 These pages add no route to the API. Each reads its facts by id from `GET /crafts/{slug}/page`, as the craft page does. What it adds of its own (order, films, places, sizes) is in the client's files.
 
-- `/explore`: one door for each page below, listed in `lib/exploreDoors.ts` and drawn only when its route is in the build. `lib/craftWays.ts` gives a craft's page its links to them.
+- `/explore`: one door for each page below, listed in `lib/exploreDoors.ts` and drawn only when its route is in the build. `lib/craftWays.ts` gives a craft's page its links to them. A link to it loads the document (`SiteLink`), so each door comes drawn by the server, before its code.
 - `/crafts/{slug}/made`: how a craft is made, told step by step as the reader scrolls (`components/making/scripts`).
 - `/science/{idea}`: one idea across crafts (`lib/scienceViewIdeas.ts`).
 - `/trails/{trail}`: crafts along one road, river or shore (`lib/trails.ts`); also reads `GET /map/crafts` and the crafts of each stop's district (`lib/trailsServer.ts`).
