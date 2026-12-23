@@ -81,6 +81,7 @@ async function toStop(page: Page, index: number): Promise<void> {
 
 async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Trail): Promise<void> {
   const { page, errors } = await visit(browser, contextOptions(width, scheme), trailHref(trail.slug));
+  await expect(page.getByTestId("trail-map").first().locator('path[stroke="var(--map-coast)"]').first()).toBeAttached();
   await picturesDrawn(page);
   const name = `trail-${trail.slug}-${width.key}-${scheme}`;
   await page.waitForTimeout(SETTLE_MS);
