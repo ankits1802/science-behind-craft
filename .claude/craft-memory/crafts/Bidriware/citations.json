@@ -883,6 +883,33 @@
         }
       ]
     },
+    "0529b3f2-cc5c-4f63-a017-68144c112db5": {
+      "text": "In an account printed in 1813, Dr Heyné says that Biddery ware had once enriched the place but now scarcely yielded food to the five families that remained.",
+      "field": "OVERVIEW",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "of their own cast, and of enriching the place, but which now",
+          "locator": "p. 261"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "Account of the Biddery Ware in India. By Dr. Heyné",
+          "locator": "contents, for p. 260"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "scarcely yielded food to five families that remained",
+          "locator": "p. 261"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "1813.] An Account of the Biddery Ware in India",
+          "locator": "p. 261, page head"
+        }
+      ]
+    },
     "2be20743-d501-423b-a628-aa96e058a8c6": {
       "text": "In bidar work, silver inlaid on a basis of inferior metal, the employer charged his profit at a minimum rate of 4 annas per rupee.",
       "field": "OVERVIEW",
@@ -1336,6 +1363,23 @@
           "sourceId": "fae5abd6-86ab-5098-a9ed-a6145a1b85fb",
           "quote": "Several skilled craftspersons work instead as masons, carpenters or labourers so they can earn better.",
           "locator": "paragraph 17"
+        }
+      ]
+    },
+    "9295485c-983c-4e67-a1a6-5262372980bb": {
+      "text": "Shah Rasheed Ahmed Quadri, born in Bidar on 5 June 1955 into a family that has practised the Bidri craft for generations, began the art at the age of 10.",
+      "field": "OVERVIEW",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "says Rasheed, a Bidriware expert who began the art at the age of 10.",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "Born on 5 June 1955 in Bidar, Karnataka, Shah Rasheed Ahmed Quadri hails from a family that has been engaged in the Bidri craft for generations.",
+          "locator": "paragraph 4"
         }
       ]
     },
@@ -2130,6 +2174,33 @@
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The aim of the experiment was to find an alternative to Bidri sand.",
           "locator": "line 628"
+        }
+      ]
+    },
+    "7b24db2c-158a-4e5f-bd14-db8b1015682e": {
+      "text": "Dr Heyné's account of 1813 makes the blackening paste for Biddery ware from equal parts of muriate of ammonia and saltpetre earth mixed with water, and rubs it on the vessel.",
+      "field": "PROCESS",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "It consists in taking equal parts of muriate of ammonia and saltpetre earth, such as is found at the bottom of old mud walls in old and populous villages in India",
+          "locator": "p. 262"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "1813.] An Account of the Biddery Ware in India",
+          "locator": "p. 261, page head"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "mixing them together with water, and rubbing the paste which is thus produced on the vessel",
+          "locator": "p. 262"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "Account of the Biddery Ware in India. By Dr. Heyné",
+          "locator": "contents, for p. 260"
         }
       ]
     },
@@ -6805,6 +6876,23 @@
           "sourceId": "7d151072-963b-50f1-a383-4f7620f6ae11",
           "quote": "laid out subterranean canals in the heart of the rock by widening the natural rift",
           "locator": "Naubad"
+        }
+      ]
+    },
+    "a17af32b-52be-4974-802d-651fe6eb58bd": {
+      "text": "The Padma Shri bidri maker Shah Rasheed Ahmed Quadri is a third-generation artisan, whose grandfather Shah Mohammed Quadri was the first in the family to take up the craft.",
+      "field": "HISTORY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "bb435d3c-5d9e-51ad-8c13-a2e95edaf4fb",
+          "quote": "Rasheed Quadri is a third-generation artisan from his family. His grandfather Shah Mohammed Quadri was the first in his family to start this ancient craft work.",
+          "locator": "paragraph 11"
+        },
+        {
+          "sourceId": "bb435d3c-5d9e-51ad-8c13-a2e95edaf4fb",
+          "quote": "Bidriware craftsmen of Bidar are an elated lot after one among them, Shah Rasheed Ahmed Quadri, won the Padma Shri",
+          "locator": "paragraph 1"
         }
       ]
     },

@@ -144,21 +144,6 @@
             "retrieved": "2026-12-23",
             "changes": "cropped to the subject; resized"
         },
-        "fish-plate-above-lucknow-lacma": {
-            "files": [
-                "fish-plate-above-lucknow-lacma-500.jpg",
-                "fish-plate-above-lucknow-lacma-960.jpg",
-                "fish-plate-above-lucknow-lacma-1600.jpg"
-            ],
-            "shows": "The fish plate from straight above, its relief and chased scales plain, M.2001.100",
-            "author": "Los Angeles County Museum of Art",
-            "licence": "Public domain",
-            "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-            "source": "https://commons.wikimedia.org/wiki/File:Plate_with_Emblematic_Pairs_of_Fish_(mahi-ye_maratib)_LACMA_M.2001.100_(2_of_3).jpg",
-            "via": "Wikimedia Commons",
-            "retrieved": "2026-12-23",
-            "changes": "cropped to the subject; resized"
-        },
         "salver-worn-lacma": {
             "files": [
                 "salver-worn-lacma-500.jpg",
@@ -296,20 +281,6 @@
             "licence": "CC0",
             "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
             "source": "https://commons.wikimedia.org/wiki/File:Base_of_water_pipe,_India,_Deccan_region,_Bidar,_c._1650-1700,_zinc_alloy,_copper_alloy_and_silver,_Honolulu_Academy_of_Arts.JPG",
-            "via": "Wikimedia Commons",
-            "retrieved": "2026-12-23",
-            "changes": "resized"
-        },
-        "plate-eight-plants-honolulu": {
-            "files": [
-                "plate-eight-plants-honolulu-500.jpg",
-                "plate-eight-plants-honolulu-960.jpg"
-            ],
-            "shows": "Plate with eight flowering plants, 17th century, Honolulu Academy of Arts",
-            "author": "Hiart",
-            "licence": "CC0",
-            "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-            "source": "https://commons.wikimedia.org/wiki/File:Plate_from_India,_Bidar,_17th_century,_zinc_alloy_with_silver_inlay,_HAA.JPG",
             "via": "Wikimedia Commons",
             "retrieved": "2026-12-23",
             "changes": "resized"
@@ -1038,6 +1009,20 @@
             "via": "Cleveland Museum of Art Open Access",
             "retrieved": "2026-12-23",
             "changes": "cropped to two sides of the box"
+        },
+        "salver-wire-and-sheet-detail": {
+            "files": [
+                "salver-wire-and-sheet-detail-500.jpg",
+                "salver-wire-and-sheet-detail-960.jpg"
+            ],
+            "shows": "Part of a bidri salver of about 1675 to 1700: sheet flowers and leaves on a ground of wavy silver wire",
+            "author": "Los Angeles County Museum of Art",
+            "licence": "Public domain",
+            "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source": "https://commons.wikimedia.org/wiki/File:Salver_LACMA_M.89.19.jpg",
+            "via": "Wikimedia Commons",
+            "retrieved": "2026-12-23",
+            "changes": "cropped to one part; resized"
         }
     }
 }
