@@ -34,7 +34,7 @@ const CONTENTS = [
   { id: "guide-hand", label: "Hand and machine" },
   { id: "guide-tag", label: "The GI tag" },
   { id: "guide-ask", label: "What to ask" },
-  { id: "guide-blind", label: "What no eye can settle" },
+  { id: "guide-blind", label: "Left to a question" },
   { id: "guide-crafts", label: "Craft by craft" }
 ];
 

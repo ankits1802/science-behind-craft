@@ -20,6 +20,8 @@ function Told({ said }: { said: GuideSaid }) {
   );
 }
 
+const OurCaution = ({ children }: { children: string }) => <p className="max-w-measure font-reading text-body text-ink-1">Our caution: {children}</p>;
+
 const ToldList = ({ said }: { said: readonly GuideSaid[] }) => said.map((one) => <Told key={one.claim.id} said={one} />);
 
 function Look({ look, number }: { look: GuideLookView; number: number }) {
@@ -81,13 +83,14 @@ export function HandAndMachine({ guide }: { guide: RealGuideView }) {
                 <Told said={pair.other} />
               </div>
             </div>
+            {pair.caution ? <OurCaution>{pair.caution}</OurCaution> : null}
           </div>
         ))}
       </div>
       <h3 className="font-headline text-h3 text-ink-1">Both, in one piece</h3>
       <ToldList said={guide.both} />
       <h3 className="font-headline text-h3 text-ink-1">A flaw proves nothing by itself</h3>
-      <p className="max-w-measure font-ui text-ui text-ink-1">Our caution: A wandering line does not prove a hand, and a clean one does not prove a machine.</p>
+      <OurCaution>A wandering line does not prove a hand, and a clean one does not prove a machine.</OurCaution>
       <ToldList said={guide.flaws} />
     </RealSection>
   );
@@ -103,7 +106,7 @@ export function GiTag({ guide }: { guide: RealGuideView }) {
         </div>
         <div className="grid content-start gap-4">
           <h3 className="font-headline text-h3 text-ink-1">What it leaves open</h3>
-          <p className="max-w-measure font-ui text-ui text-ink-1">Our caution: No source on this page says that a tag proves one piece was made by hand. Ask whose authorised user the seller is, and write the name down.</p>
+          <OurCaution>No source on this page says that a tag proves one piece was made by hand. A maker without a tag may be as much a maker. You can ask which authorised user a piece came from.</OurCaution>
           <ToldList said={guide.tagLeaves} />
         </div>
       </div>
@@ -128,7 +131,8 @@ export function GuideAsk({ guide }: { guide: RealGuideView }) {
 
 export function Blind({ guide }: { guide: RealGuideView }) {
   return (
-    <RealSection id="guide-blind" title="What no eye can settle" lede="For these, looking is not enough. They need a question, a record or a maker's word.">
+    <RealSection id="guide-blind" title="What the sources leave to a question">
+      <OurCaution>No source read for these pages says an eye can settle these. Ask the seller, or look for a record.</OurCaution>
       <div className="grid min-w-0 gap-x-10 gap-y-6 md:grid-cols-2">
         {guide.blind.map(({ title, said }) => (
           <div key={title} className="grid content-start gap-2 border-t border-rule pt-3">
@@ -137,7 +141,7 @@ export function Blind({ guide }: { guide: RealGuideView }) {
           </div>
         ))}
       </div>
-      <p className="max-w-measure font-ui text-ui text-ink-1">Our caution: Do not scratch, burn, wet or drop a piece to test it. You may spoil it and still have no answer.</p>
+      <OurCaution>Do not scratch, burn, wet or drop a piece to test it. You may spoil it and still have no answer.</OurCaution>
     </RealSection>
   );
 }

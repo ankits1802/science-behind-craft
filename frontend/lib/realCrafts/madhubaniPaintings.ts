@@ -56,12 +56,12 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
   inHand: [
     {
       title: "A double outline",
-      look: "Look at the edge of a figure for two lines side by side.",
+      look: "Look at the edge of a figure. See whether it has one line or two.",
       facts: ["d73be482-fa11-52ed-8583-fe6b00a93c0c"]
     },
     {
       title: "A stroke that went astray",
-      look: "Look for a crooked line that was left as it was.",
+      look: "If you find a crooked line, read this before you take it for a fault.",
       facts: ["ee7407f3-005b-5fb8-85a7-94be658f6f83"]
     },
     {
@@ -110,12 +110,11 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
     },
     {
       title: "Draw the outline",
-      facts: ["3ccb7a8f-a601-5d89-b1ea-ff4ceb134fe8"],
-      mark: "Fine strokes instead of flat fill"
+      facts: ["3ccb7a8f-a601-5d89-b1ea-ff4ceb134fe8"]
     }
   ],
   copies: [],
-  market: ["cb448436-03fc-54a7-8f3e-2ddda6fe361e", "c33e5349-eabc-4448-bbdb-b232445da5e8", "a0ae28e3-d12b-5694-82d2-24349ad7bad9"],
+  market: ["c33e5349-eabc-4448-bbdb-b232445da5e8", "a0ae28e3-d12b-5694-82d2-24349ad7bad9"],
   tag: ["2496f228-98b1-50a5-b7bc-6ba787ad77e5", "51350de9-5c8c-444c-94f4-5989ec8cb5f1", "21b19eed-bbb8-5ede-815a-c05fdfb5653a"],
   differ: [
     {
@@ -124,7 +123,7 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
     },
     {
       title: "Plant colours, or acrylic",
-      facts: ["18b3b42a-2860-5185-a527-178b32de5961", "ee5c1321-952f-59d1-9f03-89c25175d90d"]
+      facts: ["18b3b42a-2860-5185-a527-178b32de5961", "cb448436-03fc-54a7-8f3e-2ddda6fe361e"]
     }
   ],
   limits: [
@@ -134,10 +133,13 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
     {
       text: "The style does not settle whose hand it was: techniques and images have often passed between artists.",
       fact: "c7f932c8-b357-5085-8f91-25a7fdd6ed27"
+    },
+    {
+      text: "These marks describe the style. A print can carry every one of them, and a painting that lacks one is not by that sign a copy."
     }
   ],
   unknown: [
-    "No source read for this page describes how a printed copy looks beside a painting, so we show no pair.",
+    "No source read for this page says how a copy looks beside a painting, so we show no pair.",
     "None says how to keep a painting from fading, so we give no advice on care."
   ],
   ask: [
@@ -152,11 +154,11 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
       fact: "30a9f3bb-2a45-5e17-80b5-a693d60dbbd4"
     },
     {
-      text: "Look for a double outline, its gap filled with tiny lines.",
+      text: "Look at the outlines: they are normally double, the gap filled with tiny lines.",
       fact: "d73be482-fa11-52ed-8583-fe6b00a93c0c"
     },
     {
-      text: "Look for strokes left as they fell: the application says a wrong one is never rubbed off.",
+      text: "Do not count a crooked line against it: the application says a wrong stroke is never rubbed off.",
       fact: "ee7407f3-005b-5fb8-85a7-94be658f6f83"
     }
   ],

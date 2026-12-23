@@ -22,8 +22,8 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
       pin: [0.6, 0.45]
     },
     {
-      title: "Silver rubbed into the cuts",
-      look: "Look at one line closely. See whether the silver lies in it or over it.",
+      title: "Silvery metal rubbed into the cuts",
+      look: "Look at one line closely. The metal was rubbed into it after it was cut.",
       facts: ["baa77538-fc76-4214-8b2d-fa911d4fca72"],
       how: ["209d014e-0e4e-5ce9-a678-d320f5ab8280"],
       area: [0.8, 0.62, 0.14, 0.15],
@@ -31,11 +31,11 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
     },
     {
       title: "A shine that is not a glaze",
-      look: "Tilt it. Look for the soft edge of the light on the belly of the pot.",
+      look: "Tilt it, and watch the light move over its side.",
       facts: ["6053e60d-38df-4ccb-8144-7ba8f0142db1"],
       how: ["f9f19f01-f33d-49eb-a66b-d68453aa5bd7"],
-      area: [0.31, 0.5, 0.13, 0.15],
-      pin: [0.2, 0.45]
+      area: [0.13, 0.66, 0.2, 0.25],
+      pin: [0.06, 0.62]
     }
   ],
   inHand: [
@@ -51,7 +51,7 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
     },
     {
       title: "Scratches and small holes",
-      look: "Look along the surface for a place that was filled.",
+      look: "If you find a filled place, read this before you take it for a fault.",
       facts: ["638e8422-e7eb-45b4-ae22-e9d939f9128c", "33ca3bf8-8ab3-5488-a5b7-dc08e3f99652"]
     },
     {
@@ -85,15 +85,15 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
       facts: ["cca7886a-0407-4502-9b65-927ea3b594f0", "6ef0ff79-63c9-45ce-9b35-aa9698349104"]
     },
     {
-      title: "Rub in the silver",
+      title: "Rub in the silvery metal",
       facts: ["73e23ae3-0267-455c-9740-86739c559c3b"],
-      mark: "Silver rubbed into the cuts"
+      mark: "Silvery metal rubbed into the cuts"
     }
   ],
   copies: [],
   market: ["6d744d6e-421f-5f86-baf6-5e106331bd73", "75397de7-5a20-4039-8801-5ff4ebc97c3f", "860ceac4-85a1-4434-8ea8-21b5f5e3241d"],
   tag: ["8790ecf3-cb60-5b36-bdff-181a33e32e17", "5c249336-aeb6-5cbc-950b-3398c5b64ab0", "4041254d-d51e-4486-91cc-6e7cd3d5dec4"],
-  care: { title: "What the silver is made of", facts: ["42c8b33f-4cf5-4f45-911d-fbe2628e86be", "2f9e0e27-c096-5b21-a39e-87e8c23dcb86"] },
+  care: { title: "What the silvery lines are made of", facts: ["42c8b33f-4cf5-4f45-911d-fbe2628e86be", "2f9e0e27-c096-5b21-a39e-87e8c23dcb86"] },
   differ: [
     {
       title: "What goes into the lines",
@@ -110,11 +110,17 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
     },
     {
       text: "A plain pot is no less a pot. Not every piece is engraved."
+    },
+    {
+      text: "Petals that match do not show a machine, and petals that differ do not show a hand."
+    },
+    {
+      text: "The lines look like silver. Ask what they are before you pay for them as silver."
     }
   ],
   unknown: [
-    "No source read for this page compares hand engraving with a machine-cut or stencilled line, so we show no pair.",
-    "None tests whether a silver-filled piece is safe for food, so ask before you use one for eating or drinking."
+    "No source read for this page says how a copy looks beside an engraved pot, so we show no pair.",
+    "None tests whether a pot with filled lines is safe for food, so ask before you use one for eating or drinking."
   ],
   ask: [
     "Was this engraved by hand?",
@@ -128,7 +134,7 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
       fact: "c3e06062-c134-5bc6-9a78-c13b92c3d0c3"
     },
     {
-      text: "Look at the silver: one account describes lead and zinc powder pressed into the engraved lines.",
+      text: "Look at the silvery lines: one account describes lead and zinc powder pressed into them.",
       fact: "baa77538-fc76-4214-8b2d-fa911d4fca72"
     },
     {

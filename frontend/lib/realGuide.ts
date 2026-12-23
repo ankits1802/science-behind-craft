@@ -13,7 +13,7 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Follow one edge",
-      look: "Choose one outline and follow it slowly from end to end. Watch where it is sharp and where it wanders.",
+      look: "Choose one outline and follow it slowly from end to end. Ask how it was made: drawn, cut or printed.",
       view: { slug: "Bidriware", area: [0.38, 0.43, 0.13, 0.14] },
       facts: [
         { slug: "Bidriware", fact: "359e19ef-21d5-4f59-91eb-b45013af4059" },
@@ -22,12 +22,11 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Compare two repeats",
-      look: "Find a shape that comes twice. Look at one, then at the other, and at the place where they meet.",
+      look: "Find a shape that comes twice. Look at one, then at the other.",
       view: { slug: "Bagh-Prints-Of-Madhya-Pradesh", area: [0.37, 0.55, 0.22, 0.13] },
       facts: [
         { slug: "Bagh-Prints-Of-Madhya-Pradesh", fact: "004d9d72-1bca-5b8f-9e93-56926831f617" },
-        { slug: "Kutch-Bandhani", fact: "278ea9c6-bea2-548f-90ac-db13606943fe" },
-        { slug: "Nizamabad-Black-Pottery", fact: "c3e06062-c134-5bc6-9a78-c13b92c3d0c3" }
+        { slug: "Kutch-Bandhani", fact: "278ea9c6-bea2-548f-90ac-db13606943fe" }
       ]
     },
     {
@@ -36,27 +35,24 @@ export const REAL_GUIDE: RealGuide = {
       view: { slug: "Blue-Pottery-Of-Jaipur", area: [0.29, 0.785, 0.47, 0.055] },
       facts: [
         { slug: "Blue-Pottery-Of-Jaipur", fact: "ff3d99bf-7b64-4a56-991d-d1305dfd38f8" },
-        { slug: "Kutch-Ajrakh", fact: "b6e541fe-651c-5129-8f06-d3899f24734e" },
         { slug: "Orissa-Pattachitra", fact: "f1cdc81a-5e0a-58fd-a22a-83d15175f88d" }
       ]
     },
     {
       title: "Find the joins",
-      look: "Ask in how many parts the piece was made. Then look for the place where they meet.",
+      look: "Ask in how many parts the piece was made, and where they meet. A good join may not show.",
       view: { slug: "Agra-Marble-Inlay", area: [0.39, 0.6, 0.09, 0.085] },
       facts: [
-        { slug: "Blue-Pottery-Of-Jaipur", fact: "84a05e0e-363a-592b-9770-b4b26d14638e" },
         { slug: "Bidriware", fact: "5554d73a-422e-5de2-8c92-3a526d119ac1" },
         { slug: "Agra-Marble-Inlay", fact: "fbe2f6dc-2458-5bd5-b474-356e5fc299e5" }
       ]
     },
     {
       title: "Tilt it to the light",
-      look: "Move the piece and watch where the light stays and where it breaks.",
-      view: { slug: "Nizamabad-Black-Pottery", area: [0.31, 0.5, 0.13, 0.15] },
+      look: "Move the piece, and watch how the light moves over it.",
+      view: { slug: "Nizamabad-Black-Pottery", area: [0.13, 0.66, 0.2, 0.25] },
       facts: [
         { slug: "Nizamabad-Black-Pottery", fact: "6053e60d-38df-4ccb-8144-7ba8f0142db1" },
-        { slug: "Channapatna-Toys-Dolls", fact: "a50d1264-d8d5-5fc0-bfce-e370a2f2bba1" },
         { slug: "Kutch-Bandhani", fact: "552a8945-3901-5532-90a3-2575ccb06547" }
       ]
     },
@@ -65,8 +61,7 @@ export const REAL_GUIDE: RealGuide = {
       look: "Lift it beside something else of the same size.",
       facts: [
         { slug: "Blue-Pottery-Of-Jaipur", fact: "506c290a-4d67-56ed-9dad-515c938ff221" },
-        { slug: "Agra-Marble-Inlay", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" },
-        { slug: "Bidriware", fact: "8146d0f2-ea2a-4c1e-aae4-0d1c9c5835c1" }
+        { slug: "Agra-Marble-Inlay", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" }
       ]
     },
     {
@@ -86,7 +81,7 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Pattern on cloth",
-      hand: { slug: "Machilipatnam-Kalamkari", fact: "aa8b24ea-ff35-571c-93bb-b8a369b3cc7a" },
+      hand: { slug: "Bagh-Prints-Of-Madhya-Pradesh", fact: "c6497e8d-f893-5b73-a623-c26f1c050566" },
       other: { slug: "Machilipatnam-Kalamkari", fact: "7d023eec-892c-52f0-913a-0be796acdc32" }
     },
     {
@@ -97,17 +92,19 @@ export const REAL_GUIDE: RealGuide = {
     {
       title: "Stone in marble",
       hand: { slug: "Agra-Marble-Inlay", fact: "e948191f-4b41-58e4-a9e0-6389f9f322df" },
-      other: { slug: "Agra-Marble-Inlay", fact: "2550dff1-2f48-51d7-8be9-34b6ac7f3662" }
+      other: { slug: "Agra-Marble-Inlay", fact: "2550dff1-2f48-51d7-8be9-34b6ac7f3662" },
+      caution: "A water jet does not by itself mean a piece is not hand work. The GI application describes it too."
     },
     {
       title: "Turned wood",
       hand: { slug: "Channapatna-Toys-Dolls", fact: "2c6b0888-c4f3-5080-a022-95c97acb00fa" },
-      other: { slug: "Channapatna-Toys-Dolls", fact: "d02453a7-7ba6-5946-85cc-f19a39481c54" }
+      other: { slug: "Channapatna-Toys-Dolls", fact: "d02453a7-7ba6-5946-85cc-f19a39481c54" },
+      caution: "A power lathe does not by itself mean a toy is not made by hand."
     },
     {
       title: "Painted pottery",
       hand: { slug: "Blue-Pottery-Of-Jaipur", fact: "f19bf9d1-3fe7-5cef-92c4-8c45472db0cd" },
-      other: { slug: "Blue-Pottery-Of-Jaipur", fact: "7e879c68-1acc-4ded-9f53-f5e8858ae1c0" }
+      other: { slug: "Blue-Pottery-Of-Jaipur", fact: "2076faca-222d-4000-b8b3-927b73a257d6" }
     }
   ],
   both: [
@@ -142,7 +139,7 @@ export const REAL_GUIDE: RealGuide = {
     { text: "Where do the colours come from?", because: { slug: "Kutch-Bandhani", fact: "3931de0c-9100-5f98-96f2-7e713b74cb4e" } },
     { text: "May I see one that is not finished?", because: { slug: "Kutch-Bandhani", fact: "2b20f8e5-1e1c-5706-951e-6bcb0e6f7c04" } },
     { text: "How long did it take?", because: { slug: "Bagh-Prints-Of-Madhya-Pradesh", fact: "76f415e0-64a0-5cb5-bc64-4f2da8636867" } },
-    { text: "How do I look after it, and is it safe to eat from?", because: { slug: "Blue-Pottery-Of-Jaipur", fact: "88040eb0-4ae1-4ef0-9242-cc51cf58253f" } }
+    { text: "How do I look after it, and is it safe to eat from?", because: { slug: "Blue-Pottery-Of-Jaipur", fact: "165ca232-18ef-5571-85fc-083c7e2ecec3" } }
   ],
   blind: [
     { title: "Whether a dye is natural", facts: [{ slug: "Kutch-Ajrakh", fact: "2f928a86-ce24-567b-a4c1-f98d03db9b08" }] },

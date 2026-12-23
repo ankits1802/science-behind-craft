@@ -11,7 +11,7 @@ export function InHand({ view }: { view: RealView }) {
         {view.inHand.map((note) => (
           <div key={note.title} className="grid content-start gap-2 border-t border-rule pt-3">
             <h3 className="font-headline text-h3 text-ink-1">{note.title}</h3>
-            <p className="font-ui text-ui text-ink-2">{note.look}</p>
+            <p className="max-w-measure font-reading text-body text-ink-2">{note.look}</p>
             <SaidList claims={note.claims} />
           </div>
         ))}
@@ -37,7 +37,7 @@ function Scene({ scene }: { scene: RealSceneView }) {
 export function Making({ view }: { view: RealView }) {
   if (view.making.length === 0) return null;
   return (
-    <RealSection id="real-making" title="How the making leaves these marks">
+    <RealSection id="real-making" title="How it is made, step by step" lede={view.makingLede}>
       <div className={view.scene ? "grid min-w-0 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "grid min-w-0"}>
         <ol className="grid min-w-0 content-start gap-5">
           {view.making.map((step, index) => (
@@ -48,7 +48,7 @@ export function Making({ view }: { view: RealView }) {
               </h3>
               <SaidList claims={step.claims} />
               {step.mark ? (
-                <p className="font-ui text-label text-ink-2">
+                <p className="font-ui text-ui text-ink-2">
                   Behind mark {step.mark.number}: {step.mark.title}
                 </p>
               ) : null}
@@ -137,13 +137,13 @@ export function Limits({ view }: { view: RealView }) {
             <CitationChips citations={limit.claim.citations} />
           </p>
         ) : (
-          <p key={limit.text} className="max-w-measure font-ui text-ui text-ink-1" data-testid="real-our-caution">
+          <p key={limit.text} className="max-w-measure font-reading text-body text-ink-1" data-testid="real-our-caution">
             Our caution: {limit.text}
           </p>
         )
       )}
       {view.unknown.map((said) => (
-        <p key={said} className="max-w-measure font-ui text-ui text-ink-2" data-testid="real-unknown">
+        <p key={said} className="max-w-measure font-reading text-body text-ink-2" data-testid="real-unknown">
           {said}
         </p>
       ))}

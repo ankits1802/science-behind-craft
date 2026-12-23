@@ -23,7 +23,7 @@ export const BIDRIWARE: RealCraft = {
   marks: [
     {
       title: "Clean, sharp outlines",
-      look: "Follow the edge of one petal. Look for the line where silver stops and black begins.",
+      look: "Follow the edge of one petal, where silver meets black.",
       facts: ["359e19ef-21d5-4f59-91eb-b45013af4059"],
       how: ["31b59f80-5eac-5fc1-a60e-7d7b5c6bb320"],
       area: [0.38, 0.43, 0.13, 0.14],
@@ -39,7 +39,7 @@ export const BIDRIWARE: RealCraft = {
     },
     {
       title: "Silver set into the design",
-      look: "Draw a finger lightly across the join. Then look along the surface from the side.",
+      look: "Look along the surface from the side, across the place where the two metals meet.",
       facts: ["1bbc056a-390f-5467-8d1b-cdfa1a4e33cd"],
       how: [],
       area: [0.25, 0.765, 0.5, 0.095],
@@ -89,13 +89,11 @@ export const BIDRIWARE: RealCraft = {
     },
     {
       title: "Engrave the design",
-      facts: ["3955c079-2688-58b0-8ac1-d473e8796428", "301fd438-9ac1-43d7-8f65-e9fbb8a0f4cb"],
-      mark: "Clean, sharp outlines"
+      facts: ["3955c079-2688-58b0-8ac1-d473e8796428", "301fd438-9ac1-43d7-8f65-e9fbb8a0f4cb"]
     },
     {
       title: "Hammer in the silver",
-      facts: ["8ced89db-735d-56e3-b00a-03e3cf9faedf"],
-      mark: "Silver set into the design"
+      facts: ["8ced89db-735d-56e3-b00a-03e3cf9faedf"]
     },
     {
       title: "File it level",
@@ -162,7 +160,7 @@ export const BIDRIWARE: RealCraft = {
       fact: "359e19ef-21d5-4f59-91eb-b45013af4059"
     },
     {
-      text: "One maker vows that every customer is told how a printed piece differs: ask to be shown.",
+      text: "One manufacturer says every customer is told how a printed piece differs: ask to be shown.",
       fact: "0e281d0a-4263-4ca3-a213-6f71a85ec197"
     }
   ],

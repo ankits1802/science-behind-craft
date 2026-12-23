@@ -34,7 +34,7 @@ function ShopList({ view }: { view: RealView }) {
           {limit.claim ? limit.text : `Our caution: ${limit.text}`}
         </p>
       ))}
-      <p className="font-ui text-label text-ink-2">A mark shows how something was done. It does not by itself prove who made a piece, or where.</p>
+      <p className="font-reading text-body text-ink-2 print:text-label">A mark shows how something was done. It does not by itself prove who made a piece, or where.</p>
       <p className="hidden font-ui text-caption text-ink-2 print:block">
         KalaVigyan, {new URL(SITE_ORIGIN).host}
         {realHref(view.slug)}
@@ -48,7 +48,9 @@ const contentsOf = (view: RealView) =>
     { id: "real-in-hand", label: "In your hand", shown: view.inHand.length },
     { id: "real-making", label: "The making", shown: view.making.length },
     { id: "real-copies", label: "Copies", shown: view.copies.length },
+    { id: "real-market", label: "Made and sold today", shown: view.market.length },
     { id: "real-tag", label: "The GI tag", shown: view.tag.length },
+    { id: "real-care", label: view.care?.title ?? "", shown: view.care?.claims.length ?? 0 },
     { id: "real-differ", label: "Where sources differ", shown: view.differ.length },
     { id: "real-limit", label: "What this cannot settle", shown: view.limits.length + view.unknown.length },
     { id: "real-ask", label: "What to ask", shown: view.ask.length },

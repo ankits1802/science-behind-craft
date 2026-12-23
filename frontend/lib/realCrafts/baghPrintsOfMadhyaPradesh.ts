@@ -22,7 +22,7 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
   marks: [
     {
       title: "One press of the block after another",
-      look: "Compare one border motif with the next. Look at the place where two presses meet.",
+      look: "Compare one border motif with the next. Each is one press of the block.",
       facts: ["004d9d72-1bca-5b8f-9e93-56926831f617"],
       how: ["c6497e8d-f893-5b73-a623-c26f1c050566"],
       area: [0.8, 0.5, 0.12, 0.2],
@@ -53,7 +53,7 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
     },
     {
       title: "Two shades of one colour",
-      look: "Look for red printed on red.",
+      look: "Ask whether any red is printed on red.",
       facts: ["40f31e18-2533-5f00-956d-c336e6b1c31b"]
     },
     {
@@ -73,12 +73,12 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
     },
     {
       title: "The ground",
-      look: "Look at the white. See how white it is.",
+      look: "Look at the ground and name its shade.",
       facts: ["5f3fc031-c4ab-52a9-929f-a89a49f13dc2"]
     },
     {
-      title: "Stains, and a green tinge",
-      look: "Look for a smudge, or for a place that has turned green.",
+      title: "A smudge, or a green tinge",
+      look: "If you find a smudge or a green tinge, ask the maker about it.",
       facts: ["269c835f-6f3d-5476-b8aa-22d7ad79b7ce", "14f52dca-9d81-5cf4-9fa4-6d51dcd7451b"]
     }
   ],
@@ -97,8 +97,7 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
     },
     {
       title: "Outline first, then fill",
-      facts: ["aa11c2ea-7cec-50b9-8a2c-f207d28ead5e"],
-      mark: "One press of the block after another"
+      facts: ["aa11c2ea-7cec-50b9-8a2c-f207d28ead5e"]
     },
     {
       title: "Let it rest, then let the river take the extra colour",
@@ -132,10 +131,13 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
     },
     {
       text: "The picture shows black on a light ground. That it shows no red does not count against it."
+    },
+    {
+      text: "A smudge does not show a hand, and a clean cloth does not show a machine."
     }
   ],
   unknown: [
-    "No source read for this page compares a Bagh print with a machine copy, so we show no pair.",
+    "No source read for this page says how a copy looks beside a Bagh print, so we show no pair.",
     "None says how to wash a finished piece at home, so we give no advice on care."
   ],
   ask: [

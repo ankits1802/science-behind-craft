@@ -19,6 +19,7 @@ export type RealCraft = {
   marks: readonly RealMark[];
   inHand: readonly RealNote[];
   making: readonly RealStep[];
+  makingLede?: string;
   copies: readonly RealPair[];
   market: readonly string[];
   tag: readonly string[];
@@ -35,7 +36,7 @@ export type GuideFact = { slug: string; fact: string };
 export type GuideLook = { title: string; look: string; view?: { slug: string; area: Area }; facts: readonly GuideFact[] };
 export type RealGuide = {
   looks: readonly GuideLook[];
-  pairs: readonly { title: string; hand: GuideFact; other: GuideFact }[];
+  pairs: readonly { title: string; hand: GuideFact; other: GuideFact; caution?: string }[];
   both: readonly GuideFact[];
   flaws: readonly GuideFact[];
   tagSays: readonly GuideFact[];

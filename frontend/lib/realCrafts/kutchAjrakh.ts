@@ -3,7 +3,7 @@ import type { RealCraft } from "@/lib/realTypes";
 export const KUTCH_AJRAKH: RealCraft = {
   slug: "Kutch-Ajrakh",
   name: "Kutch Ajrakh",
-  note: "The print pictured shows blue, black and white. One of the sources below asks for a fourth colour, red, before it calls a cloth ajrakh.",
+  note: "The print pictured shows blue, black and white. That it shows no red does not count against it.",
   photo: {
     id: "fd16ac24-a80e-57dc-8651-0a693d781ce8",
     width: 4160,
@@ -31,7 +31,7 @@ export const KUTCH_AJRAKH: RealCraft = {
     },
     {
       title: "Several blocks for one pattern",
-      look: "Look for places where the dark filling and its pale outline do not quite meet.",
+      look: "Find one star. Its outline and each filling colour came from a separate block.",
       facts: ["1d67c573-4e5f-556d-9019-4640cae32881"],
       how: [],
       area: [0.17, 0.37, 0.23, 0.24],
@@ -53,7 +53,7 @@ export const KUTCH_AJRAKH: RealCraft = {
       facts: ["b6e541fe-651c-5129-8f06-d3899f24734e"]
     },
     {
-      title: "Count the colours",
+      title: "The colours",
       look: "Name each colour in the cloth and ask how it was made.",
       facts: ["edf2b01c-2261-5d86-845c-5cab2cc4ea3f", "2f928a86-ce24-567b-a4c1-f98d03db9b08"]
     },
@@ -81,11 +81,6 @@ export const KUTCH_AJRAKH: RealCraft = {
       title: "The cloth",
       look: "Ask what the fibre is.",
       facts: ["648c44f0-4144-57dc-a218-46a5e648543e"]
-    },
-    {
-      title: "The black",
-      look: "Look at the black areas for wear before the rest.",
-      facts: ["73559ae5-61bc-56ec-89c7-109f45c2dbff"]
     }
   ],
   making: [
@@ -95,8 +90,7 @@ export const KUTCH_AJRAKH: RealCraft = {
     },
     {
       title: "Dry the printed outline",
-      facts: ["eb25f225-8dbf-5555-a25f-3945c41bb257"],
-      mark: "White outlines held back by a paste"
+      facts: ["eb25f225-8dbf-5555-a25f-3945c41bb257"]
     },
     {
       title: "Print the black, then the red's mordant",
@@ -149,6 +143,12 @@ export const KUTCH_AJRAKH: RealCraft = {
     },
     {
       text: "Small slips between blocks do not by themselves show hand work, and a clean print does not show the lack of it."
+    },
+    {
+      text: "The four colours are the GI application's description of the traditional cloth. They do not test who printed a piece."
+    },
+    {
+      text: "A piece cut from a longer cloth may have no borders. That does not count against it."
     }
   ],
   unknown: [
@@ -167,7 +167,7 @@ export const KUTCH_AJRAKH: RealCraft = {
       fact: "b6e541fe-651c-5129-8f06-d3899f24734e"
     },
     {
-      text: "Count the colours: one source asks for blue, black, red and white.",
+      text: "Ask how each colour was made: the traditional cloth is described in blue, black, red and white.",
       fact: "edf2b01c-2261-5d86-845c-5cab2cc4ea3f"
     },
     {

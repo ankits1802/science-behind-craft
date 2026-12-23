@@ -23,7 +23,7 @@ export const ORISSA_PATTACHITRA: RealCraft = {
   marks: [
     {
       title: "Black lines drawn last",
-      look: "Look at the eyes, the hair and the hem of the cloth, where the lines are thinnest.",
+      look: "Find the thick black lines at the hair and the hems. Then find the fine ones, drawn after them.",
       facts: ["cbd56c0c-910e-500a-a5e2-368ffc5b873f"],
       how: ["969cce5f-14c7-525d-bb79-cadd6fecaa96"],
       area: [0.7, 0.09, 0.18, 0.18],
@@ -57,7 +57,7 @@ export const ORISSA_PATTACHITRA: RealCraft = {
   inHand: [
     {
       title: "The cloth under the paint",
-      look: "Look at the edge of the sheet, where its layers show.",
+      look: "Look at the edge of the sheet and ask how many layers it has.",
       facts: ["f395c728-6b5f-5dc8-9aa8-b758aafc068a", "2297028f-4ba9-5062-9b3d-aa4ec4a11022"]
     },
     {
@@ -123,10 +123,13 @@ export const ORISSA_PATTACHITRA: RealCraft = {
     },
     {
       text: "Fine lines speak of a trained hand. They do not by themselves show whose hand it was."
+    },
+    {
+      text: "A picture on silk, wood or palm leaf will not show a coated canvas. The sources name all three."
     }
   ],
   unknown: [
-    "No source read for this page describes a printed copy of a pattachitra, so we show no pair.",
+    "No source read for this page says how a copy looks beside a painting, so we show no pair.",
     "None says how to clean or hang a finished painting, so we give no advice on care."
   ],
   ask: [
@@ -137,11 +140,11 @@ export const ORISSA_PATTACHITRA: RealCraft = {
   ],
   shop: [
     {
-      text: "Look closely at the black finishing lines round hair and hems.",
+      text: "Look for thick black lines at hair and hems, and for fine finishing lines.",
       fact: "cbd56c0c-910e-500a-a5e2-368ffc5b873f"
     },
     {
-      text: "Turn it over: the canvas is coated on both sides.",
+      text: "If it is on cloth, turn it over: the canvas is coated on both sides.",
       fact: "f1cdc81a-5e0a-58fd-a22a-83d15175f88d"
     },
     {

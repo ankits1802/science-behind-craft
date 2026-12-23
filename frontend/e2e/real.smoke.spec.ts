@@ -1,10 +1,11 @@
-import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
+import { expect, test, type Browser, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
 
 import { REAL_CRAFTS } from "../lib/real";
 import { REAL_GUIDE } from "../lib/realGuide";
+import type { RealCraft } from "../lib/realTypes";
 import { REAL_PATH, realHref } from "../lib/realView";
 
-import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
+import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Scheme, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
@@ -55,92 +56,109 @@ async function anchorsLead(page: Page): Promise<void> {
 }
 
 async function whole(page: Page, name: string): Promise<void> {
-  await page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true, animations: "disabled" });
+  await page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true, animations: "disabled", scale: "css" });
+}
+
+const shot = (page: Page | Locator, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`) });
+
+async function inScheme(page: Page, scheme: Scheme): Promise<void> {
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.reload({ waitUntil: "networkidle" });
+}
+
+async function readWhole(page: Page): Promise<void> {
+  await picturesDrawn(page);
+  await noSidewaysScroll(page);
+}
+
+async function marksAnswer(page: Page, craft: RealCraft, name: string): Promise<void> {
+  const stage = page.getByTestId("real-stage");
+  await shot(stage, `${name}-every-mark`);
+  for (const detail of await page.getByTestId("real-detail").all()) {
+    await detail.scrollIntoViewIfNeeded();
+    await expect.soft(detail.locator("img")).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
+  }
+  for (let number = 1; number <= craft.marks.length; number += 1) {
+    await stage.locator(`label.kv-real-pin[for="real-mark-${number}"]`).click();
+    await expect(page.locator(`#real-mark-${number}`)).toBeChecked();
+    await expect(stage.locator("g[data-mark]:visible")).toHaveAttribute("data-mark", String(number));
+    await shot(stage, `${name}-mark-${number}`);
+  }
+  await page.locator("#real-mark-0").check();
+}
+
+async function firstTap(page: Page, name: string): Promise<void> {
+  const stage = page.getByTestId("real-stage");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await shot(page, `${name}-first-screen`);
+  await stage.scrollIntoViewIfNeeded();
+  await stage.locator(`label.kv-real-pin[for="real-mark-1"]`).click();
+  await shot(page, `${name}-after-tap`);
+  await page.locator("#real-mark-0").check();
+}
+
+async function photographBeside(page: Page, name: string): Promise<void> {
+  await expect(page.getByTestId("real-mark").first()).toBeInViewport();
+  await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 1 });
+  await shot(page, `${name}-first-screen`);
+  for (const [index, mark] of (await page.getByTestId("real-mark").all()).entries()) {
+    await mark.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3, behavior: "instant" }));
+    await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 0.6 });
+    await shot(page, `${name}-beside-${index + 1}`);
+  }
+  const height = await page.getByTestId("real-figure").evaluate((node) => node.getBoundingClientRect().height);
+  expect.soft(height, `${name}: the photograph is taller than the screen`).toBeLessThanOrEqual(DESKTOP.viewport.height);
 }
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
     test(`the index at ${width.key} in ${scheme}`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, scheme), REAL_PATH);
+      const name = `real-index-${width.key}-${scheme}`;
       await expect(page.getByTestId("real-card")).toHaveCount(REAL_CRAFTS.length);
       await expect(page.getByTestId("real-guide-look")).toHaveCount(REAL_GUIDE.looks.length);
       await expect(page.getByTestId("guide-look").locator("img").first()).toBeInViewport();
-      await page.screenshot({ path: test.info().outputPath(`real-index-${width.key}-${scheme}-first-screen.png`) });
+      await shot(page, `${name}-first-screen`);
       await anchorsLead(page);
-      await wordsRead(page, `the index at ${width.key} in ${scheme}`, INDEX_WORDS);
-      await picturesDrawn(page);
-      await noSidewaysScroll(page);
-      await whole(page, `real-index-${width.key}-${scheme}`);
+      await wordsRead(page, name, INDEX_WORDS);
+      await readWhole(page);
+      await whole(page, name);
       expect.soft(errors, "errors the page threw").toEqual([]);
       await page.context().close();
     });
-
-    for (const craft of REAL_CRAFTS) {
-      test(`${craft.slug}, each mark highlighted, at ${width.key} in ${scheme}`, async ({ browser }) => {
-        const { page, errors } = await visit(browser, contextOptions(width, scheme), realHref(craft.slug));
-        const name = `real-${craft.slug}-${width.key}-${scheme}`;
-        const stage = page.getByTestId("real-stage");
-        await picturesDrawn(page);
-        await noSidewaysScroll(page);
-        await whole(page, name);
-        await anchorsLead(page);
-        await wordsRead(page, name, CRAFT_WORDS);
-        await stage.screenshot({ path: test.info().outputPath(`${name}-every-mark.png`) });
-        for (const detail of await page.getByTestId("real-detail").all()) {
-          await detail.scrollIntoViewIfNeeded();
-          await expect.soft(detail.locator("img")).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
-        }
-        if (width.key === SMALL_PHONE.key) {
-          await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-          await page.screenshot({ path: test.info().outputPath(`${name}-first-screen.png`) });
-          await stage.scrollIntoViewIfNeeded();
-          await stage.locator(`label.kv-real-pin[for="real-mark-1"]`).click();
-          await page.screenshot({ path: test.info().outputPath(`${name}-after-tap.png`) });
-          await page.locator("#real-mark-0").check();
-        }
-        for (let number = 1; number <= craft.marks.length; number += 1) {
-          await stage.locator(`label.kv-real-pin[for="real-mark-${number}"]`).click();
-          await expect(page.locator(`#real-mark-${number}`)).toBeChecked();
-          await expect(stage.locator("g[data-mark]:visible")).toHaveAttribute("data-mark", String(number));
-          await stage.screenshot({ path: test.info().outputPath(`${name}-mark-${number}.png`) });
-        }
-        expect.soft(errors, "errors the page threw").toEqual([]);
-        await page.context().close();
-      });
-    }
   }
 }
 
 for (const craft of REAL_CRAFTS) {
-  for (const scheme of SCHEMES) {
-    test(`${craft.slug} at ${TABLET.key} in ${scheme}`, async ({ browser }) => {
-      const { page, errors } = await visit(browser, contextOptions(TABLET, scheme), realHref(craft.slug));
-      await picturesDrawn(page);
-      await noSidewaysScroll(page);
-      await page.screenshot({ path: test.info().outputPath(`real-${craft.slug}-${TABLET.key}-${scheme}-first-screen.png`) });
-      await whole(page, `real-${craft.slug}-${TABLET.key}-${scheme}`);
+  for (const width of WIDTHS) {
+    test(`${craft.slug}, each mark highlighted, at ${width.key} in light and dark`, async ({ browser }) => {
+      const { page, errors } = await visit(browser, contextOptions(width, "light"), realHref(craft.slug));
+      for (const scheme of SCHEMES) {
+        if (scheme !== "light") await inScheme(page, scheme);
+        const name = `real-${craft.slug}-${width.key}-${scheme}`;
+        await readWhole(page);
+        if (width.key === SMALL_PHONE.key || scheme === "light") await whole(page, name);
+        await anchorsLead(page);
+        await wordsRead(page, name, CRAFT_WORDS);
+        await (width.key === SMALL_PHONE.key ? firstTap(page, name) : photographBeside(page, name));
+        await marksAnswer(page, craft, name);
+      }
       expect.soft(errors, "errors the page threw").toEqual([]);
       await page.context().close();
     });
-
-    test(`the photograph of ${craft.slug} stays beside its marks at ${DESKTOP.key} in ${scheme}`, async ({ browser }) => {
-      const { page } = await visit(browser, contextOptions(DESKTOP, scheme), realHref(craft.slug));
-      const name = `real-${craft.slug}-${DESKTOP.key}-${scheme}`;
-      await picturesDrawn(page);
-      await expect(page.getByTestId("real-mark").first()).toBeInViewport();
-      await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 1 });
-      await page.screenshot({ path: test.info().outputPath(`${name}-first-screen.png`) });
-      for (const [index, mark] of (await page.getByTestId("real-mark").all()).entries()) {
-        await mark.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3, behavior: "instant" }));
-        await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 0.6 });
-        await page.screenshot({ path: test.info().outputPath(`${name}-beside-${index + 1}.png`) });
-      }
-      const figure = page.getByTestId("real-figure");
-      const height = await figure.evaluate((node) => node.getBoundingClientRect().height);
-      expect.soft(height, `${craft.slug} photograph taller than the screen`).toBeLessThanOrEqual(DESKTOP.viewport.height);
-      await page.context().close();
-    });
   }
+
+  test(`${craft.slug} at ${TABLET.key} in light and dark`, async ({ browser }) => {
+    const { page, errors } = await visit(browser, contextOptions(TABLET, "light"), realHref(craft.slug));
+    for (const scheme of SCHEMES) {
+      if (scheme !== "light") await inScheme(page, scheme);
+      const name = `real-${craft.slug}-${TABLET.key}-${scheme}`;
+      await readWhole(page);
+      await shot(page, `${name}-first-screen`);
+    }
+    expect.soft(errors, "errors the page threw").toEqual([]);
+    await page.context().close();
+  });
 }
 
 test("pins and crops keep their places in a right-to-left page", async ({ browser }) => {

@@ -47,24 +47,27 @@ test("every craft draws each fact of its longer reading, and ties a step only to
 });
 
 test("no fact is told twice in the reading of one craft", () => {
-  for (const { slug, marks, inHand, making, copies, market, tag, care, differ } of REAL_CRAFTS) {
+  for (const { slug, marks, inHand, making, copies, market, tag, care, differ, limits } of REAL_CRAFTS) {
     const told = [
       ...marks.flatMap((mark) => [...mark.facts, ...mark.how]),
       ...[...inHand, ...making, ...differ].flatMap((entry) => entry.facts),
       ...copies.flatMap((pair) => [pair.hand, pair.copy]),
       ...market,
       ...tag,
-      ...(care?.facts ?? [])
+      ...(care?.facts ?? []),
+      ...limits.flatMap((limit) => limit.fact ?? [])
     ];
     expect(told.filter((id, index) => told.indexOf(id) !== index), slug).toEqual([]);
   }
 });
 
 test("our own words carry no numeral and pass no verdict", () => {
-  for (const { slug, marks, inHand, limits, unknown, ask } of REAL_CRAFTS) {
-    const ours = [...marks.map((mark) => mark.look), ...inHand.map((note) => note.look), ...limits.filter((limit) => !limit.fact).map((limit) => limit.text), ...unknown, ...ask];
+  for (const { slug, note, makingLede, marks, inHand, limits, unknown, ask } of REAL_CRAFTS) {
+    const ours = [note ?? "", makingLede ?? "", ...marks.map((mark) => mark.look), ...inHand.map((note) => note.look), ...limits.filter((limit) => !limit.fact).map((limit) => limit.text), ...unknown, ...ask];
     for (const said of ours) expect(said, slug).not.toMatch(/\d|authentic|genuine|guarantee/i);
   }
+  const guided = [...REAL_GUIDE.looks.map((look) => look.look), ...REAL_GUIDE.pairs.map((pair) => pair.caution ?? ""), ...REAL_GUIDE.ask.map((question) => question.text), ...REAL_GUIDE.blind.map((entry) => entry.title)];
+  for (const said of guided) expect(said, "the guide").not.toMatch(/\d|authentic|genuine|guarantee/i);
 });
 
 test("a difference between sources goes when one side of it is withdrawn", () => {
@@ -105,6 +108,13 @@ test("our own cautions carry no source and count toward nothing", () => {
   const cautioned = { ...bandhani, limits: [{ text: "First." }, { text: "Second." }, { text: "Third." }] };
   expect(realView(cautioned, oneFact)).toBeNull();
   expect(realView(cautioned, page)!.limits.map((limit) => limit.claim)).toEqual([null, null, null]);
+});
+
+test("facts on the making, the market and the tag do not count toward a page", () => {
+  const page = realPages()[bandhani.slug];
+  const held = new Set([DOTS, ...bandhani.market, ...bandhani.tag, ...bandhani.making.flatMap((step) => step.facts)]);
+  expect(held.size).toBeGreaterThan(MIN_FACTS);
+  expect(realView(bandhani, { ...page, claims: page.claims.filter((claim) => held.has(claim.id)) })).toBeNull();
 });
 
 test("a leader line ends at the point of the area nearest its number", () => {
@@ -165,11 +175,16 @@ const everyView = (): RealView[] => REAL_CRAFTS.map((craft) => realView(craft, r
 const factIds = (facts: readonly GuideFact[]) => facts.map((one) => one.fact);
 const saidIds = (said: readonly { claim: { id: string } }[]) => said.map((one) => one.claim.id);
 
+test("every craft page carries a caution of ours", () => {
+  for (const { slug, limits } of REAL_CRAFTS) expect(limits.some((limit) => !limit.fact), slug).toBe(true);
+});
+
 test("the guide draws every step, pair, question and limit from its stored facts", () => {
   const guide = realGuideView(REAL_GUIDE, guidePages(), everyView());
   expect(guide.looks.map((look) => saidIds(look.said))).toEqual(REAL_GUIDE.looks.map((look) => factIds(look.facts)));
   expect(guide.looks.map((look) => look.view?.of.slug)).toEqual(REAL_GUIDE.looks.map((look) => look.view?.slug));
   expect(guide.pairs.map((pair) => saidIds([pair.hand, pair.other]))).toEqual(REAL_GUIDE.pairs.map((pair) => factIds([pair.hand, pair.other])));
+  expect(guide.pairs.map((pair) => pair.caution)).toEqual(REAL_GUIDE.pairs.map((pair) => pair.caution));
   for (const part of ["both", "flaws", "tagSays", "tagLeaves"] as const) expect(saidIds(guide[part]), part).toEqual(factIds(REAL_GUIDE[part]));
   expect(guide.ask.map((question) => question.because?.claim.id)).toEqual(REAL_GUIDE.ask.map((question) => question.because.fact));
   expect(guide.blind.map((entry) => saidIds(entry.said))).toEqual(REAL_GUIDE.blind.map((entry) => factIds(entry.facts)));

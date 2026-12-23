@@ -38,7 +38,7 @@ export const BASTAR_DHOKRA: RealCraft = {
     },
     {
       title: "Bright metal",
-      look: "Compare the high places, which catch the light, with the hollows.",
+      look: "Look at the shine of the metal in good light.",
       facts: ["a0026d58-35a9-5226-8d57-a08be8f52b97"],
       how: [],
       area: [0.58, 0.88, 0.13, 0.09],
@@ -48,13 +48,13 @@ export const BASTAR_DHOKRA: RealCraft = {
   inHand: [
     {
       title: "Hollow, or solid",
-      look: "Lift it, then look underneath for the core.",
+      look: "Lift it. Then ask whether there is clay inside.",
       facts: ["47582abb-a06f-55c2-a9b7-4b0b2c4e1443", "d960aad9-f56d-58e2-9fa8-5e5956b608a0"]
     },
     {
       title: "What the metal is",
       look: "Ask what was melted.",
-      facts: ["9d8fc3fd-ace6-563e-a17c-f357f3165ef3", "8d62a631-8933-58d2-85f0-5098a089938e"]
+      facts: ["9d8fc3fd-ace6-563e-a17c-f357f3165ef3"]
     },
     {
       title: "What it shows",
@@ -68,12 +68,12 @@ export const BASTAR_DHOKRA: RealCraft = {
     },
     {
       title: "Fingerprints",
-      look: "Look for the print of a finger in the metal.",
+      look: "You may find the print of a finger in the metal. A piece without one is no worse.",
       facts: ["2319a399-f1ac-5722-8264-41ff80160994"]
     },
     {
       title: "Joins on a large piece",
-      look: "Look for a seam where one part meets another.",
+      look: "Ask whether it was cast whole or in parts.",
       facts: ["798f9e93-523b-5901-9236-f73d5569a5f9"]
     }
   ],
@@ -105,8 +105,7 @@ export const BASTAR_DHOKRA: RealCraft = {
     },
     {
       title: "Break the mould",
-      facts: ["cdcfbd45-cc3d-54c2-9c66-8f1a21a05655"],
-      mark: "Bright metal"
+      facts: ["cdcfbd45-cc3d-54c2-9c66-8f1a21a05655"]
     }
   ],
   copies: [],
@@ -128,10 +127,13 @@ export const BASTAR_DHOKRA: RealCraft = {
     },
     {
       text: "A smooth place does not count against a piece. Hands and files clean the metal after the mould is broken."
+    },
+    {
+      text: "A piece without lattice, spirals or pellets is not by that sign a copy."
     }
   ],
   unknown: [
-    "No source read for this page describes a copy cast from a reused mould, so we show no pair.",
+    "No source read for this page says how a copy looks beside a casting, so we show no pair.",
     "None says how to clean or polish a finished piece at home, so we give no advice on care."
   ],
   ask: [
@@ -146,7 +148,7 @@ export const BASTAR_DHOKRA: RealCraft = {
       fact: "7b5d9e24-c671-5d25-a03b-cdb357ac32f1"
     },
     {
-      text: "Look for spirals, latticework and small pellets.",
+      text: "Look at the ornament: Dhokra in general has spirals, latticework and small pellets.",
       fact: "575b61e6-56d7-538c-b05a-1b3df1d6cbdb"
     },
     {

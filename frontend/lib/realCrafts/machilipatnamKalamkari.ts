@@ -3,7 +3,7 @@ import type { RealCraft } from "@/lib/realTypes";
 export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   slug: "Machilipatnam-Kalamkari",
   name: "Machilipatnam Kalamkari",
-  note: "This is an old museum cloth, worn and torn in places. A new one will look different.",
+  note: "This is an old museum cloth, worn and torn in places. A new one will look different. No record read for this page says whether its lines were printed or drawn.",
   photo: {
     id: "9806d215-cc7d-5251-b4f2-7adb1354c1eb",
     width: 3456,
@@ -15,8 +15,8 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   },
   marks: [
     {
-      title: "Outlines printed first",
-      look: "Look at the dark lines round each leaf, before you look at the colours inside.",
+      title: "Dark outlines, colour inside",
+      look: "Look at the dark lines round each leaf, then at the colours inside. The Census describes the lines as printed first, from blocks.",
       facts: ["da30364a-773a-5a64-abae-ed1cd17f4531"],
       how: ["7cba58a7-8586-5f89-b985-e286e1c09ed2"],
       area: [0.5, 0.36, 0.1, 0.09],
@@ -51,11 +51,6 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
       facts: ["71a93bb1-710e-54c9-9c04-04fb8e953c45", "486b3019-681d-508c-a087-a10f1d7e18cf"]
     },
     {
-      title: "The ground",
-      look: "Look at the undyed cloth. Ask whether it was bleached.",
-      facts: ["3c617913-dbae-522a-9145-13b71014cb10"]
-    },
-    {
       title: "Fibre and dye",
       look: "Ask for both by name.",
       facts: ["18c9147a-7f78-516e-b4bc-ccff13872c50"]
@@ -77,8 +72,7 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
     },
     {
       title: "Print by hand with blocks",
-      facts: ["aa8b24ea-ff35-571c-93bb-b8a369b3cc7a"],
-      mark: "Outlines printed first"
+      facts: ["aa8b24ea-ff35-571c-93bb-b8a369b3cc7a"]
     },
     {
       title: "Wash out the gum",
@@ -97,6 +91,7 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
       facts: ["d483e875-c314-5aa1-b097-52d38900af6a"]
     }
   ],
+  makingLede: "The letters in these sentences name the steps of the method in the GI application.",
   copies: [
     {
       hand: "873d392d-f7c8-5898-9d54-e97dc53bb793",
@@ -121,7 +116,7 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
       text: "The word kalamkari does not settle it. It is used for cloth drawn with a pen and for cloth printed with blocks."
     },
     {
-      text: "These marks describe the design as well as the hand. A screen can carry the same flowers."
+      text: "These marks describe the design as well as the hand. A screen can carry the same flowers, and a cloth without them is not by that sign a copy."
     }
   ],
   unknown: [
@@ -136,15 +131,15 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   ],
   shop: [
     {
-      text: "Ask: block or screen? One account says most of Pedana's kalamkari was screen-printed by its date.",
+      text: "Ask: block or screen? One account says most of Pedana's kalamkari was screen-printed by 2019.",
       fact: "0983803d-b9c4-5872-80eb-9cf294b89e2f"
     },
     {
-      text: "Look for Persian creepers, lotus, birds and archways.",
+      text: "Look at the pattern: Persian creepers, lotus, birds and archways are usual.",
       fact: "a714c9c6-1bb1-5759-b3e8-911606d81a6e"
     },
     {
-      text: "Look for zig-zag outlines and pointed edges.",
+      text: "Look at the leaves: the GI application lists zig-zag outlines and pointed edges.",
       fact: "64261a9d-f5ca-5f46-897b-dd48e8770b48"
     }
   ],

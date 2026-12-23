@@ -3,6 +3,7 @@ import type { RealCraft } from "@/lib/realTypes";
 export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
   slug: "Mud-Mirror-Work-Lippon-Painting",
   name: "Kutch Mud and Mirror Work",
+  note: "The panel pictured carries coloured pieces as well as mirrors, and its ridges are very even. One that is plainer or less even is no less a piece.",
   photo: {
     id: "46362741-86a7-5c77-8b37-d31b7db236dd",
     width: 3000,
@@ -15,14 +16,14 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
   marks: [
     {
       title: "Ridges rolled by hand",
-      look: "Follow one raised line. Look for the place where it joins another.",
+      look: "Follow one raised line from end to end.",
       facts: ["51e1a9ee-e77c-5a2e-933f-5fbc486c50df"],
       how: [],
       area: [0.68, 0.18, 0.1, 0.1],
       pin: [0.9, 0.13]
     },
     {
-      title: "Small mirrors pressed in",
+      title: "Small mirrors set in the clay",
       look: "Look at how each mirror sits, and at the edge of the clay round it.",
       facts: ["ef1cd98a-f9ac-5774-838f-201b456712f8"],
       how: ["1cb45e1a-8535-54ba-a5b5-297d4cba8b37"],
@@ -49,7 +50,7 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
   inHand: [
     {
       title: "What the dough is",
-      look: "Ask what was mixed in. Look at the back or at a chipped edge.",
+      look: "Ask what was mixed in.",
       facts: ["6da03855-28f4-50a5-b914-b2da03087290", "2a7c535e-f732-5acd-8b3b-5397686bed18"]
     },
     {
@@ -68,11 +69,6 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
       facts: ["0a0195f6-3f81-5f89-b3a7-8ce47d447229", "5dd432cb-481b-5cc2-bf5e-285d084937e1"]
     },
     {
-      title: "What the name says",
-      look: "Ask for it by its own name.",
-      facts: ["5e931743-5527-56c7-b1ea-87a568b30093", "8f41df24-01d2-5d29-ab8a-b513fda59874"]
-    },
-    {
       title: "Why there are mirrors",
       look: "Ask what the mirrors are for.",
       facts: ["880eb040-9850-5757-9832-1a8d1c8e7d0e"]
@@ -85,13 +81,11 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
     },
     {
       title: "Shape the relief",
-      facts: ["9e1d86a6-6bc3-51d5-b689-742917c7f7eb"],
-      mark: "Ridges rolled by hand"
+      facts: ["9e1d86a6-6bc3-51d5-b689-742917c7f7eb"]
     },
     {
       title: "Work it on the wall",
-      facts: ["29637f15-bfd8-4de6-a58b-29c0c9e1455a"],
-      mark: "Small mirrors pressed in"
+      facts: ["29637f15-bfd8-4de6-a58b-29c0c9e1455a"]
     },
     {
       title: "Leave it to dry, then colour it",
@@ -99,9 +93,8 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
     }
   ],
   copies: [],
-  market: ["9f9670f5-7f6c-5b4a-b001-1503b88fa68d", "bdb1d632-50a6-5f46-b515-40bc0f810218", "2f827915-7a0b-54ce-87b4-e5f462637a65", "de285654-45dc-5b35-8f78-06748ba1f2a5", "8a584394-7304-558d-bda4-4af6c8de7a11"],
+  market: ["9f9670f5-7f6c-5b4a-b001-1503b88fa68d", "bdb1d632-50a6-5f46-b515-40bc0f810218", "2f827915-7a0b-54ce-87b4-e5f462637a65"],
   tag: ["7ed47af7-c3c6-53f3-aab6-cdc90d32f0e1", "d04281d9-1525-5481-aa20-40975184c45b", "a9b3b8b0-373d-5025-b078-2087e51ad5bf"],
-  care: { title: "How a plastered floor is kept up", facts: ["0f1e2c5e-522e-555f-b986-74444d9651bb", "ebdb6bd6-f086-54ea-bb3a-8babdf78dac7"] },
   differ: [
     {
       title: "Whose dung goes in",
@@ -117,12 +110,12 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
     }
   ],
   unknown: [
-    "No source read for this page describes a moulded or machine-cut copy, so we show no pair.",
+    "No source read for this page says how a copy looks beside hand work, so we show no pair.",
     "None says how to clean a framed panel, so we give no advice on that."
   ],
   ask: [
     "What is in the clay, and is there glue in it?",
-    "Were the ridges rolled by hand or pressed in a mould?",
+    "How were the ridges made?",
     "Are the mirrors glass?",
     "Who made it, and in which village?"
   ],

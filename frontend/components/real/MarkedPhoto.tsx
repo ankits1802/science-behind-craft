@@ -70,7 +70,7 @@ export function MarkedPhoto({ view }: { view: RealView }) {
               <div className="kv-real-detail" data-testid="real-detail">
                 <RealWindow picture={picture} shown={mark.detail} src={view.detailSrc} alt={`Close view: ${mark.title}`} sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
-              <p className="font-ui text-ui text-ink-2">{mark.look}</p>
+              <p className="font-reading text-body text-ink-2">{mark.look}</p>
               <SaidList claims={mark.claims} />
               {mark.how.length > 0 ? (
                 <>

@@ -23,7 +23,7 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
     },
     {
       title: "Outlines drawn with a brush",
-      look: "Follow one dark outline from end to end and watch its width.",
+      look: "Follow one dark outline from end to end, the way the brush went.",
       facts: ["3fe08915-d921-5325-bcea-77632f137580"],
       how: ["f2426841-185c-5e3a-956a-2b709c372c29"],
       area: [0.14, 0.38, 0.14, 0.14],
@@ -34,14 +34,14 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
       look: "Turn the piece over and run a finger round the edge it stands on.",
       facts: ["ff3d99bf-7b64-4a56-991d-d1305dfd38f8"],
       how: [],
-      area: [0.29, 0.785, 0.47, 0.055],
+      area: [0.29, 0.785, 0.47, 0.054],
       pin: [0.2, 0.755]
     }
   ],
   inHand: [
     {
       title: "What it is made of",
-      look: "Look for an unglazed spot and ask what the body is.",
+      look: "Ask what the body is made of.",
       facts: ["7ae94119-55f9-5ecf-b80c-a8fe4e364678", "6fc032c9-225b-595c-b408-4696572c6ad0"]
     },
     {
@@ -51,12 +51,12 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
     },
     {
       title: "Where the parts meet",
-      look: "Look inside the neck, and at the widest part of the belly.",
+      look: "Look inside the neck, and at the widest part of the belly. The joins are rubbed over, so you may find none.",
       facts: ["84a05e0e-363a-592b-9770-b4b26d14638e"]
     },
     {
       title: "The glaze",
-      look: "Tilt it. Look for dull patches and for bare pinholes.",
+      look: "Tilt it and watch how the light lies on it.",
       facts: ["4ee62b1c-6113-5b82-a01c-38ed89ed4b48", "d97aef30-8aca-509b-8644-4f9090697d0c"]
     }
   ],
@@ -88,8 +88,7 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
     },
     {
       title: "Fire it once",
-      facts: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04", "3570113e-2a8a-5f14-8659-4999b80ed1ff"],
-      mark: "Roughness at the foot, and under it"
+      facts: ["a7d96aab-858b-5074-b0ab-2e5f334a7f04", "3570113e-2a8a-5f14-8659-4999b80ed1ff"]
     }
   ],
   copies: [
@@ -99,7 +98,7 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
       other: "The fake"
     }
   ],
-  market: ["2076faca-222d-4000-b8b3-927b73a257d6", "7e879c68-1acc-4ded-9f53-f5e8858ae1c0", "6af3bfda-6c8e-58f6-8b87-f6d868ff8975"],
+  market: ["2076faca-222d-4000-b8b3-927b73a257d6", "6af3bfda-6c8e-58f6-8b87-f6d868ff8975"],
   tag: ["b1f98ee4-49ea-59a8-8507-30369c240c88", "a40487ec-67c7-46df-8493-6bd070d8451f", "975cc0ac-2d5e-5487-a08c-7d60626a32eb"],
   care: { title: "Before you eat from it", facts: ["c6740cd7-4e86-4944-99d4-32ae1b025613", "902da933-024a-4c98-8553-869a6f5490b7", "88040eb0-4ae1-4ef0-9242-cc51cf58253f", "b4c5405d-42f5-428c-867e-5fd7b5228e12"] },
   differ: [
@@ -114,11 +113,10 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
   ],
   limits: [
     {
-      text: "Fake blue pottery is described as often, not always, of cheaper ceramic or clay.",
-      fact: "cf8c0a96-641e-4959-867b-66cd5bdb02e3"
+      text: "Weight alone does not settle it. No source here gives one to measure against."
     },
     {
-      text: "A rough base alone does not settle it."
+      text: "A rough base alone does not settle it, and neither does a smooth one. Ask how the foot was finished."
     }
   ],
   unknown: [

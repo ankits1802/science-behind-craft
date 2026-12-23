@@ -25,7 +25,7 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
       title: "A shine that was melted on",
       look: "Tilt it and watch the light slide over the curve.",
       facts: ["a50d1264-d8d5-5fc0-bfce-e370a2f2bba1"],
-      how: ["26a15869-3e59-570a-8294-73844231004c"],
+      how: [],
       area: [0.24, 0.46, 0.3, 0.13],
       pin: [0.36, 0.73]
     },
@@ -33,13 +33,13 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
       title: "Round, because it was turned",
       look: "Look at the outline from above and from the side.",
       facts: ["1884c638-a953-5e8c-8c32-337b11fb89eb"],
-      how: ["342dc570-6659-50a0-ae85-1a2e3610bb45"],
+      how: [],
       area: [0.74, 0.3, 0.22, 0.24],
       pin: [0.86, 0.19]
     },
     {
       title: "Paint over the lac",
-      look: "Look for lines that sit on top of the colour, and see how their edges run.",
+      look: "Find a painted line. See whether it lies on the colour or is cut into it.",
       facts: ["0a26ae38-8f01-56f0-8c1a-c4f731516439"],
       how: ["eb91755d-ccd8-5858-bd18-8ede7582ed7a"],
       area: [0.66, 0.56, 0.15, 0.18],
@@ -47,7 +47,7 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
     },
     {
       title: "Pale wood under the colour",
-      look: "Look at a hole, a base or a worn edge.",
+      look: "Look where the wood shows: at a hole, a base or a worn edge.",
       facts: ["8b80f0c3-de99-5148-9d46-e8cd11c93df3"],
       how: [],
       area: [0.2, 0.155, 0.2, 0.12],
@@ -105,7 +105,7 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
     }
   ],
   copies: [],
-  market: ["ab4ec70a-990c-5fb3-9cfe-71e568b568f6", "b0e97f42-21f6-567a-8c9b-12b2e366a250", "2c6b0888-c4f3-5080-a022-95c97acb00fa"],
+  market: ["2c6b0888-c4f3-5080-a022-95c97acb00fa"],
   tag: ["b6a55f8c-9e30-5f36-8259-cea752da06f5", "25376eff-eb5a-553f-8136-3edf0509a172"],
   care: { title: "Before you give it to a child", facts: ["f755a657-1b89-52ec-af01-a7740cd58aac", "3c3b1d41-24d0-5f17-a4f6-e29172d2e2b8"] },
   differ: [
@@ -127,7 +127,7 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
     }
   ],
   unknown: [
-    "No source read for this page says how lac looks beside a sprayed paint, so we show no pair.",
+    "No source read for this page says how a copy looks beside a lacquered toy, so we show no pair.",
     "None says which toys on sale have been tested for safety, so a seller has to be asked."
   ],
   ask: [
@@ -142,7 +142,7 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
       fact: "8b80f0c3-de99-5148-9d46-e8cd11c93df3"
     },
     {
-      text: "Look for the marks of the lathe: shapes turned in the round.",
+      text: "Look at it from above: the shapes are turned in the round.",
       fact: "1884c638-a953-5e8c-8c32-337b11fb89eb"
     },
     {

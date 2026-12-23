@@ -14,19 +14,19 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
   },
   marks: [
     {
-      title: "Pale cuts in dark stone",
-      look: "Look at the necklace and the crown. See whether the pale lines are cut or painted.",
+      title: "Ornament cut after polishing",
+      look: "Look at the necklace and the crown. These were cut last, after the body was polished.",
       facts: ["4d876a1d-22cf-5020-af2d-b41ec69caafc"],
       how: ["7bf24ce6-4b71-50c5-82c2-b896fa3bbb5c"],
-      area: [0.39, 0.31, 0.19, 0.09],
+      area: [0.39, 0.105, 0.17, 0.285],
       pin: [0.2, 0.2]
     },
     {
       title: "Smooth, curved limbs",
-      look: "Look for flat places and small dents along the arm and the waist.",
+      look: "Run your eye along the arm. The sources say this smoothing is done by hand, with a grinding stone.",
       facts: ["5e4af7d5-942a-5164-b6ff-7d8a31d82204"],
       how: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0"],
-      area: [0.47, 0.405, 0.1, 0.065],
+      area: [0.57, 0.3, 0.19, 0.13],
       pin: [0.83, 0.4]
     },
     {
@@ -90,8 +90,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
     },
     {
       title: "Cut the ornament",
-      facts: ["db60eee1-e2e3-564c-8f21-dc333bc06c87", "dfd191df-8c02-4aca-9a52-4ad530456f35"],
-      mark: "Pale cuts in dark stone"
+      facts: ["dfd191df-8c02-4aca-9a52-4ad530456f35"]
     }
   ],
   copies: [],
@@ -113,10 +112,17 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
     },
     {
       text: "A dark, even colour does not settle what the stone is. The sources describe oil that darkens it."
+    },
+    {
+      text: "The order is not the same in every account. One puts a last polish with sandpaper after the ornament.",
+      fact: "db60eee1-e2e3-564c-8f21-dc333bc06c87"
+    },
+    {
+      text: "A figure with less ornament, or a rougher skin, is not by that sign a copy."
     }
   ],
   unknown: [
-    "No source read for this page says how a figure cast in cement or resin looks beside a carved one, so we show no pair.",
+    "No source read for this page says how a copy looks beside a carved figure, so we show no pair.",
     "None says how to clean a finished figure, so we give no advice on care."
   ],
   ask: [
@@ -127,7 +133,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
   ],
   shop: [
     {
-      text: "Look for pale chisel lines in the ornament, cut after the stone was polished.",
+      text: "Look at the ornament: it is cut with hammer and chisel after the stone is polished.",
       fact: "4d876a1d-22cf-5020-af2d-b41ec69caafc"
     },
     {

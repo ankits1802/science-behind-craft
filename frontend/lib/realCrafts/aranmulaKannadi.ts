@@ -22,7 +22,7 @@ export const ARANMULA_KANNADI: RealCraft = {
   marks: [
     {
       title: "A face of polished metal",
-      look: "Look at what it reflects, and at the depth of the reflection.",
+      look: "Look straight into the face. The reflection comes from the metal itself.",
       facts: ["d9966817-0189-5b10-ad26-37abe48c9c9e"],
       how: ["62649d6d-e53d-5c4e-be8b-aa505c69e36e"],
       area: [0.52, 0.31, 0.16, 0.21],
@@ -37,7 +37,7 @@ export const ARANMULA_KANNADI: RealCraft = {
       pin: [0.27, 0.5]
     },
     {
-      title: "Ornament cut into the frame",
+      title: "Ornament on the frame",
       look: "Look at the rim, and compare one small motif with the next.",
       facts: ["aadcc94c-c135-5842-be5a-24334a357b6c"],
       how: [],
@@ -48,7 +48,7 @@ export const ARANMULA_KANNADI: RealCraft = {
   inHand: [
     {
       title: "The gap at your fingertip",
-      look: "Hold a fingertip close to the face and look at its reflection from the side.",
+      look: "Ask first. Then hold a fingertip close to the face and look at its reflection from the side.",
       facts: ["078e02ce-8da7-5c31-8775-3a67caa9ca3d"]
     },
     {
@@ -58,7 +58,7 @@ export const ARANMULA_KANNADI: RealCraft = {
     },
     {
       title: "Its shape",
-      look: "Ask what the outline stands for.",
+      look: "See whether it is oval, or takes another shape.",
       facts: ["68ba4220-0a0e-550f-8f22-753403c6ad8f", "0308bd03-8f4b-5a57-bf6f-1d084291fdbe"]
     },
     {
@@ -112,7 +112,7 @@ export const ARANMULA_KANNADI: RealCraft = {
       other: "Tin sheet"
     }
   ],
-  market: ["d8bbc8ca-09be-5477-ba81-d70ba2708f1c", "a37a8f73-c092-420d-a0f9-f5fe6927a4a3", "f2bacedf-db70-5876-90bb-93af4f319900"],
+  market: ["d8bbc8ca-09be-5477-ba81-d70ba2708f1c", "f2bacedf-db70-5876-90bb-93af4f319900"],
   tag: ["6cd58c20-e1ac-5bcc-822f-021cc8a2c97f", "a83ae5e7-6c25-5aed-91b6-a41e6c6adbaf"],
   care: { title: "How to look after it", facts: ["69d2f6c4-e1e8-51cf-b700-e854414ba27d", "2215d779-7eac-5898-b608-55224bc5aa42"] },
   differ: [
@@ -135,6 +135,9 @@ export const ARANMULA_KANNADI: RealCraft = {
     },
     {
       text: "Do not drop, bend or scratch a mirror to test it."
+    },
+    {
+      text: "A mirror of another shape, or one without a handle, is not by that sign a copy."
     }
   ],
   unknown: [
@@ -149,11 +152,11 @@ export const ARANMULA_KANNADI: RealCraft = {
   ],
   shop: [
     {
-      text: "Hold a finger to the face: on the metal mirror there is no gap between it and its reflection.",
+      text: "Ask first, then hold a finger to the face: on the metal mirror there is no gap between it and its reflection.",
       fact: "078e02ce-8da7-5c31-8775-3a67caa9ca3d"
     },
     {
-      text: "Look for a disc mounted in a brass handle.",
+      text: "See how the disc is held: these days it is mounted in a brass handle.",
       fact: "d10bb4bc-15a0-5972-aa05-6392f5a55ec8"
     },
     {

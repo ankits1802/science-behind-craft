@@ -15,7 +15,7 @@ export const KUTCH_BANDHANI: RealCraft = {
   marks: [
     {
       title: "Dots made one tie at a time",
-      look: "Follow one row of dots. Look for the small mark at the middle of each, and for where one tie ends and the next begins.",
+      look: "Follow one row of dots. Each stands where the cloth was pinched up and bound with thread.",
       facts: ["3e64c536-458d-505b-976e-1cf3d65f4391"],
       how: ["9f353d84-e77b-5017-8bb5-bbd855763bb5"],
       area: [0.6, 0.39, 0.13, 0.12],
@@ -30,7 +30,7 @@ export const KUTCH_BANDHANI: RealCraft = {
       pin: [0.38, 0.23]
     },
     {
-      title: "Even dots show quality of work",
+      title: "Dots compared for shape and spacing",
       look: "Compare dots from the middle of the cloth with dots near its edge.",
       facts: ["278ea9c6-bea2-548f-90ac-db13606943fe"],
       how: ["f70c064f-e228-5ce1-b4de-b198deaa9a68"],
@@ -90,8 +90,7 @@ export const KUTCH_BANDHANI: RealCraft = {
     },
     {
       title: "Pull it open",
-      facts: ["dd04bde4-ee8f-564b-8688-e89c64439cb3"],
-      mark: "Puckered dots"
+      facts: ["dd04bde4-ee8f-564b-8688-e89c64439cb3"]
     }
   ],
   copies: [
@@ -119,12 +118,17 @@ export const KUTCH_BANDHANI: RealCraft = {
   ],
   limits: [
     {
-      text: "Dots alone may not settle it: fabrics found at Fostat in Egypt, of the late medieval period, appear to have been cheap imitations made with printing blocks.",
-      fact: "37c25162-1535-506a-a70c-39c9a608f065"
+      text: "Dots alone do not settle it. A printing block can make them too, as the pair above says."
+    },
+    {
+      text: "A cloth sold untied, or one that lies flat, is not by that sign a printed one."
+    },
+    {
+      text: "Uneven dots do not show that a cloth was printed."
     }
   ],
   unknown: [
-    "No source read for this page describes a cloth puckered by machine, so we cannot say how one would look beside this.",
+    "No source read for this page says how a copy looks close up beside a tied cloth.",
     "None says how to wash or store a tied cloth, so we give no advice on care."
   ],
   ask: [
@@ -135,11 +139,11 @@ export const KUTCH_BANDHANI: RealCraft = {
   ],
   shop: [
     {
-      text: "Look for knots still tied: bandhani is often sold that way.",
+      text: "If the knots are still tied, you can see the tying itself: bandhani is often sold that way.",
       fact: "2b20f8e5-1e1c-5706-951e-6bcb0e6f7c04"
     },
     {
-      text: "Look for puckered dots where the cloth was tied.",
+      text: "Tilt it to the light: tying is said to leave dots that pucker.",
       fact: "552a8945-3901-5532-90a3-2575ccb06547"
     },
     {

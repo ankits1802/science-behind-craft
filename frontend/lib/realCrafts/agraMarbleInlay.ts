@@ -15,7 +15,7 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
   marks: [
     {
       title: "Close joins",
-      look: "Look where stone meets marble. See whether a line of filling runs between them.",
+      look: "Look where stone meets marble. Follow one edge all the way along.",
       facts: ["fbe2f6dc-2458-5bd5-b474-356e5fc299e5"],
       how: ["e948191f-4b41-58e4-a9e0-6389f9f322df"],
       area: [0.39, 0.6, 0.09, 0.085],
@@ -56,7 +56,7 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
     },
     {
       title: "The finish",
-      look: "Tilt it and see whether the shine lies on the stone or over it.",
+      look: "Tilt it to the light, then ask what it was finished with.",
       facts: ["201daf78-726d-58c7-9b24-0b72c8c453cf", "0920e673-94f4-4750-b587-215ddca0e933"]
     },
     {
@@ -76,13 +76,11 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
     },
     {
       title: "Shape each stone",
-      facts: ["99637fdd-5546-55b0-9886-aa37620631be", "0f5ef5be-e308-5b5c-9a6f-db0df0170a3a"],
-      mark: "Each piece fitted without a gap"
+      facts: ["99637fdd-5546-55b0-9886-aa37620631be", "0f5ef5be-e308-5b5c-9a6f-db0df0170a3a"]
     },
     {
       title: "Cut the beds",
-      facts: ["f2b5ac95-cdb7-5c93-ad86-18a99dc5cb84"],
-      mark: "Close joins"
+      facts: ["f2b5ac95-cdb7-5c93-ad86-18a99dc5cb84"]
     },
     {
       title: "Fix the stones",
@@ -110,6 +108,9 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
       text: "These marks describe fine work. Visible joins or softer lines do not by themselves mean a piece is not hand work."
     },
     {
+      text: "A base that is not marble does not count against the work. The sources name soapstone and alabaster too."
+    },
+    {
       text: "A loose stone does not settle it. At the Taj Mahal's own garden, even well-fitted pieces could be picked out with a knife.",
       fact: "7e514006-bea0-49c9-b348-bbdf7f521ef8"
     }
@@ -120,7 +121,7 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
   ],
   ask: [
     "Is the base marble, alabaster or soapstone?",
-    "Which stones are these, and are any of them dyed or glass?",
+    "Which stones are these?",
     "Were they shaped on a wheel or cut by machine?",
     "What holds them in?"
   ],

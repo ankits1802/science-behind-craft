@@ -12,7 +12,7 @@ export type GuideSaid = { name: string; href: string; claim: RealClaim };
 export type GuideLookView = { title: string; look: string; view: { of: RealView; area: Area } | null; said: GuideSaid[] };
 export type RealGuideView = {
   looks: GuideLookView[];
-  pairs: { title: string; hand: GuideSaid; other: GuideSaid }[];
+  pairs: { title: string; hand: GuideSaid; other: GuideSaid; caution?: string }[];
   both: GuideSaid[];
   flaws: GuideSaid[];
   tagSays: GuideSaid[];
@@ -49,7 +49,7 @@ export function realGuideView(guide: RealGuide, pages: ReadonlyMap<string, RealP
   });
   const pairs = guide.pairs.flatMap((pair) => {
     const [hand, other] = [one(pair.hand), one(pair.other)];
-    return hand && other ? [{ title: pair.title, hand, other }] : [];
+    return hand && other ? [{ title: pair.title, hand, other, caution: pair.caution }] : [];
   });
   const parts = {
     looks,

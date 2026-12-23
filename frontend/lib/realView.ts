@@ -44,6 +44,7 @@ export type RealView = {
   marks: RealMarkView[];
   inHand: RealNoteView[];
   making: RealStepView[];
+  makingLede?: string;
   copies: RealPairView[];
   market: RealClaim[];
   tag: RealClaim[];
@@ -124,6 +125,11 @@ function shopOf(craft: RealCraft, sources: readonly SourceRef[], { take }: Reade
   });
 }
 
+function tellingFacts({ marks, copies, limits, shop }: Pick<RealView, "marks" | "copies" | "limits" | "shop">): number {
+  const claims = [...marks.flatMap((mark) => mark.claims), ...copies.flatMap((pair) => [pair.hand, pair.copy]), ...limits.flatMap((limit) => limit.claim ?? []), ...shop.map((check) => check.claim)];
+  return new Set(claims.map((claim) => claim.id)).size;
+}
+
 const whole = (shown: Area) => shown.every((share, index) => share === (index < 2 ? 0 : 1));
 
 function pictureOf(page: RealPageRead, { id, width, height, caption, window }: RealScene): { picture: CreditedPicture; imageUrl: string } | null {
@@ -165,13 +171,14 @@ export function realView(craft: RealCraft, page: RealPageRead | null): RealView 
     limits: limitsOf(craft, reader),
     shop: shopOf(craft, page.sources, reader)
   };
-  if (marks.length === 0 || reader.used.size < MIN_FACTS) return null;
+  if (marks.length === 0 || tellingFacts(parts) < MIN_FACTS) return null;
   return {
     slug: craft.slug,
     name: craft.name,
     note: craft.note ?? null,
     picture: found.picture,
     detailSrc: isCommonsFile(found.imageUrl) ? commonsThumb(found.imageUrl, craft.photo.detail) : found.picture.src,
+    makingLede: craft.makingLede,
     window: craft.photo.window,
     cover: craft.photo.cover,
     scene: scene && craft.scene ? { picture: scene.picture, window: craft.scene.window } : null,
