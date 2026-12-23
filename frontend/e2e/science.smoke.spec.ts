@@ -78,6 +78,8 @@ test("one idea that cannot be read leaves the others listed, and returns once it
   await makeReadable(true);
   await page.goto("/science", { waitUntil: "networkidle" });
   await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length);
+  const words = await page.locator("main").evaluate((main) => (main as HTMLElement).innerText.split(/\s+/).filter(Boolean).length);
+  writeFileSync(test.info().outputPath("science-words-index.txt"), String(words));
   await page.context().close();
 });
 

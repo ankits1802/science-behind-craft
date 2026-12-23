@@ -301,7 +301,7 @@ test("every idea is in one group of the index, and every craft leads to its idea
 });
 
 test("no picture opens two cards of the index", () => {
-  const covers = SCIENCE_IDEAS.flatMap((idea) => idea.changes[0].lanes[0].states.flatMap((state) => state.picture?.src ?? []));
+  const covers = SCIENCE_IDEAS.flatMap((idea) => [...new Set(idea.changes[0].lanes[0].states.flatMap((state) => state.picture?.src ?? []))]);
   expect(covers.filter((src, at) => covers.indexOf(src) !== at)).toEqual([]);
 });
 
