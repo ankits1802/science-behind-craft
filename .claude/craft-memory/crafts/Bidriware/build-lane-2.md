@@ -12,16 +12,16 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 | 51219142276 | cancelled by the next one | nothing read |
 | 51219219894 | 8 to 14 | contrast of source numbers on pale cards failed in dark: fixed |
 | 51219824317 | 8 to 14, commit `a181bc64` | every hard gate passes; one check left, a 1.8 px map tint line, since widened |
-LASTRUN
+| 51220274749 | commit `c59ce335` | **every hard gate passes and all eight checks are clear** |
 
 ## Not cleared, and not seen
 
-LASTCHECK
+- No measured check is left.
 - **The working states were not seen.** The render photographs figures at rest, and this lane had no browser. Nobody has pressed: the slider, rub, run and dip of `fig-vanish`; the strike in `fig-groove`; the pulls in `fig-wire`; the drawing pads in `fig-freehand`, `fig-kalams` and `fig-skin-off`; the slider in `fig-hollow`; the basket in `fig-kit`; the choices in `fig-polish`, `fig-road` and `fig-old-baths`; the drop in `fig-rust`; the lines in `fig-chevron`; the stories in `fig-two-clocks`; the guessing game in `fig-towns`. The scripts load with no console error. Press each once, with the keyboard too.
 - 1440 dark was not looked at, since the quick render does not make it. Every chapter was looked at whole at 1440 light, and at 360 in at least one theme; chapters 8 to 14 at 360 dark.
 - `toldTwice` is clear on this branch, and no sentence here repeats a fact cited in lane 1's sentences (compared with its worktree). Lane 3 could not be compared.
 - **How the facts were read.** Each was read whole with its quotes from `citations.json`, which was compared with the live page (487 facts, no difference in text or quote). Only five were also read one by one with `get_facts`.
-- **Cited sentences fall short of the targets:** 21, 27, 9, 14, 17, 39, 24 against 28, 50, 20, 34, 62, 80, 34. Every home fact of these chapters is told. Nothing was added to reach a count.
+- **Cited sentences fall short of the targets:** 21, 27, 9, 14, 17, 39, 25 against 28, 50, 20, 34, 62, 80, 34. Every home fact of these chapters is told. Nothing was added to reach a count.
 
 ## Forms that differ from the storyboard
 
