@@ -273,14 +273,14 @@ node .claude/craft-memory/crafts/Mahabalipuram-Stone-Sculpture/stitch.mjs --stri
 
 | Token | Stands for | Taken from |
 |---|---|---|
-| `--dye-mss-polished` | the polished skin | the smooth skin of P01, `thiruvalluvar-seated` |
-| `--dye-mss-worked` | the tooled, struck skin | the robe and beard of P01 |
-| `--dye-mss-rough` | rough stone, not yet dressed | the broken block of P01 |
-| `--dye-mss-hill` | the monuments' rock | the cut grid of P13, `unfinished-grid-close` |
+| `--dye-mss-polished` | the polished skin | the smooth arm of `thiruvalluvar-seated` |
+| `--dye-mss-worked` | the tooled, struck skin | the beard of `thiruvalluvar-seated` |
+| `--dye-mss-rough` | rough stone, not yet dressed | the tooled edge of the slab behind `thiruvalluvar-seated` |
+| `--dye-mss-hill` | the monuments' rock | the stone bull of `rathas-and-bull` |
 | `--dye-mss-kaavi` | kaavi, the red marking liquid | no photograph; the site's red ochre, always labelled |
 | `--dye-mss-salt` | salt; always edged and labelled | a neutral, no photograph |
-| `--dye-mss-sea` | sea and water | the sea of P34 |
-| `--dye-mss-steel` | steel | the chisels of P24 |
+| `--dye-mss-sea` | sea and water | the sea of `beach-and-tree-belt`, whole frame |
+| `--dye-mss-steel` | ground steel | no photograph; a neutral, always labelled |
 | `--dye-mss-card` | the card dark stone lies on | a surface, not a material |
 | `--dye-mss-ink`, `--dye-mss-ink-2` | lines and labels on the card or on pale stone | not a material |
 | `--dye-mss-line` | lines on the panel; turns pale in dark | not a material |
