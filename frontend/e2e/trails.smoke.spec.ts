@@ -12,6 +12,7 @@ const WALKED = TRAILS[0];
 const DARK = TRAILS.filter((trail) => trail.kind === "local" || trail.slug === "printing-and-the-rains");
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const SETTLE_MS = 1_200;
+const PHONE_LIMIT_KB = 3_600;
 
 test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
@@ -104,7 +105,7 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
     await shot(page, `${name}-jumped-3`);
     if (width.key === SMALL_PHONE.key) {
       const pinned = await page.getByTestId("trail-map").boundingBox();
-      const first = await page.getByTestId("trail-stop").nth(2).locator(".kicker").boundingBox();
+      const first = await page.getByTestId("trail-stop").nth(2).locator(".kicker").first().boundingBox();
       expect.soft(first!.y, "the stop's first line under the pinned map").toBeGreaterThanOrEqual(pinned!.y + pinned!.height);
     }
   }
@@ -119,7 +120,7 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    for (const trail of scheme === "light" ? TRAILS : DARK) {
+    for (const trail of scheme === "light" || width.key === SMALL_PHONE.key ? TRAILS : DARK) {
       test(`${trail.slug}, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme, trail));
     }
 
@@ -136,9 +137,8 @@ for (const width of WIDTHS) {
   }
 }
 
-test("what a phone downloads for the index and each trail", async ({ browser }) => {
-  const lines: string[] = [];
-  for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))]) {
+for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))]) {
+  test(`what a phone downloads for ${path}, and how much it says`, async ({ browser }) => {
     const page = await (await browser.newContext(contextOptions(SMALL_PHONE, "light"))).newPage();
     const sizes: Promise<{ type: string; bytes: number }>[] = [];
     page.on("requestfinished", (request) =>
@@ -147,14 +147,28 @@ test("what a phone downloads for the index and each trail", async ({ browser }) 
     await page.goto(path, { waitUntil: "networkidle" });
     await picturesDrawn(page);
     await page.waitForLoadState("networkidle");
-    const measured = await Promise.all(sizes);
+    const words = await page.locator("main").evaluate((main) => {
+      const count = (node: Element | null) => ((node as HTMLElement | null)?.innerText.match(/\S+/g) ?? []).length;
+      return { all: count(main), sources: count(main.querySelector('[data-testid="sources-list"]')) };
+    });
     const byType = new Map<string, number>();
-    for (const { type, bytes } of measured) byType.set(type, (byType.get(type) ?? 0) + bytes);
-    const total = measured.reduce((sum, one) => sum + one.bytes, 0);
-    lines.push(`PHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    for (const { type, bytes } of await Promise.all(sizes)) byType.set(type, (byType.get(type) ?? 0) + bytes);
+    const total = [...byType.values()].reduce((sum, bytes) => sum + bytes, 0);
+    console.log(`WORDS ${path} ${words.all} in main, ${words.all - words.sources} without the list of sources\nPHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    expect(total / 1024, `KB a phone downloads for ${path}`).toBeLessThan(PHONE_LIMIT_KB);
     await page.context().close();
-  }
-  console.log(lines.join("\n"));
+  });
+}
+
+test("the index puts every trail on one map and leads to each", async ({ browser }) => {
+  const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, "/trails");
+  const map = page.getByTestId("trails-map");
+  await expect(map.getByTestId("trail-pin")).toHaveCount(TRAILS.length);
+  await expect(map.getByTestId("trail-all-line")).toHaveCount(TRAILS.length);
+  await expect(page.getByTestId("trail-card")).toHaveCount(TRAILS.length);
+  await expect(page.getByTestId("trails-numbers").getByRole("row")).toHaveCount(TRAILS.length + 1);
+  for (const trail of TRAILS) await expect(page.getByTestId("trails-choose").getByRole("link", { name: trail.title }).first()).toHaveAttribute("href", trailHref(trail.slug));
+  await page.context().close();
 });
 
 test("the year plays by itself and can be paused from the keyboard", async ({ browser }) => {
