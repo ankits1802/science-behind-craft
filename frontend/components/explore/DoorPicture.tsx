@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { DoorSound } from "@/components/explore/DoorSound";
+import { PlatePicture } from "@/components/editorial/Plate";
 import { SaidSentence } from "@/components/making/MakingReading";
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { Change } from "@/components/science/ChangeOpening";
@@ -9,6 +10,7 @@ import { TrailMap } from "@/components/trails/TrailMap";
 import { SiteLink } from "@/components/ui/SiteLink";
 import type { DoorStill } from "@/lib/exploreDoors";
 import type { DoorCover, DoorView } from "@/lib/exploreView";
+import { localSrcSet } from "@/lib/localPicture";
 import { coverFrame } from "@/lib/trailsMap";
 import { kmText } from "@/lib/trailsView";
 
@@ -16,7 +18,7 @@ type CoverOf<K extends DoorCover["kind"]> = Extract<DoorCover, { kind: K }>;
 type PressedProps = { href: string; className?: string; children: ReactNode };
 
 const NOTE = "font-ui text-caption text-ink-3";
-const STILL_TALLEST_REM = 24;
+const STILL_SIZES = "(min-width: 640px) 768px, 180vw";
 
 function Pressed({ href, className, children }: PressedProps) {
   return (
@@ -93,19 +95,15 @@ export function StillPicture({ still, href, priority }: { still: DoorStill; href
   return (
     <figure className="grid min-w-0 gap-3">
       <Pressed href={href} className="block rounded-plate border border-rule bg-sunk p-4">
-        <div className="mx-auto overflow-hidden" style={{ aspectRatio: `${width} / ${height}`, maxWidth: `${(STILL_TALLEST_REM * width) / height}rem` }}>
-          <img
-            src={still.src}
-            alt=""
-            width={still.width}
-            height={still.height}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
-            decoding="async"
-            className="block h-auto max-w-none"
-            style={{ width: `${(still.width / width) * 100}%`, transform: `translate(${(-left / still.width) * 100}%, ${(-top / still.height) * 100}%)` }}
-          />
-        </div>
+        <PlatePicture
+          alt=""
+          sources={{ src: still.src, srcSet: localSrcSet(still.src, still.width), sizes: STILL_SIZES, largest: still.src }}
+          size={{ width: still.width, height: still.height }}
+          focal={[left / still.width, top / still.height, width / still.width, height / still.height]}
+          ratio={`${width} / ${height}`}
+          priority={priority}
+          className="mx-auto max-w-96"
+        />
       </Pressed>
       <figcaption className="grid gap-1">
         <span className="font-reading text-body-sm text-ink-1">
