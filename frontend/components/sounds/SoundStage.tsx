@@ -2,6 +2,7 @@
 
 import { LiveWave } from "@/components/sounds/LiveWave";
 import { OriginLine, originLabel } from "@/components/sounds/OriginLine";
+import { PIN_KEY } from "@/components/sounds/SoundsHeader";
 import { SoundText } from "@/components/sounds/SoundText";
 import { PlayGlyph } from "@/components/sounds/Wave";
 import { useSoundPlayer } from "@/components/sounds/useSoundPlayer";
@@ -45,6 +46,7 @@ export function SoundStage({ view }: { view: SoundsView }) {
           Next sound
         </Button>
       </ActionGroup>
+      <p className="font-ui text-caption text-ink-2 sm:hidden">{PIN_KEY}</p>
       <p role="status" className="sr-only">
         {own ? `Playing ${sound.title}, ${place.name}. ${originLabel(sound)}` : ""}
       </p>
