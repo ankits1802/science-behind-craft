@@ -66,7 +66,10 @@ export function useKiosk(): { state: PlayerState; dispatch: (action: PlayerActio
   useWakeLock();
   useEffect(() => {
     if (!state.awake) return;
-    const idle = setTimeout(() => dispatch({ type: "idle" }), IDLE_MS);
+    const idle = setTimeout(() => {
+      if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
+      dispatch({ type: "idle" });
+    }, IDLE_MS);
     return () => clearTimeout(idle);
   }, [state.awake, state.touches]);
   return { state, dispatch };

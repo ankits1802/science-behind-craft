@@ -64,6 +64,9 @@ async function problems(page: Page): Promise<string[]> {
     if (!document.querySelector(".kv-exhibit-mark")) found.push("no citation numeral");
     const code = document.querySelector(".kv-exhibit-code svg")?.getBoundingClientRect();
     if (scrolls && (!code || code.bottom > window.innerHeight || code.right > window.innerWidth)) found.push("code off the screen");
+    const bar = document.querySelector(".kv-exhibit-controls")?.getBoundingClientRect();
+    const low = [...document.querySelectorAll(".kv-exhibit-place, .kv-exhibit-credit")].some((line) => line.getBoundingClientRect().bottom > (bar?.top ?? window.innerHeight) + 1);
+    if (scrolls && low) found.push("a line under the controls");
     return found;
   });
 }

@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { sceneSources, type ExhibitCraft, type ExhibitScene, type Marked } from "@/lib/exhibit";
 
@@ -60,7 +62,15 @@ export function CraftCode({ craft }: { craft: ExhibitCraft }) {
       </svg>
       <p>
         <span>Scan to read the whole page and every source</span>
-        <b>{address}</b>
+        <b>
+          {address.split("/").map((part, index) => (
+            <Fragment key={`${part}-${index}`}>
+              {index > 0 ? "/" : null}
+              <wbr />
+              {part}
+            </Fragment>
+          ))}
+        </b>
       </p>
     </div>
   );

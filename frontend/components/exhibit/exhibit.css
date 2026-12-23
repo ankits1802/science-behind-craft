@@ -1,7 +1,8 @@
 .kv-exhibit {
-  --exhibit-title: max(var(--text-h2), 4.6vmin);
-  --exhibit-said: max(var(--text-lede), 3.3vmin);
-  --exhibit-meta: max(var(--text-label), 1.8vmin);
+  --exhibit-title: max(var(--text-h2), 5.2vmin);
+  --exhibit-said: max(var(--text-lede), 3.7vmin);
+  --exhibit-meta: max(var(--text-label), 1.9vmin);
+  --exhibit-bar: max(5.5rem, 8vmin);
   --exhibit-gap: max(var(--space-4), 2.4vmin);
   position: fixed;
   inset: 0;
@@ -10,7 +11,7 @@
   grid-template-rows: minmax(0, 1fr);
   gap: var(--exhibit-gap);
   overflow: hidden;
-  padding: var(--exhibit-gap);
+  padding: var(--exhibit-gap) var(--exhibit-gap) var(--exhibit-bar);
   background-color: var(--ground);
   color: var(--ink-1);
 }
@@ -32,12 +33,12 @@
   overflow: hidden;
   inline-size: 100%;
   min-block-size: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--ink-2);
 }
 
-.kv-exhibit .kv-exhibit-vat {
-  aspect-ratio: 4 / 3;
+.kv-exhibit .kv-exhibit-film {
+  aspect-ratio: 5 / 4;
 }
 
 .kv-exhibit .kv-moment-film {
@@ -51,7 +52,7 @@
 .kv-exhibit .kv-moment-still img,
 .kv-exhibit .kv-moment-reel {
   block-size: 100%;
-  object-position: 50% 50%;
+  object-position: 100% 50%;
 }
 
 .kv-exhibit-made {
@@ -265,8 +266,13 @@
   pointer-events: none;
 }
 
+.kv-exhibit-controls .kv-btn {
+  min-block-size: max(var(--target), 4.4vmin);
+  font-size: var(--exhibit-meta);
+}
+
 .kv-exhibit-controls[data-awake="true"],
-.kv-exhibit-controls:focus-within {
+.kv-exhibit-controls:has(:focus-visible) {
   opacity: 1;
   pointer-events: auto;
 }
@@ -309,7 +315,12 @@
 
 @media (max-width: 639px) and (orientation: portrait) {
   .kv-exhibit .kv-exhibit-film {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 5 / 6;
+  }
+
+  .kv-exhibit .kv-moment-still img,
+  .kv-exhibit .kv-moment-reel {
+    object-position: 50% 0;
   }
 }
 
