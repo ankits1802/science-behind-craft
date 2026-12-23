@@ -451,3 +451,11 @@ The page's earlier verdict stands for everything outside the shelf.
 Verdict: PASS
 
 Page: d6b83dbe3c964ec3
+
+## The corrected facts, 2026-12-23
+
+A fresh reviewer who built none of it compared every changed line of the page with its fact, its quotes and its source number, and looked at the changed figures on a quick render at 360 and 1440, light and dark. No defect to mend. The earlier verdict stands for everything else on the page.
+
+Verdict: PASS
+
+Page: 517418d6141619d8

@@ -14786,10 +14786,25 @@
       ]
     },
     "5704d0a9-38e0-566c-b85f-7f1c5570bac5": {
-      "text": "An experimental patina on a specially prepared zinc alloy with about 4% copper measured only about three to ten micrometres thick in cross-section.",
+      "text": "An experimental patina of the kind made on bidri measured only about three to ten micrometres thick in cross-section under the electron microscope.",
       "field": "PHYSICS",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick.",
+          "locator": "p. 188"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "Figure 7a SEM Secondary electron image of a part-patinated piece of experimental bidri alloy.",
+          "locator": "p. 188, caption of figure 7a"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "To provide more information, the experimental patina was examined using FE SEM-EDX.",
+          "locator": "p. 188"
+        },
         {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The depth of the patina was measured in cross- section using the SEM and found to be only of the order of three to ten micrometres thick.",
@@ -29335,6 +29350,18 @@
       "kind": "PAPER",
       "reliability": "A",
       "page": "Khurja-Pottery"
+    },
+    "5891911f-90e5-597c-8c92-522c401ed018": {
+      "title": "Bidri ware and its black patina",
+      "authors": [
+        "Susan La Niece"
+      ],
+      "publisher": "National Institute of Advanced Studies, Bangalore",
+      "year": 2015,
+      "url": "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
+      "kind": "BOOK_CHAPTER",
+      "reliability": "C",
+      "page": "Bidriware"
     }
   }
 }
