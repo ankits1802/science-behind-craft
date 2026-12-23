@@ -17,6 +17,7 @@ from app.services.named_corrections import (
 from app.services.page_revalidation import refresh_in_batches
 
 logger = logging.getLogger(__name__)
+UNAPPLIED_EXIT = 3
 
 
 async def run(*, write: bool) -> CorrectionRun:
@@ -51,8 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     configure_logging(get_settings().log_level)
-    asyncio.run(run(write=args.write))
-    return 0
+    applied = asyncio.run(run(write=args.write))
+    return UNAPPLIED_EXIT if applied.unapplied else 0
 
 
 if __name__ == "__main__":

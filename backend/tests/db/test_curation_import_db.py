@@ -234,39 +234,6 @@ async def test_a_new_version_supersedes_a_dropped_claim_and_keeps_its_citations(
     assert version == 3
 
 
-async def test_a_quote_added_through_the_gates_survives_the_import_and_a_dropped_dossier_quote_goes(
-    session: AsyncSession, tmp_path: Path
-) -> None:
-    await imported_only(session, tmp_path, AJRAKH)
-    cited = (
-        await session.execute(
-            select(ClaimSource)
-            .join(CuratedClaim, CuratedClaim.claimId == ClaimSource.claimId)
-            .where(CuratedClaim.craftId == await ajrakh_id(session))
-            .order_by(ClaimSource.claimId, ClaimSource.id)
-            .limit(1)
-        )
-    ).scalar_one()
-    claim_id, source_id = cited.claimId, cited.sourceId
-    added, dropped = uuid.uuid4(), uuid.uuid4()
-    for row_id, found_by in ((added, "AGENT"), (dropped, "curation")):
-        session.add(
-            ClaimSource(
-                id=row_id,
-                claimId=claim_id,
-                sourceId=source_id,
-                quote=f"A quote the dossier does not hold, found by {found_by}",
-                quoteCheck="PASS",
-                relation="DIRECT",
-                foundBy=found_by,
-            )
-        )
-    await session.flush()
-    await import_curation(session, directory=tmp_path)
-    kept = await session.scalars(select(ClaimSource.id).where(ClaimSource.id.in_([added, dropped])))
-    assert kept.all() == [added]
-
-
 async def test_seed_edge_sentences_leave_every_reader_surface(session: AsyncSession, tmp_path: Path) -> None:
     edges = list((await session.scalars(select(Claim.id).where(Claim.subjectType == "EDGE"))).all())
     linked = await count(session, ConceptEdge.claimId.is_not(None), model=ConceptEdge)

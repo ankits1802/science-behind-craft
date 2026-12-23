@@ -101,14 +101,15 @@ sync_portal_crafts() {
 }
 
 apply_corrections() {
-  local tree="$1" report
+  local tree="$1" report status=0
   curl -fsS -m 5 --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8090/health >/dev/null 2>&1 || say "::warning::kv-fetcher does not answer yet; a correction that needs a source read waits for the next release."
-  if report="$(cd "$tree" && timeout "$CORRECTION_SECONDS" runuser -u "$RUN_AS" -- bash -c "set -a; . '$ENV_FILE'; set +a; exec ./.venv/bin/python -m app.scripts.apply_named_corrections --write")"; then
-    say "app.scripts.apply_named_corrections done: $report"
-  else
-    say "::warning::app.scripts.apply_named_corrections did not finish (${report:-no report}); the release goes on, what it committed stays, and the next release tries the rest."
-  fi
+  report="$(cd "$tree" && timeout "$CORRECTION_SECONDS" runuser -u "$RUN_AS" -- bash -c "set -a; . '$ENV_FILE'; set +a; exec ./.venv/bin/python -m app.scripts.apply_named_corrections --write")" || status=$?
   embed_seeded "$tree" app.scripts.embed_knowledge
+  case "$status" in
+    0) say "app.scripts.apply_named_corrections done: $report" ;;
+    3) say "::warning::app.scripts.apply_named_corrections left entries unapplied (REFUSED, DIFFERS, NOT_RUN or FAILED); the release goes on: $report" ;;
+    *) say "::warning::app.scripts.apply_named_corrections did not finish (exit $status: ${report:-no report}); the release goes on, what it committed stays, and the next release tries the rest." ;;
+  esac
 }
 embed_seeded() {
   local tree="$1" module="$2" report

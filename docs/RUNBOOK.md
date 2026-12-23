@@ -1044,7 +1044,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   `backend/app/data/named_corrections.json` and prints `{write, counts, entries [{key, outcome,
   detail}]}`, the outcomes being `APPLIED`, `ALREADY`, `DIFFERS`, `REFUSED`, `NOT_RUN` (a source could
   not be read just then) and `FAILED`; without `--write` it is a dry run. The release runs it with
-  `--write` itself (step 7 above), so read its line in the deploy log; nobody runs it by hand. Once
+  `--write` itself (step 7 above), and the script exits 3 when any entry is `REFUSED`, `DIFFERS`,
+  `NOT_RUN` or `FAILED`, which the step logs as a warning naming them, so read its last line in the
+  deploy log; nobody runs it by hand. Once
   every entry reads `APPLIED`, `ALREADY` or a refusal that will stand, delete the step, the script and
   the list in one change.
 - **Gate trial** (decision 0281): `python -m app.scripts.gate_trial <facts.jsonl> --pages <folder>

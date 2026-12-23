@@ -29,8 +29,10 @@ from app.research.retrieval import SHOWN_CLAIM_STATUSES
 from app.research.review_queue import FACTS, RETRACT, RETRACTED_STATUS
 from app.research.source_proposals import ADDED, SourceProposal
 from app.research.staged_reviews import CORRECT, EDIT, SOURCES, StagedDecision
+from app.retrieval.citation_access import reader_fact
 
 from . import audit
+from .claim_holds import FAILED_QUOTE
 from .named_merges import merge_sources_pair
 from .page_revalidation import claim_owners, merged_owners
 from .source_proposals import SourceAsk, propose_source
@@ -47,6 +49,9 @@ TARGET = "NamedCorrection"
 OUTCOMES = ("APPLIED", "ALREADY", "DIFFERS", "REFUSED", "NOT_RUN", "FAILED")
 APPLIED, ALREADY, DIFFERS, REFUSED, NOT_RUN, FAILED = OUTCOMES
 ORIGIN = "OWNER_CORRECTION"
+KEPT_STATUS = "APPROVED"
+MERGES = "MERGE"
+UNAPPLIED = (DIFFERS, REFUSED, NOT_RUN, FAILED)
 
 
 class CheckRefused(Exception):
@@ -78,6 +83,10 @@ class CorrectionRun:
     def counted(self, outcome: str) -> int:
         return sum(1 for entry in self.entries if entry["outcome"] == outcome)
 
+    @property
+    def unapplied(self) -> int:
+        return sum(self.counted(outcome) for outcome in UNAPPLIED)
+
     def as_dict(self) -> dict[str, Any]:
         return {
             "write": self.write,
@@ -100,26 +109,42 @@ async def apply_corrections(
     work = _Work(session, listed, tools)
     trial = None if write else await session.begin_nested()
     for fact in listed.facts:
-        await _one(work, run, fact.key, lambda fact=fact: work.fact(fact))
+        entry = _Entry(fact.key, FACTS, fact.claim)
+        await _one(work, run, entry, lambda fact=fact: work.fact(fact))
     for record in listed.records:
-        await _one(work, run, record.key, lambda record=record: work.record(record))
+        entry = _Entry(record.key, SOURCES, record.source)
+        await _one(work, run, entry, lambda record=record: work.record(record))
     for merge in listed.merges:
-        await _one(work, run, merge.key, lambda merge=merge: work.merge(merge))
+        entry = _Entry(merge.key, MERGES, merge.from_id)
+        await _one(work, run, entry, lambda merge=merge: work.merge(merge))
     if trial is not None:
         await trial.rollback()
     return run
 
 
-async def _one(work: _Work, run: CorrectionRun, key: str, change: Change) -> None:
-    session = work.session
-    if await _done(session, key):
+@dataclass(frozen=True)
+class _Entry:
+    key: str
+    kind: str
+    target: uuid.UUID
+
+    @property
+    def record(self) -> str:
+        return f"{self.kind}:{self.target}"
+
+
+async def _one(work: _Work, run: CorrectionRun, entry: _Entry, change: Change) -> None:
+    session, key = work.session, entry.key
+    if await _done(session, entry):
         run.entries.append({"key": key, "outcome": ALREADY, "detail": "applied by an earlier run"})
         return
     try:
         async with session.begin_nested():
             owners = await change()
-            await _mark(work, key)
-    except (Already, Differs, CheckRefused, AppError, ValidationError, SQLAlchemyError) as stopped:
+            await _mark(work, entry)
+    except Exception as stopped:
+        if _outcome(stopped) == FAILED:
+            logger.exception("named correction %s failed", key)
         detail = str(stopped) or type(stopped).__name__
         run.entries.append({"key": key, "outcome": _outcome(stopped), "detail": detail})
     else:
@@ -127,7 +152,12 @@ async def _one(work: _Work, run: CorrectionRun, key: str, change: Change) -> Non
         run.owners = merged_owners(run.owners, owners)
     if run.write:
         await session.commit()
-    logger.info("named correction %s: %s %s", key, run.entries[-1]["outcome"], run.entries[-1]["detail"])
+    _told(run.entries[-1])
+
+
+def _told(entry: dict[str, str]) -> None:
+    level = logging.WARNING if entry["outcome"] in UNAPPLIED else logging.INFO
+    logger.log(level, "named correction %s: %s %s", entry["key"], entry["outcome"], entry["detail"])
 
 
 def _outcome(stopped: Exception) -> str:
@@ -135,24 +165,26 @@ def _outcome(stopped: Exception) -> str:
         return NOT_RUN
     if isinstance(stopped, ValidationError | SQLAlchemyError):
         return FAILED
-    return {Already: ALREADY, Differs: DIFFERS}.get(type(stopped), REFUSED)
+    if isinstance(stopped, AppError | CheckRefused):
+        return REFUSED
+    return {Already: ALREADY, Differs: DIFFERS}.get(type(stopped), FAILED)
 
 
-async def _done(session: AsyncSession, key: str) -> bool:
+async def _done(session: AsyncSession, entry: _Entry) -> bool:
     found = exists().where(
-        AuditLog.action == APPLIED_ACTION, AuditLog.targetType == TARGET, AuditLog.targetId == key
+        AuditLog.action == APPLIED_ACTION, AuditLog.targetType == TARGET, AuditLog.targetId == entry.record
     )
     return bool(await session.scalar(select(found)))
 
 
-async def _mark(work: _Work, key: str) -> None:
+async def _mark(work: _Work, entry: _Entry) -> None:
     await audit.record(
         work.session,
         action=APPLIED_ACTION,
         actor=OWNER_CORRECTION,
         target_type=TARGET,
-        target_id=key,
-        detail={"authorisation": work.listed.reason, "decision": work.listed.decision},
+        target_id=entry.record,
+        detail={"key": entry.key, "authorisation": work.listed.reason, "decision": work.listed.decision},
     )
     await work.session.flush()
 
@@ -186,10 +218,20 @@ class _Work:
             raise Already("the fact is already retracted")
         if claim.text != entry.expected:
             raise Differs(f"the fact reads {claim.text!r}")
-        keeper = await self.session.get(Claim, entry.keeper, populate_existing=True)
-        if keeper is None or keeper.status not in SHOWN_CLAIM_STATUSES or keeper.text != entry.expected:
+        if not await self._read_by_a_reader(entry.keeper, entry.expected):
             raise CheckRefused(f"the fact kept in its place, {entry.keeper}, is not shown with the same text")
         return await self._decided(FACTS, entry.claim, RETRACT)
+
+    async def _read_by_a_reader(self, claim_id: uuid.UUID | None, text: str) -> bool:
+        standing = exists().where(
+            ClaimSource.claimId == Claim.id,
+            ClaimSource.quote.is_not(None),
+            ClaimSource.quoteCheck != FAILED_QUOTE,
+        )
+        shown = select(Claim.id).where(
+            Claim.id == claim_id, Claim.text == text, *reader_fact(statuses=(KEPT_STATUS,)), standing
+        )
+        return await self.session.scalar(shown) is not None
 
     async def _quote(self, entry: FactCorrection) -> int:
         added = 0

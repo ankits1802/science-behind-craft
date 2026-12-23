@@ -8,7 +8,11 @@ from types import ModuleType
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-__all__ = ["MERGE_RULES", "merge_sources_pair"]
+__all__ = ["MERGE_RULES", "OWNER_RULE", "merge_sources_pair"]
+
+OWNER_RULE = (
+    "named by the owner's list (decision 0303): the record the list names is kept; it takes the worst grade"
+)
 
 MERGE_RULES = (
     Path(__file__).resolve().parents[2] / "migrations" / "versions" / "0132_one_record_per_source.py"
@@ -33,6 +37,7 @@ async def merge_sources_pair(session: AsyncSession, from_id: uuid.UUID, into_id:
 
 def _merge(bind: sa.Connection, from_id: uuid.UUID, into_id: uuid.UUID) -> None:
     rules = _rules()
+    rules.RULE = OWNER_RULE
     bind.execute(sa.text(rules.LOCK_WAIT))
     bind.execute(sa.text(rules.LOCK_TABLES))
     held = {row["id"]: rules._held(row) for row in bind.execute(sa.text(rules.SOURCES)).mappings()}

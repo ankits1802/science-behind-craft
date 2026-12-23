@@ -92,12 +92,13 @@
 | `abf73c67` *Selected Crafts of Andhra Pradesh* | Year empty | Leave the year empty. Add to the title or note: "surveyed February 1966; undated, not before 1966" | The volume itself: see below |
 | `9f2f7d08` *Beautiful and breathtaking*, Deccan Herald | 2026, author "DHNS Last Updated" | 2012, author "DHNS" | The article's own date line: "Last Updated : 18 February 2012, 19:15 IST" |
 | `7e4056c4` | "Madras Journal of Literature and Science" | "Description of Biddery Ware, Madras Journal of Literature and Science, October to December 1856" | Page head: "1856. ] Description of Biddery Ware". The seven g38 facts cite this article |
-| `152955b5` | Authors "Victoria", "Albert Museum", "Online Museum", "Web Team"; year 2010 | Authors Beardmore, Martin, McPhail and Chater; year 2007 | The article's own byline (*V&A Conservation Journal*, issue 55) |
+| `152955b5` | Authors "Victoria", "Albert Museum", "Online Museum", "Web Team"; year 2010 | Authors Emma Beardmore, Graham Martin, David McPhail and Richard Chater; year 2007 | The article's own byline (*V&A Conservation Journal*, issue 55), read 24 December 2026 in the archived page of 1 August 2011: "Emma Beardmore", "Graham Martin", "David McPhail", "Richard Chater" |
 | `664e212e` | "Annals of Philosophy"; year 1814; no author | "An Account of the Biddery Ware in India, Annals of Philosophy, vol. 2"; author Benjamin Heyne; year 1813 | Contents page: "Account of the Biddery Ware in India. By Dr. Heyné"; page heads, October 1813 |
 | `b0bd0604` *Art-manufactures of India* | No author; year 2016 | T. N. Mukharji; 1888 | Title page |
 | `7b855405` *Indian art at Delhi, 1903* | Authors "India) Indian Art Exhibition (1902-1903 : Delhi" and "George Watt" | Author Sir George Watt only. The year 1903 is right | Title page |
 | `99373d55` *Eastern India*, vol. 3 | Author Robert Montgomery Martin; 1838 | The author and the year are right. Add "from the survey by Francis Buchanan, 1807 to 1814" if the record has room | Title page |
 | `edacec03` | No author; year 2015 | Author Paul T. Craddock | The paper's first page |
+| `dca2282d` *Khaleej Times*, "India: Covid-19 killing bidriware sales" | Year 2026 | Year 2021 | The article's own date data, 8 September 2021 |
 | `5891911f` and `12e103cb` | Both La Niece 2015, "Bidri ware and its black patina" | Merge into `5891911f`, which opens the text | The two records |
 | `d3ee75f9` and `202cfe1c` | Both V&A O153328 | Merge into `d3ee75f9` | The two records |
 
