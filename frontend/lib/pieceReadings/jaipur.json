@@ -28,6 +28,11 @@
         "side": "left",
         "title": "The relief",
         "text": "From the side the flower and leaves are a little higher than the palm."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The scan repeats the front here, flower and all. It does not show what the back of the piece looks like."
       }
     ],
     "about": [
@@ -121,6 +126,11 @@
         "side": "left",
         "title": "The edge",
         "text": "The tile is thin, and its edges are not perfectly straight."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The scan repeats the front here. It does not show what the back of the piece looks like."
       }
     ],
     "about": [
@@ -223,6 +233,11 @@
         "side": "left",
         "title": "How shallow it is",
         "text": "From the side the bowl is only a slight curve."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The scan repeats the front here, so the underside is missing. It does not show what the back of the piece looks like."
       }
     ],
     "about": [

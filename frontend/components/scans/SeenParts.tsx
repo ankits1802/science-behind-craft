@@ -5,15 +5,18 @@ import type { Scan } from "@/lib/scans";
 const NUMBER =
   "grid size-6 shrink-0 place-items-center rounded-full bg-ink-1 font-ui text-caption font-semibold text-ground";
 
+const TALLEST_REM = 26;
+
 type Pinned = SeenPart & { pin: readonly [number, number] };
 
 const isPinned = (part: SeenPart): part is Pinned => part.pin !== undefined;
 
 function PinnedPicture({ scan, pinned }: { scan: Scan; pinned: readonly Pinned[] }) {
+  const [, , width, height] = scan.crop;
   return (
     <figure className="m-0 grid content-start gap-2" data-testid="seen-figure">
       <div className="rounded-plate bg-sunk p-4">
-        <div className="relative mx-auto max-w-sm" dir="ltr">
+        <div className="relative mx-auto" dir="ltr" style={{ maxWidth: `${(TALLEST_REM * width) / height}rem` }}>
           <PieceCrop piece={scan} />
           {pinned.map((part, index) => (
             <span

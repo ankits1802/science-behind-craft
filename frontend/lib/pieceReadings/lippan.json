@@ -24,6 +24,11 @@
         "side": "left",
         "title": "How far it stands out",
         "text": "From the side the beads, letters and leaves rise above the flat body in low steps."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The scan repeats the front here, so the letters read backwards. It does not show what the back of the piece looks like."
       }
     ],
     "about": [
@@ -95,7 +100,7 @@
       {
         "side": "back",
         "title": "The back",
-        "text": "The back is plain brown, with no picture on it."
+        "text": "The scan’s back is brown, streaked with the front’s colours. The streaks are a fault of the scan, not part of the piece."
       }
     ],
     "about": [

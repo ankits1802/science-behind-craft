@@ -1,11 +1,11 @@
 const LIMITS = [
   {
     title: "It keeps the shape",
-    text: "You can go round a piece, look down on it and see its sides. Start with the outline, then turn it until the relief catches the light."
+    text: "You can go round a piece, look down on it and see its sides. Start with the outline, then turn it until the relief catches the light. On a few flat pieces the scan holds no true back, and their pages say so."
   },
   {
     title: "It fixes the colour",
-    text: "The scan stores one colour for each point. Nothing glints as you turn it, so a polish, a glaze or a mirror cannot be judged here. Some pieces were scanned for shape alone. They are shown in plain grey, and their cards say so."
+    text: "The scan stores one colour for each point, and any shine comes from the viewer’s own lamp. A polish, a glaze or a mirror cannot be judged here. Some pieces were scanned for shape alone. They are shown in plain grey, and their cards say so."
   },
   {
     title: "It does not keep the size",
