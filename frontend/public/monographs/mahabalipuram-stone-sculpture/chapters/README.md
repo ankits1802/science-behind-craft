@@ -281,6 +281,8 @@ node .claude/craft-memory/crafts/Mahabalipuram-Stone-Sculpture/stitch.mjs --stri
 | `--dye-mss-salt` | salt; always edged and labelled | a neutral, no photograph |
 | `--dye-mss-sea` | sea and water | the sea of `beach-and-tree-belt`, whole frame |
 | `--dye-mss-steel` | ground steel | no photograph; a neutral, always labelled |
+| `--dye-mss-okka` | the Okkaleshwar temple as photographed | the wall of `olakkannesvara-wall-figure` |
+| `--dye-mss-shore` | the Shore Temple as photographed | the tower of `shore-temple-low-sun` |
 | `--dye-mss-card` | the card dark stone lies on | a surface, not a material |
 | `--dye-mss-ink`, `--dye-mss-ink-2` | lines and labels on the card or on pale stone | not a material |
 | `--dye-mss-line` | lines on the panel; turns pale in dark | not a material |
