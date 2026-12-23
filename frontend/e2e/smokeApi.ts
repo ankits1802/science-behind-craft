@@ -13,6 +13,7 @@ import { momentPages } from "./momentFixtures";
 import { fragmentDocumentText, goldenText } from "./monographNative";
 import { nativeDocumentPath } from "./monographNativeBrowser";
 import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
+import { scansPages } from "./scansSmokeApi";
 import { scienceRoutes } from "./scienceSmokeApi";
 import { soundsFixture, soundsPages, soundsRoutes } from "./soundsSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
@@ -53,7 +54,7 @@ function noFieldVoices(query: URLSearchParams): Answer {
 
 export function smokeCraftPages(): ReturnType<typeof joinedPages> {
   const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
-  return joinedPages([golden, momentPages(), trailsFixture().pages, soundsPages(), realPages()]);
+  return joinedPages([golden, momentPages(), trailsFixture().pages, soundsPages(), realPages(), scansPages()]);
 }
 
 function answers(): Map<string, Route> {

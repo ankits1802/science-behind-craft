@@ -5,7 +5,8 @@ says, from cited facts, how the making leaves them. It never says that a picture
 shop is false.
 
 Date: 2026-12-23. Status: accepted (the lead, under the owner's word of 2026-12-22: "Go with your
-recommendations for everything").
+recommendations for everything"). Rule 1 and part of rule 3 are amended by
+[decision 0302](0302-is-it-real-opens-with-a-guide-and-a-craft-needs-three-facts-a-buyer-can-use.md).
 
 | For | Read |
 |---|---|

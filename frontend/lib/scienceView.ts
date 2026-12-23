@@ -1,11 +1,13 @@
 import { UUID, sourceRefShape } from "@/lib/answerShapes";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
-import { changeViews, stateClaims, type IdeaChangeView } from "@/lib/scienceChange";
-import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
+import { changeViews, coverCitations, stateClaims, type ChangeLaneView, type IdeaChangeView } from "@/lib/scienceChange";
+import { depthLines, depthSentences, depthView, type DepthView } from "@/lib/scienceDepth";
+import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine, StripLine } from "@/lib/scienceViewIdeas";
 import { list, object, oneOf, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
 
 export const SCIENCE_PATH = "/science";
+export const SCIENCE_FACTS_MAX = 60;
 export const IDEA_CRAFTS_MIN = 3;
 export const COMPARED_MAX = 2;
 export const ROWS: readonly IdeaRow[] = ["in", "done", "out", "differs"];
@@ -42,14 +44,24 @@ export type IdeaView = {
   changes: IdeaChangeView[];
   strip: IdeaStripView | null;
   crafts: IdeaCraftView[];
+  depth: DepthView | null;
   sources: SourceRef[];
 };
+export type IdeaCard = { slug: string; title: string; question: string; lede: ExplainerSentence; lane: ChangeLaneView; crafts: ScienceCraft[]; sources: SourceRef[] };
 
 const openingClaims = (idea: ScienceIdea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap(stateClaims)));
 
 export function ideaFactIds(idea: ScienceIdea): string[] {
   const cells = idea.crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []));
   return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? []), ...(idea.wording?.quoted.map((quoted) => quoted.claim) ?? []), ...openingClaims(idea)])];
+}
+
+export function wholeIdeaFactIds(idea: ScienceIdea): string[] {
+  return [...new Set([...ideaFactIds(idea), ...(idea.depth ? depthLines(idea.depth).flatMap((line) => line.claims) : [])])];
+}
+
+export function joinedFacts(reads: readonly ScienceFacts[]): ScienceFacts {
+  return { schemaVersion: 1, facts: reads.flatMap((read) => read.facts), sources: joinedSources(...reads.map((read) => read.sources)) };
 }
 
 export function citedSourceIdsOf(sentences: readonly ExplainerSentence[]): Set<string> {
@@ -60,14 +72,15 @@ export function ideaRows(crafts: readonly IdeaCraftView[]): IdeaRow[] {
   return ROWS.filter((row) => crafts.some((craft) => craft.cells[row]));
 }
 
-function stripRows<T extends { craft: string; claim: string }>(lines: readonly T[], crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): StripRow<T>[] {
-  return crafts.flatMap((craft) => {
-    const entries = lines.filter((line) => line.craft === craft.slug).flatMap((line) => {
+function stripRows<T extends StripLine>(lines: readonly T[], crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): StripRow<T>[] {
+  const heldOf = (kept: readonly T[]): StripEntry<T>[] =>
+    kept.flatMap((line) => {
       const sentence = sentences.get(line.claim);
       return sentence ? [{ ...line, sentence }] : [];
     });
-    return entries.length > 0 ? [{ slug: craft.slug, name: craft.name, entries }] : [];
-  });
+  const ofCrafts = crafts.map(({ slug, name }) => ({ slug, name, entries: heldOf(lines.filter((line) => "craft" in line && line.craft === slug)) }));
+  const inGeneral = lines.flatMap((line) => ("general" in line ? [{ slug: line.claim, name: line.general, entries: heldOf([line]) }] : []));
+  return [...ofCrafts, ...inGeneral].filter((row) => row.entries.length > 0);
 }
 
 export function stripView(strip: IdeaStripData, crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): IdeaStripView | null {
@@ -112,7 +125,7 @@ function openedFirst(crafts: readonly IdeaCraftView[], opened: readonly string[]
   return [...crafts].sort((one, other) => place(one.slug) - place(other.slug));
 }
 
-export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyMap<string, ScienceCraft>): IdeaView | null {
+export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyMap<string, ScienceCraft>, titles: ReadonlyMap<string, string> = new Map()): IdeaView | null {
   const sentences = new Map(read.facts.map((fact) => [fact.claimId, fact.sentence]));
   const found = idea.crafts.flatMap((entry): IdeaCraftView[] => {
     const craft = known.get(entry.slug);
@@ -131,8 +144,10 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
   const changes = changeViews(idea.changes, crafts, sentences);
   if (changes.length === 0) return null;
   const strip = idea.strip ? stripView(idea.strip, crafts, sentences) : null;
+  const depth = idea.depth ? depthView(idea.depth, { sentences, crafts: [...known.values()], titles }) : null;
   const cited = citedSourceIdsOf([
     lede,
+    ...(depth ? depthSentences(depth) : []),
     ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? [])),
     ...changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap((state) => stateClaims(state).flatMap((claim) => sentences.get(claim) ?? [])))),
     ...(strip?.rows.flatMap((row) => row.entries.map((entry) => entry.sentence)) ?? [])
@@ -144,8 +159,33 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
     changes,
     strip,
     crafts,
+    depth,
     sources: read.sources.filter((source) => cited.has(source.id))
   };
+}
+
+export function ideaCard(view: IdeaView, question: string): IdeaCard {
+  const lane = view.changes[0].lanes[0];
+  const cited = citedSourceIdsOf([view.lede]);
+  for (const { sourceId } of coverCitations(lane)) cited.add(sourceId);
+  return {
+    slug: view.slug,
+    title: view.title,
+    question,
+    lede: view.lede,
+    lane,
+    crafts: view.crafts.map(({ slug, name }) => ({ slug, name })),
+    sources: view.sources.filter((source) => cited.has(source.id))
+  };
+}
+
+export type CraftIdeas = ScienceCraft & { ideas: { slug: string; title: string }[] };
+
+export function ideasByCraft(cards: readonly IdeaCard[]): CraftIdeas[] {
+  const crafts = new Map(cards.flatMap((card) => card.crafts).map((craft) => [craft.slug, craft]));
+  return [...crafts.values()]
+    .map((craft) => ({ ...craft, ideas: cards.filter((card) => card.crafts.some((one) => one.slug === craft.slug)).map(({ slug, title }) => ({ slug, title })) }))
+    .sort((one, other) => one.name.localeCompare(other.name, "en"));
 }
 
 export function phoneCrafts(crafts: readonly { slug: string }[], chosen: readonly string[]): ReadonlySet<string> {

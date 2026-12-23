@@ -63,12 +63,12 @@ export const HEAT: readonly IdeaChange[] = [
         craft: "Agates-Of-Cambay",
         note: "The stone is a carnelian amulet from northern India, shown for its colour.",
         states: [
-          { step: 0, label: "Yellowish-brown", claim: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8", words: "yellowish-brown, iron-impregnated agate", drawing: { kind: "words" } },
+          { step: 0, label: "Orange, before baking", claim: "5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713", words: "orange turns into red", drawing: { kind: "words" } },
           {
             step: 1,
-            label: "Red-orange, once heated",
-            claim: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8",
-            words: "develop the red-orange hue characteristic of carnelian when heat-treated",
+            label: "Red, after baking",
+            claim: "5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713",
+            words: "turns into red as iron oxide spreads evenly",
             picture: { src: "/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-960.jpg", width: 736, height: 420, alt: "An engraved carnelian amulet, red-orange", credit: "Photo: SpeakingArch, CC BY-SA 4.0, via Wikimedia Commons" }
           }
         ]

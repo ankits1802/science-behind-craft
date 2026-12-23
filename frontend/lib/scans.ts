@@ -69,6 +69,11 @@ export function colourNote(scan: ScanPiece): string | null {
   return "The scan keeps the piece’s shape, not its colour. The piece is not this grey.";
 }
 
+export function cropShare(scan: ScanPiece): string {
+  const [, , width, height] = scan.crop;
+  return `${Math.min(1, width / height) * 100}%`;
+}
+
 export function isUnnamed(scan: ScanPiece): boolean {
   return !scan.craft && !scan.source;
 }

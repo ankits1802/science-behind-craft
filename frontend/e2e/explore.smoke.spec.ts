@@ -336,10 +336,13 @@ for (const name of builtMonographs()) {
 test("a built craft page's links open the feature they name, one of each kind", async ({ browser }) => {
   const kinds = new Map<string, CraftWay>();
   for (const way of builtMonographs().flatMap((name) => craftWays(name, DOORS))) if (!kinds.has(way.key) && !way.href.endsWith(`/${UNREADABLE_IDEA}`)) kinds.set(way.key, way);
-  expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
+  expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds", "real"]));
   for (const way of kinds.values()) {
     const { page } = await opened(browser, contextOptions(DESKTOP, "light"), way.href);
-    expect([way.label, way.door]).toContain(await page.getByRole("heading", { level: 1 }).textContent());
+    const heading = page.getByRole("heading", { level: 1 });
+    if (way.key === "real") await expect(heading.locator("xpath=preceding-sibling::p[1]")).toHaveText(way.door);
+    if (way.key === "real") await expect(heading).not.toBeEmpty();
+    else expect([way.label, way.door]).toContain(await heading.textContent());
     const anchor = new URL(way.href, "http://localhost").hash.slice(1);
     if (anchor) await expect(page.locator(`[id="${anchor}"]`)).toHaveCount(1);
     await page.context().close();

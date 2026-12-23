@@ -2,7 +2,8 @@ import { citationShape, sourceRefShape } from "@/lib/answerShapes";
 import { listedSourceNumbers } from "@/lib/citations";
 import { commonsThumb, creditedPicture, isCommonsFile, type CreditedPicture } from "@/lib/commonsPicture";
 import { mediaRefShape, type MediaRef } from "@/lib/explainerBlockBase";
-import type { Area, Point, RealCraft } from "@/lib/real";
+import { REAL_CRAFTS } from "@/lib/real";
+import type { Area, Point, RealCraft, RealGroup, RealMark, RealScene } from "@/lib/realTypes";
 import { boolean, list, object, text, type Shape } from "@/lib/shape";
 import type { Citation, SourceRef } from "@/lib/types";
 
@@ -23,10 +24,14 @@ export const realPageShape: Shape<RealPageRead> = object<RealPageRead>({
   pictures: list(object({ media: mediaRefShape }))
 });
 
-export type RealMarkView = { title: string; claims: RealClaim[]; area: Area; pin: Point; end: Point; detail: Area };
+export type RealMarkView = { title: string; look: string; claims: RealClaim[]; how: RealClaim[]; area: Area; pin: Point; end: Point; detail: Area };
+export type RealNoteView = { title: string; look: string; claims: RealClaim[] };
+export type RealGroupView = { title: string; claims: RealClaim[] };
+export type RealStepView = { title: string; claims: RealClaim[]; mark: { number: number; title: string } | null };
 export type RealPairView = { hand: RealClaim; copy: RealClaim; other: string };
 export type RealCheckView = { text: string; claim: RealClaim; sources: string[] };
 export type RealCautionView = { text: string; claim: RealClaim | null };
+export type RealSceneView = { picture: CreditedPicture; window: Area };
 export type RealView = {
   slug: string;
   name: string;
@@ -35,10 +40,21 @@ export type RealView = {
   detailSrc: string;
   window: Area;
   cover: Area;
+  scene: RealSceneView | null;
   marks: RealMarkView[];
+  inHand: RealNoteView[];
+  making: RealStepView[];
+  makingLede?: string;
   copies: RealPairView[];
+  market: RealClaim[];
+  tag: RealClaim[];
+  care: RealGroupView | null;
+  differ: RealGroupView[];
   limits: RealCautionView[];
+  unknown: readonly string[];
+  ask: readonly string[];
   shop: RealCheckView[];
+  kin: { slug: string; name: string }[];
   sources: SourceRef[];
 };
 
@@ -60,59 +76,117 @@ export function detailWindow([x, y, width, height]: Area): Area {
 
 export const windowRatio = (picture: { width: number | null; height: number | null }, [, , wide, high]: Area) => (wide * (picture.width ?? 1)) / (high * (picture.height ?? 1));
 
-export function realView(craft: RealCraft, page: RealPageRead | null): RealView | null {
-  if (!page) return null;
-  const found = page.pictures.find((one) => one.media.id === craft.photo.id);
-  const picture = found ? creditedPicture(found.media, craft.photo.caption) : null;
-  if (!picture) return null;
-  const claims = new Map(page.claims.filter((claim) => claim.citations.length > 0).map((claim) => [claim.id, claim]));
+type Reader = { take: (id: string) => RealClaim | undefined; all: (ids: readonly string[]) => RealClaim[]; used: Map<string, RealClaim> };
+
+export const citedClaims = (page: RealPageRead) => new Map(page.claims.filter((claim) => claim.citations.length > 0).map((claim) => [claim.id, claim]));
+
+function readerOf(page: RealPageRead): Reader {
+  const claims = citedClaims(page);
   const used = new Map<string, RealClaim>();
   const take = (id: string) => {
     const claim = claims.get(id);
     if (claim) used.set(id, claim);
     return claim;
   };
-  const marks = craft.marks.flatMap((mark) => {
-    const held = mark.facts.flatMap((id) => take(id) ?? []);
-    if (held.length === 0) return [];
-    const area = withinWindow(mark.area, craft.photo.window);
-    const [pinX, pinY] = withinWindow([...mark.pin, 0, 0], craft.photo.window);
-    return [{ title: mark.title, claims: held, area, pin: [pinX, pinY] as const, end: leaderEnd([pinX, pinY], area), detail: detailWindow(mark.area) }];
+  return { take, all: (ids) => ids.flatMap((id) => take(id) ?? []), used };
+}
+
+function marksOf(marks: readonly RealMark[], shown: Area, { all }: Reader): RealMarkView[] {
+  return marks.flatMap((mark) => {
+    const claims = all(mark.facts);
+    if (claims.length === 0) return [];
+    const area = withinWindow(mark.area, shown);
+    const [pinX, pinY] = withinWindow([...mark.pin, 0, 0], shown);
+    return [{ title: mark.title, look: mark.look, claims, how: all(mark.how), area, pin: [pinX, pinY] as const, end: leaderEnd([pinX, pinY], area), detail: detailWindow(mark.area) }];
   });
-  const copies = craft.copies.flatMap((pair) => {
-    const hand = claims.get(pair.hand);
-    const copy = claims.get(pair.copy);
-    return hand && copy ? [{ hand: take(pair.hand)!, copy: take(pair.copy)!, other: pair.other }] : [];
-  });
-  const titles = new Map(page.sources.map((source) => [source.id, source.title]));
-  const checked = ({ text: said, fact }: { text: string; fact: string }): RealCheckView[] => {
-    const claim = take(fact);
-    if (!claim) return [];
-    return [{ text: said, claim, sources: [...new Set(claim.citations.flatMap((citation) => titles.get(citation.sourceId) ?? []))] }];
-  };
-  const limits = craft.limits.flatMap(({ text: said, fact }): RealCautionView[] => {
+}
+
+function pairsOf(craft: RealCraft, claims: Map<string, RealClaim>, { take }: Reader): RealPairView[] {
+  return craft.copies.flatMap((pair) => (claims.has(pair.hand) && claims.has(pair.copy) ? [{ hand: take(pair.hand)!, copy: take(pair.copy)!, other: pair.other }] : []));
+}
+
+function differOf(groups: readonly RealGroup[], claims: Map<string, RealClaim>, { all }: Reader): RealGroupView[] {
+  return groups.filter((group) => group.facts.every((id) => claims.has(id))).map((group) => ({ title: group.title, claims: all(group.facts) }));
+}
+
+function limitsOf(craft: RealCraft, { take }: Reader): RealCautionView[] {
+  return craft.limits.flatMap(({ text: said, fact }): RealCautionView[] => {
     if (!fact) return [{ text: said, claim: null }];
     const claim = take(fact);
     return claim ? [{ text: said, claim }] : [];
   });
-  const shop = craft.shop.flatMap(checked);
-  if (marks.length === 0 || used.size < MIN_FACTS) return null;
-  const cited = new Set([...used.values()].flatMap((claim) => claim.citations.map((citation) => citation.sourceId)));
-  const cropped = craft.photo.window.some((share, index) => share !== (index < 2 ? 0 : 1));
-  const { imageUrl } = found!.media;
+}
+
+function shopOf(craft: RealCraft, sources: readonly SourceRef[], { take }: Reader): RealCheckView[] {
+  const titles = new Map(sources.map((source) => [source.id, source.title]));
+  return craft.shop.flatMap(({ text: said, fact }) => {
+    const claim = take(fact);
+    return claim ? [{ text: said, claim, sources: [...new Set(claim.citations.flatMap((citation) => titles.get(citation.sourceId) ?? []))] }] : [];
+  });
+}
+
+function tellingFacts({ marks, copies, limits, shop }: Pick<RealView, "marks" | "copies" | "limits" | "shop">): number {
+  const claims = [...marks.flatMap((mark) => mark.claims), ...copies.flatMap((pair) => [pair.hand, pair.copy]), ...limits.flatMap((limit) => limit.claim ?? []), ...shop.map((check) => check.claim)];
+  return new Set(claims.map((claim) => claim.id)).size;
+}
+
+const whole = (shown: Area) => shown.every((share, index) => share === (index < 2 ? 0 : 1));
+
+function pictureOf(page: RealPageRead, { id, width, height, caption, window }: RealScene): { picture: CreditedPicture; imageUrl: string } | null {
+  const media = page.pictures.find((one) => one.media.id === id)?.media;
+  const picture = media ? creditedPicture({ ...media, width, height }, caption) : null;
+  if (!media || !picture) return null;
+  return { picture: whole(window) ? picture : { ...picture, credit: `${picture.credit}, cropped` }, imageUrl: media.imageUrl };
+}
+
+export const citedSources = (claims: Iterable<RealClaim>, sources: readonly SourceRef[]): SourceRef[] => {
+  const cited = new Set([...claims].flatMap((claim) => claim.citations.map((citation) => citation.sourceId)));
+  return sources.filter((source) => cited.has(source.id));
+};
+
+const kinOf = (craft: RealCraft) => craft.kin.flatMap((slug) => REAL_CRAFTS.filter((one) => one.slug === slug).map(({ name }) => ({ slug, name })));
+
+export function realView(craft: RealCraft, page: RealPageRead | null): RealView | null {
+  const found = page ? pictureOf(page, craft.photo) : null;
+  if (!page || !found) return null;
+  const reader = readerOf(page);
+  const claims = citedClaims(page);
+  const marks = marksOf(craft.marks, craft.photo.window, reader);
+  const numbered = new Map(marks.map((mark, index) => [mark.title, index + 1]));
+  const titled = <Entry extends RealGroup>(entries: readonly Entry[]) => entries.map((entry) => ({ entry, claims: reader.all(entry.facts) })).filter((one) => one.claims.length > 0);
+  const scene = craft.scene ? pictureOf(page, craft.scene) : null;
+  const [care = null] = titled(craft.care ? [craft.care] : []).map((one) => ({ title: one.entry.title, claims: one.claims }));
+  const parts = {
+    marks,
+    inHand: titled(craft.inHand).map((one) => ({ title: one.entry.title, look: one.entry.look, claims: one.claims })),
+    making: titled(craft.making).map(({ entry, claims: held }) => {
+      const number = entry.mark ? numbered.get(entry.mark) : undefined;
+      return { title: entry.title, claims: held, mark: number ? { number, title: entry.mark! } : null };
+    }),
+    copies: pairsOf(craft, claims, reader),
+    market: reader.all(craft.market),
+    tag: reader.all(craft.tag),
+    care,
+    differ: differOf(craft.differ, claims, reader),
+    limits: limitsOf(craft, reader),
+    shop: shopOf(craft, page.sources, reader)
+  };
+  if (marks.length === 0 || tellingFacts(parts) < MIN_FACTS) return null;
   return {
     slug: craft.slug,
     name: craft.name,
     note: craft.note ?? null,
-    picture: { ...picture, width: craft.photo.width, height: craft.photo.height, credit: cropped ? `${picture.credit}, cropped` : picture.credit },
-    detailSrc: isCommonsFile(imageUrl) ? commonsThumb(imageUrl, craft.photo.detail) : picture.src,
+    picture: found.picture,
+    detailSrc: isCommonsFile(found.imageUrl) ? commonsThumb(found.imageUrl, craft.photo.detail) : found.picture.src,
+    makingLede: craft.makingLede,
     window: craft.photo.window,
     cover: craft.photo.cover,
-    marks,
-    copies,
-    limits,
-    shop,
-    sources: page.sources.filter((source) => cited.has(source.id))
+    scene: scene && craft.scene ? { picture: scene.picture, window: craft.scene.window } : null,
+    ...parts,
+    unknown: craft.unknown,
+    ask: craft.ask,
+    kin: kinOf(craft),
+    sources: citedSources(reader.used.values(), page.sources)
   };
 }
 

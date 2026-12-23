@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { PlatePicture } from "@/components/editorial/Plate";
 import { ClothDrawing } from "@/components/science/ClothDrawing";
 import { CastDisc, MouldDrawing } from "@/components/science/MouldDrawing";
+import { SceneDrawing } from "@/components/science/SceneDrawing";
 import { pictureSources } from "@/lib/pictureSources";
 import type { ChangeDrawing, ChangeState } from "@/lib/scienceChange";
 
@@ -12,6 +13,7 @@ const SLIVER_SIZES = "300px";
 function Drawing({ drawing, words }: { drawing: ChangeDrawing; words: string }) {
   if (drawing.kind === "cloth") return <ClothDrawing drawing={drawing} />;
   if (drawing.kind === "cast-disc") return <CastDisc />;
+  if (drawing.kind === "scene") return <SceneDrawing scene={drawing.scene} filling />;
   if (drawing.kind === "words") return <p className="kv-change-words font-reading text-body text-ink-1">{words}</p>;
   return <MouldDrawing drawing={drawing} />;
 }

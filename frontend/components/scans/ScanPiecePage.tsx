@@ -1,11 +1,19 @@
 import { LeaveAsDocument } from "@/components/scans/LeaveAsDocument";
+import { KinPieces } from "@/components/scans/KinPieces";
+import { CitedPart } from "@/components/scans/CitedPart";
+import { PieceGap } from "@/components/scans/PieceGap";
+import { MakingNotice, PieceMaking } from "@/components/scans/PieceMaking";
 import { ScanHandoff } from "@/components/scans/ScanHandoff";
 import { ScanViewer } from "@/components/scans/ScanViewer";
+import { SeenParts } from "@/components/scans/SeenParts";
 import { ToScale } from "@/components/scans/ToScale";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
+import type { Arrival } from "@/lib/arrival";
+import { factAddresses, pieceReading, type PieceReading } from "@/lib/pieceReadings";
 import { isSized, isUnnamed, neighbours, poseNote, scanHref, type Scan } from "@/lib/scans";
 import { sizeSentence, type ScanSize } from "@/lib/scansSizes";
+import type { CitedPiece } from "@/lib/scansView";
 
 const LINK = "text-indigo underline underline-offset-4 hover:text-indigo-hover";
 
@@ -99,9 +107,56 @@ function Neighbours({ piece }: { piece: string }) {
   );
 }
 
-export function ScanPiecePage({ scan }: { scan: Scan }) {
+function Contents({ reading }: { reading: PieceReading }) {
+  const made = reading.material ? `About ${reading.material}` : "How the craft is made";
   return (
-    <article className="grid min-w-0 gap-6 pb-section">
+    <nav aria-label="On this page" className="border-t border-rule pt-4 font-ui text-ui" data-testid="piece-contents">
+      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+        <li>
+          <a href="#look" className={LINK}>
+            What to look for
+          </a>
+        </li>
+        {factAddresses(reading).length > 0 ? (
+          <li>
+            <a href="#made" className={LINK}>
+              {made}
+            </a>
+          </li>
+        ) : null}
+        <li>
+          <a href="#kin" className={LINK}>
+            Pieces to compare
+          </a>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+function Making({ scan, reading, cited }: { scan: Scan; reading: PieceReading; cited: Arrival<CitedPiece> }) {
+  const kin = <KinPieces kin={reading.kin} />;
+  return (
+    <CitedPart
+      arrival={cited}
+      waiting={
+        <MakingNotice scan={scan} reading={reading} state="waiting">
+          {kin}
+        </MakingNotice>
+      }
+      draw={(facts) => (
+        <PieceMaking scan={scan} reading={reading} cited={facts}>
+          {kin}
+        </PieceMaking>
+      )}
+    />
+  );
+}
+
+export function ScanPiecePage({ scan, cited }: { scan: Scan; cited: Arrival<CitedPiece> }) {
+  const reading = pieceReading(scan.piece);
+  return (
+    <article className="grid min-w-0 gap-8 pb-section">
       <LeaveAsDocument />
       <header className="grid gap-2 pt-6">
         <TextLink href="/scans" standalone className="justify-self-start">
@@ -120,6 +175,10 @@ export function ScanPiecePage({ scan }: { scan: Scan }) {
           <Estimate scan={scan} />
         </div>
       </div>
+      <Contents reading={reading} />
+      <SeenParts scan={scan} reading={reading} />
+      {factAddresses(reading).length === 0 ? <PieceGap gap={reading.gap} /> : null}
+      <Making scan={scan} reading={reading} cited={cited} />
       <Neighbours piece={scan.piece} />
     </article>
   );

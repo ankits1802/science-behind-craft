@@ -4,6 +4,7 @@ import { serverIdeas } from "@/lib/scienceViewServer";
 import { coverLand } from "@/lib/server/trailsLand";
 import { serverSounds } from "@/lib/soundsServer";
 import { serverTrails } from "@/lib/trailsServer";
+import { coverOfTrail } from "@/lib/trailsView";
 
 import { madeRecord } from "../crafts/[slug]/made/madeRecord";
 
@@ -28,7 +29,7 @@ async function scienceCover(): Promise<CoverRead | null> {
 
 async function trailCover(): Promise<CoverRead | null> {
   const [trail] = await serverTrails();
-  return trail ? { cover: { kind: "trail", trail, land: await coverLand(trail) }, sources: [] } : null;
+  return trail ? { cover: { kind: "trail", trail: coverOfTrail(trail), land: await coverLand(trail) }, sources: [] } : null;
 }
 
 async function soundCover(): Promise<CoverRead | null> {

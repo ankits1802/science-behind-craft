@@ -1,0 +1,376 @@
+[
+  {
+    "piece": "silent-sentinel",
+    "seen": [
+      "A tall bearded man whose robe makes one long cone from collar to foot. Almost all the detail is in the upper half; the lower half is left calm."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The raised hand",
+        "text": "One arm is lifted, and something like a small bell or pot hangs from it on a cord.",
+        "pin": [
+          0.32,
+          0.35
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The pouch",
+        "text": "The other hand rests on a pouch at his side.",
+        "pin": [
+          0.85,
+          0.65
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Cap, beard and collar",
+        "text": "The flat cap is ringed, the beard is marked in lines, and a pleated collar stands out round the neck."
+      },
+      {
+        "side": "left",
+        "title": "The outline",
+        "text": "From the side he is a single cone that flares out again at the base."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The robe is plain here. The pleated collar runs right round the neck."
+      }
+    ],
+    "about": [
+      "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
+      "Krishnanagar-Terracotta#06b5c263-0b45-5fb9-9f98-02d48510a32b"
+    ],
+    "steps": [
+      {
+        "title": "Preparing the mud",
+        "facts": [
+          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
+        ]
+      },
+      {
+        "title": "Coils on a frame",
+        "facts": [
+          "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
+        ]
+      },
+      {
+        "title": "Face, hair and hands",
+        "facts": [
+          "Krishnanagar-Terracotta#faa35da5-869b-5037-9654-149d97c4e625",
+          "Krishnanagar-Terracotta#13c628ba-bb63-5d1a-a205-43232e1cb7ec",
+          "Krishnanagar-Terracotta#767c4d25-4be3-566f-b056-269a37dda5b9"
+        ]
+      },
+      {
+        "title": "Drying",
+        "facts": [
+          "Krishnanagar-Terracotta#bf3d788a-a64a-5a68-92c7-e075cf4dcbdb"
+        ]
+      }
+    ],
+    "differ": [
+      "Krishnanagar-Terracotta#ca849ef8-cec0-5d3e-b946-e7b30ccec1be",
+      "Krishnanagar-Terracotta#1bc456c4-f11d-5289-9772-49bb164f6894"
+    ],
+    "kin": [
+      "mud-ganesha",
+      "horse-figurine",
+      "bankura-horse"
+    ]
+  },
+  {
+    "piece": "mud-ganesha",
+    "seen": [
+      "Ganesha on a round pedestal, with a tall crown of leaf shapes and a string of beads. The surface is mottled, orange and red-brown, darker in the hollows."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The crown",
+        "text": "Leaf shapes overlap upwards to a point and make up much of the height."
+      },
+      {
+        "side": "front",
+        "title": "The garland",
+        "text": "The beads are separate balls, and in places the string stands clear of the body."
+      },
+      {
+        "side": "front",
+        "title": "Fine lines",
+        "text": "Thin lines mark the trunk, the ears and the edges of the dress."
+      },
+      {
+        "side": "left",
+        "title": "The depth",
+        "text": "From the side the trunk and the garland reach well forward of the cylinder behind them."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The lower half is a plain, upright cylinder. The backs of the crown and ears show above it, without the detail of the front."
+      }
+    ],
+    "about": [
+      "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
+      "Krishnanagar-Terracotta#3e3b2324-f1e6-5f5f-b52a-1352278f61f8",
+      "Krishnanagar-Terracotta#9e1af466-3b3a-5217-b216-6baa00c09c00"
+    ],
+    "steps": [
+      {
+        "title": "The soil",
+        "facts": [
+          "Krishnanagar-Terracotta#fdd050ea-5b38-5373-803d-592406a1dfd5",
+          "Krishnanagar-Terracotta#152d7f8b-c626-5d87-8279-f640bb30bbed"
+        ]
+      },
+      {
+        "title": "The body",
+        "facts": [
+          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd"
+        ]
+      },
+      {
+        "title": "Fine detail and tools",
+        "facts": [
+          "Krishnanagar-Terracotta#13c628ba-bb63-5d1a-a205-43232e1cb7ec",
+          "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
+        ]
+      }
+    ],
+    "differ": [
+      "Krishnanagar-Terracotta#93f86c77-1d2b-5100-82b6-3ac9cf4b6611"
+    ],
+    "kin": [
+      "twin-clay-ganeshas",
+      "silent-sentinel",
+      "black-ganesha-statue"
+    ]
+  },
+  {
+    "piece": "twin-clay-ganeshas",
+    "seen": [
+      "Two small Ganeshas in one orange, with no paint to be seen in the scan. They are a pair but not copies: the lean of the head and the turn of the trunk differ."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The first trunk",
+        "text": "It curls inwards in a coil over the belly.",
+        "pin": [
+          0.31,
+          0.55
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The second trunk",
+        "text": "Compare its curl with its neighbour’s. The two do not match.",
+        "pin": [
+          0.88,
+          0.55
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Ears and caps",
+        "text": "The ears carry ridges, and each cap rises in steps to a point."
+      },
+      {
+        "side": "left",
+        "title": "Arms and legs",
+        "text": "The limbs are round lengths laid against the body, and the joins can still be seen."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The bodies are plain behind, with the arms wrapping round from the front. The ears are lined on this side too."
+      }
+    ],
+    "about": [
+      "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
+      "Krishnanagar-Terracotta#9e1af466-3b3a-5217-b216-6baa00c09c00"
+    ],
+    "steps": [
+      {
+        "title": "Making the mud workable",
+        "facts": [
+          "Krishnanagar-Terracotta#571a1dac-8684-5a30-b3d9-1dc9e321f8d0",
+          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
+        ]
+      },
+      {
+        "title": "A night’s rest",
+        "facts": [
+          "Krishnanagar-Terracotta#ebed8d6e-1994-5666-b7ab-9ecec4b9ab94"
+        ]
+      },
+      {
+        "title": "Shaping by hand",
+        "facts": [
+          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd"
+        ]
+      },
+      {
+        "title": "Paint and dress",
+        "facts": [
+          "Krishnanagar-Terracotta#e917583e-7386-5587-a2e4-2e6bdb324297"
+        ]
+      }
+    ],
+    "differ": [
+      "Krishnanagar-Terracotta#62b493ca-ea10-5e64-9870-9803a606e92e",
+      "Krishnanagar-Terracotta#1bc456c4-f11d-5289-9772-49bb164f6894"
+    ],
+    "kin": [
+      "mud-ganesha",
+      "silent-sentinel",
+      "black-ganesha-statue"
+    ]
+  },
+  {
+    "piece": "horse-figurine",
+    "seen": [
+      "A brown horse with an arched neck and its tail turned up in a loop. It is a side-on piece: from the front it almost disappears, and from the side it is at its fullest."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "How narrow it is",
+        "text": "Head on, there is little more than a face, a chest and two legs."
+      },
+      {
+        "side": "left",
+        "title": "The mane",
+        "text": "Fine lines run down the arch of the neck."
+      },
+      {
+        "side": "left",
+        "title": "The tail",
+        "text": "It curls up into a loop, with open space inside it."
+      },
+      {
+        "side": "left",
+        "title": "Saddle cloth and leg bands",
+        "text": "Raised patterns cover the back, and bands ring the legs."
+      }
+    ],
+    "about": [
+      "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
+      "Krishnanagar-Terracotta#3cdb1d20-2553-5c24-906c-37bdfd1acdd3"
+    ],
+    "steps": [
+      {
+        "title": "Mud from the river",
+        "facts": [
+          "Krishnanagar-Terracotta#571a1dac-8684-5a30-b3d9-1dc9e321f8d0",
+          "Krishnanagar-Terracotta#41a1839f-d5cb-5e0a-a31b-14a14346ecf5"
+        ]
+      },
+      {
+        "title": "What else the makers use",
+        "facts": [
+          "Krishnanagar-Terracotta#868c72c2-c4f6-5cc6-86bd-e0cb018291b5"
+        ]
+      },
+      {
+        "title": "Shaping on a frame",
+        "facts": [
+          "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
+        ]
+      },
+      {
+        "title": "Drying",
+        "facts": [
+          "Krishnanagar-Terracotta#bf3d788a-a64a-5a68-92c7-e075cf4dcbdb"
+        ]
+      }
+    ],
+    "differ": [
+      "Krishnanagar-Terracotta#ca849ef8-cec0-5d3e-b946-e7b30ccec1be"
+    ],
+    "kin": [
+      "bankura-horse",
+      "silent-sentinel",
+      "black-elephant"
+    ]
+  },
+  {
+    "piece": "bankura-horse",
+    "seen": [
+      "A horse that is mostly neck: it rises straight up, far longer than a living horse’s, to a small head and pricked ears. The Centre’s workshop calls it a Bankura horse and records it with Krishnanagar’s terracotta."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The reins on one side",
+        "text": "They loop out from the neck and stand free, so you can see through them.",
+        "pin": [
+          0.1,
+          0.34
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The reins on the other side",
+        "text": "The loop repeats here. Turn the piece and the gaps open and close.",
+        "pin": [
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Three points",
+        "text": "Two ears and a crest between them end the long upright."
+      },
+      {
+        "side": "left",
+        "title": "The saddle",
+        "text": "A saddle cloth with a raised border lies over the back, and the short body looks small below the neck."
+      },
+      {
+        "side": "back",
+        "title": "The tail",
+        "text": "The rump is round, and the tail is held close to it."
+      }
+    ],
+    "about": [
+      "Krishnanagar-Terracotta#47e01b8b-b88e-5988-abb1-37aa1c807b5a",
+      "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d"
+    ],
+    "steps": [
+      {
+        "title": "Preparing the mud",
+        "facts": [
+          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110",
+          "Krishnanagar-Terracotta#ebed8d6e-1994-5666-b7ab-9ecec4b9ab94"
+        ]
+      },
+      {
+        "title": "Body and frame",
+        "facts": [
+          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd"
+        ]
+      },
+      {
+        "title": "Tools",
+        "facts": [
+          "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
+        ]
+      }
+    ],
+    "differ": [
+      "Krishnanagar-Terracotta#62b493ca-ea10-5e64-9870-9803a606e92e",
+      "Krishnanagar-Terracotta#93f86c77-1d2b-5100-82b6-3ac9cf4b6611"
+    ],
+    "kin": [
+      "horse-figurine",
+      "silent-sentinel",
+      "black-elephant"
+    ],
+    "gap": "We hold no published facts yet on how the Bankura horse itself is made, so the steps here are those told of Krishnanagar’s clay work."
+  }
+]

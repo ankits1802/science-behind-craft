@@ -192,12 +192,8 @@ test("with the network gone what has loaded keeps playing", async ({ browser }) 
   await page.context().close();
 });
 
-test("with a worker keeping it, a reload with the network gone plays on", async ({ browser }) => {
-  const page = await openedShow(browser, LANDSCAPE);
+async function reloadsWithoutNetwork(page: Page, picture: string): Promise<void> {
   const context = page.context();
-  const keptFilms = () => page.evaluate(async () => (await (await caches.open("kv-exhibit")).keys()).map((request) => new URL(request.url).pathname));
-  await expect.poll(keptFilms, { timeout: 60_000 }).toEqual(expect.arrayContaining(["/exhibit/all", "/exhibit/all/show", "/exhibit-release"]));
-  expect((await keptFilms()).filter((path) => path.startsWith("/exhibit/film/")).length).toBeGreaterThan(8);
   await context.setOffline(true);
   for (const worker of context.serviceWorkers()) await worker.evaluate(() => Object.assign(self, { fetch: () => Promise.reject(new TypeError("offline")) }));
   await page.reload();
@@ -208,7 +204,16 @@ test("with a worker keeping it, a reload with the network gone plays on", async 
   await expect.poll(async () => (await player(page).getAttribute("data-kind")) ?? "").toBe("film");
   await expect.poll(() => page.locator(".kv-exhibit-film img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect.poll(() => page.locator(".kv-exhibit-reel").evaluate((video: HTMLVideoElement) => video.currentTime), { timeout: 20_000 }).toBeGreaterThan(0);
-  await page.screenshot({ path: test.info().outputPath("exhibit-offline-reload.png") });
+  await page.screenshot({ path: test.info().outputPath(picture) });
+}
+
+test("with a worker keeping it, a reload with the network gone plays on", async ({ browser }) => {
+  const page = await openedShow(browser, LANDSCAPE);
+  const context = page.context();
+  const keptFilms = () => page.evaluate(async () => (await (await caches.open("kv-exhibit")).keys()).map((request) => new URL(request.url).pathname));
+  await expect.poll(keptFilms, { timeout: 60_000 }).toEqual(expect.arrayContaining(["/exhibit/all", "/exhibit/all/show", "/exhibit-release"]));
+  expect((await keptFilms()).filter((path) => path.startsWith("/exhibit/film/")).length).toBeGreaterThan(8);
+  await reloadsWithoutNetwork(page, "exhibit-offline-reload.png");
   await context.close();
 });
 
@@ -275,6 +280,22 @@ test("the worker served with the switch off clears its cache and unregisters its
   await page.context().close();
 });
 
+test("a show opened from the setup page by its link plays on after a reload with the network gone", async ({ browser }) => {
+  const context = await browser.newContext(contextOptions(LANDSCAPE, "light"));
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/exhibit");
+  await page.evaluate(() => Object.assign(window, { stayed: true }));
+  await page.getByRole("link", { name: "Open full screen" }).click();
+  await expect(player(page)).toBeVisible();
+  expect(await page.evaluate(() => "stayed" in window)).toBe(true);
+  await expect.poll(() => page.evaluate(async () => (await caches.match("/exhibit-release")) !== undefined), { timeout: 60_000 }).toBe(true);
+  await reloadsWithoutNetwork(page, "exhibit-offline-from-setup.png");
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
 async function held(session: CDPSession): Promise<Record<string, number>> {
   await session.send("HeapProfiler.collectGarbage");
   const { metrics } = await session.send("Performance.getMetrics");
@@ -312,6 +333,7 @@ test("the setup page offers all crafts or one and says what will play", async ({
   await page.getByRole("radio", { name: "Agra Marble Inlay" }).check();
   await expect(page.getByTestId("exhibit-plays")).toContainText("Grooves cut");
   await expect(page.getByRole("link", { name: "Open full screen" })).toHaveAttribute("href", "/exhibit/Agra-Marble-Inlay");
+  await expect(page.getByTestId("copy-address")).toContainText("/exhibit/Agra-Marble-Inlay");
   await page.screenshot({ path: test.info().outputPath("exhibit-setup.png"), fullPage: true });
   await page.getByRole("link", { name: "Open full screen" }).click();
   await expect(player(page)).toHaveAttribute("data-kind", "film");

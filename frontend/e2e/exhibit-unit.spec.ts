@@ -10,12 +10,13 @@ import { AJRAKH_FACTS, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/sc
 import type { CraftPage } from "@/lib/craftPageContract";
 import { chunked, exhibitCraft, fittedScenes, sceneKey, holdMs, receivedShow, sceneSources, showScenes, SHORTEST_HOLD_MS, type ExhibitCraft, type ExhibitParts } from "@/lib/exhibit";
 import { exhibitFilm, exhibitStill, type ExhibitShape } from "@/lib/exhibitFilm";
-import { OFFLINE_SCOPE } from "@/lib/exhibitOffline";
+import { OFFLINE_SCOPE, OFFLINE_WORKER, OFFLINE_WORKER_OFF } from "@/lib/exhibitOffline";
 import { PLAYER_START, playerState } from "@/lib/exhibitPlayer";
 import { makingView } from "@/lib/making";
 import { stageAfters } from "@/lib/makingRecord";
 import { isSignedOutRoute } from "@/lib/session";
 
+import nextConfig from "../next.config";
 import { CRAFT_PAGE_GOLDEN, curatedPage } from "./craftPageFixture";
 import { momentPage } from "./momentFixtures";
 
@@ -151,4 +152,20 @@ test("a scene too long for its screen is shown in parts that lose no word and ke
 test("the offline worker's scope takes the player pages and not the setup page", () => {
   expect("/exhibit".startsWith(OFFLINE_SCOPE)).toBe(false);
   expect("/exhibit/all".startsWith(OFFLINE_SCOPE)).toBe(true);
+});
+
+test("the offline switch puts the retiring worker at the worker's address, and only when it is off", async () => {
+  const held = process.env.EXHIBIT_OFFLINE;
+  const served = async (value: string) => {
+    process.env.EXHIBIT_OFFLINE = value;
+    const rewrites = await nextConfig.rewrites?.();
+    return rewrites && !Array.isArray(rewrites) ? (rewrites.beforeFiles ?? []).filter((rewrite) => rewrite.source === OFFLINE_WORKER).map((rewrite) => rewrite.destination) : [];
+  };
+  try {
+    expect(await served("off")).toEqual([OFFLINE_WORKER_OFF]);
+    expect(await served("on")).toEqual([]);
+  } finally {
+    if (held === undefined) delete process.env.EXHIBIT_OFFLINE;
+    else process.env.EXHIBIT_OFFLINE = held;
+  }
 });

@@ -4,14 +4,14 @@ import { indiaDay, wrapped } from "@/lib/momentDay";
 import type { IdeaChangeView } from "@/lib/scienceChange";
 import type { Sound } from "@/lib/soundsView";
 import type { CoverLand } from "@/lib/trailsLandView";
-import type { TrailView } from "@/lib/trailsView";
+import type { TrailCoverView } from "@/lib/trailsView";
 import type { Citation, SourceRef } from "@/lib/types";
 
 export type MakingFrame = { id: string; label: string; state: MakingState };
 export type DoorCover =
   | { kind: "making"; slug: string; whole: MakingFrame; stages: MakingFrame[]; said: SaidFact }
   | { kind: "science"; idea: string; change: IdeaChangeView }
-  | { kind: "trail"; trail: TrailView; land: CoverLand }
+  | { kind: "trail"; trail: TrailCoverView; land: CoverLand }
   | { kind: "sound"; sound: Sound; place: string }
   | { kind: "still"; still: DoorStill };
 export type CoverRead = { cover: DoorCover; sources: readonly SourceRef[] };
