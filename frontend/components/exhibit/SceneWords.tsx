@@ -55,7 +55,7 @@ export function CraftCode({ craft }: { craft: ExhibitCraft }) {
   return (
     <div className="kv-exhibit-code" data-testid="exhibit-code">
       <svg viewBox={`0 0 ${side} ${side}`} role="img" aria-label={`QR code of ${address}`} shapeRendering="crispEdges">
-        <rect width={side} height={side} className="fill-white" />
+        <rect width={side} height={side} />
         <path d={path} />
       </svg>
       <p>

@@ -220,6 +220,10 @@
   forced-color-adjust: none;
 }
 
+.kv-exhibit-code rect {
+  fill: var(--dye-cloth);
+}
+
 .kv-exhibit-code path {
   fill: var(--dye-kut);
 }

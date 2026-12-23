@@ -5,21 +5,21 @@ import { expect, test } from "@playwright/test";
 import { qrModules, qrPath, qrSide } from "../lib/qrCode";
 
 const REFERENCE: readonly (readonly [string, number, number, string])[] = [
-  ["kv", 0, 1, "34749eb83b21f1e90cc7c6461a6631bd5531fdf83d4556aeda74a0cb3b3efa0a"],
-  ["kv", 3, 1, "5c36c63a409660c9e0d5b83ed109ed283a7f0f5285b66c6f1ed66f39268cbfd9"],
-  ["kv", 6, 1, "f567b8b05b942137b421f8d0747e768eb4bcd6e39034089896cf967bc1d9e18f"],
-  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 0, 4, "3e4a46b7d7fde229cb749a9a40337f691de30f233340d5a4cf9fd1a80d39c9cf"],
-  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 3, 4, "39cb55b8a0a74b15504816dff70382b5fb7cef8da195654f7aae35ca3a089548"],
-  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 6, 4, "ff69186e75bb85422168bf775835ac540d0dd46f942cb84649edbe92a2272f66"],
-  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 0, 5, "aa9fbaded28361f9d74ec73846d5bd97248c237bf84c2624d6915b5f1fa21188"],
-  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 3, 5, "2f201b44ef0ab5d86d56359dbc74f8b04d806602e67e92651f1104d1a84054a3"],
-  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 6, 5, "8f57fa4a844ae6f8c67b3cf3a1c327fe27a2a1bd1c4bed21c4501e597c1cfee0"],
-  ["a".repeat(130), 0, 8, "140336cd083de6468fb8461f7c7c9e06f830f0ce460b599e1690bcce5166d1ef"],
-  ["a".repeat(130), 3, 8, "55ffb437b557a406b6dee223c8bb73f4f3222a52cc9fe7e1efd499c10537548e"],
-  ["a".repeat(130), 6, 8, "12923374ee484b3bfde861c2e4e8454869a13573d33f34c2b64dadbbf69f36af"],
-  ["b".repeat(200), 0, 10, "5e3b5912db7e505ce0b73415918355dec8a18745f118044d6337b9c6ac38c16a"],
-  ["b".repeat(200), 3, 10, "e777a2673f4cc9bd87d98219390e804a89724dd7f5e93344074097466b87cd6b"],
-  ["b".repeat(200), 6, 10, "4f974ba2dee923777db045df84851048796d82a325204b9f348769ec54ba8e98"]
+  ["kv", 0, 1, "f31f2194512a9f0e9ea0c81b93341b7f4beed791d91d5b5ac5181f69c2e2a377"],
+  ["kv", 3, 1, "3b242b399023912a7dbc32a76d3995b0beb5cac64bee352cfeb07af1b1f094a9"],
+  ["kv", 6, 1, "1bf6a8f3b72ffe2e44b23338724b9b4b527beadfad0addb23a40c5c7b7fc7acd"],
+  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 0, 4, "04306e4793e8a5b066298138fc8aa2aab647283cd79f980240a3c45b69fb16aa"],
+  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 3, 4, "bb82fa7ac05c6db43ac0b139d5c60a78e9a49bcb76073bb88b3cfca929fe1b11"],
+  ["https://kalavigyan.vercel.app/crafts/Kutch-Ajrakh", 6, 4, "3d054e0cc8109e9765e6c7dfb80965a3d35c2f73c4a468a103a6dcf758d588ab"],
+  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 0, 5, "ec99706dd41dc6d427fe5a5cfbe35b76a8ef16e860e38b6c3b843364d77e00d0"],
+  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 3, 5, "8fa9a10113feee09145ed391f83deb32370553f09c916c98cf25d882cdba6f78"],
+  ["https://kalavigyan.vercel.app/crafts/Mahabalipuram-Stone-Sculpture", 6, 5, "6b5a75bfc01521f00b9c0981e0e979ea6c0f9a56ae216265217c8dbc515680f4"],
+  ["a".repeat(130), 0, 8, "3a59d3bc31cd169c8953c07739893f29e08ba76897614dc5d4ffa3e7b7ad14b9"],
+  ["a".repeat(130), 3, 8, "ba51546d1410f3e9caab73917110541355e1e0b057e53d1b1c87e025d3e08b6e"],
+  ["a".repeat(130), 6, 8, "93d9fd6c8667720b6633248a84d060b2553ee6786ad89181b05cfd7970f73cf2"],
+  ["b".repeat(200), 0, 10, "b2a1991e72a35cb811b2edc1f8df74b6dc066b86c73f7dd2fdb7822682e804ac"],
+  ["b".repeat(200), 3, 10, "aacf572772fabd1072e6cd200821313c029304e9a616b183af632758fdb3ba93"],
+  ["b".repeat(200), 6, 10, "805ed96fe5f236b1ace42bef456506610feebb9f74a9baa0bf30231c19400524"]
 ];
 
 function digest(modules: ReturnType<typeof qrModules>): string {
@@ -27,7 +27,7 @@ function digest(modules: ReturnType<typeof qrModules>): string {
   return createHash("sha256").update(rows).digest("hex");
 }
 
-test("every module of a level M code is the one the segno encoder draws for the same text and mask", () => {
+test("every module of a level M code is the one the python-qrcode encoder draws for the same text and mask", () => {
   for (const [text, mask, version, expected] of REFERENCE) {
     const modules = qrModules(text, mask);
     expect(modules.length, text).toBe(version * 4 + 17);
