@@ -53,9 +53,9 @@ function Marks({ strip }: { strip: Extract<IdeaStripView, { form: "marks" }> }) 
       <caption className="sr-only">{strip.title}, craft by craft</caption>
       <thead>
         <tr>
-          <td className="w-2/5" />
+          <td className="w-1/4 sm:w-2/5" />
           {strip.columns.map((column) => (
-            <th key={column} scope="col" className="px-0.5 pb-2 text-center align-bottom font-ui text-caption font-normal break-words text-ink-2">
+            <th key={column} scope="col" className="px-px pb-2 text-center align-bottom font-ui text-caption font-normal break-words text-ink-2">
               {column}
             </th>
           ))}

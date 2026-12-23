@@ -32,7 +32,7 @@ export const HARDNESS: ScienceIdea = {
           note: "Two stills of one film.",
           states: [
             { step: 0, label: "A rough block", claim: "1d5f8637-9eae-42a5-bec0-52fa968640e9", words: "we call this rough block a khutto", picture: pictureOf("konark-stone-carving", "workshop-film-pink-block-roughing-out-960", [960, 740], "A pink stone block among chips and dust, a chisel at its face", `${FILM_CREDIT}; filmed by Epictetus Photography`) },
-            { step: 1, label: "Carved out, little by little", claim: "5dc81a87-4f31-4ba5-aca0-1f0ccd4011dd", words: "after carving all this out slowly", picture: pictureOf("konark-stone-carving", "workshop-film-pink-relief-near-finished-960", [960, 421], "A pink stone panel with standing figures carved in relief", `${FILM_CREDIT}; filmed by Epictetus Photography`) }
+            { step: 1, label: "Carved out slowly", claim: "5dc81a87-4f31-4ba5-aca0-1f0ccd4011dd", words: "after carving all this out slowly", picture: pictureOf("konark-stone-carving", "workshop-film-pink-relief-near-finished-960", [960, 421], "A pink stone panel with standing figures carved in relief", `${FILM_CREDIT}; filmed by Epictetus Photography`) }
           ]
         },
         {

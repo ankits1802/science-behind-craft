@@ -109,8 +109,15 @@ export const HARDNESS_DEPTH: IdeaDepth = {
     ]
   },
   differ: {
-    title: "What soapstone is, and how hard lapis is",
+    title: "Marble, soapstone and lapis lazuli",
     questions: [
+      {
+        question: "Is marble a hard stone?",
+        readings: [
+          said("Hard and durable, says the registration of Agra's inlay.", "08175e7e-10a1-5b75-8e60-93c03073d09f"),
+          said("Calcite, the main mineral in marble, is only 3 on the scale of hardness.", "9b89970f-4b8a-4482-beef-a2f835f1e9ec")
+        ]
+      },
       {
         question: "What is soapstone made of?",
         readings: [

@@ -39,7 +39,7 @@ const METAL = "var(--dye-orpiment)";
 const VASE = "M108 12 H132 V44 C168 54 178 78 166 104 C158 122 142 130 120 130 C98 130 82 122 74 104 C62 78 72 54 108 44 Z";
 const VASE_CORE = "M120 66 C146 68 152 84 144 98 C138 108 130 112 120 112 C110 112 102 108 96 98 C88 84 94 68 120 66 Z";
 const MOULD = "M96 6 H144 V34 C188 44 200 84 184 116 C172 140 150 150 120 150 C90 150 68 140 56 116 C40 84 52 44 96 34 Z";
-const GRAIN = "var(--dye-quartz-white)";
+const GRAIN = "color-mix(in srgb, var(--dye-kali-mitti) 30%, var(--dye-quartz-white))";
 
 export const SCENES = {
   ...WORKED_SCENES,

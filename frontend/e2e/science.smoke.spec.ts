@@ -185,6 +185,26 @@ test("a phone shows two crafts at a time and nothing to swipe", async ({ browser
   await page.context().close();
 });
 
+test("a phone keeps every heading of the marks tables unbroken", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref(AIR));
+  for (const { slug } of SCIENCE_IDEAS) {
+    await page.goto(scienceHref(slug), { waitUntil: "networkidle" });
+    const broken = await page.locator('[data-testid="science-strip"] thead th').evaluateAll((heads) =>
+      heads.flatMap((head) => {
+        const text = head.firstChild!;
+        return [...text.textContent!.matchAll(/[^\s\u00ad]+/g)].flatMap((word) => {
+          const range = document.createRange();
+          range.setStart(text, word.index);
+          range.setEnd(text, word.index + word[0].length);
+          return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1 ? [word[0]] : [];
+        });
+      })
+    );
+    expect.soft(broken, `${slug} heads its columns with whole words`).toEqual([]);
+  }
+  await page.context().close();
+});
+
 test("an idea is complete with reduced motion, without script and in print", async ({ browser }) => {
   const still360 = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), reducedMotion: "reduce" }, scienceHref(AIR));
   await settled(still360.page);

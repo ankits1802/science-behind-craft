@@ -110,7 +110,7 @@ export const IRON_DEPTH: IdeaDepth = {
         question: "How long does the iron ferment?",
         readings: [
           said("Ten to fifteen days, says the craft's registration.", "294632cc-4f46-543a-8397-442645bc92c1"),
-          said("About one week in the hot season and two in the cold, says a study of the trade.", "38564577-3b35-5c78-82ee-6a37666bea8d")
+          said("About one week in the hot season and two in the cold, says a thesis on ajrakh design.", "38564577-3b35-5c78-82ee-6a37666bea8d")
         ]
       }
     ]

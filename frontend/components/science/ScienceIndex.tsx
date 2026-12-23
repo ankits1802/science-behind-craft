@@ -21,7 +21,7 @@ function Card({ card, priority }: { card: IdeaCard; priority: boolean }) {
       <SiteLink href={scienceHref(card.slug)} tabIndex={-1} aria-hidden className="block min-w-0">
         <ChangeCover lane={lane} priority={priority} />
       </SiteLink>
-      <p className="font-ui text-caption text-ink-3">
+      <p className="font-ui text-caption leading-5 text-ink-3">
         {coverSummary(lane)}
         <CitationChips citations={coverCitations(lane)} /> {laneCaption(lane)}
       </p>
