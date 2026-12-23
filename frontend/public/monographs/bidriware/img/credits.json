@@ -1023,6 +1023,20 @@
             "via": null,
             "retrieved": "2026-12-23",
             "changes": "cropped inside the instrument’s frame; its scale bar redrawn at the same length"
+        },
+        "bowl-grey-foot-auckland": {
+            "files": [
+                "bowl-grey-foot-auckland-500.jpg",
+                "bowl-grey-foot-auckland-960.jpg"
+            ],
+            "shows": "A covered bowl turned over: the grey metal inside its foot and the black round it, AM 565528",
+            "author": "Auckland Museum",
+            "licence": "CC BY 4.0",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-4).jpg",
+            "via": "Wikimedia Commons",
+            "retrieved": "2026-12-23",
+            "changes": "cropped to the foot and the black round it; resized"
         }
     }
 }

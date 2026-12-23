@@ -25,15 +25,13 @@
 #fig-ageing .ag-b { display: grid; gap: var(--space-5); }
 #fig-polish .po { display: grid; gap: var(--space-5) var(--space-6); }
 #fig-polish .po > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-#fig-polish .po > li.off { opacity: 0.68; }
-#fig-polish .po > li.off * { color: var(--ink-1); }
+#fig-polish .po > li.off .po-t { opacity: 0.4; }
 #fig-polish .po:has(> li.off) > li:not(.off) { background: var(--indigo-wash); box-shadow: 0 0 0 var(--space-2) var(--indigo-wash); }
 #fig-polish .rimd { stroke: var(--dye-bdr-card); stroke-width: 5; }
 #fig-polish .rimd.hot { stroke: var(--dye-bdr-copper); stroke-width: 9; }
 #fig-polish .hots { stroke: var(--dye-bdr-copper); stroke-width: 4; }
 #fig-polish .gap { fill: var(--dye-bidri-black); stroke: var(--dye-bdr-copper); stroke-width: 4; }
 #fig-polish .po-h { font: 480 var(--text-h4)/1.25 var(--font-headline); color: var(--ink-1); margin-block: 2px 4px; }
-#fig-rust { --fig-drawing-max: 620px; }
 #fig-rust .ru-c { padding: var(--space-3); }
 #fig-rust .rimd { stroke: var(--dye-bdr-ink-2); stroke-width: 2; }
 #fig-rust .wv { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 5; }
@@ -51,6 +49,11 @@
 }
 @media (min-width: 1200px) {
 #fig-polish .po > li { grid-template-columns: 132px minmax(0, 1fr); }
+}
+#fig-rust .fig-dn { --fig-drawing-max: 640px; }
+@media (min-width: 1200px) {
+#fig-rust .fig-dn { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-7); align-items: start; }
+#fig-rust .fig-dn > .fig-notes { grid-column: 2; grid-row: 1 / span 2; columns: auto; }
 }
 </style>
 <div class="kv-wrap kv-chapter">

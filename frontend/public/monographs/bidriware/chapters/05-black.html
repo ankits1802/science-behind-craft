@@ -28,14 +28,11 @@
 #fig-surface .q { font: 500 calc(28px * var(--k, 1)) var(--font-headline); fill: var(--dye-bdr-card); }
 #fig-surface .volt { display: grid; gap: var(--space-4); margin-block: var(--space-6); padding-block: var(--space-4); border-block: 1px solid var(--rule); align-items: center; }
 #fig-surface .go { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-#fig-bath-parts { --fig-drawing-max: 640px; }
 #fig-bath-parts .bk { stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
 #fig-bath-parts .m-salt { fill: var(--dye-bdr-card); }
 #fig-bath-parts .m-nit { fill: var(--dye-bdr-gold); }
 #fig-bath-parts .bp-ask { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
-#fig-heat { --fig-drawing-max: 640px; }
 #fig-heat .tube { fill: var(--dye-bdr-card); stroke: var(--dye-bdr-line); stroke-width: 1.4; }
-#fig-lifted { --fig-drawing-max: 640px; }
 #fig-lifted .li { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
 #fig-lifted .li .plate { width: 100%; max-width: 314px; justify-self: center; }
 #fig-lifted .li .ph { aspect-ratio: 5 / 4; }
@@ -52,6 +49,16 @@
 #fig-surface .su { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #fig-surface .volt { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
+#black .fig-dn { --fig-drawing-max: 620px; }
+#fig-heat .ho { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2.4; }
+@media (min-width: 1200px) {
+#fig-bath-parts .fig-dn { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-bath-parts .fig-dn > .fig-notes { columns: auto; }
+#fig-heat .fig-dn { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-heat .fig-dn > .fig-notes { columns: auto; }
+#fig-lifted .fig-dn { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-lifted .fig-dn > .fig-notes { columns: auto; }
+}
 </style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
@@ -59,7 +66,7 @@
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="black-h">Into the bath</h2>
-<p class="t-lede"><span class="s" data-src="2c236211">The black bath starts by dissolving metal: its ammonium chloride helps the zinc away.</span> The earth is the fort’s own (<a class="kv-figref inline" href="#fig-where-soil" data-fig-ref></a>), stirred into water with sal ammoniac, which is ammonium chloride. What it does to the metal in that minute can be told in two steps and a guess.</p>
+<p class="t-lede"><span class="s" data-src="2c236211">The black bath starts by dissolving metal: its ammonium chloride helps the zinc away.</span> The earth is the fort’s own (<a class="kv-figref inline" href="#fig-where-soil" data-fig-ref></a>), stirred into water with sal ammoniac, which is ammonium chloride. What it does to the metal in that minute can be told in two steps and a guess. No source read for this page writes the first step out as an equation, so none is given.</p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
@@ -98,17 +105,17 @@
 <p class="src-line" data-src-line></p>
 </div>
 </figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-heat" data-facts="8fd7c6e4 3e2dd201" aria-labelledby="fig-heat-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-heat" data-facts="8fd7c6e4 3e2dd201 5daf44e5 10cd9edd" aria-labelledby="fig-heat-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-heat-t">How hot is the bath? Two readings that do not meet</h3>
+<h3 class="chart-title" id="fig-heat-t">How hot is the bath? Two readings and two words</h3>
 <p class="chart-dek"><span class="s" data-src="8fd7c6e4 3e2dd201">One account puts it near 80 °C; another between 110 and 150 °C.</span></p>
 </figcaption>
-<div class="fig-body"><div class="fig-dn"><div class="fig-drawing"><svg viewBox="0 20 328 138" data-fit role="img" aria-labelledby="fig-heat-st fig-heat-sd"><title id="fig-heat-st">Two measured temperatures for the bath, on one scale</title><desc id="fig-heat-sd">A scale from 20 to 160 degrees Celsius. One mark stands at about 80 degrees, from an IIT Madras thesis. A band runs from 110 to 150 degrees, from Rolla and colleagues. They do not meet.</desc><rect class="tube" x="12" y="84" width="306" height="22" rx="11"/><circle class="m-cup edge" cx="144" cy="95" r="9"/><rect class="m-cup edge" x="206" y="86" width="83" height="18" rx="4"/><path class="ln" d="M20 110V118"/><text class="ax" x="20" y="133" text-anchor="middle">20</text><path class="ln" d="M61 110V118"/><text class="ax" x="61" y="133" text-anchor="middle">40</text><path class="ln" d="M103 110V118"/><text class="ax" x="103" y="133" text-anchor="middle">60</text><path class="ln" d="M144 110V118"/><text class="ax" x="144" y="133" text-anchor="middle">80</text><path class="ln" d="M186 110V118"/><text class="ax" x="186" y="133" text-anchor="middle">100</text><path class="ln" d="M227 110V118"/><text class="ax" x="227" y="133" text-anchor="middle">120</text><path class="ln" d="M269 110V118"/><text class="ax" x="269" y="133" text-anchor="middle">140</text><path class="ln" d="M310 110V118"/><text class="ax" x="310" y="133" text-anchor="middle">160</text><text class="ax" x="164" y="152" text-anchor="middle">degrees Celsius</text><path class="ln" d="M144 82V60M248 82V60"/><text class="lab strong" x="144" y="38" text-anchor="middle">about 80</text><text class="lab" x="144" y="53" text-anchor="middle">IIT Madras</text><text class="lab strong" x="248" y="38" text-anchor="middle">110 to 150</text><text class="lab" x="248" y="53" text-anchor="middle">Rolla and others</text></svg></div>
-<div class="fig-notes"><div class="keep"><h4>About 80</h4><p><span class="s" data-src="8fd7c6e4">Artisans heat their sand and ammonium chloride to approximately 80 degrees before they dip, the IIT Madras thesis reports.</span></p></div><div class="keep"><h4>110 to 150</h4><p><span class="s" data-src="3e2dd201">Rolla and colleagues have the engraved piece go in when the solution reaches 110 to 150 °C.</span></p></div><div class="keep"><h4>No heat at all</h4><p><span class="s" data-src="10cd9edd">The same bath also works at room temperature, but it takes longer and the look is not as dark.</span></p></div><div class="keep"><h4>Why it matters</h4><p><span class="s" data-src="0b59bb5a">Temperature is said to change how fast the zinc alloy reacts, and the form of the layer and how well it holds.</span></p></div></div></div></div>
+<div class="fig-body"><div class="fig-dn"><div class="fig-drawing"><svg viewBox="0 20 328 160" data-fit role="img" aria-labelledby="fig-heat-st fig-heat-sd"><title id="fig-heat-st">Four accounts of the bath’s heat, on one scale</title><desc id="fig-heat-sd">A scale from 20 to 160 degrees Celsius. One mark stands at about 80 degrees, from an IIT Madras thesis. A band runs from 110 to 150 degrees, from Rolla and colleagues. They do not meet. Two hollow rings stand for accounts with no figure: room temperature at the left, and boiling, set at 100 degrees.</desc><rect class="tube" x="12" y="84" width="306" height="22" rx="11"/><circle class="m-cup edge" cx="144" cy="95" r="9"/><rect class="m-cup edge" x="206" y="86" width="83" height="18" rx="4"/><path class="ln" d="M20 110V118"/><text class="ax" x="20" y="133" text-anchor="middle">20</text><path class="ln" d="M61 110V118"/><text class="ax" x="61" y="133" text-anchor="middle">40</text><path class="ln" d="M103 110V118"/><text class="ax" x="103" y="133" text-anchor="middle">60</text><path class="ln" d="M144 110V118"/><text class="ax" x="144" y="133" text-anchor="middle">80</text><path class="ln" d="M186 110V118"/><text class="ax" x="186" y="133" text-anchor="middle">100</text><path class="ln" d="M227 110V118"/><text class="ax" x="227" y="133" text-anchor="middle">120</text><path class="ln" d="M269 110V118"/><text class="ax" x="269" y="133" text-anchor="middle">140</text><path class="ln" d="M310 110V118"/><text class="ax" x="324" y="133" text-anchor="end">160 °C</text><circle class="ho" cx="31" cy="95" r="8"/><circle class="ho" cx="186" cy="95" r="8"/><path class="ln" d="M31 104V146M186 138V146"/><text class="lab strong" x="8" y="160">room temperature</text><text class="lab" x="8" y="175">slower, less dark</text><text class="lab strong" x="186" y="160" text-anchor="middle">“boiling”</text><text class="lab" x="186" y="175" text-anchor="middle">no figure given</text><path class="ln" d="M144 82V60M248 82V60"/><text class="lab strong" x="144" y="38" text-anchor="middle">about 80</text><text class="lab" x="144" y="53" text-anchor="middle">IIT Madras</text><text class="lab strong" x="248" y="38" text-anchor="middle">110 to 150</text><text class="lab" x="248" y="53" text-anchor="middle">Rolla and others</text></svg></div>
+<div class="fig-notes"><div class="keep"><h4>About 80</h4><p><span class="s" data-src="8fd7c6e4">Artisans heat their sand and ammonium chloride to approximately 80 degrees before they dip, the IIT Madras thesis reports.</span></p></div><div class="keep"><h4>110 to 150</h4><p><span class="s" data-src="3e2dd201">Rolla and colleagues have the engraved piece go in when the solution reaches 110 to 150 °C.</span></p></div><div class="keep"><h4>Boiling</h4><p><span class="s" data-src="5daf44e5">The makers’ own application has the piece dipped in a boiled solution, and gives no figure.</span> This page says “boiling” in that sense.</p></div><div class="keep"><h4>No heat at all</h4><p><span class="s" data-src="10cd9edd">The same bath also works at room temperature, but it takes longer and the look is not as dark.</span></p></div><div class="keep"><h4>Why it matters</h4><p><span class="s" data-src="0b59bb5a">Temperature is said to change how fast the zinc alloy reacts, and the form of the layer and how well it holds.</span></p></div></div></div></div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">The two readings are never averaged here: they come from different accounts, not from two tries at one test.</p>
+<p class="fig-cap">The two readings are never averaged here: they come from different accounts, not from two tries at one test. The rings are placed by us: plain water boils at 100 °C, and a room is taken as about 25.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure></div>
