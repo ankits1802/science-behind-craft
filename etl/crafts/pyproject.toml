@@ -6,7 +6,7 @@ requires-python = ">=3.15"
 dependencies = [
     "httpx>=0.29.0",
     "anyascii>=0.3.3",
-    "indic-transliteration>=2.3.116",
+    "indic-transliteration>=2.7.4",
     "rapidfuzz>=3.14.7",
 ]
 
