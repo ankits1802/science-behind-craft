@@ -50,16 +50,12 @@ The five build lanes are merged and the integration lane made them one page (`bu
 
 ## Last corrections, 2026-12-24
 
-The citation data follows `978f7fba`, corrected by the release of merge f328b192: it gains the carver's two quotes on the rains (5:02–5:40 and 21:38–22:04), under source 10. No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
+The citation data follows the release of merge f328b192 and the quote re-check that followed it. No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
 
-- `--fetch` was run, and only that fact was taken from it. **The stitch refuses the full fetch**, because the page cites five facts of Varanasi soft stone jali work that KalaVigyan no longer shows: `341fd3a7`, `cd623aba`, `ccc8e61f`, `4c8dcb82`, `0b8657a3`. They need a pass of their own.
-- It also brings these, not taken:
-  - Same quotes, moved from record `f44ef485` to `b633d3ab`: `0b2b9374`, `5582fd41`, `69681ced`, `4975cf5c`, `4c63973e`, `c2dbf258`, `a9a74bda`, `6555322b`, `ed525f0d`, `93d4834b`, `b26d2581`, `3e4a20f8`, `7832da94`.
-  - Same quotes, moved from record `41c5b9db` to `2040a66c`: `bf8b2a9b`, `7f0b4bb6`, `5def7714`, `be2a68c1`, `577e0d04`.
-  - Same quotes, moved from record `d451290a` to `0f61b624`: `723082ec`, `df56ff68`, `19df5a14`, `6a63cf51`, `3bfa0079`, `a4e2849a`.
-  - Same quotes, moved from record `b5ab8624` to `7773777e`: `81a14b29`.
-  - Same quotes, moved from record `07d01ade` to `34d92376`: `f71d6ad4`, `b9bcfee7`, `6a5671ad`, `e1c999b2`, `e59654e1`, `00b8c02f`.
-  - Same quotes, moved from record `82198c0d` to `33782731`: `6fe193ee`.
-  - `0e25b427` loses a quote (`d17b1eef`): "These st one are made without any joints."
-  - `4eb7ab32` loses a quote (`d17b1eef`): "Soft Stone is an auspicious craft of Vara nasi and is famous for the creating designs with the natural veins of the stone."
+- `978f7fba` gains the carver's two quotes on the rains (5:02–5:40 and 21:38–22:04), under source 10.
+- Four of the five Varanasi facts that were hidden show again: `341fd3a7`, `cd623aba`, `ccc8e61f`, `4c8dcb82`.
+- **One cited fact is still hidden:** `0b8657a3` (`fig-five-stones`). Its only quote is "Making the Jali within Jali in a single piece of stone is a unique feature with exclusiv e way of working with the su pport of small tools is much popular across the world." (`d17b1eef`, Geographical Indications Journal No. 101, Application 556, process, p. 87). The stitch refuses a whole `--fetch` until it shows.
+- `--fetch` was taken, except for that fact and `4eb7ab32`, both left as they were. `4eb7ab32` is shown, but without "Soft Stone is an auspicious craft of Vara nasi and is famous for the creating designs with the natural veins of the stone." (`d17b1eef`, p. 85).
+- The quotes of the merged duplicate records moved to the records that are left, word for word.
+- `source-titles.json` keeps the title and the year 2007 of source 87, the Form GI-1; the record that is left names no year. Source 145 follows its record's title. The page still has 167 sources, with the same numbers.
 - The three unused colours from `frontend/app/tokens.css` were again left out of `index.html`.
