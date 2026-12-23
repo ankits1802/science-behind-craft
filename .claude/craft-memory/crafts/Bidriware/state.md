@@ -1,6 +1,6 @@
 # Bidriware (Bidar, Karnataka): state
 
-**Phase:** FIX ROUND 1 done 2026-12-23 after the first review (`review-round1.md`: 16 pass, 6 fail); draft pull request 375. Next: a fresh reviewer. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"; built alongside Agates-Of-Cambay and Mahabalipuram-Stone-Sculpture. **Branch:** `craft/Bidriware`. Worktree `C:/dev/IIT/kv-bdr`.
+**Phase:** LIVE by the Craft merge workflow, 2026-12-23. Round 2 passed every chapter (`review.md`), and the small fixes after it were checked by the same reviewer. Left for a later round: D8 to D10 and D12 to D17 of `review.md`.
 
 ## Held at start
 
