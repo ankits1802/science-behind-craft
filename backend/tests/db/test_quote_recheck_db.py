@@ -65,6 +65,7 @@ async def test_the_one_off_recheck_reads_a_supplied_text_and_a_snapshot(session:
     await cited(session, 7, ["212 households of block printers"], url=CENSUS_URL)
     user = await supplier(session)
     session.add_all([supplied(user.id, text, [source_id(7)]) for text in SUPPLIED_TEXTS])
+    await session.flush()
     await session.execute(
         update(ClaimSource)
         .where(ClaimSource.id.in_([claim_source_id(60), claim_source_id(70)]))
