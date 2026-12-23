@@ -16,12 +16,15 @@ import { useVatMoment } from "@/components/motion/useVatMoment";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { buttonLook } from "@/components/ui/button";
 import { SiteLink } from "@/components/ui/SiteLink";
+import { EXPLORE_PATH } from "@/lib/exploreDoors";
 
 export const HERO_TITLE_ID = "landing-title";
 
 export const ATLAS_HREF = "/crafts";
 export const ACCESS_LINE = "Reading is open to everyone.";
 export const ACCESS_LINK = "Request access to ask questions and contribute";
+
+export const WAYS_LINK = "Choose your way in";
 
 export function fieldsLine(craftCount: number | null): string {
   const reach = craftCount === null ? "India’s crafts" : `${craftCount.toLocaleString("en-IN")} ${craftCount === 1 ? "craft" : "crafts"}`;
@@ -44,25 +47,38 @@ function usePhotoShown(host: React.RefObject<HTMLElement | null>): boolean {
   return shown;
 }
 
+function WaysLine() {
+  return (
+    <p className="kv-hero-access font-ui text-label">
+      <SiteLink href={EXPLORE_PATH} className="kv-hero-access-link inline-flex items-center pointer-coarse:min-h-11">
+        {WAYS_LINK}
+      </SiteLink>
+    </p>
+  );
+}
+
 function HeroActions() {
   const { user } = useAuth();
   if (user) {
     return (
-      <ActionGroup align="start" className="kv-hero-actions">
-        <SiteLink href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
-          Start asking
-        </SiteLink>
-        <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
-          Explore the crafts
-        </SiteLink>
-      </ActionGroup>
+      <>
+        <ActionGroup align="start" className="kv-hero-actions">
+          <SiteLink href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
+            Start asking
+          </SiteLink>
+          <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
+            See all the crafts
+          </SiteLink>
+        </ActionGroup>
+        <WaysLine />
+      </>
     );
   }
   return (
     <>
       <ActionGroup align="start" className="kv-hero-actions">
         <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "primary", onPhoto: true })}>
-          Explore the crafts
+          See all the crafts
         </SiteLink>
         <SiteLink href="/login" {...buttonLook({ variant: "quiet", onPhoto: true })}>
           Sign in
@@ -74,6 +90,7 @@ function HeroActions() {
           {ACCESS_LINK}
         </SiteLink>
       </p>
+      <WaysLine />
     </>
   );
 }
