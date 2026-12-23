@@ -513,9 +513,7 @@ Deploy backend (`.github/workflows/deploy-backend.yml`):
    4. switch nginx;
    5. stop the old colour;
    6. restart the worker, the fetcher, the contribution queue and the renderer;
-   7. apply the owner's named corrections (`apply_named_corrections --write`, decision 0303, within
-      240 seconds, then `embed_knowledge`; a failure is a warning);
-   8. rebuild the stale pages and stored documents (`rebuild_stale_pages`, below) now that only this
+   7. rebuild the stale pages and stored documents (`rebuild_stale_pages`, below) now that only this
       release serves, then refresh the pages the web holds (`refresh_served_pages`).
 
    It keeps the newest 5 releases.
@@ -1040,15 +1038,6 @@ fixture or the category page (`docs/contracts/category-page.md`).
   is `HOLD`, once dry:
   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_support --max-usd 5"`,
   then with `--write` once its `byFact` list is read; facts not stated wait for people in review.
-  `python -m app.scripts.apply_named_corrections` (decision 0303) applies the closed list in
-  `backend/app/data/named_corrections.json` and prints `{write, counts, entries [{key, outcome,
-  detail}]}`, the outcomes being `APPLIED`, `ALREADY`, `DIFFERS`, `REFUSED`, `NOT_RUN` (a source could
-  not be read just then) and `FAILED`; without `--write` it is a dry run. The release runs it with
-  `--write` itself (step 7 above), and the script exits 3 when any entry is `REFUSED`, `DIFFERS`,
-  `NOT_RUN` or `FAILED`, which the step logs as a warning naming them, so read its last line in the
-  deploy log; nobody runs it by hand. Once
-  every entry reads `APPLIED`, `ALREADY` or a refusal that will stand, delete the step, the script and
-  the list in one change.
 - **Gate trial** (decision 0281): `python -m app.scripts.gate_trial <facts.jsonl> --pages <folder>
   --max-usd <USD> [--replies <replies.jsonl> --pending <pending.jsonl>]` puts each trial fact
   (`{ref, kind, proposal, without}` a line, `proposal` a `FactProposal`) through the proposal gates in
