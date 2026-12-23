@@ -2,13 +2,14 @@ import type { KindFixture } from "@/lib/kindFixtures";
 import { SOURCES_CHAPTER } from "@/lib/monographRenderLayout";
 import type { MonographComponent, MonographDocument, MonographLayoutEntry, MonographNode, MonographQuote, MonographSource, MonographUnit } from "@/lib/monographDocument";
 import { UNIT_REF } from "@/lib/unitIds";
+import { SITE_ORIGIN } from "@/lib/siteOrigin";
 
 export const KIND_PREVIEW_PATH = "/design/kinds";
 export const KIND_PREVIEW_TITLE = "Every kind on other crafts";
 const BLOCK = 100;
 const OPENING = "opening";
 const SLUG = "Kind-Fixtures";
-const ORIGIN = "https://kalavigyan.vercel.app";
+const ORIGIN = SITE_ORIGIN;
 
 type Built = {
   sources: Record<string, MonographSource>;

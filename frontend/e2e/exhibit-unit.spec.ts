@@ -1,0 +1,99 @@
+import { readFileSync } from "node:fs";
+
+import { expect, test } from "@playwright/test";
+
+import type { LandingContent } from "@/components/landing/landingContent";
+import { MOMENTS, type FilmDefinition } from "@/components/landing/moments/momentList";
+import { filmMoment } from "@/components/landing/moments/resolveMoment";
+import { AJRAKH_FACTS, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
+import type { CraftPage } from "@/lib/craftPageContract";
+import { chunked, exhibitCraft, holdMs, receivedShow, sceneSources, SHORTEST_HOLD_MS, type ExhibitParts } from "@/lib/exhibit";
+import { PLAYER_START, playerState } from "@/lib/exhibitPlayer";
+import { makingView } from "@/lib/making";
+import { stageAfters } from "@/lib/makingRecord";
+import { isSignedOutRoute } from "@/lib/session";
+
+import { CRAFT_PAGE_GOLDEN, curatedPage } from "./craftPageFixture";
+import { momentPage } from "./momentFixtures";
+
+const LINK = { address: "kalavigyan.vercel.app/crafts/X", path: "", side: 29 };
+const NOTHING: ExhibitParts = { slug: "X", name: "X", link: LINK, vat: null, film: null, made: null, caption: "" };
+
+const film = (slug: string) => MOMENTS.find((moment) => moment.slug === slug) as FilmDefinition;
+const filmCraft = (slug: string, page: CraftPage = momentPage(slug)) => exhibitCraft({ ...NOTHING, slug, film: filmMoment(page, film(slug)) });
+const afters = () => stageAfters(JSON.parse(readFileSync(CRAFT_PAGE_GOLDEN, "utf8")));
+const madeCraft = (page: CraftPage = curatedPage()) => exhibitCraft({ ...NOTHING, made: makingView(page, KUTCH_AJRAKH_MAKING, afters()) });
+
+test("a film with one cited sentence is one scene, and a sentence for each step is a scene for each step", () => {
+  expect(filmCraft("Nizamabad-Black-Pottery")?.scenes.map((scene) => scene.step)).toEqual([null]);
+  expect(filmCraft("Agra-Marble-Inlay")?.scenes.map((scene) => [scene.step, scene.title])).toEqual([
+    [0, "Outline marked"],
+    [1, "Grooves cut"],
+    [2, "Filled with stone"]
+  ]);
+});
+
+test("a craft whose cited fact has left the page has no film scene, and a craft with no scene is not offered", () => {
+  const page = momentPage("Agra-Marble-Inlay");
+  const without = { ...page, claims: page.claims.filter((claim) => claim.id !== "fd8c4422-fbab-4daf-b6af-071eb21b8189") };
+  expect(filmCraft("Agra-Marble-Inlay", without)).toBeNull();
+  expect(exhibitCraft(NOTHING)).toBeNull();
+});
+
+test("a fact withdrawn from the craft page is in no making scene", () => {
+  const said = (page: CraftPage) => madeCraft(page)?.scenes.flatMap((scene) => scene.sentences.map((sentence) => sentence.id)) ?? [];
+  const page = curatedPage();
+  expect(said(page)).toContain(AJRAKH_FACTS.fourColours);
+  page.claims = page.claims.filter((claim) => claim.id !== AJRAKH_FACTS.fourColours);
+  expect(said(page)).not.toContain(AJRAKH_FACTS.fourColours);
+  expect(said(page).length).toBeGreaterThan(10);
+});
+
+test("the vat opens the craft, and each scene's numerals name the sources listed under it", () => {
+  const source = (id: string) => ({ id, kind: "BOOK", title: `Title ${id}`, authors: [], year: 2020, doi: null, url: null, publisher: "Press", licence: null, attribution: null, reliability: "A" as const });
+  const vat = { id: "v", text: "Out of the vat the cloth is green.", citations: [{ sourceId: "b" }, { sourceId: "a" }, { sourceId: "b" }] };
+  const content = { vat, sources: [source("a"), source("b")] } as unknown as LandingContent;
+  const made = makingView(curatedPage(), KUTCH_AJRAKH_MAKING, afters());
+  const craft = exhibitCraft({ ...NOTHING, vat: content, made });
+  if (!craft) throw new Error("no craft");
+  expect(craft.scenes[0].kind).toBe("vat");
+  expect(craft.scenes[0].sentences[0].mark).toBe("1,2");
+  expect(sceneSources(craft, craft.scenes[0]).map((entry) => [entry.number, entry.title, entry.byline])).toEqual([
+    [1, "Title b", "Press, 2020"],
+    [2, "Title a", "Press, 2020"]
+  ]);
+  for (const scene of craft.scenes) {
+    const listed = sceneSources(craft, scene).map((entry) => entry.number);
+    for (const sentence of scene.sentences) expect(listed).toEqual(expect.arrayContaining(sentence.numbers));
+    expect(sceneSources(craft, scene).length, scene.id).toBeGreaterThan(0);
+  }
+});
+
+test("a scene holds two sentences at most and as long as it takes to read them", () => {
+  const texts = (lengths: number[]) => chunked(lengths.map((length) => ({ text: "a".repeat(length) }))).map((chunk) => chunk.length);
+  expect(texts([100, 100, 100])).toEqual([2, 1]);
+  expect(texts([200, 100])).toEqual([1, 1]);
+  expect(texts([500])).toEqual([1]);
+  expect(holdMs([{ text: "one two three" }])).toBe(SHORTEST_HOLD_MS);
+  expect(holdMs([{ text: "word ".repeat(40) }])).toBe(22_000);
+});
+
+test("the show goes round, a visitor steps it, and idleness puts it back to the start", () => {
+  const next = { type: "next", count: 3 } as const;
+  const last = playerState(playerState(PLAYER_START, next), next);
+  expect(last).toMatchObject({ index: 2, round: 0 });
+  expect(playerState(last, next)).toMatchObject({ index: 0, round: 1 });
+  expect(playerState(PLAYER_START, { type: "back", count: 3 })).toMatchObject({ index: 2, round: 0 });
+  const held = playerState(playerState(last, { type: "touch" }), { type: "pause" });
+  expect(held).toMatchObject({ awake: true, paused: true, index: 2 });
+  expect(playerState(held, { type: "idle" })).toMatchObject({ index: 0, paused: false, awake: false, round: 1 });
+  expect(playerState(held, { type: "restart" })).toMatchObject({ index: 0, paused: false, awake: true });
+  expect(playerState(PLAYER_START, { type: "next", count: 0 })).toBe(PLAYER_START);
+});
+
+test("a refreshed show is taken only in the shape this page knows, and the exhibit asks for no session", () => {
+  expect(receivedShow({ version: 1, crafts: [] })).toEqual({ version: 1, crafts: [] });
+  expect(receivedShow({ version: 2, crafts: [] })).toBeNull();
+  expect(receivedShow(null)).toBeNull();
+  expect(isSignedOutRoute("/exhibit/all")).toBe(true);
+});
