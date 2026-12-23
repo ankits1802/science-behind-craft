@@ -33,12 +33,13 @@
 #fig-hands .ha-c b { font: 500 var(--text-h4)/1 var(--font-ui); color: var(--ink-2); }
 #fig-hands .ha-t { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
 #fig-hands .ha-t dt { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-hands .pp { display: block; width: 16px; height: 22px; border: 2px solid var(--dye-bdr-line); border-radius: 50% 50% 22% 22% / 38% 38% 12% 12%; transition: opacity var(--dur-state); }
+#fig-hands .pp { display: block; position: relative; width: 16px; height: 13px; margin-top: 11px; border: 2px solid var(--dye-bdr-line); border-radius: 8px 8px 2px 2px; transition: opacity var(--dur-state); }
 #fig-hands .pp.m { background: var(--chart-series); }
 #fig-hands .pp.w { background: var(--dye-bdr-line); }
 #fig-hands .pp.d { background: repeating-linear-gradient(135deg, var(--dye-bdr-line) 0 2px, transparent 2px 5px); }
 #fig-hands .pp.b { background: linear-gradient(0deg, var(--dye-bdr-line) 50%, transparent 50%); }
-#fig-hands .pp.k { height: 16px; align-self: end; }
+#fig-hands .pp::before { content: ""; position: absolute; top: -12px; inset-inline-start: 1px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--dye-bdr-line); border-radius: 50%; background: inherit; }
+#fig-hands .pp.k { height: 9px; margin-top: 15px; align-self: end; }
 #fig-hands .pp.dim { opacity: 0.15; }
 #fig-hands .ha-p { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 5px; margin-block: var(--space-4) var(--space-3); }
 #fig-hands .ha-l { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
@@ -69,7 +70,7 @@
 #fig-next .nx-h svg { width: 104px; display: block; }
 #fig-next .nx-h h4 { padding-bottom: 6px; font: 500 var(--text-h3)/1.1 var(--font-headline); color: var(--ink-1); }
 #fig-next .dr { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2.4; }
-#fig-next .ds { fill: var(--dye-bdr-line); stroke: var(--dye-bdr-line); stroke-width: 2.4; stroke-linejoin: round; }
+#fig-next .ds { fill: var(--ink-1); stroke: var(--ink-1); stroke-width: 2.4; stroke-linejoin: round; }
 #fig-next .da { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #fig-next .nx li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
 #fig-next .nx-i { margin-block: var(--space-6); }

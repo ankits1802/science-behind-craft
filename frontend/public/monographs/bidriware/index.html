@@ -2327,7 +2327,7 @@ body.kv-has-player #toasts { bottom: 112px; }
 #fig-silver .si-w svg { display: block; max-width: 420px; margin: 0 auto var(--space-3); }
 #fig-silver .sv { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 2.4; }
 #fig-silver .kk { stroke: var(--dye-bdr-ink); stroke-width: 1; }
-#fig-silver .m-black { stroke: var(--dye-bdr-card); stroke-width: 2.2; }
+#fig-silver .m-black { stroke: var(--dye-bdr-card); stroke-width: 3; }
 #fig-silver .si-f { display: grid; gap: var(--space-4); margin-block: var(--space-6); }
 #fig-silver .si-f li { border-top: 2px solid var(--ink-1); padding-top: var(--space-2); }
 #fig-silver .si-s { display: grid; gap: var(--space-4); align-items: center; }
@@ -2472,12 +2472,13 @@ html[data-reduced-motion="true"] #fig-real .q { transition: none; }
 #fig-hands .ha-c b { font: 500 var(--text-h4)/1 var(--font-ui); color: var(--ink-2); }
 #fig-hands .ha-t { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
 #fig-hands .ha-t dt { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-hands .pp { display: block; width: 16px; height: 22px; border: 2px solid var(--dye-bdr-line); border-radius: 50% 50% 22% 22% / 38% 38% 12% 12%; transition: opacity var(--dur-state); }
+#fig-hands .pp { display: block; position: relative; width: 16px; height: 13px; margin-top: 11px; border: 2px solid var(--dye-bdr-line); border-radius: 8px 8px 2px 2px; transition: opacity var(--dur-state); }
 #fig-hands .pp.m { background: var(--chart-series); }
 #fig-hands .pp.w { background: var(--dye-bdr-line); }
 #fig-hands .pp.d { background: repeating-linear-gradient(135deg, var(--dye-bdr-line) 0 2px, transparent 2px 5px); }
 #fig-hands .pp.b { background: linear-gradient(0deg, var(--dye-bdr-line) 50%, transparent 50%); }
-#fig-hands .pp.k { height: 16px; align-self: end; }
+#fig-hands .pp::before { content: ""; position: absolute; top: -12px; inset-inline-start: 1px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--dye-bdr-line); border-radius: 50%; background: inherit; }
+#fig-hands .pp.k { height: 9px; margin-top: 15px; align-self: end; }
 #fig-hands .pp.dim { opacity: 0.15; }
 #fig-hands .ha-p { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 5px; margin-block: var(--space-4) var(--space-3); }
 #fig-hands .ha-l { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
@@ -2508,7 +2509,7 @@ html[data-reduced-motion="true"] #fig-real .q { transition: none; }
 #fig-next .nx-h svg { width: 104px; display: block; }
 #fig-next .nx-h h4 { padding-bottom: 6px; font: 500 var(--text-h3)/1.1 var(--font-headline); color: var(--ink-1); }
 #fig-next .dr { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2.4; }
-#fig-next .ds { fill: var(--dye-bdr-line); stroke: var(--dye-bdr-line); stroke-width: 2.4; stroke-linejoin: round; }
+#fig-next .ds { fill: var(--ink-1); stroke: var(--ink-1); stroke-width: 2.4; stroke-linejoin: round; }
 #fig-next .da { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #fig-next .nx li { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
 #fig-next .nx-i { margin-block: var(--space-6); }
@@ -2641,7 +2642,10 @@ html[data-reduced-motion="true"] #fig-what-if .wi-m, html[data-reduced-motion="t
 #fig-inlay-kin .ik { display: grid; gap: var(--space-6); }
 #fig-inlay-kin .ik svg { display: block; max-width: 460px; margin-block: var(--space-2); }
 #fig-inlay-kin .cutl { stroke: var(--dye-bdr-ink); stroke-width: 1.2; }
-#fig-inlay-kin .rimk { stroke: var(--dye-bdr-card); stroke-width: 2.4; }
+#fig-inlay-kin .ld { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.6; }
+#fig-inlay-kin [data-s="pull"] .ld, #fig-inlay-kin [data-s="melt"] .ld { opacity: 0; }
+#fig-inlay-kin .lac .m-black { stroke: var(--dye-bdr-card); stroke-width: 2.6; }
+#fig-inlay-kin .rimk { stroke: var(--dye-bdr-card); stroke-width: 2.8; }
 #fig-inlay-kin .stn { fill: var(--dye-bdr-cuprite); }
 #fig-inlay-kin .ar { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
 #fig-inlay-kin [data-s="pull"] .ar, #fig-inlay-kin [data-s="melt"] .ar { opacity: 1; }
@@ -2649,7 +2653,7 @@ html[data-reduced-motion="true"] #fig-what-if .wi-m, html[data-reduced-motion="t
 #fig-inlay-kin [data-s="melt"] > div:nth-child(2) .lift { transform: translateY(-24px); }
 #fig-inlay-kin [data-s="melt"] .m-brass { opacity: 0; }
 #fig-inlay-kin .ik-c { margin-top: var(--space-4); }
-#fig-inlay-kin .ik .m-black { stroke: var(--dye-bdr-card); stroke-width: 0.8; }
+#fig-inlay-kin .ik .m-black { stroke: var(--dye-bdr-card); stroke-width: 2.4; }
 #fig-inlay-kin .sti { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 2.2; stroke-dasharray: 6 2.4; }
 #fig-inlay-kin .fig-cap { margin-top: var(--space-3); }
 #fig-inlay-kin .ik-n, #fig-inlay-kin .ik-g { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
@@ -3889,7 +3893,7 @@ html[data-reduced-motion="true"] #fig-inlay-kin .lift { transition: none; }
 <h3 class="chart-title" id="fig-inlay-kin-t">Metal into metal, stone into stone</h3>
 <p class="chart-dek">“Inlay” covers two opposite ideas. In one the metal is beaten into its groove. In the other a stone is cut to fit, and glued.</p>
 </figcaption>
-<div class="fig-body"><div class="ik"><div><p class="ah">Bidri</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-m"><title id="fig-inlay-kin-m">Cut through bidri: a silver wire sits in a narrow groove, its foot spread against the walls</title><path class="m-alloy cutl" d="M10 74H138L128 128H192L182 74H310V190H10Z"/><path class="m-black" d="M10 66H138V76H10ZM182 66H310V76H182Z"/><g class="lift"><path class="m-silver cutl" d="M139 66H181L191 127H129Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">zinc alloy</text><text class="lab" x="206" y="52">black skin</text><text class="lab" x="116" y="42" text-anchor="end">silver wire</text></svg><p class="an">For the hammer and the flat chisel, see <a class="kv-figref inline" href="#fig-groove" data-fig-ref>Fig. 37</a>.</p></div><div><p class="ah">Agra</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-s"><title id="fig-inlay-kin-s">Cut through an Agra table top: a flat stone sits in a shallow bed on a layer of glue</title><path class="m-card cutl" d="M10 66H92V120H228V66H310V190H10Z"/><path class="m-brass" d="M93 108H227V120H93Z"/><g class="lift"><path class="stn cutl" d="M94 66H226V108H94Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">marble</text><text class="lab on-card" x="160" y="146" text-anchor="middle">glue</text><text class="lab" x="116" y="42" text-anchor="end">cut stone</text></svg><p class="an">For the four glues, see <a href="/crafts/Agra-Marble-Inlay#fig-cut-glue">what holds the stone</a> on Agra’s page.</p></div></div>
+<div class="fig-body"><div class="ik"><div><p class="ah">Bidri</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-m"><title id="fig-inlay-kin-m">Cut through bidri: a silver wire sits in a narrow groove, its foot spread against the walls</title><path class="m-alloy cutl" d="M10 74H138L128 128H192L182 74H310V190H10Z"/><path class="m-black" d="M10 66H138V76H10ZM182 66H310V76H182Z"/><g class="lift"><path class="m-silver cutl" d="M139 66H181L191 127H129Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">zinc alloy</text><path class="ld" d="M250 46V64M108 38L146 76"/><text class="lab" x="250" y="38" text-anchor="middle">black skin</text><text class="lab" x="104" y="34" text-anchor="end">silver wire</text></svg><p class="an">For the hammer and the flat chisel, see <a class="kv-figref inline" href="#fig-groove" data-fig-ref>Fig. 37</a>.</p></div><div><p class="ah">Agra</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-s"><title id="fig-inlay-kin-s">Cut through an Agra table top: a flat stone sits in a shallow bed on a layer of glue</title><path class="m-card cutl" d="M10 66H92V120H228V66H310V190H10Z"/><path class="m-brass" d="M93 108H227V120H93Z"/><g class="lift"><path class="stn cutl" d="M94 66H226V108H94Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">marble</text><text class="lab on-card" x="160" y="146" text-anchor="middle">glue</text><path class="ld" d="M108 38L130 76"/><text class="lab" x="104" y="34" text-anchor="end">cut stone</text></svg><p class="an">For the four glues, see <a href="/crafts/Agra-Marble-Inlay#fig-cut-glue">what holds the stone</a> on Agra’s page.</p></div></div>
 <div class="ik-c" hidden><div class="kv-pick" role="toolbar" aria-label="Try to pull the inlay out" hidden><button class="kv-btn sm" type="button" data-c="in" aria-pressed="true">Leave them in</button><button class="kv-btn sm" type="button" data-c="pull" aria-pressed="false">Pull</button><button class="kv-btn sm" type="button" data-c="melt" aria-pressed="false">Take the glue away, then pull</button></div></div>
 <p class="fig-cap">Sections drawn to explain, not to scale. Neither pull was measured.</p>
 <div class="ik-n">
