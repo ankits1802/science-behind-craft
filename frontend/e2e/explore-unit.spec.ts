@@ -28,6 +28,10 @@ const found = (sources: readonly SourceRef[] = []): CoverRead => ({ cover: { kin
 const door = (key: string): ExploreDoor => ({ key, route: `/${key}`, href: `/${key}`, opens: `Opens ${key}`, title: `Title ${key}`, line: `Line ${key}`, action: `Go ${key}`, still: STILL });
 const THREE = ["one", "two", "three"].map(door);
 
+function Words({ words }: { words: string }) {
+  return createElement("p", null, words);
+}
+
 test("a door is in the build only when its page file is, in a route group or outside one", () => {
   const app = mkdtempSync(join(tmpdir(), "explore-"));
   for (const folder of ["(reading)/one", "two", "three"]) mkdirSync(join(app, folder), { recursive: true });
@@ -119,7 +123,7 @@ test("each door's own client code is asked for as the door comes near, never by 
 });
 
 test("the server writes a door in its place however long the page is, so a reader without script has it", async () => {
-  const Long = keptDoor<{ words: string }>(async () => ({ words }) => createElement("p", null, words), "worked");
+  const Long = keptDoor(async () => Words, "worked");
   const written = new PassThrough();
   const drawn = renderToPipeableStream(createElement("main", null, createElement("p", null, "x".repeat(40_000)), createElement(Long, { words: "y".repeat(40_000) })), { onAllReady: () => drawn.pipe(written) });
   const page = await text(written);
