@@ -10,6 +10,7 @@ import { doorsInBuild } from "../lib/server/exploreRoutes";
 import { BUILT_PAGE_FILE, builtMonographs, MONOGRAPHS_FOLDER } from "../next.config";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
+import { UNREADABLE_IDEA } from "./scienceSmokeApi";
 import { smokeApiAddress } from "./smokeApi";
 
 const FIRST_LOAD_LIMIT = 3 * 1024 * 1024;
@@ -329,7 +330,7 @@ test("every built craft page is served as built, with its links to the features 
       await shot(page, `explore-built-${name}-${width.key}-${scheme}`);
       await page.context().close();
     }
-    for (const way of ways) if (!kinds.has(way.key)) kinds.set(way.key, way);
+    for (const way of ways) if (!kinds.has(way.key) && !way.href.endsWith(`/${UNREADABLE_IDEA}`)) kinds.set(way.key, way);
   }
   expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
   for (const way of kinds.values()) {
