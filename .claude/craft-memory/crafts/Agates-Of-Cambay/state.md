@@ -57,6 +57,7 @@ Even by work, not by count: lane 2 has the most new drawings and the fewest sent
 - **Kin (D11).** Chanhu-daro is out; Bagh's block maker, who drills wood with a bow, is in. No other living craft that drills stone beads or fires agate was found in the published facts.
 - **Runs.** Page 0b4129141eb5f5a5: 51343069534, quick, with 1440 dark and Figs. 13, 15, 17, 50, 57, 60 and 62 pressed at 1440 and 360, light and dark, every table opened (throwaway branch, since deleted); hard gates pass. Page 02df99ae8896c009, before the last labels were moved: 51341669558, quick.
 - **Not seen in a render.** The Listen player saying that the voice is the device's own (D14): it opens only on a press.
+- **Checks not clear.** `darkStrokes`: two in `fig-cannon`, false as before, and the thin leader lines of `fig-three-fires`, which cross dark earth on a pale halo and read well in both schemes. `toldTwice`: 90, from 80, because the sweep cites sentences that already retold a fact.
 - **Left (D16).** The panorama in Fig. 33 stays a short strip: its four columns join as one picture.
 
 ## Integration, 2026-12-23
