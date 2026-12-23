@@ -318,12 +318,16 @@ Yazdani's book and the 2012 article were read by word search, not whole. They ar
 
 ## For the lead
 
-0. **Your decision: a third wave, or build now.** The list above and a whole reading of Yazdani would feed the shortest chapters. It needs your word, because the sixty are spent.
-1. **An editor's texts:** the table under "Repairs". The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
-2. **A reviewer:** the waiting facts here and in the lanes' list above.
-3. **A gate fault to report:** NOVELTY refuses facts while its own reason calls them new (`g67-03`, `g15-02`, `k04-cost`).
-4. **A source the reader cannot fetch:** the Cleveland Museum's record 2024.81 says "The architectural decoration on the tower echoes patterns on Bidri ware". It is CC0. The museum's page refuses the reader and its data feed is not a page. If someone supplies it, `fig-chevron` gains its best sentence.
+Brought up to date after the third wave, 23 December 2026.
+
+1. **An editor's texts:** `repairs.md` has eight sentences and the source records. The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
+2. **A reviewer:** `waiting.md` has 47 facts, each with its quote and a view.
+3. **Two gate faults to look at:** NOVELTY refuses facts while its own reason calls them new, and the support judge can pass a claim that its own reason calls unstated. Both are in `research-third.md`, with the words.
+4. **A public file to report:** the EPCH project file on bidri artisans prints their identity and bank numbers. It is not used here. See `research-third.md`.
 5. **The owner's list** at the foot of `research-gaps.md`: photographs of the pour, the mould and the tools; readers of Kannada, Urdu and Telugu.
+6. **What a builder can start** is the last table of the shortfalls in `research-gaps.md`. `#bidar` needs your word on a lower target.
+
+The third wave was run, and Cleveland's record 2024.81 is supplied. The leads listed above under "Found, but not sent" were worked then.
 
 ## The three facts the NOVELTY gate refused, in its own words
 

@@ -186,28 +186,37 @@ An address marked "refused" was tried by this lane.
 - **Lane A's works:** a scholarly search found about eight papers that name bidri's science. Its share of works is therefore 22, and lane B's museum records carry more.
 - **The Bidar district soil layer on the site** is a farmland model at 250 m. It says nothing of the fort's earth and is not used.
 
-## Shortfalls after the settle pass, chapter by chapter
+## Shortfalls after the third wave, chapter by chapter
 
-Counted 2026-12-23 from the published facts. A fact carries about 1.33 cited sentences on Agra's page, so "about" is an estimate, not a count of prose. The chapters not listed are at target. In the last column the words in bold are what was searched for and not found, unless they say "found, not sent". No chapter was searched to the end: the allowance of sixty facts stopped this pass, not the sources.
+Counted 2026-12-23 from the published facts, after three lanes, the settle pass and the third wave. A fact carries about 1.33 cited sentences on Agra's page, so "about" is an estimate, not a count of prose. The chapters not listed are at target. Words in bold are the finding: what was searched for and not found, or what to do about it.
 
 | # | Chapter | Short by | What is missing, and what was searched |
 |---|---|---|---|
-| 1 | `#answer` | sentences: 4 facts give about 5 of 7; works: 6 of 10 | Six sentences are planned, and they are phrases with links to facts whose home is in later chapters. No search needed. |
-| 4 | `#alloy` | sentences: 29 facts give about 39 of 58; works: 16 of 19 | **No open micrograph or phase analysis of the cast alloy,** and no maker's reason for the choice of zinc. Searched: scholarly search by lane A, the open papers read whole, museum collections, Commons. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 6 | `#why` | sentences: 25 facts give about 33 of 34; works: 8 of 14 | **Works, not facts.** The black's science is in about eight papers, and several are closed (La Niece and Martin 1987, Mulik 2022, Khan 2025, Craddock 2005). Searched by lane A; an archived copy of La Niece 2015 was found and read. |
-| 7 | `#soil` | sentences: 35 facts give about 47 of 61 | **No published analysis of the fort earth by depth or place, and none that ties rain or shelter to its nitrate.** Searched: scholarly search, two web searches on this pass, the thesis and Rolla's paper whole. |
-| 8 | `#casting` | works: 11 of 12 | **No photograph of the pour or of an opened mould with open terms.** The facts come mostly from the census and three old accounts. Searched: the same, Commons, museum collections. |
-| 9 | `#bench` | sentences: 31 facts give about 41 of 50; works: 15 of 16 | **No timing of each stage by the hour, and no measured depth of a groove.** Searched: census, thesis, press articles on named makers. |
-| 10 | `#tools` | sentences: 10 facts give about 13 of 20; works: 3 of 15 | It joins the bench chapter as its last section. **No maker's list of tools in Kannada or Urdu with their uses, and no photograph of a kit laid out.** Searched: census, Patel's Kannada book, one web search on this pass. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 11 | `#keeping` | sentences: 12 facts give about 16 of 34; works: 10 of 19 | **No conservator's published treatment of a bidri piece beyond the tests held.** Searched: two web searches (one here); one seller's care page and the museum tests answer. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 12 | `#bidar` | sentences: 20 facts give about 27 of 62; works: 9 of 28 | **No source that ties the bench to the fort's rooms or the seasons.** Yazdani's book gives the place. No open file of the border before 1956. Searched: Yazdani's book by word search, one web search on monsoon and tools. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 13 | `#origins` | sentences: 35 facts give about 47 of 80; works: 18 of 27 | **The 2023 paper on origins stays closed to the reader, and no open copy of the painting of about 1625.** Searched: museum collections, scholarly search, the older accounts. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 15 | `#market` | works: 16 of 21 | **No price for the same piece in two years, and no registry test of a genuine piece.** Searched: census, GI papers, press. **Found, not sent** (the sixty were used): see `research-settle.md`. |
-| 16 | `#body` | sentences: 13 facts give about 17 of 24; works: 3 of 10 | **No study of lungs, eyes, fumes or posture among bidri workers.** Searched: two web searches (lane C and here). One study of the mouth, and makers' own words. |
-| 18 | `#what-if` | sentences: 9 facts give about 12 of 16; works: 6 of 17 | Its sentences restate facts whose home is elsewhere, each with its own citation. The fifth use of the soil is unknown. |
-| 19 | `#kin` | sentences: 6 facts give about 8 of 35; works: 5 of 32 | **Its facts are the kin pages' own.** Nizamabad and Agra hold them; cite them from there. Only two metal kin have a held fact. Sulphur-blackened metal has none. |
-| 20 | `#reading` | sentences: 8 facts give about 11 of 110; works: 3 of 30 | Most of its sentences are translations and term cards built from facts held elsewhere, so the count is not a shortage of research. **A reader of each language must check them** (owner's list). |
-| 21 | `#sources` | sentences: 5 facts give about 7 of 43; works: 7 of 45 | Its sentences are built from every disagreement and source in the page. The disagreements are in the lanes' logs. No search needed. |
+| 1 | `#answer` | works: 6 of 10 | Six sentences are planned, and they are phrases with links to facts whose home is in later chapters. **No search needed.** |
+| 4 | `#alloy` | sentences: 36 facts give about 48 of 58; works: 18 of 19 | **The record is thin on the cast alloy.** No open micrograph or phase analysis of it, and no maker's reason for choosing zinc. Searched: scholarly search, the open papers and theses read whole, museum collections, Commons; third wave: Yazdani's recipe, La Niece's phase argument, zinc smelting. Two more facts were refused by NOVELTY. |
+| 6 | `#why` | works: 8 of 14 | **Works, not sentences: sentences are at target.** The black's science is in about eight papers, and four are closed (La Niece and Martin 1987, Mulik 2022, Khan 2025, Craddock 2005; one file cannot be read by our reader). Third wave: four facts from the open papers were refused as already held, so what is open is used up. |
+| 7 | `#soil` | sentences: 37 facts give about 49 of 61 | **No published analysis of the fort earth by depth or place, and none that ties rain to its nitrate.** Searched: scholarly search, web searches on the settle pass, the thesis and Rolla's paper whole. Works are at target; the same few measurements are repeated by all. |
+| 9 | `#bench` | sentences: 32 facts give about 43 of 50 | **No timing of each stage by the hour, and no measured depth of a groove.** Searched: census, thesis, D'source, press articles on named makers, museum models. With `#tools` inside it the chapter has 43 facts for a joint target of 70 sentences. |
+| 10 | `#tools` | sentences: 11 facts give about 15 of 20; works: 4 of 15 | It joins the bench chapter as its last section. **No maker's list of tools with their uses, and no photograph of a kit laid out.** Searched: census, Patel's Kannada book, D'source, web searches. Two more facts were refused as not new. |
+| 11 | `#keeping` | sentences: 14 facts give about 19 of 34; works: 11 of 19 | **The record is thin.** No conservator's report of treating a bidri piece was found; museum tests, one seller's advice and the wear seen on catalogued pieces are what there is. Searched: web searches in every pass, the Náprstek study, Watt. Four more facts, on brittleness, weight, oil and bare zinc, were refused by NOVELTY; one of those verdicts says the fact is not held. |
+| 12 | `#bidar` | sentences: 27 facts give about 36 of 62; works: 13 of 28 | **Sources on the town are many, and hardly any speak of the craft.** Yazdani's chapters I to III were read whole: Bidri has one page and one footnote. No source ties the bench to the fort's rooms or the seasons, and no open file gives the border before 1956. **The target of 62 came from Bamboo's land chapter, whose land is its material. Lower it to about 36;** more would be a history of the fort. |
+| 13 | `#origins` | sentences: 41 facts give about 55 of 80; works: 22 of 27 | **The 2023 paper on origins stays closed to the reader, and no open copy of the painting of about 1625 was found.** Searched: museum collections, scholarly search, the accounts of 1813 to 1909, the Salar Jung and Náprstek catalogues. What is missing is evidence before 1600, and sources say none has been found. |
+| 16 | `#body` | sentences: 13 facts give about 17 of 24; works: 3 of 10 | **The record is thin.** No study of lungs, eyes, fumes or posture among bidri workers. Searched: a web search by lane C, one on the settle pass and more in the third wave; each found only the one survey of the mouth. Makers' own words are the rest. Say so in the chapter, and keep it short. |
+| 18 | `#what-if` | sentences: 9 facts give about 12 of 16; works: 6 of 17 | Its sentences restate facts whose home is elsewhere, each with its own citation. The fifth use of the soil is unknown. **No search needed.** |
+| 19 | `#kin` | sentences: 11 facts give about 15 of 35; works: 8 of 32 | **Its facts are mostly the kin pages' own:** cite Nizamabad and Agra from there. The third wave added embroidery, black lac on tinned copper, and Srinagar. Shakudo was refused, and sulphur-blackened metal has none. Searched: museum notes, Watt, press, one web search. **Lower its target to what the kin pages supply.** |
+| 20 | `#reading` | sentences: 18 facts give about 24 of 110; works: 9 of 30 | Most of its sentences are translations and term cards built from facts held elsewhere, so the count is not a shortage of research. Its glossary facts rose from 8 to 18. **A reader of each language must check them** (owner's list). |
+| 21 | `#sources` | sentences: 8 facts give about 11 of 43; works: 10 of 45 | Its sentences are built from every disagreement and source in the page. The disagreements are in the logs. **No search needed.** |
+
+## What a builder can start
+
+| Start | Chapters |
+|---|---|
+| **Now, at target or nearly** | `#work`, `#inlay`, `#black`, `#why`, `#casting`, `#towns`, `#market`, `#makers` |
+| **Now, shorter than planned.** Every figure drawn in them stands on published facts, whole or in part | `#alloy`, `#soil`, `#bench` with `#tools`, `#origins`, `#keeping`, `#body` |
+| **Now, once the lead accepts a target of about 36** | `#bidar` |
+| **Last, because they are built from the others** | `#answer`, `#what-if`, `#kin`, `#reading`, `#sources` |
+
+Before `#towns` is set, an editor must correct `c5a838de` (`repairs.md`), or Fig. 60 will say 1817.
 
 ## What only the owner or the Centre can supply
 
