@@ -15,7 +15,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 ## HTTP API
 
-**276 operations** in `backend/app/api/routes/` and `backend/app/main.py`: 150 GET, 85 POST, 26 PUT, 2 PATCH, 13 DELETE.
+**278 operations** in `backend/app/api/routes/` and `backend/app/main.py`: 151 GET, 86 POST, 26 PUT, 2 PATCH, 13 DELETE.
 
 | Module | Operations |
 | --- | ---: |
@@ -66,6 +66,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 | `usage.py` | 3 |
 | `categories.py` | 2 |
 | `field_voices_held.py` | 2 |
+| `field_voices_held_facts.py` | 2 |
 | `main.py` | 2 |
 | `me.py` | 2 |
 | `page_holds.py` | 2 |
@@ -121,15 +122,15 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Python suite | Files | Tests |
 | --- | ---: | ---: |
-| Backend, without a database | 915 | 6673 |
-| Backend, on Postgres | 260 | 1161 |
+| Backend, without a database | 916 | 6677 |
+| Backend, on Postgres | 262 | 1185 |
 | Tools | 35 | 295 |
 | Craft data ETL | 7 | 51 |
 | Geo ETL | 21 | 223 |
 
 | Frontend (`frontend/e2e/`) | Files | Tests |
 | --- | ---: | ---: |
-| Unit specs (`*-unit.spec.ts`) | 233 | 1676 |
+| Unit specs (`*-unit.spec.ts`) | 233 | 1680 |
 | Browser and release specs | 18 | 66 |
 
 A Python test is a `test_` function in a `test_` file; a frontend test is a `test(` call at the start of a line. Every suite runs on GitHub Actions, never on a development machine.
@@ -138,7 +139,7 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | What | Count |
 | --- | ---: |
-| Decision records (`docs/decisions/`) | 288 |
+| Decision records (`docs/decisions/`) | 290 |
 | Contracts (`docs/contracts/`) | 40 |
 | Workflows (`.github/workflows/`) | 31 |
 | Curated craft dossiers | 32 |
@@ -148,13 +149,13 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | Area | Files | Lines |
 | --- | ---: | ---: |
-| `backend/app` | 1724 | 245,147 |
-| `backend/tests` | 1370 | 180,876 |
+| `backend/app` | 1730 | 246,150 |
+| `backend/tests` | 1374 | 181,733 |
 | `backend/migrations` | 109 | 13,235 |
 | `frontend/app` | 120 | 10,475 |
 | `frontend/components` | 731 | 49,414 |
 | `frontend/lib` | 316 | 30,572 |
-| `frontend/e2e` | 347 | 39,418 |
+| `frontend/e2e` | 347 | 39,544 |
 | `etl` | 80 | 11,546 |
 | `tools` | 136 | 13,482 |
 | `infra` | 20 | 2,814 |

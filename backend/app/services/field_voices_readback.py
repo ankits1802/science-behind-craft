@@ -15,6 +15,7 @@ from app.research.citations import Citation, SourceRef
 from app.research.explainer import Explainer, ExplainerSection, explainer_blocks
 from app.research.field_voices import FIELD_SOURCE_KIND, PORTAL_PUBLISHERS
 from app.research.section_pictures import pictures_of_cited
+from app.retrieval.citation_access import FAILED_QUOTE
 from app.retrieval.field_scope import shown_recordings, withheld_field_sources
 
 __all__ = [
@@ -77,7 +78,9 @@ async def field_withdrawals(session: AsyncSession, explainer: Explainer) -> With
         (str(row.claimId), str(row.sourceId))
         for row in await session.execute(
             select(ClaimSource.claimId, ClaimSource.sourceId).where(
-                ClaimSource.sourceId.in_(ids), ClaimSource.sourceId.not_in(withheld_field_sources())
+                ClaimSource.sourceId.in_(ids),
+                ClaimSource.sourceId.not_in(withheld_field_sources()),
+                ClaimSource.quoteCheck != FAILED_QUOTE,
             )
         )
     }

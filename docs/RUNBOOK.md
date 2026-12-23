@@ -977,6 +977,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   craft and field are chosen when it runs (decision 0251): the first craft page in slug order that is
   not authored and holds no fact in some field (`GET /api/crafts/coverage`), at its first such field,
   or past them the catalogue's other crafts read on their record page; the summary names the choice.
+  Before that it retracts its own published test facts of earlier runs (idempotency key
+  `release-check:`, among the account's 50 newest proposals). A proposal not checked within 4 minutes is
+  waited for 10 more, retracted if published, and fails the check as a slow queue.
 - **Lead scripts for contributions** (on the box, as `kalavigyan` with the box's `.env`):
   `python -m app.scripts.rejudge_differing` re-judges every live pair flagged sources differ and
   writes nothing; `python -m app.scripts.retitle_sources` prints `{titles, authors}`: the sources whose title is a

@@ -86,14 +86,17 @@ class FakeLedger:
         row = self.stream(portal, stream)
         row.cursor, row.last, row.rereading, row.seen = None, None, True, set()
 
-    async def finish_reread(self, portal: str, stream: str) -> int:
+    async def recheck_failed(self, portal: str) -> AppliedPage:
+        return AppliedPage()
+
+    async def finish_reread(self, portal: str, stream: str) -> AppliedPage:
         row = self.stream(portal, stream)
         unseen = [item for item in row.items if item not in row.seen]
         for item in unseen:
             row.items.pop(item)
             row.withdrawn.append(item)
         row.rereading = False
-        return len(unseen)
+        return AppliedPage(gone=len(unseen))
 
     async def hide(self, portal: str, stream: str) -> None:
         self.stream(portal, stream).hidden = True

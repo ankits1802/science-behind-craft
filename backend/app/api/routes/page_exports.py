@@ -99,7 +99,7 @@ async def get_category_page_file(
 async def _filed(
     session: AsyncSession, tools: ExportTools, served: ServedDocument, fmt: str, background: BackgroundTasks
 ) -> Response:
-    queue_rebuild(background, served)
+    await queue_rebuild(session, background, served)
     await release_connection(session)
     document = MonographDocument.model_validate_json(served.text)
     try:

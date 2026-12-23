@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import ClaimSource, Source
 from app.research.fetcher import Fetcher
+from app.retrieval.field_scope import portal_field_sources
 
 from .claim_holds import shown_held_ids
 from .claim_pages import refresh_claim_pages
@@ -81,7 +82,11 @@ async def failing_sources(session: AsyncSession) -> list[DueSource]:
     rows = await session.execute(
         select(ClaimSource.id, ClaimSource.quote, Source.id.label("source_id"), Source.url)
         .join(Source, Source.id == ClaimSource.sourceId)
-        .where(ClaimSource.quoteCheck == FAIL, ClaimSource.quote.is_not(None))
+        .where(
+            ClaimSource.quoteCheck == FAIL,
+            ClaimSource.quote.is_not(None),
+            portal_field_sources().is_not(True),
+        )
         .order_by(Source.url, Source.id, ClaimSource.id)
     )
     urls: dict[uuid.UUID, str] = {}

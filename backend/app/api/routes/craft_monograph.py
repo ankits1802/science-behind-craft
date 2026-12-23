@@ -87,7 +87,7 @@ async def get_craft_monograph(
     served = await served_document(session, craft, read.asked, web=web)
     if served is None:
         return not_found(NO_VERSION_DETAIL if read.asked.version else NO_DOCUMENT_DETAIL, web)
-    queue_rebuild(web.background, served)
+    await queue_rebuild(session, web.background, served)
     return document_response(read.request, read.reader, served, read.asked.part)
 
 
