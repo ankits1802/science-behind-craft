@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 
+import { CraftWays } from "@/components/explore/CraftWays";
 import { craftRecordView } from "@/lib/craftRecord";
 import { monographMetadata } from "@/lib/monographMetadata";
 import { serverPageLanguages } from "@/lib/monographLanguagesServer";
@@ -38,11 +39,27 @@ export default async function CraftPage({ params }: CraftRoute) {
   const document = await serverCraftDocument(slug);
   if (document) {
     const languages = await serverPageLanguages(document.subjectKind, document.subjectSlug);
-    if (document.shell !== null) return <MonographShellPage document={document} deferred languages={languages} />;
+    if (document.shell !== null)
+      return (
+        <>
+          <MonographShellPage document={document} deferred languages={languages} />
+          <CraftWays slug={slug} />
+        </>
+      );
     const voices = await craftFieldVoices(slug);
-    return <MonographDocumentPage document={document} deferred languages={languages} voices={voices} />;
+    return (
+      <>
+        <MonographDocumentPage document={document} deferred languages={languages} voices={voices} />
+        <CraftWays slug={slug} />
+      </>
+    );
   }
   const [page, voices] = await Promise.all([craftRecordPage(slug), craftFieldVoices(slug)]);
   if (!page) notFound();
-  return <CraftWithoutMonograph record={craftRecordView(page)} voices={voices} />;
+  return (
+    <>
+      <CraftWithoutMonograph record={craftRecordView(page)} voices={voices} />
+      <CraftWays slug={slug} />
+    </>
+  );
 }

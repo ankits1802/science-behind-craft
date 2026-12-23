@@ -34,7 +34,7 @@ function browserObserver(): NearObserverMaker | null {
   return (seen, options) => new IntersectionObserver((entries) => seen(entries), options);
 }
 
-export function whenNear(element: Element | null, reach: () => void, make: NearObserverMaker | null = browserObserver()): () => void {
+export function whenNear(element: Element | null, reach: () => void, make: NearObserverMaker | null = browserObserver(), margin: string = NEAR_MARGIN): () => void {
   if (!element || !make) {
     reach();
     return () => undefined;
@@ -45,7 +45,7 @@ export function whenNear(element: Element | null, reach: () => void, make: NearO
       observer.disconnect();
       reach();
     },
-    { rootMargin: NEAR_MARGIN }
+    { rootMargin: margin }
   );
   observer.observe(element);
   return () => observer.disconnect();

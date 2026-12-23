@@ -15,7 +15,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 ## HTTP API
 
-**278 operations** in `backend/app/api/routes/` and `backend/app/main.py`: 151 GET, 86 POST, 26 PUT, 2 PATCH, 13 DELETE.
+**279 operations** in `backend/app/api/routes/` and `backend/app/main.py`: 152 GET, 86 POST, 26 PUT, 2 PATCH, 13 DELETE.
 
 | Module | Operations |
 | --- | ---: |
@@ -88,6 +88,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 | `open_data.py` | 1 |
 | `public.py` | 1 |
 | `rivers.py` | 1 |
+| `science.py` | 1 |
 | `simulations.py` | 1 |
 | `structure_proposals.py` | 1 |
 | `terms.py` | 1 |
@@ -122,16 +123,16 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Python suite | Files | Tests |
 | --- | ---: | ---: |
-| Backend, without a database | 916 | 6677 |
-| Backend, on Postgres | 262 | 1185 |
-| Tools | 35 | 295 |
+| Backend, without a database | 917 | 6678 |
+| Backend, on Postgres | 262 | 1186 |
+| Tools | 37 | 301 |
 | Craft data ETL | 7 | 51 |
 | Geo ETL | 21 | 223 |
 
 | Frontend (`frontend/e2e/`) | Files | Tests |
 | --- | ---: | ---: |
-| Unit specs (`*-unit.spec.ts`) | 233 | 1680 |
-| Browser and release specs | 18 | 66 |
+| Unit specs (`*-unit.spec.ts`) | 245 | 1827 |
+| Browser and release specs | 26 | 145 |
 
 A Python test is a `test_` function in a `test_` file; a frontend test is a `test(` call at the start of a line. Every suite runs on GitHub Actions, never on a development machine.
 
@@ -139,7 +140,7 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | What | Count |
 | --- | ---: |
-| Decision records (`docs/decisions/`) | 290 |
+| Decision records (`docs/decisions/`) | 295 |
 | Contracts (`docs/contracts/`) | 40 |
 | Workflows (`.github/workflows/`) | 31 |
 | Curated craft dossiers | 32 |
@@ -149,15 +150,15 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | Area | Files | Lines |
 | --- | ---: | ---: |
-| `backend/app` | 1730 | 246,150 |
-| `backend/tests` | 1374 | 181,733 |
+| `backend/app` | 1733 | 246,244 |
+| `backend/tests` | 1375 | 181,767 |
 | `backend/migrations` | 109 | 13,235 |
-| `frontend/app` | 120 | 10,475 |
-| `frontend/components` | 731 | 49,414 |
-| `frontend/lib` | 316 | 30,572 |
-| `frontend/e2e` | 347 | 39,544 |
+| `frontend/app` | 135 | 10,859 |
+| `frontend/components` | 823 | 56,783 |
+| `frontend/lib` | 359 | 34,621 |
+| `frontend/e2e` | 375 | 43,790 |
 | `etl` | 80 | 11,546 |
-| `tools` | 136 | 13,482 |
+| `tools` | 141 | 13,971 |
 | `infra` | 20 | 2,814 |
 
 Code files are `.py`, `.ts`, `.tsx`, `.mjs`, `.css`, `.sh`, `.tf` and `.sql`; lines are newlines.

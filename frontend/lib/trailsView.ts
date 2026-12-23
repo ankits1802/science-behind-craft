@@ -3,9 +3,7 @@ import { datasetShape, regionFacetShape, type RegionDataset, type RegionFacet } 
 import { pageFieldPhotoShape, type PageFieldPhoto } from "@/lib/fieldVoicesContract";
 import { rightsLine } from "@/lib/fieldVoicesView";
 import { mediaRefShape, type MediaRef } from "@/lib/explainerBlockBase";
-import { commonsSrcSet, commonsThumb, isCommonsFile } from "@/lib/commonsPicture";
-import type { FocalBox } from "@/lib/commonsPicture";
-import { photoCredit } from "@/lib/editorialText";
+import { creditedPicture, type CreditedPicture, type FocalBox } from "@/lib/commonsPicture";
 import sanganeri from "@/public/monographs/sanganeri-hand-block-printing/img/credits.json";
 import { listedSourceNumbers } from "@/lib/citations";
 import { boolean, list, nullable, number, object, text, type Shape } from "@/lib/shape";
@@ -18,7 +16,6 @@ export const MIN_STOPS = 3;
 export const EARTH_RADIUS_KM = 6371;
 const DISTRICT_POINT = "district-";
 const STATE_POINT = "state-";
-const PHOTO_WIDTH = 960;
 
 export const trailHref = (slug: string) => `${TRAILS_PATH}/${slug}`;
 
@@ -55,7 +52,7 @@ export const trailDistrictShape: Shape<TrailDistrictRead> = object<TrailDistrict
   boundaryCaption: text
 });
 
-export type TrailPicture = { src: string; srcSet: string | undefined; width: number | null; height: number | null; alt: string; caption: string; credit: string; creditHref: string | null; rights: string | null; focal?: FocalBox };
+export type TrailPicture = CreditedPicture;
 export type TrailClimate = { temperature: number[]; rain: number[]; monsoonShare: number | null };
 export type TrailStopView = {
   craft: { slug: string; name: string; path: string };
@@ -146,22 +143,6 @@ export function fieldPicture(photo: PageFieldPhoto, caption: string): TrailPictu
   };
 }
 
-export function commonsPicture(media: MediaRef, caption: string): TrailPicture | null {
-  if (media.display !== "INLINE" || !media.author || !media.licence) return null;
-  const commons = isCommonsFile(media.imageUrl);
-  return {
-    src: commons ? commonsThumb(media.imageUrl, PHOTO_WIDTH) : media.imageUrl,
-    srcSet: commons ? commonsSrcSet(media.imageUrl, [500, 960, 1280], media.width ?? undefined) || undefined : undefined,
-    width: media.width,
-    height: media.height,
-    alt: caption,
-    caption,
-    credit: photoCredit(media.author, media.licence),
-    creditHref: media.pageUrl,
-    rights: null
-  };
-}
-
 const MONOGRAPH_PHOTO = "monograph:";
 const MONOGRAPH_PICTURES = {
   "two-printers-one-motif": { record: sanganeri.pictures["two-printers-one-motif"], folder: "/monographs/sanganeri-hand-block-printing/img", width: 667, height: 1000, narrow: 500 }
@@ -188,7 +169,7 @@ function stopPicture(page: TrailPageRead, photo: TrailStop["photo"]): TrailPictu
   const taken = page.fieldPhotos.find((one) => one.itemId === photo.id);
   if (taken) return fieldPicture(taken, photo.caption);
   const found = page.pictures.find((one) => one.media.id === photo.id);
-  const picture = found ? commonsPicture(found.media, photo.caption) : null;
+  const picture = found ? creditedPicture(found.media, photo.caption) : null;
   return picture && photo.focal ? { ...picture, focal: photo.focal, credit: `${picture.credit}, cropped` } : picture;
 }
 

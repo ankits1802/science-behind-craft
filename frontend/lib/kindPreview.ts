@@ -4,12 +4,13 @@ import type { MonographComponent, MonographDocument, MonographLayoutEntry, Monog
 import { UNIT_REF } from "@/lib/unitIds";
 import { SITE_ORIGIN } from "@/lib/siteOrigin";
 
+export { SITE_ORIGIN };
+
 export const KIND_PREVIEW_PATH = "/design/kinds";
 export const KIND_PREVIEW_TITLE = "Every kind on other crafts";
 const BLOCK = 100;
 const OPENING = "opening";
 const SLUG = "Kind-Fixtures";
-const ORIGIN = SITE_ORIGIN;
 
 type Built = {
   sources: Record<string, MonographSource>;
@@ -103,7 +104,7 @@ export function kindPreviewDocument(fixtures: readonly KindFixture[]): Monograph
     language: "en",
     title: KIND_PREVIEW_TITLE,
     version: 1,
-    pageUrl: `${ORIGIN}${KIND_PREVIEW_PATH}`,
+    pageUrl: `${SITE_ORIGIN}${KIND_PREVIEW_PATH}`,
     shell: null,
     content: { schemaVersion: 1, craftSlug: SLUG, sources: built.sources, citations: built.citations, citationClaims: {}, data: {}, units: built.units, components: built.components, layout: built.layout },
     specs: built.specs,

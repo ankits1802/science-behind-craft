@@ -1,0 +1,260 @@
+@layer components {
+  .kv-real-page {
+    display: grid;
+    gap: 2.5rem;
+    min-width: 0;
+    padding-bottom: var(--space-section);
+  }
+
+  .kv-real-marked {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .kv-real-marked {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+
+  .kv-real-figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .kv-real-stage {
+    position: relative;
+    width: 100%;
+    max-width: calc(85vh * var(--real-ratio));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .kv-real-figure {
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .kv-real-stage {
+      max-width: calc(min(100vh - 8rem, max(30rem, 100vh - var(--real-above))) * var(--real-ratio));
+    }
+  }
+
+  .kv-real-window {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .kv-real-window .kv-photo {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .kv-real-window .kv-photo img {
+    width: var(--real-wide);
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+    translate: var(--real-x) var(--real-y);
+  }
+
+  .kv-real-look {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .kv-real-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .kv-real-lines rect,
+  .kv-real-lines line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .kv-real-halo {
+    stroke: var(--scrim-deep);
+    stroke-width: 5px;
+  }
+
+  .kv-real-stroke {
+    stroke: var(--photo-ink-1);
+    stroke-width: 2px;
+  }
+
+  .kv-real-area {
+    position: absolute;
+    cursor: pointer;
+  }
+
+  .kv-real-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    translate: -50% -50%;
+    border: 2px solid var(--photo-ink-1);
+    border-radius: 9999px;
+    background-color: var(--indigo);
+    color: var(--on-indigo);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    print-color-adjust: exact;
+  }
+
+  .kv-real-pin::after {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+  }
+
+  .kv-real-list {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .kv-real-mark {
+    display: grid;
+    gap: 0.5rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .kv-real-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .kv-real-choice input {
+    accent-color: var(--indigo);
+    flex: none;
+  }
+
+  .kv-real-number {
+    flex: none;
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+
+  .kv-real-marked:has(#real-mark-1:checked) g[data-mark]:not([data-mark="1"]) {
+    display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-1:checked) [data-mark]:not([data-mark="1"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
+  }
+
+  .kv-real-marked:has(#real-mark-1:checked) [data-entry="1"] {
+    border-block-start: 2px solid var(--indigo);
+  }
+
+  .kv-real-marked:has(#real-mark-2:checked) g[data-mark]:not([data-mark="2"]) {
+    display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-2:checked) [data-mark]:not([data-mark="2"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
+  }
+
+  .kv-real-marked:has(#real-mark-2:checked) [data-entry="2"] {
+    border-block-start: 2px solid var(--indigo);
+  }
+
+  .kv-real-marked:has(#real-mark-3:checked) g[data-mark]:not([data-mark="3"]) {
+    display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-3:checked) [data-mark]:not([data-mark="3"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
+  }
+
+  .kv-real-marked:has(#real-mark-3:checked) [data-entry="3"] {
+    border-block-start: 2px solid var(--indigo);
+  }
+
+  .kv-real-marked:has(#real-mark-4:checked) g[data-mark]:not([data-mark="4"]) {
+    display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-4:checked) [data-mark]:not([data-mark="4"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
+  }
+
+  .kv-real-marked:has(#real-mark-4:checked) [data-entry="4"] {
+    border-block-start: 2px solid var(--indigo);
+  }
+
+  .kv-real-shop {
+    display: grid;
+    gap: 1rem;
+    max-width: 66ch;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--ink-1);
+  }
+
+  .kv-real-shop ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kv-real-check {
+    padding-inline-start: 2rem;
+    position: relative;
+  }
+
+  .kv-real-check::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--ink-1);
+  }
+
+  @media print {
+    .kv-real-page > :not(.kv-real-shop) {
+      display: none !important;
+    }
+
+    .kv-real-page {
+      gap: 0;
+      padding: 0;
+    }
+
+    .kv-real-check {
+      break-inside: avoid;
+    }
+
+    .kv-real-shop .kv-cite {
+      color: var(--ink-1);
+    }
+  }
+}

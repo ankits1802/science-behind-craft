@@ -39,19 +39,48 @@
     color: var(--photo-ink-1);
   }
 
-  @media (max-width: 639px) {
+  .kv-bar:has(.kv-pnav) {
+    container: kv-bar / inline-size;
+  }
+
+  .kv-pnav {
+    margin-inline-start: auto;
+  }
+
+  @container kv-bar (max-width: 63.99em) {
     .kv-pnav {
-      order: 3;
-      flex-basis: 100%;
-      margin-inline: -0.625rem;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 0;
+    }
+
+    .kv-pnav-link {
+      justify-content: center;
+      min-width: var(--target);
+      padding-inline: 0.375rem;
     }
   }
 
-  @media (min-width: 640px) {
+  @container kv-bar (max-width: 47.99em) {
     .kv-pnav {
-      margin-inline-start: auto;
+      order: 3;
+      flex-basis: 100%;
+      gap: 1rem;
+      margin-inline: -0.25rem;
+    }
+
+    .kv-pnav-link {
+      padding-inline: 0.25rem;
+    }
+
+    .kv-bar-in:has(.kv-pnav) {
+      row-gap: 0.25rem;
+      padding-block-start: 0.5rem;
+    }
+  }
+
+  @container kv-bar (max-width: 39.99em) {
+    .kv-pnav {
+      justify-content: space-between;
+      gap: 0;
     }
   }
 }

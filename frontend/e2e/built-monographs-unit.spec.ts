@@ -1,21 +1,29 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createElement } from "react";
 
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import Link from "next/link";
+import { renderToStaticMarkup } from "react-dom/server";
 
+import { dynamicParams, generateStaticParams, GET } from "@/app/monographs/[name]/route";
+import { CraftWaysList } from "@/components/explore/CraftWays";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { atlasPlate, hasCuratedCoverage, isMonograph } from "@/lib/atlasCollection";
 import { hasBuiltMonograph, opensAsDocument } from "@/lib/builtMonographs";
 import { parseCraftCatalogue, type CatalogueCraft, type CraftCatalogue } from "@/lib/craftCatalogueContract";
+import { craftWays, type CraftWay } from "@/lib/craftWays";
+import { EXPLORE_DOORS } from "@/lib/exploreDoors";
+import { BUILT_FOOTER, builtPageWithWays, waysSection } from "@/lib/server/builtPageWays";
 
-import nextConfig, { APPROVED_MONOGRAPHS, BUILT_PAGE_FILE, builtMonographRewrite, builtMonographs } from "../next.config";
+import nextConfig, { APPROVED_MONOGRAPHS, BUILT_PAGE_FILE, builtMonographRewrite, builtMonographs, MONOGRAPHS_FOLDER } from "../next.config";
 
 const SANGANERI = "Sanganeri-Hand-Block-Printing";
 const FOLDER = "sanganeri-hand-block-printing";
-const BUILT_PAGE = `/monographs/${FOLDER}/${BUILT_PAGE_FILE}`;
+const BUILT_PAGE = `/monographs/${FOLDER}`;
+const BUILT_FILE = `${BUILT_PAGE}/${BUILT_PAGE_FILE}`;
 const SENSITIVITIES = [false, true];
 const SHARED = join(__dirname, "..", "..", "shared");
 
@@ -96,7 +104,7 @@ test("a built page's craft address stays open to search while its file's own add
   const rules = await nextConfig.headers!();
   const hidden = rules.filter((rule) => rule.headers.some((header) => header.key === "X-Robots-Tag"));
   expect(hidden.map((rule) => rule.source)).toEqual([APPROVED_MONOGRAPHS]);
-  expect(matches(APPROVED_MONOGRAPHS, BUILT_PAGE, false)).toBe(true);
+  for (const own of [BUILT_PAGE, BUILT_FILE]) expect(matches(APPROVED_MONOGRAPHS, own, false), own).toBe(true);
   expect(matches(APPROVED_MONOGRAPHS, `/crafts/${SANGANERI}`, false)).toBe(false);
 });
 
@@ -131,6 +139,13 @@ test("a link to a craft with a built page is a plain anchor that loads the page 
   withBuilt("", () => expect(linkType(`/crafts/${SANGANERI}`)).toBe(Link));
 });
 
+test("a link to Explore loads the document, whose doors the server has drawn, and no other page's link does", () => {
+  withBuilt("", () => {
+    for (const href of ["/explore", "/explore/", "/explore?door=sounds", "/explore#explore-source-1"]) expect(linkType(href), href).toBe("a");
+    for (const href of ["/explored", "/science", "/crafts/explore", "https://example.org/explore"]) expect(linkType(href), href).toBe(Link);
+  });
+});
+
 test("a built craft's plate links to its address through a plain anchor that keeps the link's look", () => {
   const crafts = catalogue();
   const plain = crafts.crafts.find((craft) => craft.depth.coverage === null);
@@ -149,4 +164,51 @@ test("only an address on this site opens as a document; another site's never doe
   expect(opensAsDocument(`//example.org/crafts/${SANGANERI}`, FOLDER)).toBe(false);
   expect(opensAsDocument(`https://example.org/crafts/${SANGANERI}`, FOLDER)).toBe(false);
   expect(opensAsDocument(`crafts/${SANGANERI}`, FOLDER)).toBe(false);
+});
+
+const builtFile = (name: string) => readFileSync(join(MONOGRAPHS_FOLDER, name, BUILT_PAGE_FILE), "utf8");
+const way = (label: string): CraftWay => ({ key: "k", door: `Door of ${label}`, label, href: `/to?a=1&b=${label}` });
+
+test("every built page takes its craft's links just before its footer and keeps every other byte", () => {
+  for (const name of builtMonographs()) {
+    const file = builtFile(name);
+    const ways = craftWays(name, EXPLORE_DOORS);
+    const section = waysSection(ways);
+    const served = builtPageWithWays(name, file, ways);
+    for (const one of ways) expect(section, name).toContain(`href="${one.href}"`);
+    expect(served.includes(`${section}${BUILT_FOOTER}`), name).toBe(true);
+    expect(served.replace(section, "") === file, name).toBe(true);
+    expect(builtPageWithWays(name, file, []) === file, `${name} with no feature`).toBe(true);
+  }
+  expect(craftWays(FOLDER, EXPLORE_DOORS).map((one) => one.key)).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
+});
+
+test("a built page and a generated page say the same links in the same order", () => {
+  const read = (markup: string) => [...markup.matchAll(/<h2[^>]*>([^<]*)<|<span class="kicker">([^<]*)<|<a [^>]*href="([^"]*)"[^>]*>([^<]*)</g)].map((found) => found.slice(1).filter(Boolean));
+  for (const name of builtMonographs()) {
+    const ways = craftWays(name, EXPLORE_DOORS);
+    const generated = read(renderToStaticMarkup(createElement(CraftWaysList, { ways })));
+    expect(generated, name).toHaveLength(1 + 2 * ways.length);
+    expect(read(waysSection(ways)), name).toEqual(generated);
+  }
+});
+
+test("the links on a built page print their words as text, and a page without its one footer fails the build by name", () => {
+  const section = waysSection([way(`<img src=x onerror="a('b')">`)]);
+  expect(section).not.toContain("<img");
+  expect(section).toContain("&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;</a>");
+  expect(section).toContain('href="/to?a=1&amp;b=');
+  expect(waysSection([])).toBe("");
+  for (const page of ["<main></main>", `${BUILT_FOOTER}></footer>${BUILT_FOOTER}></footer>`]) expect(() => builtPageWithWays(FOLDER, page, [])).toThrow(new RegExp(`${FOLDER}/index\\.html must hold`));
+});
+
+test("each built page is made once, with the build, and answers as the file did", async () => {
+  const [name] = builtMonographs();
+  expect(withBuilt(builtMonographs().join(","), generateStaticParams)).toEqual(builtMonographs().map((one) => ({ name: one })));
+  expect(withBuilt("", generateStaticParams)).toEqual([]);
+  expect(dynamicParams).toBe(false);
+  const answer = await GET(new Request("http://localhost/"), { params: Promise.resolve({ name }) });
+  expect(answer.headers.get("content-type")).toBe("text/html; charset=utf-8");
+  expect(answer.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
+  expect(answer.headers.get("etag")).toMatch(/^"[0-9a-f]{32}"$/);
 });
