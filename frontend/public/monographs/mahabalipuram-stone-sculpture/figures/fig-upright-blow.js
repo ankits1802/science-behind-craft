@@ -30,7 +30,7 @@ BP.figure('fig-upright-blow', function (fig, kit) {
   hit.addEventListener('click', function () {
     count = count >= LAST ? 1 : count + 1;
     show();
-    kit.say(count === LAST ? 'Five pits in a line. The next blow starts a fresh face.' : count + (count === 1 ? ' pit. ' : ' pits. ') + 'Each blow breaks a few grains.');
+    kit.say(count === LAST ? 'Five pits in a line. The next blow starts a fresh face.' : count + (count === 1 ? ' pit. ' : ' pits. ') + 'Each blow breaks out a little stone.');
   });
   fresh.addEventListener('click', function () { count = 0; show(); kit.say('A face with no pit in it yet.'); });
   pick(Array.prototype.slice.call(fig.querySelectorAll('[data-v]')).filter(function (node) { return node.tagName === 'BUTTON'; }), function (value) {

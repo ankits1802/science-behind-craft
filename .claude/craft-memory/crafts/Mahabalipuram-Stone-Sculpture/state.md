@@ -42,6 +42,7 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 | 2026-12-23 | RESEARCH, settle and second wave | not measured | about 120 | One agent. Log: `research-e.md`. Page at 463 facts. Figures, shortfalls and build lanes written. No web search, build or test run. Next: the three build lanes |
 | 2026-12-23 | BUILD, three lanes | not counted | not counted | Notes: `build-lane-1.md` to `build-lane-3.md` |
 | 2026-12-23 | INTEGRATION | not counted | not counted | One agent. Renders: full 51297341991; pressed 51297400071, 51297417861 and 51297435237. Next: the lead's fresh reviewer |
+| 2026-12-23 | MENDING, after the first review | not counted | not counted | One agent, branch `craft-mss-fix`. Quick renders 51310034263, 51311580411 and @@Q; pressed 51311665730; sounds played 51310241030. Next: the second review |
 
 ## Integration, 2026-12-23
 
@@ -51,26 +52,33 @@ Even by work, not by count: lane 2 has the most drawings and the fewest sentence
 
 **Pressed states.** The runner shows figures at rest. Three throwaway branches, `craft-mss-press-0` to `-2`, added a script that pressed every button, moved every slider and kept a copy of each state, a third of the chapters each; none was merged. No script error; every control changes something or was already in that state; arrow keys work, with one tab stop per toolbar. The states were looked at in light at 1440 in the pressed run made from 2f9e8e41, and in dark at 360 in the one made from ebbdf613; of the last run, made from 049b0ea4, the log was read and only the three changed figures were looked at: the masthead slider, Strike and Fresh face, the sound buttons, marks 1 to 7 of the 1808 map, "The district before 2019", "The tsunami", and all of lanes 2 and 3. Chapter 18 was looked at there too, in its four filters, since the workflow takes no picture of it. In those runs the copied figures trip the weight limit, and a rail link the script adds trips accessibility; neither is on the page.
 
-**Sounds.** The two sounds of Fig. 13 are generated and say so. Nobody has listened to them. The runner refused to play them, as it takes no real click, so playing them is not proven either; the figure then says the browser would not play the sound.
+**Sounds.** The two sounds of Fig. 13 are generated and say so. Lane 1 measured the files: the ring dies over about 4 seconds, the knock is dead in 0.1 second. Run 51310241030, on a throwaway branch, clicked each button in Chromium at 1440 and at 360: the clock of each clip moved (4.5 s and 0.9 s), each clip ran to its end, and the figure never said the browser would not play it. Nobody has listened to them.
 
 **Chapters below their sentence target:** 1 (4 of 6), 2 (28 of 33), 3 (23 of 58), 4 (20 of 40), 5 (12 of 24), 7 (14 of 20), 8 (50 of 66), 10 (35 of 60), 11 (38 of 62), 12 (48 of 80), 13 (48 of 50), 14 (40 of 51), 15 (0 of 15), 16 (13 of 35). Chapter 17 is over its target, but has 62 translated sentences of 80. Nothing was added to reach a count. Chapter 15 cites nothing: it names each ending and links its home figure.
 
-**Weakest by eye, beside Agra and Bamboo:**
-- Fig. 1 is about a workshop statue, and its note “A rock that polishes” brings in charnockite, the rock of the old temples. The note names it as the temples’ rock but does not say it is not the carver’s block, as Fig. 10 does. Mend this first.
-- The opening tells the bell as plain fact, though it is one carver’s saying at a meeting. It also says “carving gods”, where the source says “ancient stone carving”.
-- Fig. 3 draws all six rings at rest, and they overlap on the face.
-- Fig. 2 says “the same interview” of two sentences that come from two different recordings (6b658968 and 281fbe26). A wrong attribution: mend it with Fig. 1.
-- Fig. 48 at 360: with “Only what people say” pressed, the GI slab leaves empty grey blocks between the voices.
-- Chapter 16, two figures and few facts, where Agra sets five kin pages side by side.
-- Chapters 4 and 5, short on measured science: the page has no hardness, strength or density for either stone, where Agra and Bamboo plot theirs.
-- Chapter 15, one slab in seven states, with no fact of its own.
-- Drawings nearest to stock: Fig. 14 (plain shapes and a bell), Fig. 27 (bars), Fig. 40 (the pit's crew), Fig. 41 (temple and trees), Fig. 51 (sheds). Fig. 24's six patches are plain.
-- Fig. 3 and Fig. 21 enlarge one photograph of a goddess, and she is soft. In Fig. 21 the crown line at 1.6 faces lies on the picture's edge; in Fig. 47 the ring of the modern slab does.
-
-It is stronger than both in labelled photographs, and its notes are shorter.
-
 **Read by eye, not measured by a source.** The crowns and nine parts (Figs. 20, 21), the chisel lengths (Fig. 28) and the pairing of figures between the two reliefs (Fig. 18). Each says so. Mark 1 of the 1808 map is a guess and is worded as one. Kaaranai and Echur are named beside Fig. 38 and have no dot. One hamlet is spelt Pooncheri, Puncherri and Poonjeri, as each source spells it.
 
-**People.** All 76 pictures were opened whole. The men in `sculptors-small-dark-pieces`, `workshop-floor-2010` and `sculptor-ganesha` were judged plainly adult and kept; a reviewer should look again, above all at the man in the cap on the 2010 floor, whose face is hidden. The people on the sand in `beach-and-tree-belt` are specks nobody could know. The son is nowhere on the page.
+**People.** All pictures were opened whole. The men in `sculptors-small-dark-pieces`, `workshop-floor-2010` and `sculptor-ganesha` were judged plainly adult and kept; a reviewer should look again, above all at the man in the cap on the 2010 floor, whose face is hidden. The people on the sand in `beach-and-tree-belt` are specks nobody could know. The son is nowhere on the page.
 
 **Not verified.** The Tamil is machine translation, and no Tamil reader has read it; the page says so. The page was not tried on a real phone or with a screen reader. Pressed states were not looked at in dark at 1440 or in light at 360.
+
+## Mending after the first review, 2026-12-23
+
+The review failed the page, with 10 of 18 chapters passing. All thirteen musts were mended, and the shoulds but for those below. Figs. 10 to 12 changed places: the blow, the eyelid, then the Shore Temple's grains.
+
+- Fig. 1 says what is seen on a statue nobody documented, and sends the quarrel over the last touch to Figs. 24 and 61. The pale skin has no published reason: one fact on it was refused by the gates, so the figure says no source we read explains it. It shows a measurement of another stone, Labrador Claro, by finish (6e3c8cda, 212fb658, aba66957, published for this).
+- Male stone is told in words, never shown by a monument cut from the hill (Figs. 13, 14).
+- The five stills of Fig. 23 and the one of Fig. 30 are credited to the Centre's film titled “Mahabalipuram Stone”; the page says the film names neither carver nor stone, and that its line is red.
+- The map of Fig. 39 is dated 1816 by its source; 1808 stays with the first map.
+- Figs. 9, 24 and 29 lost their scripts with the drawings they moved. Fig. 56 has four endings; it had six.
+
+**Left, with the reason**
+
+- D20: no published fact measures the hardness, strength or density of the stone the town buys, so none is given.
+- D38: the pink panel is the only Odisha surface held, so Fig. 57 now compares crafts, not stones.
+- Fig. 27 keeps bars for its heights, and Fig. 40 its section: the values are few and no photograph held shows either.
+- Told twice, three facts (b926fed5, 4d876a1d, 736b0e75): the opening sums up what chapters 8, 12 and 13 tell. The page's rules leave the opening out of the count; the check does not.
+- Chapter 16 has two figures and few facts, where Agra sets five kin pages side by side. No new research was allowed.
+- Fig. 3's photograph of the goddess is soft when enlarged. Fig. 21 now has a cut from the full-size original.
+
+**Seen.** Every figure changed was looked at at 1440 in light and at 360 in dark, and its pressed states at 1440 in light. The pressed states at 360 were rendered but not looked at one by one.
