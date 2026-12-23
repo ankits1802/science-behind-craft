@@ -22,7 +22,7 @@ AGENT = "KalaVigyan map layers build"
 ZOOM = 10
 TILE = 256
 CELL = 0.0012
-CHECK_REACH = 0.02
+COAST_RUN = 6
 SHADE_QUALITIES = (72, 64, 56, 48, 40)
 MOST_BYTES = 150_000
 STEEPENING = 9.0
@@ -41,14 +41,12 @@ class Area:
     east: float
     north: float
     breaks: tuple[int, ...]
-    check_name: str
-    check_longitude: float
-    check_latitude: float
+    coast: tuple[float, ...] = ()
 
 
 AREAS = (
-    Area("jaipur-in-the-sun", 75.05, 26.34, 76.31, 27.39, (400, 500), "Kho hill", 75.84415, 26.84706),
-    Area("kachchh-keeping-out", 69.13, 22.55, 70.46, 23.61, (20, 100), "Dhinodhar hill", 69.3423, 23.45457),
+    Area("jaipur-in-the-sun", 75.05, 26.34, 76.31, 27.39, (400, 500)),
+    Area("kachchh-keeping-out", 69.13, 22.55, 70.46, 23.61, (20, 100), (69.35, 69.6)),
 )
 
 DATASET = {
@@ -145,26 +143,13 @@ def tint_bytes(classes: np.ndarray, top: int) -> bytes:
     return held.getvalue()
 
 
-def check_cell(values: np.ndarray, area: Area) -> dict[str, object]:
+def coast_cell(values: np.ndarray, area: Area, longitude: float) -> dict[str, float]:
     rows, columns = values.shape
-    across = (area.east - area.west) / columns
-    down = (area.north - area.south) / rows
-    left = int((area.check_longitude - CHECK_REACH - area.west) / across)
-    right = int((area.check_longitude + CHECK_REACH - area.west) / across)
-    top = int((area.north - area.check_latitude - CHECK_REACH) / down)
-    bottom = int((area.north - area.check_latitude + CHECK_REACH) / down)
-    window = values[top:bottom, left:right]
-    row, column = np.unravel_index(int(np.argmax(window)), window.shape)
-    return {
-        "name": area.check_name,
-        "longitude": area.check_longitude,
-        "latitude": area.check_latitude,
-        "column": left + int(column),
-        "row": top + int(row),
-        "columns": columns,
-        "rows": rows,
-        "metres": round(float(window[row, column])),
-    }
+    land = values[:, int((longitude - area.west) / (area.east - area.west) * columns)] > 0
+    row = rows - 1
+    while row >= COAST_RUN and not land[row - COAST_RUN + 1 : row + 1].all():
+        row -= 1
+    return {"longitude": longitude, "row": row + 1, "rows": rows}
 
 
 def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
@@ -191,10 +176,14 @@ def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
                 "breaks": list(area.breaks),
                 "classes": sorted(int(value) for value in np.unique(classes)),
                 "sea": bool(np.mean(values < 0) > SEA_SHARE),
-                "check": check_cell(values, area),
+                "coast": [coast_cell(values, area, longitude) for longitude in area.coast],
             }
         )
-    read = {"file": "terrarium tiles", "readOn": datetime.now(tz=UTC).date().isoformat(), "sha256": seen.hexdigest()}
+    read = {
+        "file": "terrarium tiles",
+        "readOn": datetime.now(tz=UTC).date().isoformat(),
+        "sha256": seen.hexdigest(),
+    }
     body = {
         "datasets": [{**DATASET, **read}],
         "pictures": pictures,
@@ -209,7 +198,7 @@ def main(arguments: list[str]) -> None:
     body = build(folder)
     for picture in body["pictures"]:
         sizes = [(LAYERS.parent / picture[key].lstrip("/")).stat().st_size for key in ("shade", "tint")]
-        print(picture["slug"], picture["classes"], picture["sea"], sizes, picture["check"])
+        print(picture["slug"], picture["classes"], picture["sea"], sizes, picture["coast"])
 
 
 if __name__ == "__main__":

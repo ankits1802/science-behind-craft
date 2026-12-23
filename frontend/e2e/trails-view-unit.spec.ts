@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { decodeRing } from "@/components/map/shapeGeometry";
 import { WHOLE_MAP } from "@/components/map/layout";
+import { indiaRings, type Polygon } from "@/components/map/indiaGeometry";
 import { project } from "@/components/map/projection";
 import { trailLand } from "@/lib/server/trailsLand";
 import { listedTrails, readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
@@ -217,14 +218,27 @@ test("a mark outside the frame is not drawn and two gauges never share a column 
 
 const UNITS_PER_KM = 1 / 3.2;
 
+function southShore(longitude: number, south: number): number {
+  const crossings = (indiaRings() as Polygon[])
+    .flat()
+    .flatMap((ring) =>
+      ring.slice(1).flatMap(([x2, y2], index) => {
+        const [x1, y1] = ring[index];
+        return x1 > longitude !== x2 > longitude ? [y1 + ((longitude - x1) / (x2 - x1)) * (y2 - y1)] : [];
+      })
+    );
+  return Math.min(...crossings.filter((latitude) => latitude > south));
+}
+
 test("each local trail's ground lies where the map puts the land it shows", () => {
   for (const trail of TRAILS.filter((one) => one.kind === "local")) {
     const picture = groundFor(trail.slug)!;
     const box = groundBox(picture);
-    const { check } = picture;
-    const drawn = { x: box.x + ((check.column + 0.5) / check.columns) * box.width, y: box.y + ((check.row + 0.5) / check.rows) * box.height };
-    const known = project(check.longitude, check.latitude);
-    expect(Math.hypot(drawn.x - known.x, drawn.y - known.y), check.name).toBeLessThan(2.5 * UNITS_PER_KM);
+    for (const point of picture.coast) {
+      const drawn = box.y + (point.row / point.rows) * box.height;
+      const known = project(point.longitude, southShore(point.longitude, picture.south)).y;
+      expect(Math.abs(drawn - known), `coast at ${point.longitude}`).toBeLessThan(2 * UNITS_PER_KM);
+    }
     const camera = cameraBox(trail.stops.map((stop) => TOWNS[stop.town]), "local");
     expect(camera.x).toBeGreaterThanOrEqual(box.x);
     expect(camera.y).toBeGreaterThanOrEqual(box.y);
@@ -233,6 +247,7 @@ test("each local trail's ground lies where the map puts the land it shows", () =
     expect(groundSteps(picture)).toHaveLength(picture.classes.length);
     expect(picture.classes.length).toBeGreaterThan(1);
   }
+  expect(groundFor("kachchh-keeping-out")!.coast).toHaveLength(2);
   expect(GROUND_DATASETS.map((dataset) => dataset.redistributable)).toEqual([true]);
 });
 
