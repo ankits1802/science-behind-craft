@@ -1,0 +1,291 @@
+[
+  {
+    "piece": "miniature-pottery",
+    "seen": [
+      "Twenty-five tiny pots, one to a cubby, five rows of five in a pale wooden frame. Set together like this, the shapes can be compared at a glance: narrow necks, round bellies, open bowls."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The one with a sprig",
+        "text": "An orange-red pot with a leaf drawn on it, in the top row.",
+        "pin": [
+          0.5,
+          0.17
+        ]
+      },
+      {
+        "side": "front",
+        "title": "White strokes",
+        "text": "Another orange-red pot, marked with short white lines.",
+        "pin": [
+          0.83,
+          0.55
+        ]
+      },
+      {
+        "side": "front",
+        "title": "An olive-brown pot",
+        "text": "Not every pot is black or red. This one sits between the two.",
+        "pin": [
+          0.83,
+          0.35
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The open bowl",
+        "text": "Most of the pots close in towards the neck. This one opens out.",
+        "pin": [
+          0.82,
+          0.71
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Dots and leaves",
+        "text": "On the black pots, fine pale dots and leaves stand out against the dark."
+      },
+      {
+        "side": "left",
+        "title": "The frame",
+        "text": "From the side the frame is a shallow box, and all you see of it is pale wood."
+      },
+      {
+        "side": "back",
+        "title": "The open back",
+        "text": "The cubbies have no backing, so the pots show from behind as well."
+      }
+    ],
+    "about": [
+      "Nizamabad-Black-Pottery#b0de1b0e-8aaf-43a4-a406-a268f832d425",
+      "Nizamabad-Black-Pottery#42ca3bc6-e847-4527-ad49-f02b2238e55d"
+    ],
+    "steps": [
+      {
+        "title": "Clay into shape",
+        "facts": [
+          "Nizamabad-Black-Pottery#b6014980-dda6-5e18-9511-ada403078d05",
+          "Nizamabad-Black-Pottery#504fb464-a1eb-5e3c-aa7f-d8276ff24559",
+          "Nizamabad-Black-Pottery#1026a363-d2bc-51eb-8e77-44ef16f1d813"
+        ]
+      },
+      {
+        "title": "Slip and polish",
+        "facts": [
+          "Nizamabad-Black-Pottery#d2a86279-499b-5452-950a-d3188b35d2c5",
+          "Nizamabad-Black-Pottery#f9f19f01-f33d-49eb-a66b-d68453aa5bd7"
+        ]
+      },
+      {
+        "title": "Drawing with a needle",
+        "facts": [
+          "Nizamabad-Black-Pottery#07f109a8-0f17-40d7-97a6-cfbc57c92b72",
+          "Nizamabad-Black-Pottery#c3e06062-c134-5bc6-9a78-c13b92c3d0c3"
+        ]
+      },
+      {
+        "title": "Smoke",
+        "facts": [
+          "Nizamabad-Black-Pottery#366c1697-ea97-5158-a028-46711b74a7c5"
+        ]
+      },
+      {
+        "title": "The silvery lines",
+        "facts": [
+          "Nizamabad-Black-Pottery#baa77538-fc76-4214-8b2d-fa911d4fca72",
+          "Nizamabad-Black-Pottery#209d014e-0e4e-5ce9-a678-d320f5ab8280"
+        ]
+      }
+    ],
+    "differ": [
+      "Nizamabad-Black-Pottery#dc5ba9bc-1e54-51a0-a41b-a9adae0b7e3f",
+      "Nizamabad-Black-Pottery#b7524b0d-6b77-56de-9ce5-8a330df56369"
+    ],
+    "kin": [
+      "black-elephant",
+      "black-ganesha-statue",
+      "sf-longpi-teapot"
+    ]
+  },
+  {
+    "piece": "black-elephant",
+    "seen": [
+      "A black elephant dressed for show. The ornament stands up from the surface, so on an all-black piece it is light and shadow that draw it. Turn it slowly and the braids and petals appear and fade."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The brow band",
+        "text": "A braided band crosses the forehead.",
+        "pin": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The trunk",
+        "text": "Ridges ring it all the way down.",
+        "pin": [
+          0.5,
+          0.75
+        ]
+      },
+      {
+        "side": "front",
+        "title": "A rosette",
+        "text": "Small rosettes sit on either side of the head, above ears ridged like fans.",
+        "pin": [
+          0.3,
+          0.08
+        ]
+      },
+      {
+        "side": "left",
+        "title": "The curl",
+        "text": "From the side you see the trunk turn up and back in a loop."
+      },
+      {
+        "side": "left",
+        "title": "The saddle cloth",
+        "text": "It has a braided border with drop-shaped petals along the edge."
+      },
+      {
+        "side": "back",
+        "title": "The rump",
+        "text": "A band runs down the middle with three round bosses on each side."
+      }
+    ],
+    "about": [
+      "Nizamabad-Black-Pottery#3f5a7d50-9465-5228-bcbd-0f41152bdd44",
+      "Nizamabad-Black-Pottery#dcf6cb08-9e0c-5e09-8b1b-8147ac4907af"
+    ],
+    "steps": [
+      {
+        "title": "First steps",
+        "facts": [
+          "Nizamabad-Black-Pottery#b6014980-dda6-5e18-9511-ada403078d05"
+        ]
+      },
+      {
+        "title": "A coat that will shine",
+        "facts": [
+          "Nizamabad-Black-Pottery#d2a86279-499b-5452-950a-d3188b35d2c5",
+          "Nizamabad-Black-Pottery#f9f19f01-f33d-49eb-a66b-d68453aa5bd7"
+        ]
+      },
+      {
+        "title": "Firing without air",
+        "facts": [
+          "Nizamabad-Black-Pottery#cca7886a-0407-4502-9b65-927ea3b594f0",
+          "Nizamabad-Black-Pottery#9a542636-b646-410d-80a1-fb20cb07ea1c"
+        ]
+      },
+      {
+        "title": "What the potter checks",
+        "facts": [
+          "Nizamabad-Black-Pottery#46b26eed-61ba-45ed-8fdc-97ec5cf61a96",
+          "Nizamabad-Black-Pottery#38c3f8ff-3e38-42b2-a346-586797a10264"
+        ]
+      }
+    ],
+    "differ": [
+      "Nizamabad-Black-Pottery#9eb6ff16-f5f5-55be-b034-daaffd072ae4",
+      "Nizamabad-Black-Pottery#dc5ba9bc-1e54-51a0-a41b-a9adae0b7e3f"
+    ],
+    "kin": [
+      "black-ganesha-statue",
+      "miniature-pottery",
+      "horse-figurine"
+    ],
+    "gap": "The published accounts describe pots thrown on a wheel. We hold none that says how an elephant’s body is formed."
+  },
+  {
+    "piece": "black-ganesha-statue",
+    "seen": [
+      "A Ganesha brought down to a few round forms: belly, ears, trunk. Where the black elephant in this collection is covered in ornament, this one is nearly bare, and the smooth black surface does the work."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The brow",
+        "text": "A round mark on the forehead, between ringed eyes.",
+        "pin": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The trunk",
+        "text": "It curls to one side and ends above the belly.",
+        "pin": [
+          0.55,
+          0.66
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Small dents",
+        "text": "A few shallow dents show in the smooth belly.",
+        "pin": [
+          0.4,
+          0.63
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The ears",
+        "text": "They are the widest part, with a few ridges each."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "The back is smooth and carries no detail at all."
+      }
+    ],
+    "about": [
+      "Nizamabad-Black-Pottery#36903ab5-5139-5084-b19f-784c30a4c35d"
+    ],
+    "steps": [
+      {
+        "title": "Clay from the ponds",
+        "facts": [
+          "Nizamabad-Black-Pottery#b6014980-dda6-5e18-9511-ada403078d05"
+        ]
+      },
+      {
+        "title": "Slip, oil and cloth",
+        "facts": [
+          "Nizamabad-Black-Pottery#d2a86279-499b-5452-950a-d3188b35d2c5",
+          "Nizamabad-Black-Pottery#f9f19f01-f33d-49eb-a66b-d68453aa5bd7"
+        ]
+      },
+      {
+        "title": "Smoke in a closed pot",
+        "facts": [
+          "Nizamabad-Black-Pottery#cca7886a-0407-4502-9b65-927ea3b594f0",
+          "Nizamabad-Black-Pottery#366c1697-ea97-5158-a028-46711b74a7c5",
+          "Nizamabad-Black-Pottery#db3b6553-83cc-5097-976e-b39d86e7146d"
+        ]
+      },
+      {
+        "title": "Reading the fired colour",
+        "facts": [
+          "Nizamabad-Black-Pottery#46b26eed-61ba-45ed-8fdc-97ec5cf61a96"
+        ]
+      }
+    ],
+    "differ": [
+      "Nizamabad-Black-Pottery#9eb6ff16-f5f5-55be-b034-daaffd072ae4",
+      "Nizamabad-Black-Pottery#ca3c9e28-d304-4b6a-b132-e18eebc724bd"
+    ],
+    "kin": [
+      "black-elephant",
+      "mud-ganesha",
+      "twin-clay-ganeshas"
+    ],
+    "gap": "The published accounts say Ganesh statues are made here, but not how one is formed."
+  }
+]

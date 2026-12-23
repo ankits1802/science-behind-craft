@@ -1,0 +1,161 @@
+[
+  {
+    "piece": "the-basket-weaver",
+    "seen": [
+      "A woman sits bent over a basket that is not finished yet. The figure, her basket, a bowl and a few split strips share one dark board, so the scene shows a moment of work rather than a pose."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The unfinished basket",
+        "text": "The lower half is woven and round. Above it the bare uprights still stand open, waiting for the weave.",
+        "pin": [
+          0.45,
+          0.4
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The bowl",
+        "text": "A small bowl stands at her side, within reach of her hand.",
+        "pin": [
+          0.88,
+          0.85
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The strips",
+        "text": "Loose split strips lie on the board in front of her."
+      },
+      {
+        "side": "back",
+        "title": "The sari",
+        "text": "From behind, the purple cloth and its white pattern run over her shoulder and down her back."
+      },
+      {
+        "side": "above",
+        "title": "Into the basket",
+        "text": "From above you can look down between the uprights to the bottom of the basket."
+      }
+    ],
+    "about": [
+      "Ghurni-Clay-Doll-Craft#87f84bb5-a1b0-5b10-b7e3-efb9980ab1e7",
+      "Ghurni-Clay-Doll-Craft#2c119802-9a95-5ddb-b813-eb001a11fec6",
+      "Ghurni-Clay-Doll-Craft#e6c96df8-102d-56f5-8617-071adf142211"
+    ],
+    "steps": [
+      {
+        "title": "Cleaning and resting the clay",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#b56ce0ae-00a2-5225-9fa5-c56113eee615",
+          "Ghurni-Clay-Doll-Craft#952d3166-83e2-5056-92a4-fe67c376f4ca"
+        ]
+      },
+      {
+        "title": "Building the figure",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#46e50ca9-bf9a-535d-9564-774f74fb9eb7"
+        ]
+      },
+      {
+        "title": "Drying",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#5d503139-705e-558d-be5e-f267d50e7b61"
+        ]
+      },
+      {
+        "title": "Paint, eyes and dress",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#9c0845c8-58ed-57e4-aa0a-848cdb41afff",
+          "Ghurni-Clay-Doll-Craft#17cc367c-aaad-5270-9675-f98aaf42dcd0",
+          "Ghurni-Clay-Doll-Craft#8116adfb-7cc5-5a8d-93a2-cb280ad898a4"
+        ]
+      }
+    ],
+    "differ": [
+      "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd",
+      "Ghurni-Clay-Doll-Craft#9998d6b2-5235-563f-b578-7dc7b8890ad6"
+    ],
+    "kin": [
+      "festival-dancers"
+    ]
+  },
+  {
+    "piece": "festival-dancers",
+    "seen": [
+      "Two figures caught in the middle of a dance. A drummer with feathers in his headband plays, and a woman in a yellow and red sari moves beside him with pots balanced on her head."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The drum",
+        "text": "It hangs from a strap across his body, and both his hands are at it.",
+        "pin": [
+          0.3,
+          0.52
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The pots",
+        "text": "They are stacked on her head and topped by an orange tuft. No hand holds them."
+      },
+      {
+        "side": "front",
+        "title": "Her hands and feet",
+        "text": "A white cloth hangs from each hand, and there are anklets above her feet."
+      },
+      {
+        "side": "back",
+        "title": "Behind the drummer",
+        "text": "A red cloth falls down his back, which the front view hides."
+      },
+      {
+        "side": "back",
+        "title": "Behind the dancer",
+        "text": "Flowers are set in her hair, so the figure is finished on this side too."
+      }
+    ],
+    "about": [
+      "Ghurni-Clay-Doll-Craft#87f84bb5-a1b0-5b10-b7e3-efb9980ab1e7",
+      "Ghurni-Clay-Doll-Craft#70a329f1-8232-5f76-a459-39e9ebf32d1b",
+      "Ghurni-Clay-Doll-Craft#fcc6ab20-9652-5551-9249-6889168ab849"
+    ],
+    "steps": [
+      {
+        "title": "The soil",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#99a947ad-2a34-5a2b-bd31-6a6d9bcbf8f8",
+          "Ghurni-Clay-Doll-Craft#b56ce0ae-00a2-5225-9fa5-c56113eee615"
+        ]
+      },
+      {
+        "title": "What one doll takes",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#808e11f6-6d2f-5c48-8286-eed6bbeeffee"
+        ]
+      },
+      {
+        "title": "Frame, body and face",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#46e50ca9-bf9a-535d-9564-774f74fb9eb7"
+        ]
+      },
+      {
+        "title": "Colour and real cloth",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#9c0845c8-58ed-57e4-aa0a-848cdb41afff",
+          "Ghurni-Clay-Doll-Craft#f545de9e-c595-5b41-a067-2207e07172d0"
+        ]
+      }
+    ],
+    "differ": [
+      "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd",
+      "Ghurni-Clay-Doll-Craft#9998d6b2-5235-563f-b578-7dc7b8890ad6"
+    ],
+    "kin": [
+      "the-basket-weaver"
+    ]
+  }
+]

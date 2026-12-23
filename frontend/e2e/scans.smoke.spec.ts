@@ -2,7 +2,9 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 
 import { SCANS, isSized } from "../lib/scans";
 import { arPiece } from "../components/scans/useHandoff";
+import { factAddresses, pieceReading } from "../lib/pieceReadings";
 import { KIT_SCRIPTS } from "../lib/scansKit";
+import { SCAN_WAYS } from "../lib/scansWays";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
 
 const SMOKE_PROJECT = "desktop";
@@ -15,6 +17,8 @@ const PIECES = [
   "bamboo-frame-on-table",
   "sf-longpi-teapot"
 ];
+const TURNED = ["peacock-shubh-labh", "hand-of-blue-blossoms", "blossom-bowl", "sunset-shores", "bankura-horse"];
+const QUARTER_TURN = 12;
 const MODEL_TIMEOUT_MS = 45_000;
 
 test.beforeAll(() => {
@@ -88,6 +92,7 @@ for (const width of COLLECTION_WIDTHS) {
     test(`the collection at ${width.key} in ${scheme}`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, scheme), "/scans");
       await expect(page.getByTestId("scan-shelf").locator("li")).toHaveCount(23);
+      await expect(page.getByTestId("scan-ways").locator("ol > li")).toHaveCount(SCAN_WAYS.length);
       await drawn(page);
       await noSidewaysScroll(page);
       await shots(page, `scans-${width.key}-${scheme}`);
@@ -108,6 +113,11 @@ for (const width of WIDTHS) {
         await expect
           .soft(page.locator("[data-stage]"))
           .toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
+        await expect.soft(page.getByTestId("seen-parts")).toBeVisible();
+        await expect.soft(page.getByTestId("scan-fact").first()).toBeVisible();
+        const stage = (await page.locator("[data-stage]").boundingBox())!;
+        expect.soft(stage.y, "the piece starts on the first screen").toBeLessThan(width.viewport.height);
+        await drawn(page);
         await noSidewaysScroll(page);
         await shots(page, `scan-${piece}-${width.key}-${scheme}`);
         expect.soft(errors, piece).toEqual([]);
@@ -127,6 +137,41 @@ test("without scripts the piece, its size and the drawing to scale are all there
   await expect(page.getByTestId("to-scale")).toBeVisible();
   await shots(page, "scan-no-script");
 });
+
+test("every piece tells its own reading, with all its cited facts, before any script runs", async ({ browser }) => {
+  test.setTimeout(4 * MODEL_TIMEOUT_MS);
+  const page = await (
+    await browser.newContext({ ...contextOptions(DESKTOP, "light"), javaScriptEnabled: false })
+  ).newPage();
+  const words: string[] = [];
+  for (const { piece } of SCANS) {
+    await page.goto(`/scans/${piece}`);
+    await expect.soft(page.getByTestId("seen-parts"), piece).toBeVisible();
+    const cited = factAddresses(pieceReading(piece)).length;
+    await expect.soft(page.getByTestId("scan-fact"), piece).toHaveCount(cited);
+    await expect.soft(page.getByTestId("source-row").first(), piece).toBeVisible({ visible: cited > 0 });
+    const said = await page.locator("main").innerText();
+    words.push(`${piece} ${said.trim().split(/\s+/).length}`);
+  }
+  await page.goto("/scans");
+  words.push(`index ${(await page.locator("main").innerText()).trim().split(/\s+/).length}`);
+  console.log(words.join("\n"));
+});
+
+for (const piece of TURNED) {
+  test(`${piece} seen from its side and its back`, async ({ browser }) => {
+    test.setTimeout(2 * MODEL_TIMEOUT_MS);
+    const { page } = await visit(browser, contextOptions(DESKTOP, "light"), `/scans/${piece}`);
+    const stage = page.locator("[data-stage]");
+    await expect(stage).toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
+    await stage.focus();
+    await page.keyboard.press("Home");
+    for (const side of ["left", "back"]) {
+      for (let turn = 0; turn < QUARTER_TURN; turn += 1) await page.keyboard.press("ArrowRight");
+      await stage.screenshot({ path: test.info().outputPath(`turned-${piece}-${side}.png`) });
+    }
+  });
+}
 
 test("a desktop piece page carries a code of its own address for a phone", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(DESKTOP, "dark"), "/scans/sunset-shores");

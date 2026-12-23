@@ -1,22 +1,13 @@
-import { PieceCrop } from "@/components/scans/PieceCrop";
+import { PieceThumb } from "@/components/scans/PieceThumb";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { SCANS, byCraft, scanHref, type Scan } from "@/lib/scans";
 import { sizeSentence } from "@/lib/scansSizes";
-
-function fill(scan: Scan): string {
-  const [, , width, height] = scan.crop;
-  return `${Math.min(1, width / height) * 100}%`;
-}
 
 function Card({ scan }: { scan: Scan }) {
   return (
     <li className="min-w-0">
       <SiteLink href={scanHref(scan.piece)} className="group grid gap-2">
-        <span className="flex aspect-square items-center justify-center rounded-plate bg-sunk p-2">
-          <span className="block" style={{ width: fill(scan) }}>
-            <PieceCrop piece={scan} />
-          </span>
-        </span>
+        <PieceThumb piece={scan} />
         <span className="font-reading text-body-sm text-indigo underline underline-offset-4">
           {scan.name}
         </span>

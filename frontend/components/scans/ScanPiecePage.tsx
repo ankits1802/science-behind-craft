@@ -1,11 +1,16 @@
 import { LeaveAsDocument } from "@/components/scans/LeaveAsDocument";
+import { KinPieces } from "@/components/scans/KinPieces";
+import { PieceMaking } from "@/components/scans/PieceMaking";
 import { ScanHandoff } from "@/components/scans/ScanHandoff";
 import { ScanViewer } from "@/components/scans/ScanViewer";
+import { SeenParts } from "@/components/scans/SeenParts";
 import { ToScale } from "@/components/scans/ToScale";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
+import { pieceReading } from "@/lib/pieceReadings";
 import { isSized, isUnnamed, neighbours, poseNote, scanHref, type Scan } from "@/lib/scans";
 import { sizeSentence, type ScanSize } from "@/lib/scansSizes";
+import type { CitedPiece } from "@/lib/scansView";
 
 const LINK = "text-indigo underline underline-offset-4 hover:text-indigo-hover";
 
@@ -99,9 +104,36 @@ function Neighbours({ piece }: { piece: string }) {
   );
 }
 
-export function ScanPiecePage({ scan }: { scan: Scan }) {
+function Contents({ made }: { made: boolean }) {
   return (
-    <article className="grid min-w-0 gap-6 pb-section">
+    <nav aria-label="On this page" className="border-t border-rule pt-4 font-ui text-ui" data-testid="piece-contents">
+      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+        <li>
+          <a href="#look" className={LINK}>
+            What to look for
+          </a>
+        </li>
+        {made ? (
+          <li>
+            <a href="#made" className={LINK}>
+              How such work is made
+            </a>
+          </li>
+        ) : null}
+        <li>
+          <a href="#kin" className={LINK}>
+            Pieces to compare
+          </a>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+export function ScanPiecePage({ scan, cited }: { scan: Scan; cited: CitedPiece }) {
+  const reading = pieceReading(scan.piece);
+  return (
+    <article className="grid min-w-0 gap-8 pb-section">
       <LeaveAsDocument />
       <header className="grid gap-2 pt-6">
         <TextLink href="/scans" standalone className="justify-self-start">
@@ -120,6 +152,14 @@ export function ScanPiecePage({ scan }: { scan: Scan }) {
           <Estimate scan={scan} />
         </div>
       </div>
+      <Contents made={cited.sources.length > 0} />
+      <SeenParts scan={scan} reading={reading} />
+      {reading.gap ? (
+        <p className="m-0 max-w-measure border-s-2 border-ink-1 ps-4 font-ui text-ui text-ink-1">{reading.gap}</p>
+      ) : null}
+      <PieceMaking scan={scan} reading={reading} cited={cited}>
+        <KinPieces kin={reading.kin} />
+      </PieceMaking>
       <Neighbours piece={scan.piece} />
     </article>
   );

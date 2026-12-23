@@ -1,0 +1,70 @@
+[
+  {
+    "piece": "sf-longpi-teapot",
+    "seen": [
+      "A round, dark grey teapot with a short spout and a knob on its lid. The cane handle rises as high again as the pot, so the piece is half dark weight and half open loop."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The handle",
+        "text": "A tall arch of cane, bound at each end where it meets the pot."
+      },
+      {
+        "side": "front",
+        "title": "The lugs",
+        "text": "Two small ears on the shoulder hold the cane."
+      },
+      {
+        "side": "front",
+        "title": "Lid and spout",
+        "text": "The knob sits at the centre of the lid, and the spout is short and rises to about the height of the lid."
+      },
+      {
+        "side": "left",
+        "title": "The body",
+        "text": "The body is wider than it is tall, and widest low down."
+      }
+    ],
+    "about": [
+      "Nizamabad-Black-Pottery#f86c7d2f-e619-427d-902a-220574aec66f",
+      "Nizamabad-Black-Pottery#1748b974-90d4-4914-9be2-acc12c85482a",
+      "Nizamabad-Black-Pottery#112bbc55-2b2f-4a6c-8150-aed8522cdb5e"
+    ],
+    "steps": [
+      {
+        "title": "Stone and clay",
+        "facts": [
+          "Nizamabad-Black-Pottery#3c76ec63-7148-4e49-baf7-ca1f9c969741",
+          "Nizamabad-Black-Pottery#369768b2-f048-4b08-a10b-2b96cbe3bbcb"
+        ]
+      },
+      {
+        "title": "A clean paste, dried slowly",
+        "facts": [
+          "Nizamabad-Black-Pottery#7f7dabee-4cd2-43cc-ba54-19178ad91830",
+          "Nizamabad-Black-Pottery#6c4b5bcf-7b1d-4376-a371-a279040ad03e"
+        ]
+      },
+      {
+        "title": "Polishing",
+        "facts": [
+          "Nizamabad-Black-Pottery#7e9402bd-f22c-400b-ab6e-7466302885a8"
+        ]
+      },
+      {
+        "title": "Bonfire and leaves",
+        "facts": [
+          "Nizamabad-Black-Pottery#7d65a700-695e-4040-b9e1-44d87ed14892"
+        ]
+      }
+    ],
+    "differ": [],
+    "kin": [
+      "miniature-pottery",
+      "black-elephant"
+    ],
+    "title": "Longpi pottery",
+    "gap": "KalaVigyan has no page for Longpi pottery yet. These lines come from the facts it holds beside Nizamabad’s black pottery."
+  }
+]

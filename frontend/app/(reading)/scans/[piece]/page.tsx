@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
 import { ScanPiecePage } from "@/components/scans/ScanPiecePage";
-import { SCANS, scanByPiece } from "@/lib/scans";
+import { scanByPiece } from "@/lib/scans";
+import { serverPiece } from "@/lib/scansServer";
 import { sizeSentence } from "@/lib/scansSizes";
 
 type Props = { params: Promise<{ piece: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return SCANS.map((scan) => ({ piece: scan.piece }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const scan = scanByPiece((await params).piece);
@@ -20,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
+  await connection();
   const scan = scanByPiece((await params).piece);
   if (!scan) notFound();
-  return <ScanPiecePage scan={scan} />;
+  return <ScanPiecePage scan={scan} cited={await serverPiece(scan.piece)} />;
 }

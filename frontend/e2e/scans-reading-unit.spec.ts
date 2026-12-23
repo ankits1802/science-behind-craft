@@ -1,0 +1,93 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { expect, test } from "@playwright/test";
+
+import { PIECE_READINGS, factAddresses, pieceReading } from "@/lib/pieceReadings";
+import { SCANS, isUnnamed, scanByPiece } from "@/lib/scans";
+import { citedPiece, craftOf, factsAt, scanFactPageShape, type FactPages } from "@/lib/scansView";
+import { SCAN_WAYS, citedWays } from "@/lib/scansWays";
+import { parseShape } from "@/lib/shape";
+
+import { scansPages } from "./scansSmokeApi";
+
+const PAGES: FactPages = new Map(
+  Object.entries(scansPages()).map(([slug, page]) => [slug, parseShape(scanFactPageShape, page, "ignore")])
+);
+const PLACES =
+  /udayagiri|assam|krishna?nagar|bankura|jaipur|nizamabad|kutch|ghurni|bareilly|tripura|longpi|manipur|bengal|gujarat|rajasthan/i;
+
+test("every scan has one reading, and it compares the piece only with other scans", () => {
+  expect(PIECE_READINGS.map((one) => one.piece).sort()).toEqual(SCANS.map((scan) => scan.piece).sort());
+  for (const { piece, kin } of PIECE_READINGS) {
+    expect(kin, piece).not.toContain(piece);
+    for (const other of kin) expect(scanByPiece(other), `${piece}: ${other}`).toBeDefined();
+  }
+});
+
+test("every fact a reading names is published, cited and shown with its source", () => {
+  for (const reading of PIECE_READINGS) {
+    const addresses = factAddresses(reading);
+    expect(new Set(addresses).size, reading.piece).toBe(addresses.length);
+    expect(factsAt(addresses, PAGES), reading.piece).toHaveLength(addresses.length);
+    const listed = citedPiece(reading, PAGES).sources.map((source) => source.id);
+    for (const fact of factsAt(addresses, PAGES))
+      for (const citation of fact.citations) expect(listed, fact.id).toContain(citation.sourceId);
+  }
+});
+
+test("a named piece is told only from its own craft’s facts, and an open scan says whose they are", () => {
+  for (const scan of SCANS) {
+    const crafts = new Set(factAddresses(pieceReading(scan.piece)).map(craftOf));
+    if (scan.craft) expect([...crafts], scan.piece).toEqual([scan.craft.slug]);
+  }
+  const teapot = pieceReading("sf-longpi-teapot");
+  expect(teapot.title).toBe("Longpi pottery");
+  for (const fact of factsAt(factAddresses(teapot), PAGES)) expect(fact.text).toContain("Longpi");
+});
+
+test("an unnamed piece borrows no craft or place in its own words or its facts", () => {
+  for (const scan of SCANS.filter(isUnnamed)) {
+    const reading = pieceReading(scan.piece);
+    const own = [...reading.seen, ...reading.parts.flatMap((part) => [part.title, part.text]), reading.gap ?? ""];
+    const facts = factsAt(factAddresses(reading), PAGES).map((fact) => fact.text);
+    for (const line of [...own, ...facts]) expect(line, scan.piece).not.toMatch(PLACES);
+    expect(Boolean(reading.material), scan.piece).toBe(facts.length > 0);
+  }
+  for (const way of citedWays(PAGES).ways) {
+    if (!way.pieces.some((piece) => isUnnamed(scanByPiece(piece)!))) continue;
+    for (const fact of way.facts) expect(fact.text, way.way).not.toMatch(PLACES);
+  }
+});
+
+test("a pin sits on the picture of the front it describes", () => {
+  for (const { piece, parts } of PIECE_READINGS)
+    for (const { side, title, pin } of parts) {
+      if (!pin) continue;
+      expect(side, `${piece}: ${title}`).toBe("front");
+      for (const share of pin) expect(share > 0 && share < 1, `${piece}: ${title}`).toBe(true);
+    }
+});
+
+test("a fact that is only a hypothesis, or carries no citation, is left out", () => {
+  const [address] = factAddresses(pieceReading("black-elephant"));
+  const page = PAGES.get(craftOf(address))!;
+  const changed = (change: object) =>
+    new Map([[craftOf(address), { ...page, claims: page.claims.map((claim) => ({ ...claim, ...change })) }]]);
+  expect(factsAt([address], PAGES)).toHaveLength(1);
+  expect(factsAt([address], changed({ level: "HYPOTHESIS" }))).toEqual([]);
+  expect(factsAt([address], changed({ citations: [] }))).toEqual([]);
+  expect(citedPiece(pieceReading("black-elephant"), new Map()).sources).toEqual([]);
+});
+
+test("each way in leads to pieces of the craft its facts tell, and skips a piece with nothing to tell", () => {
+  expect(citedWays(PAGES).ways).toHaveLength(SCAN_WAYS.length);
+  const led = SCAN_WAYS.flatMap((way) => way.pieces);
+  expect([...led, "harvest-guardian"].sort()).toEqual(SCANS.map((scan) => scan.piece).sort());
+});
+
+test("no reading claims a size nobody measured", () => {
+  const folder = join(__dirname, "..", "lib", "pieceReadings");
+  for (const name of readdirSync(folder))
+    expect(readFileSync(join(folder, name), "utf8"), name).not.toMatch(/\b(real|actual|true|life)[- ]size/i);
+});

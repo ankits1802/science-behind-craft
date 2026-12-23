@@ -1,0 +1,277 @@
+[
+  {
+    "piece": "hand-of-blue-blossoms",
+    "seen": [
+      "An open hand made to hang on a wall. The fingers are pale blue, the palm is deep blue, and a yellow line runs round the edge of the whole shape."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The flower",
+        "text": "Turquoise petals round a rust-red centre, in the middle of the palm.",
+        "pin": [
+          0.45,
+          0.65
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The leaves",
+        "text": "White leaves branch off on either side against the dark blue."
+      },
+      {
+        "side": "front",
+        "title": "The fingers",
+        "text": "Dark lines divide them, with small marks along each one."
+      },
+      {
+        "side": "left",
+        "title": "The relief",
+        "text": "From the side the flower and leaves are a little higher than the palm."
+      }
+    ],
+    "about": [
+      "Blue-Pottery-Of-Jaipur#943280a2-234a-5595-9aec-b2ea1aefa81d",
+      "Blue-Pottery-Of-Jaipur#98183211-0b27-55f7-ac82-c8be819be4c2"
+    ],
+    "steps": [
+      {
+        "title": "The dough",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#fd9035ea-bd0b-576a-8fb9-dd6885bba1ed"
+        ]
+      },
+      {
+        "title": "Into the mould",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#ae7df742-4a3f-5553-84a8-3bc1e146d159",
+          "Blue-Pottery-Of-Jaipur#cabbbe10-07fe-5e4a-bc47-e861b2994f9f",
+          "Blue-Pottery-Of-Jaipur#a069a372-c2e4-5cb2-be06-e2ed97f20e13"
+        ]
+      },
+      {
+        "title": "A white coat",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#d6bd5eac-62bf-557f-a596-c1bcff65710e"
+        ]
+      },
+      {
+        "title": "Drawing and colour",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#5f9e5900-4551-546a-a366-70f59e4104fb",
+          "Blue-Pottery-Of-Jaipur#99edc42b-b506-4591-86d1-61bf5fd9487e"
+        ]
+      },
+      {
+        "title": "Glaze and fire",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#89ee3b80-5a19-5900-9d7d-2024494d9424",
+          "Blue-Pottery-Of-Jaipur#5a67d571-41a4-5bb2-b4ce-d6e382bfc826"
+        ]
+      }
+    ],
+    "differ": [
+      "Blue-Pottery-Of-Jaipur#58c49cfa-ce54-5ba3-8331-b618ac7e586b",
+      "Blue-Pottery-Of-Jaipur#6dbbd10d-3f3c-57dd-902a-dd367edad6b3"
+    ],
+    "kin": [
+      "blue-floral-tile",
+      "blossom-bowl"
+    ]
+  },
+  {
+    "piece": "blue-floral-tile",
+    "seen": [
+      "A square of deep blue with a branch of flowers running corner to corner. Two open flowers answer each other across the middle, and two buds fill the corners they leave."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The upper flower",
+        "text": "White and turquoise petals, a yellow centre and a touch of coral.",
+        "pin": [
+          0.33,
+          0.32
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The lower flower",
+        "text": "The same flower again, turned. Small differences between the two are easy to find.",
+        "pin": [
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "side": "front",
+        "title": "A bud",
+        "text": "A closed coral bud on its stem.",
+        "pin": [
+          0.8,
+          0.17
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The border",
+        "text": "A white line and then a blue one frame the picture. The dark outlines inside vary in width."
+      },
+      {
+        "side": "left",
+        "title": "The edge",
+        "text": "The tile is thin, and its edges are not perfectly straight."
+      }
+    ],
+    "about": [
+      "Blue-Pottery-Of-Jaipur#45442d48-9e10-5eab-846e-9a47b97cf0a5",
+      "Blue-Pottery-Of-Jaipur#2ac1c746-383a-50be-8e61-776c063313bc"
+    ],
+    "steps": [
+      {
+        "title": "The dough",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#d17e84b4-ee39-57d4-8a0a-3a968d0a6bde"
+        ]
+      },
+      {
+        "title": "Flattened and moulded",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#a254ed53-3ce1-51c9-b76f-792af498908f",
+          "Blue-Pottery-Of-Jaipur#489d9a6b-005d-4398-86ab-3919bdcb60dd"
+        ]
+      },
+      {
+        "title": "Closing the cracks",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#9ad56bb8-44cb-49d4-af06-3ac8d7632cc4"
+        ]
+      },
+      {
+        "title": "Outline first, then colour",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#5f9e5900-4551-546a-a366-70f59e4104fb",
+          "Blue-Pottery-Of-Jaipur#3fe08915-d921-5325-bcea-77632f137580"
+        ]
+      },
+      {
+        "title": "Glaze, sun and kiln",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#89ee3b80-5a19-5900-9d7d-2024494d9424",
+          "Blue-Pottery-Of-Jaipur#60036253-ab41-5260-84d6-6ebbe2e34e11",
+          "Blue-Pottery-Of-Jaipur#d4d26f09-ee70-5020-bd62-b3442457eff6"
+        ]
+      }
+    ],
+    "differ": [
+      "Blue-Pottery-Of-Jaipur#2e6b307b-1c1d-5912-8d95-43cff8b91f9a",
+      "Blue-Pottery-Of-Jaipur#165ca232-18ef-5571-85fc-083c7e2ecec3"
+    ],
+    "kin": [
+      "hand-of-blue-blossoms",
+      "blossom-bowl"
+    ]
+  },
+  {
+    "piece": "blossom-bowl",
+    "seen": [
+      "An oval bowl shown standing on its rim, so the painted inside faces you. Two dark blue flowers sit one above the other on turquoise, with white leaves curling between them."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The upper flower",
+        "text": "Dark blue petals, painted close to the rim.",
+        "pin": [
+          0.57,
+          0.2
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The lower flower",
+        "text": "The second flower, near the other end of the oval.",
+        "pin": [
+          0.55,
+          0.78
+        ]
+      },
+      {
+        "side": "front",
+        "title": "A bud",
+        "text": "One of two buds marked with small brown diamonds.",
+        "pin": [
+          0.24,
+          0.5
+        ]
+      },
+      {
+        "side": "front",
+        "title": "A pale patch",
+        "text": "Near the top rim the turquoise turns pale and speckled.",
+        "pin": [
+          0.6,
+          0.08
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The white line",
+        "text": "A thin line follows the rim all the way round."
+      },
+      {
+        "side": "left",
+        "title": "How shallow it is",
+        "text": "From the side the bowl is only a slight curve."
+      }
+    ],
+    "about": [
+      "Blue-Pottery-Of-Jaipur#2ac1c746-383a-50be-8e61-776c063313bc",
+      "Blue-Pottery-Of-Jaipur#a78353ef-7508-5aec-8f27-ca57cb8e7058"
+    ],
+    "steps": [
+      {
+        "title": "Quartz, glass and gum",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#fd9035ea-bd0b-576a-8fb9-dd6885bba1ed"
+        ]
+      },
+      {
+        "title": "Shaped in a mould",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#a254ed53-3ce1-51c9-b76f-792af498908f",
+          "Blue-Pottery-Of-Jaipur#cabbbe10-07fe-5e4a-bc47-e861b2994f9f",
+          "Blue-Pottery-Of-Jaipur#a069a372-c2e4-5cb2-be06-e2ed97f20e13"
+        ]
+      },
+      {
+        "title": "White ground, then painting",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#d6bd5eac-62bf-557f-a596-c1bcff65710e",
+          "Blue-Pottery-Of-Jaipur#5f9e5900-4551-546a-a366-70f59e4104fb"
+        ]
+      },
+      {
+        "title": "Glaze",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#89ee3b80-5a19-5900-9d7d-2024494d9424",
+          "Blue-Pottery-Of-Jaipur#60036253-ab41-5260-84d6-6ebbe2e34e11"
+        ]
+      },
+      {
+        "title": "Slow cooling",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#c1a4d501-9861-55f6-a01d-57fdfe66c814"
+        ]
+      }
+    ],
+    "differ": [
+      "Blue-Pottery-Of-Jaipur#58c49cfa-ce54-5ba3-8331-b618ac7e586b",
+      "Blue-Pottery-Of-Jaipur#6dbbd10d-3f3c-57dd-902a-dd367edad6b3"
+    ],
+    "kin": [
+      "hand-of-blue-blossoms",
+      "blue-floral-tile"
+    ]
+  }
+]

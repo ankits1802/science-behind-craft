@@ -1,0 +1,477 @@
+[
+  {
+    "piece": "bamboo-frame-on-table",
+    "seen": [
+      "An open box of bamboo on four legs. There are no walls: each side is only a ring of eight short lengths, set inside a square."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The eight-sided rings",
+        "text": "Follow one ring and count its lengths. The same ring repeats on every side."
+      },
+      {
+        "side": "front",
+        "title": "The legs",
+        "text": "Four uprights carry the frame and run on down to the table."
+      },
+      {
+        "side": "front",
+        "title": "The poles below",
+        "text": "More lengths lie across under the frame."
+      }
+    ],
+    "about": [
+      "Cane-Bamboo-Craft#eba39c16-9610-576f-b4d8-78172147695b",
+      "Cane-Bamboo-Craft#e80d6a2b-aacf-5a5a-b19f-729dc5ef7751"
+    ],
+    "steps": [
+      {
+        "title": "Cutting to length",
+        "facts": [
+          "Bareilly-Cane-Bamboo-Craft#923033c5-af4c-5fd4-81f4-9625aa43e431"
+        ]
+      },
+      {
+        "title": "Straightening and bending",
+        "facts": [
+          "Cane-Bamboo-Craft#4758e914-da3f-5ed2-92e5-b9734cdacfd0",
+          "Bareilly-Cane-Bamboo-Craft#dbf22725-80ac-5f2f-9ff7-231d9176ccae"
+        ]
+      },
+      {
+        "title": "Along the culm and at the nodes",
+        "facts": [
+          "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954",
+          "Cane-Bamboo-Craft#f8919d61-cad2-5a42-af03-76c3db50065d"
+        ]
+      }
+    ],
+    "differ": [
+      "Cane-Bamboo-Craft#5a8d52e6-df53-5865-bb67-ffb2cf7565fc",
+      "Cane-Bamboo-Craft#edbf528f-9a5e-547c-9c15-8f4d22ef9cc9"
+    ],
+    "kin": [
+      "bamboo-sentinel",
+      "bamboo-stand"
+    ],
+    "material": "bamboo"
+  },
+  {
+    "piece": "bamboo-sentinel",
+    "seen": [
+      "Two bamboo poles standing on a short, thick length laid on its side. From a small arm near the top hangs a cylinder with holes through it, like a lantern."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The nodes",
+        "text": "Rings cross each pole at intervals. They are the bamboo’s own joints."
+      },
+      {
+        "side": "front",
+        "title": "The base",
+        "text": "The thick length below lies across the feet.",
+        "pin": [
+          0.5,
+          0.85
+        ]
+      },
+      {
+        "side": "front",
+        "title": "The hanging cylinder",
+        "text": "You can see through its holes. Turn it and they line up and part again."
+      },
+      {
+        "side": "left",
+        "title": "The hollow end",
+        "text": "From the side you look straight into the open end of the base."
+      },
+      {
+        "side": "left",
+        "title": "The feet",
+        "text": "Two half-rounds of split bamboo stop the base from rolling."
+      }
+    ],
+    "about": [
+      "Cane-Bamboo-Craft#eba39c16-9610-576f-b4d8-78172147695b",
+      "Cane-Bamboo-Craft#8d90ac2c-f47d-52a6-899f-16fc05f3f4cf"
+    ],
+    "steps": [
+      {
+        "title": "Cutting and splitting",
+        "facts": [
+          "Bareilly-Cane-Bamboo-Craft#e5913f0e-87ef-5539-970f-69ba27168e2a"
+        ]
+      },
+      {
+        "title": "Why the node matters",
+        "facts": [
+          "Cane-Bamboo-Craft#f8919d61-cad2-5a42-af03-76c3db50065d"
+        ]
+      },
+      {
+        "title": "A hard skin",
+        "facts": [
+          "Cane-Bamboo-Craft#447641bc-4f14-53dc-824e-dea91ab42c20",
+          "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954"
+        ]
+      },
+      {
+        "title": "Smoke and water",
+        "facts": [
+          "Cane-Bamboo-Craft#0476cd63-822f-5a17-8855-c96e18b3614a",
+          "Cane-Bamboo-Craft#661a6288-7f94-54dd-933e-0cb0cc92da71"
+        ]
+      }
+    ],
+    "differ": [
+      "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
+    ],
+    "kin": [
+      "bamboo-stand",
+      "bamboo-frame-on-table"
+    ],
+    "material": "bamboo"
+  },
+  {
+    "piece": "bamboo-stand",
+    "seen": [
+      "One thick length of bamboo held up high on a post and two thin, curved legs. The legs are very light beside the cylinder they help to steady."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The post",
+        "text": "A single upright carries the weight of the cylinder down the middle."
+      },
+      {
+        "side": "front",
+        "title": "The curved legs",
+        "text": "There are two, one on each side of the post, spreading as they go down, with a thin bar across them."
+      },
+      {
+        "side": "left",
+        "title": "The raised band",
+        "text": "A band of low relief goes round the upper part of the cylinder. Keep turning: it changes as it goes."
+      },
+      {
+        "side": "above",
+        "title": "Three feet",
+        "text": "From above, the post and the two legs reach out like a tripod."
+      }
+    ],
+    "about": [
+      "Cane-Bamboo-Craft#eba39c16-9610-576f-b4d8-78172147695b",
+      "Cane-Bamboo-Craft#8d90ac2c-f47d-52a6-899f-16fc05f3f4cf"
+    ],
+    "steps": [
+      {
+        "title": "Bending with heat",
+        "facts": [
+          "Cane-Bamboo-Craft#4758e914-da3f-5ed2-92e5-b9734cdacfd0",
+          "Bareilly-Cane-Bamboo-Craft#dbf22725-80ac-5f2f-9ff7-231d9176ccae"
+        ]
+      },
+      {
+        "title": "Smoothing the skin",
+        "facts": [
+          "Bareilly-Cane-Bamboo-Craft#7eb5c723-3b04-5700-b7e8-673d9a2413f2",
+          "Cane-Bamboo-Craft#447641bc-4f14-53dc-824e-dea91ab42c20"
+        ]
+      },
+      {
+        "title": "Strong on the outside",
+        "facts": [
+          "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954"
+        ]
+      },
+      {
+        "title": "Making it last",
+        "facts": [
+          "Cane-Bamboo-Craft#661a6288-7f94-54dd-933e-0cb0cc92da71",
+          "Cane-Bamboo-Craft#924abed4-74b5-5729-8146-b95e5406449b"
+        ]
+      }
+    ],
+    "differ": [
+      "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
+    ],
+    "kin": [
+      "bamboo-sentinel",
+      "bamboo-frame-on-table"
+    ],
+    "material": "bamboo"
+  },
+  {
+    "piece": "wooden-spoon",
+    "seen": [
+      "A wooden spoon stood on end, bowl at the top. The bowl is deep and oval. The handle starts plain and then opens into a pattern of holes."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The bowl",
+        "text": "Deep and oval, with a thin rim."
+      },
+      {
+        "side": "front",
+        "title": "Where the pattern starts",
+        "text": "Just below the middle the solid handle gives way to openwork.",
+        "pin": [
+          0.5,
+          0.6
+        ]
+      },
+      {
+        "side": "left",
+        "title": "The curve",
+        "text": "From the side the spoon is thin and bends slightly from bowl to handle."
+      },
+      {
+        "side": "back",
+        "title": "The holes",
+        "text": "From behind the pattern is the same, so the holes go right through."
+      }
+    ],
+    "about": [
+      "Udayagiri-Wooden-Cutlery#6191fa2d-4496-4e38-9399-ccc8c3f47824"
+    ],
+    "steps": [
+      {
+        "title": "Reading the grain",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#5ee0fe6a-fb2b-4fb6-a521-eb764fe7bc24",
+          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c"
+        ]
+      },
+      {
+        "title": "Drying without splits",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#99718521-c379-4478-9084-299ef0278fde",
+          "Udayagiri-Wooden-Cutlery#65c582f8-bc55-4a91-a0b7-852bb301c590"
+        ]
+      },
+      {
+        "title": "A smooth surface",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#f3f3312f-8276-48ee-8154-6c4d24dc1452",
+          "Udayagiri-Wooden-Cutlery#7463bc73-c9b1-45be-b82e-2f377a6bc1b9"
+        ]
+      },
+      {
+        "title": "Oil or varnish",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#027c38c1-dba0-4930-8772-d2d2d0d7f599",
+          "Udayagiri-Wooden-Cutlery#61cdf9c6-5009-4fe5-966b-3524bb88ee07"
+        ]
+      }
+    ],
+    "differ": [],
+    "kin": [
+      "ganesha",
+      "ganesha-statue"
+    ],
+    "material": "wood"
+  },
+  {
+    "piece": "harvest-guardian",
+    "seen": [
+      "A woman in a red sari sits with her knees apart and a tray of grain held low between them. Four bowls of grain stand in front of her, two on each side, and more lies loose on the dark board. Everything in the scene is about the one task in her hands.",
+      "The bowls are laid out as evenly as the corners of a square, and the figure is not: her head turns a little, one sleeve is white and the other hidden, and the edge of the sari that covers her hair is darker than the rest."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The tray",
+        "text": "It is flat and open at the front, with grain spread across it, and both hands hold it.",
+        "pin": [
+          0.5,
+          0.6
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Bowls on one side",
+        "text": "Two bowls stand one behind the other by her foot.",
+        "pin": [
+          0.17,
+          0.78
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Bowls on the other side",
+        "text": "The second pair matches the first.",
+        "pin": [
+          0.85,
+          0.72
+        ]
+      },
+      {
+        "side": "front",
+        "title": "Loose grain",
+        "text": "Some lies on the board as if it had just been spilled.",
+        "pin": [
+          0.55,
+          0.88
+        ]
+      },
+      {
+        "side": "left",
+        "title": "How she sits",
+        "text": "From the side her back is upright and the tray slopes down and away from her, towards the loose grain."
+      },
+      {
+        "side": "back",
+        "title": "The sari",
+        "text": "The cloth covers her head and falls over both knees. A white-patterned sleeve shows on one arm."
+      },
+      {
+        "side": "above",
+        "title": "The whole layout",
+        "text": "From above, the tray, the four bowls and the loose grain are all in view at once, and she sits behind them at the edge of the board."
+      }
+    ],
+    "about": [],
+    "steps": [],
+    "differ": [],
+    "kin": [
+      "the-basket-weaver",
+      "festival-dancers"
+    ],
+    "gap": "The workshop has not named this piece’s craft or place, so we tell no making here. When it does, the steps will follow with their sources."
+  },
+  {
+    "piece": "ganesha",
+    "seen": [
+      "A flat upright panel with Ganesha standing out from it in relief, above a ridged base. It is a picture to be faced: everything is on one side."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The raised trunk",
+        "text": "It lifts up and away to one side of the panel."
+      },
+      {
+        "side": "front",
+        "title": "The fan on the other side",
+        "text": "Low down, a curling shape like a bird’s spread tail balances the trunk."
+      },
+      {
+        "side": "front",
+        "title": "The base",
+        "text": "Upright ridges run along it, with a round boss at the centre."
+      },
+      {
+        "side": "left",
+        "title": "The depth",
+        "text": "From the side you can judge how far the figure stands off the panel."
+      },
+      {
+        "side": "back",
+        "title": "The back",
+        "text": "Flat and plain."
+      }
+    ],
+    "about": [
+      "Udayagiri-Wooden-Cutlery#6191fa2d-4496-4e38-9399-ccc8c3f47824"
+    ],
+    "steps": [
+      {
+        "title": "Reading the grain",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c",
+          "Udayagiri-Wooden-Cutlery#c7228b65-da6a-422a-affd-ec5102608fc1"
+        ]
+      },
+      {
+        "title": "Drying",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#b19524a4-2802-45f1-b8e8-11aa368466e6",
+          "Udayagiri-Wooden-Cutlery#65c582f8-bc55-4a91-a0b7-852bb301c590"
+        ]
+      },
+      {
+        "title": "Sanding",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#7463bc73-c9b1-45be-b82e-2f377a6bc1b9",
+          "Udayagiri-Wooden-Cutlery#f3f3312f-8276-48ee-8154-6c4d24dc1452"
+        ]
+      }
+    ],
+    "differ": [],
+    "kin": [
+      "ganesha-statue",
+      "mud-ganesha",
+      "black-ganesha-statue"
+    ],
+    "material": "wood"
+  },
+  {
+    "piece": "ganesha-statue",
+    "seen": [
+      "A small seated Ganesha with four arms, on a base of lotus petals, with a scalloped halo behind the head. Unlike the panel, this one is worked on every side."
+    ],
+    "parts": [
+      {
+        "side": "front",
+        "title": "The four arms",
+        "text": "Two reach forward and two are raised beside the head."
+      },
+      {
+        "side": "front",
+        "title": "The lotus base",
+        "text": "Petals run round the seat in a ring."
+      },
+      {
+        "side": "left",
+        "title": "The halo",
+        "text": "From the side the halo is a thin plate that stands up behind the head, the highest part of the piece."
+      },
+      {
+        "side": "back",
+        "title": "Behind the halo",
+        "text": "Rings, one inside another, fill the side a viewer rarely sees."
+      },
+      {
+        "side": "back",
+        "title": "The cloth",
+        "text": "Lines of drapery cross the shoulders and gather at the seat."
+      }
+    ],
+    "about": [
+      "Udayagiri-Wooden-Cutlery#6191fa2d-4496-4e38-9399-ccc8c3f47824"
+    ],
+    "steps": [
+      {
+        "title": "Why the grain matters",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#5ee0fe6a-fb2b-4fb6-a521-eb764fe7bc24",
+          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c"
+        ]
+      },
+      {
+        "title": "Drying",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#99718521-c379-4478-9084-299ef0278fde",
+          "Udayagiri-Wooden-Cutlery#e80d4e26-a02f-423d-b3ad-f352cc8573bb"
+        ]
+      },
+      {
+        "title": "Finishing",
+        "facts": [
+          "Udayagiri-Wooden-Cutlery#7463bc73-c9b1-45be-b82e-2f377a6bc1b9",
+          "Udayagiri-Wooden-Cutlery#61cdf9c6-5009-4fe5-966b-3524bb88ee07"
+        ]
+      }
+    ],
+    "differ": [],
+    "kin": [
+      "ganesha",
+      "twin-clay-ganeshas",
+      "mud-ganesha"
+    ],
+    "material": "wood"
+  }
+]
