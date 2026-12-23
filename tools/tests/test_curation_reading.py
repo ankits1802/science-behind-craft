@@ -12,10 +12,18 @@ from curation_support import REPO, SOURCES, FakeHttp, fetched, pdf_with_text
 from curation.fetching import rendered
 from curation.polite import FetchFailed, PoliteHttp
 from curation.reading import TEXT_MAX_CHARS, ReadFailed, content_type_of, read_source, source_text
-from curation.wayback import latest_snapshot, latest_snapshot_query, raw_snapshot_url
+from curation.wayback import (
+    capture_digest_query,
+    latest_snapshot,
+    latest_snapshot_query,
+    raw_snapshot_url,
+)
 
 LIVE = "https://example.org/test/resist"
 SNAPSHOT = "https://web.archive.org/web/20250101000000id_/https://example.org/test/resist"
+HELD_CAPTURE = "https://web.archive.org/web/20250101000000/https://example.org/test/resist"
+OTHER_CAPTURE = "https://web.archive.org/web/20230505000000/https://example.org/test/resist"
+OTHER_RAW = "https://web.archive.org/web/20230505000000id_/https://example.org/test/resist"
 REGISTRY_PAGE = REPO / "backend" / "tests" / "fetcher" / "fixtures" / "registry-details.html"
 LAST_DOCUMENT_ROW = "| 4 | 9001 - Form GI-1 of the resist print - 15-10-2025 | 15-10-2025 | |"
 ARTICLE_LINES = [
@@ -108,6 +116,60 @@ def test_a_snapshot_url_is_read_directly_in_its_raw_form() -> None:
     http = FakeHttp({SNAPSHOT: fetched(SNAPSHOT, article(), "text/html")})
     reading = read_source(http, "http://web.archive.org/web/20250101000000/https://example.org/test/resist")
     assert (reading.route, reading.read_url) == ("ARCHIVE", SNAPSHOT)
+
+
+def digests(held: str | None, other: str | None, *, served: str = OTHER_RAW) -> FakeHttp:
+    def index(timestamp: str, digest: str | None) -> bytes:
+        rows = [["timestamp", "digest"], [timestamp, digest]] if digest else []
+        return json.dumps(rows).encode()
+
+    return FakeHttp(
+        {
+            capture_digest_query(HELD_CAPTURE): fetched("cdx", index("20250101000000", held)),
+            capture_digest_query(OTHER_CAPTURE): fetched("cdx", index("20230505000000", other)),
+            OTHER_RAW: fetched(served, article(), "text/html"),
+        }
+    )
+
+
+def test_an_archive_address_is_read_from_another_capture_of_the_same_file() -> None:
+    http = digests("SAME", "SAME")
+    reading = read_source(http, HELD_CAPTURE, archived_url=OTHER_CAPTURE)
+    assert (reading.route, reading.url, reading.read_url) == ("ARCHIVE", HELD_CAPTURE, OTHER_RAW)
+    assert ARTICLE_LINES[0] in reading.lines
+    assert http.asked == [capture_digest_query(HELD_CAPTURE), capture_digest_query(OTHER_CAPTURE), OTHER_RAW]
+
+
+@pytest.mark.parametrize(
+    ("held", "other", "reason"),
+    [
+        ("SAME", "CHANGED", "is another file: digest CHANGED, not SAME"),
+        ("SAME", None, f"gives no digest for this capture: {OTHER_CAPTURE}"),
+        (None, "SAME", f"gives no digest for this capture: {HELD_CAPTURE}"),
+        (None, None, "gives no digest for this capture"),
+    ],
+)
+def test_another_capture_is_refused_unread_unless_both_digests_are_known_and_equal(
+    held: str | None, other: str | None, reason: str
+) -> None:
+    http = digests(held, other)
+    with pytest.raises(ReadFailed) as failure:
+        read_source(http, HELD_CAPTURE, archived_url=OTHER_CAPTURE)
+    assert reason in failure.value.reasons[0]
+    assert OTHER_RAW not in http.asked
+
+
+def test_an_archive_address_that_names_itself_as_its_copy_is_read_directly() -> None:
+    http = FakeHttp({SNAPSHOT: fetched(SNAPSHOT, article(), "text/html")})
+    assert read_source(http, HELD_CAPTURE, archived_url=SNAPSHOT).read_url == SNAPSHOT
+    assert http.asked == [SNAPSHOT]
+
+
+def test_another_capture_is_refused_when_the_archive_serves_a_third_one() -> None:
+    http = digests("SAME", "SAME", served=SNAPSHOT)
+    with pytest.raises(ReadFailed) as failure:
+        read_source(http, HELD_CAPTURE, archived_url=OTHER_CAPTURE)
+    assert failure.value.reasons == [f"archive: the Wayback Machine served another capture: {SNAPSHOT}"]
 
 
 def test_fetch_output_numbers_every_line() -> None:

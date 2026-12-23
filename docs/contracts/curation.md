@@ -441,6 +441,10 @@ already meets every item; the checker catches some, the critic the rest.
   text layer that reads as noise, decision 0272), the
   source's `archivedUrl`, else the latest Wayback Machine capture with status 200 (the CDX
   index), is read in its raw form (`<timestamp>id_`).
+- When a source's `url` is itself a Wayback Machine capture, that capture is read. With an
+  `archivedUrl` naming another capture, that one is read instead, only when the CDX index gives both
+  captures the same digest (one file, byte for byte) and the archive serves the capture asked for. A
+  digest that differs or is not given refuses the source (`reading._read_same_file`).
 - HTML tables, read by the fetcher's extraction itself (`app.fetcher.table_rows`, decision 0273,
   which moved them there from `tools/curation/tables.py` so the live gate and the nightly upkeep
   read the same text): trafilatura keeps some tables and drops others (the GI registry's
