@@ -1,6 +1,6 @@
 # Bidriware (Bidar, Karnataka): state
 
-**Phase:** BUILT and integrated 2026-12-23; draft pull request 375. Next: a fresh reviewer. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"; built alongside Agates-Of-Cambay and Mahabalipuram-Stone-Sculpture. **Branch:** `craft/Bidriware`. Worktree `C:/dev/IIT/kv-bdr`.
+**Phase:** FIX ROUND 1 done 2026-12-23 after the first review (`review-round1.md`: 16 pass, 6 fail); draft pull request 375. Next: a fresh reviewer. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"; built alongside Agates-Of-Cambay and Mahabalipuram-Stone-Sculpture. **Branch:** `craft/Bidriware`. Worktree `C:/dev/IIT/kv-bdr`.
 
 ## Held at start
 
@@ -18,6 +18,29 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 | 2026-12-23 | SETTLE | not counted | not counted | Every outcome of the three lanes read. 60 facts sent: 43 published, 3 waiting, 14 refused. 430 facts on the page, enough for about 561 of 903 sentences. 63 figures stand, 15 in part, 4 fall back. 5 chapters at target. 64 usable pictures. Census tables read from the page images. Log: `research-settle.md` |
 | 2026-12-23 | THIRD WAVE | not counted | not counted | 100 facts sent: 57 published, 12 waiting, 31 refused (29 by NOVELTY, 2 by an archive time-out). 487 facts on the page from 91 sources, enough for about 637 of 903 sentences. 64 figures stand, 14 in part, 4 fall back. 15 of 15 web searches used. Logs: `research-third.md`, `repairs.md`, `waiting.md` |
 | 2026-12-23 | INTEGRATION | not counted | not counted | Three lanes merged; 591 cited sentences, 107 sources (18 of them the kin pages'), 79 numbered figures, 41 scripts. Commit 2da2d879, run 51271517304: every hard gate passes |
+| 2026-12-23 | FIX ROUND 1 | not counted | not counted | The review's 6 must, 14 should and the small defects worked through. 20 chapters (chapter 10 folded into 9), 75 numbered figures, 591 cited sentences. RUNLINE |
+
+## Fix round 1, 2026-12-23
+
+**File numbers.** Chapter 10 (the tools) went into chapter 9, so every chapter file from `11-keeping.html` on is one number ahead of the chapter a reader sees. The names were left. Figure numbers below are the new ones.
+
+**1813, on purpose.** No year on the page rests on c5a838de: its 1817 is a reprint's. The five families stand in Fig. 64 with 1813, from a new fact, 0529b3f2, whose quotes carry the year and Dr Heyné's name. The figure of five flowers is gone.
+
+**Four facts were published this round** through propose_facts; the gates approved them without a person: 9295485c (Shah Rasheed Ahmed Quadri, born 1955, began at ten), a17af32b (third generation; the grandfather, Shah Mohammed Quadri, was the first), 0529b3f2, 7b24db2c (the paste of 1813: sal ammoniac and saltpetre earth in equal parts). A fifth, on iron, was refused, so the page does not use it.
+
+**Names.** Shah Rasheed Ahmed Quadri is one man in NewsMeter, The South First, Sahapedia and the Padma list. Rasheed Qadri and Majeed Qadri, the brothers in Deccan Herald, stand apart: no fact joins them to him, and the page suggests nothing.
+
+**The first step as an equation (D16).** Left out. 65fc81c9, 2c236211 and 47dfb013 describe zinc dissolving in ammonium chloride in words; none writes it out. A corrosion text would settle it, such as X. G. Zhang, *Corrosion and Electrochemistry of Zinc* (1996). It was not opened.
+
+**What the makers' chapter lacks.** No openly licensed portrait of a named maker and no recorded voice was found. Fig. 62 says so.
+
+**Gone, and where the facts went.** `fig-taste` into `fig-clay-inside`; `fig-purnea` into `fig-towns`; `fig-five-families` into `fig-makers-count`; `fig-file-life` into `fig-kit`; the density bars of `fig-kilo`, the scales of `fig-silver` and the dots of `fig-exposure` into sentences. `fig-kilo` now opens chapter 4 with the bowl's grey foot.
+
+**Still told twice.** 5daf44e5 and 20a90641 stand in the masthead and once more at home. That is the masthead's retelling.
+
+**Read from a photograph, not from a source.** The bands of script on the Met's huqqa base (Fig. 5): its page refuses automated readers, so there is no fact, and the caption says where the words come from.
+
+**Swept over the whole page by script.** Every name and year inside a cited sentence against its quotes and its source record. It found one the review had not: Jagdish Mittal's name in Fig. 11, now gone. Years of publication come from the source records, not from quotes.
 
 ## Integration, 2026-12-23
 
@@ -35,4 +58,4 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 
 **For the lead.** Fact c5a838de still says 1817; the account was printed in 1813. An editor must correct it. The page gives 1813 where a year is needed.
 
-**Not verified.** Dark at 1440 was measured by the runner but its pictures are not in the artifact, so nobody has looked at it. No one has tried the page on a real phone or with a screen reader.
+**Not verified.** Dark at 1440 was looked at in fix round 1, on a throwaway branch that forced the theme. No one has tried the page on a real phone or with a screen reader.
