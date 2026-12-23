@@ -11,6 +11,19 @@ const COLUMN_WIDTH = 78;
 const COLUMNS = [-3, -2, -1, 0, 1, 2, 3];
 const PETALS = [0, 60, 120, 180, 240, 300];
 const FOLDS = [-150, -95, -52, -8, 38, 84, 130, 176, 222, 270, 318, 360];
+const DIAGONALS = [
+  [-30, -30],
+  [30, -30],
+  [-30, 30],
+  [30, 30]
+] as const;
+const TRAIL = [
+  [-21, -16],
+  [-28, -4],
+  [-29, 10],
+  [-23, 23],
+  [-12, 32]
+] as const;
 const DOTS = [
   [0, -24],
   [-12, -12],
@@ -27,8 +40,12 @@ function Shape({ motif, ground }: { motif: ClothMark["motif"]; ground: string })
   if (motif === "star") {
     return (
       <>
-        <polygon points={starPoints(0, 0, 28, 15)} />
-        <circle r="7" fill={ground} />
+        <polygon points={starPoints(0, 0, 29, 17)} />
+        <polygon points={starPoints(0, 0, 17, 9)} fill={ground} />
+        <circle r="5" />
+        {DIAGONALS.map(([x, y]) => (
+          <circle key={`${x} ${y}`} cx={x} cy={y} r="2.6" />
+        ))}
       </>
     );
   }
@@ -36,16 +53,26 @@ function Shape({ motif, ground }: { motif: ClothMark["motif"]; ground: string })
     return (
       <>
         <path d="M-3 28 C-25 26 -27 0 -9 -13 C3 -22 16 -20 15 -31 C29 -12 26 25 -3 28 Z" />
-        <circle cx="-3" cy="8" r="6" fill={ground} />
+        <path d="M-3 21 C-18 19 -19 2 -6 -7 C2 -12 9 -12 13 -17 C18 -2 15 20 -3 21 Z" fill={ground} />
+        <path d="M-3 16 C-12 14 -13 4 -4 -2 C2 -5 7 -6 10 -9 C12 2 9 15 -3 16 Z" />
+        <circle cx="-1" cy="7" r="2.6" fill={ground} />
+        {TRAIL.map(([x, y]) => (
+          <circle key={`${x} ${y}`} cx={x} cy={y} r="2.1" />
+        ))}
       </>
     );
   }
   return (
     <>
       {PETALS.map((angle) => (
-        <ellipse key={angle} cx="0" cy="-15" rx="7.5" ry="12.5" transform={`rotate(${angle})`} />
+        <g key={angle} transform={`translate(0 -8) rotate(${angle})`}>
+          <path d="M0 -4 C9 -9 9 -19 0 -24 C-9 -19 -9 -9 0 -4 Z" />
+          <path d="M0 -9 C3 -12 3 -16 0 -19 C-3 -16 -3 -12 0 -9 Z" fill={ground} />
+        </g>
       ))}
-      <circle r="4.5" fill={ground} />
+      <circle cy="-8" r="3.4" />
+      <path d="M-1.4 14 H1.4 C1 20 1 26 0 32 C-1 26 -1 20 -1.4 14 Z" />
+      <path d="M1 29 C8 28 15 23 18 14 C9 15 2 20 1 29 Z M-1 29 C-8 28 -15 23 -18 14 C-9 15 -2 20 -1 29 Z" />
     </>
   );
 }
@@ -99,9 +126,9 @@ export function ClothDrawing({ drawing }: { drawing: Cloth }) {
   return (
     <svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" className="kv-change-art" aria-hidden focusable="false">
       <defs>
-        <pattern id={`${id}w`} width="4" height="4" patternUnits="userSpaceOnUse">
-          <path d="M0 1 H4 M1 0 V4" stroke="black" strokeOpacity=".09" strokeWidth=".7" />
-          <path d="M0 3 H4 M3 0 V4" stroke="white" strokeOpacity=".1" strokeWidth=".7" />
+        <pattern id={`${id}w`} width="2.4" height="2.4" patternUnits="userSpaceOnUse">
+          <path d="M0 .6 H2.4 M.6 0 V2.4" stroke="black" strokeOpacity=".06" strokeWidth=".5" />
+          <path d="M0 1.8 H2.4 M1.8 0 V2.4" stroke="white" strokeOpacity=".09" strokeWidth=".5" />
         </pattern>
         <pattern id={`${id}s`} width="34" height="31" patternUnits="userSpaceOnUse">
           <g fill="var(--dye-mud)" fillOpacity=".8">

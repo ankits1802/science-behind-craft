@@ -13,7 +13,7 @@ function ChangeLane({ lane, step, priority }: { lane: ChangeLaneView; step: numb
   return (
     <figure className="kv-change-lane" data-testid="science-lane">
       <p className="font-reading text-body text-ink-1">{lane.name}</p>
-      <div className="kv-change-panels">
+      <div className="kv-change-panels" data-section={lane.states.some((state) => state.drawing && state.drawing.kind.endsWith("mould")) || undefined}>
         {lane.states.map((state, at) => (
           <div key={state.label} className="kv-change-panel" data-shown={at === shown}>
             <ChangePanel state={state} priority={priority} />

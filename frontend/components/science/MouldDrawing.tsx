@@ -64,7 +64,7 @@ function MirrorMould({ stage, strata }: { stage: Mould["stage"]; strata: string 
 export function MouldDrawing({ drawing }: { drawing: Mould }) {
   const id = `mould${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
-    <svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" className="kv-change-art" aria-hidden focusable="false">
+    <svg viewBox={drawing.kind === "wax-mould" ? "8 -4 224 296" : "44 4 152 292"} preserveAspectRatio="xMidYMid meet" className="kv-change-art" aria-hidden focusable="false">
       <defs>
         <pattern id={`${id}h`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <path d="M0 3 H6" stroke="var(--ink-2)" strokeWidth="1.2" />
@@ -80,7 +80,7 @@ export function MouldDrawing({ drawing }: { drawing: Mould }) {
 
 export function CastDisc() {
   return (
-    <svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" className="kv-change-art" aria-hidden focusable="false">
+    <svg viewBox="0 30 240 240" preserveAspectRatio="xMidYMid slice" className="kv-change-art" aria-hidden focusable="false">
       <ellipse cx="124" cy="153" rx="78" ry="98" fill="var(--ink-1)" />
       <ellipse cx="118" cy="150" rx="78" ry="98" fill="color-mix(in srgb, var(--ink-3) 45%, var(--raised))" stroke="var(--ink-1)" strokeWidth="1.4" />
       {[0, 1, 2, 3, 4, 5, 6].map((line) => (

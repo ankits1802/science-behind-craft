@@ -53,7 +53,7 @@ export const HEAT: readonly IdeaChange[] = [
       {
         craft: "Nizamabad-Black-Pottery",
         states: [
-          { step: 0, label: "Slipped pots go in", claim: "3d543291-c049-5af3-828a-5e79362c2728", words: "a clay slip", picture: still("nizamabad-black-pottery", "workshop-film-matka-packed-with-pots-960", 960, 834, "Brown pots packed in the mouth of a clay firing pot", "88% 50%") },
+          { step: 0, label: "Slipped pots go in", claim: "3d543291-c049-5af3-828a-5e79362c2728", words: "a clay slip", picture: still("nizamabad-black-pottery", "workshop-film-hands-loading-matka-960", 960, 614, "Brown pots going into the mouth of a clay firing pot, a hand beside it", "92% 50%") },
           { step: 1, label: "Black, from trapped smoke", claim: "db3b6553-83cc-5097-976e-b39d86e7146d", words: "imparts a jet black colour", picture: still("nizamabad-black-pottery", "workshop-film-black-pots-in-opened-matka-960", 960, 782, "Black pots inside the opened firing pot, two hands at its mouth", "55% 60%") }
         ]
       },
