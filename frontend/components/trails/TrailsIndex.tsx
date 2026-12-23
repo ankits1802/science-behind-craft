@@ -1,6 +1,5 @@
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
-import { MapLegend } from "@/components/map/ChoroplethLegend";
-import { landKey } from "@/components/trails/TrailKey";
+import { LandLegend } from "@/components/trails/LandLegend";
 import { PictureCredit, TrailImage, rightsAnchor } from "@/components/trails/TrailPhoto";
 import { TrailMap } from "@/components/trails/TrailMap";
 import { TrailsAll } from "@/components/trails/TrailsAll";
@@ -92,25 +91,22 @@ function IndexHead({ kinds }: { kinds: ReadonlySet<TrailKind> }) {
 
 function TrailGroups({ trails, numberOf }: { trails: readonly Listed[]; numberOf: ReadonlyMap<string, number> }) {
   const groups = GROUPS.map((group) => ({ ...group, trails: trails.filter(({ view }) => view.kind === group.kind) })).filter((group) => group.trails.length > 0);
-  return groups.map((group) => {
-    const { steps, extras } = landKey(allSeen(group.trails.map(({ land }) => land.seen)));
-    return (
-      <section key={group.kind} id={`trails-${group.kind}`} aria-labelledby={`trails-${group.kind}-h`} className="grid min-w-0 gap-6">
-        <div className="grid gap-1">
-          <h2 id={`trails-${group.kind}-h`} className="font-headline text-h2 text-ink-1">
-            {group.title}
-          </h2>
-          <p className="font-ui text-label text-ink-3">{group.note}</p>
-        </div>
-        <ul className="grid min-w-0 gap-10 lg:grid-cols-2">
-          {group.trails.map(({ view, land }) => (
-            <TrailCard key={view.slug} view={view} land={land} number={numberOf.get(view.slug) ?? 0} />
-          ))}
-        </ul>
-        <MapLegend title="Height of the land on these small maps" steps={steps} extras={extras} />
-      </section>
-    );
-  });
+  return groups.map((group) => (
+    <section key={group.kind} id={`trails-${group.kind}`} aria-labelledby={`trails-${group.kind}-h`} className="grid min-w-0 gap-6">
+      <div className="grid gap-1">
+        <h2 id={`trails-${group.kind}-h`} className="font-headline text-h2 text-ink-1">
+          {group.title}
+        </h2>
+        <p className="font-ui text-label text-ink-3">{group.note}</p>
+      </div>
+      <ul className="grid min-w-0 gap-10 lg:grid-cols-2">
+        {group.trails.map(({ view, land }) => (
+          <TrailCard key={view.slug} view={view} land={land} number={numberOf.get(view.slug) ?? 0} />
+        ))}
+      </ul>
+      <LandLegend title="Height of the land on these small maps" seen={allSeen(group.trails.map(({ land }) => land.seen))} />
+    </section>
+  ));
 }
 
 function CoverRights({ trails }: { trails: readonly Listed[] }) {

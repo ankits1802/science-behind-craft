@@ -104,7 +104,7 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
     await shot(page, `${name}-jumped-3`);
     if (width.key === SMALL_PHONE.key) {
       const pinned = await page.getByTestId("trail-map").boundingBox();
-      const first = await page.getByTestId("trail-stop").nth(2).locator(".kicker").boundingBox();
+      const first = await page.getByTestId("trail-stop").nth(2).locator(".kicker").first().boundingBox();
       expect.soft(first!.y, "the stop's first line under the pinned map").toBeGreaterThanOrEqual(pinned!.y + pinned!.height);
     }
   }

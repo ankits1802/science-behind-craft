@@ -47,7 +47,7 @@ export const colourInsideALine: Trail = {
         { part: "material", title: "Soot, turmeric, indigo and goat’s milk", claims: ["d4313ee0-1ead-5f95-b1a3-fafd9ab1af0a", "724b0d23-3a4c-5740-8bc7-439920d3e075", "8a3e31de-899a-518d-8481-f05d3c728edf", "f5b52f59-45ab-5da8-ade7-45a20ba54cd7", "6c6cd0e8-21b8-52b2-899b-0b8812821be7"] },
         { part: "makers", title: "Women’s work, and now a living", claims: ["a0ae28e3-d12b-5694-82d2-24349ad7bad9", "8c27a152-7a56-57f3-9670-fbcf2897a2c9", "dfc8512b-e8aa-564d-81cc-f2e9a025f3b6", "68467956-bb5b-51c6-bc97-dff85854b194"] },
         { part: "work", title: "Bamboo, cotton and a flat colour", claims: ["c360d30e-f210-5315-ba77-80c0c309af3c", "30248c61-4c3c-5bd0-813b-16845b21792d", "8c9f7fa9-c02f-533b-8ecb-40f36285dcea", "74642dd3-8856-571e-8fe4-b9f6869d4822"] },
-        { part: "look", title: "Lotus, parrots and fine strokes", claims: ["40f2daba-6dad-5ff0-b61b-f1af50802df5", "46487839-14a7-5ff0-ba96-5e46c7f75bb7", "30a9f3bb-2a45-5e17-80b5-a693d60dbbd4", "8bd43ae6-f641-56e5-8be0-993565cd8ea4"] },
+        { part: "look", title: "Lotus, parrots and fine strokes", claims: ["40f2daba-6dad-5ff0-b61b-f1af50802df5", "d9636f57-e177-5545-aee5-3d5cf42d9443", "46487839-14a7-5ff0-ba96-5e46c7f75bb7", "30a9f3bb-2a45-5e17-80b5-a693d60dbbd4", "8bd43ae6-f641-56e5-8be0-993565cd8ea4"] },
         { part: "place", title: "Villages close to the town", claims: ["f5a061ec-98fe-5e0e-95f7-5a896f521833"] }
       ],
       photo: { id: "895e83f0-acd5-58fe-bca7-62c68e20f323", caption: "A wall painting of Tulsi Puja, with a woman at a tulsi plant inside a painted border." },
@@ -66,8 +66,8 @@ export const colourInsideALine: Trail = {
       see: ["25204bfb-9bb2-532d-9742-9f869bfd29b4", "088b2e99-02f7-5731-82b9-b4414e0a5969"],
       tell: [
         { part: "material", title: "Myrobalan, iron and alum", claims: ["1a841295-e2d8-542d-ac9e-9d94a3cb13c9", "e4413868-86a8-52e3-890f-9cf385188518", "b41f1ba5-49f6-5f3b-bad3-ca7607d88e43", "07db7a59-00d5-525e-b420-71e985a8a0a7"] },
-        { part: "makers", title: "Under one roof", claims: ["6459fe3d-994f-5ec7-b0ef-9e11d1428c6e", "213b38f1-516c-53ee-81bd-ee7b5b607766", "746865c8-9b46-58a5-b42a-371ca90496f5"] },
-        { part: "work", title: "Print, wash, boil, wax", claims: ["9c16ca66-9f3f-5231-967a-5ea5aa091725", "7cba58a7-8586-5f89-b985-e286e1c09ed2", "8bbc2781-5c48-5a59-9698-8959ec969bfa", "711cdb85-9aa6-516c-93da-c3e92c73c69c", "f41bb175-0a7f-567a-b43f-86d6621ed25d"] },
+        { part: "makers", title: "Under one roof", claims: ["6459fe3d-994f-5ec7-b0ef-9e11d1428c6e", "213b38f1-516c-53ee-81bd-ee7b5b607766", "873d392d-f7c8-5898-9d54-e97dc53bb793", "746865c8-9b46-58a5-b42a-371ca90496f5"] },
+        { part: "work", title: "Print, wash, boil, wax", claims: ["9c16ca66-9f3f-5231-967a-5ea5aa091725", "7cba58a7-8586-5f89-b985-e286e1c09ed2", "8bbc2781-5c48-5a59-9698-8959ec969bfa", "711cdb85-9aa6-516c-93da-c3e92c73c69c", "f41bb175-0a7f-567a-b43f-86d6621ed25d", "633714e9-221a-57f8-b008-4dc5afe47028"] },
         { part: "look", title: "Five colours and their mixtures", claims: ["71a93bb1-710e-54c9-9c04-04fb8e953c45", "486b3019-681d-508c-a087-a10f1d7e18cf", "64f7da3f-ad7f-5827-ae78-cfd59e8bb4ee", "48b4ebf8-5415-5023-99bf-337ecd3ac089"] },
         { part: "place", title: "Pedana, next door", claims: ["6158ecc9-591c-5fd3-b2ab-2df0f971e2c3", "0983803d-b9c4-5872-80eb-9cf294b89e2f"] }
       ],
