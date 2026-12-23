@@ -1,6 +1,6 @@
 # Bidriware: the facts that wait for a reviewer
 
-35 facts passed every gate but one and wait for a reviewer. 10 more, from the third wave, are at the end. The words under "Why it waits" are the gate's own. The view is that of the agent that sent them, so it is not a judgement. Of the first 35, **16 stand as written, 16 stand if narrowed, 3 should be rejected.** No figure on the storyboard rests on any of them.
+35 facts passed every gate but one and wait for a reviewer. 12 more, from the third wave, are at the end. The words under "Why it waits" are the gate's own. The view is that of the agent that sent them, so it is not a judgement. Of the first 35, **16 stand as written, 16 stand if narrowed, 3 should be rejected.** No figure on the storyboard rests on any of them.
 
 A waiting fact counts as held, so a corrected text cannot be proposed until the waiting one is rejected or an editor changes it.
 
@@ -490,7 +490,7 @@ The replacement texts have not been tested, except where they repeat the quote.
 
 ## From the third wave
 
-10 more facts wait, all at the SUPPORT gate: **5 stand as written, 5 stand if narrowed, 0 should be rejected.** Most wait because the sentence says where a piece is or who says so, and no quote does. No figure rests on any of them.
+12 more facts wait, all at the SUPPORT gate: **6 stand as written, 6 stand if narrowed, 0 should be rejected.** Most wait because the sentence says where a piece is or who says so, and no quote does. No figure rests on any of them.
 
 ### bdr-t-a03-evenalloy · `d07b2087-9199-4e88-aa9e-307188fca74e`
 
@@ -531,6 +531,19 @@ The replacement texts have not been tested, except where they repeat the quote.
 **Why it waits.** SUPPORT: not stated: "Sialkot had an overlaid ware" (Quote 4 is a fragment mentioning Sialkot and quote 3 mentions overlaid ware, but no quote joins them into a statement that Sialkot had such ware.)
 
 **View.** **Stands as written.** The words are one passage on p. 47, broken by the scan's margin notes. A reviewer can read it whole there.
+
+### bdr-t-o10-speight · `611c2c49-764c-4425-a531-97b0c101bc96`
+
+**Text.** Prof. E. E. Speight of the Osmania University, Hyderabad, tried for the revival of the art of Bidri Ware, and the Nizam's Commerce and Industry Department issued a pamphlet on it in 1933.
+
+**Source.** Bidri Ware, illustrated catalogue, Salar Jung Museum, by Anil Roy Choudhury · <https://archive.org/stream/imfo_bidri-ware-illustrated-catalogue-by-anil-roy-choudhury-art-illustrated-hyde/Bidri%20Ware%20Illustrated%20Catalogue%20By%20Anil%20Roy%20Choudhury%20Art%20Illustrated%20Hyderabad%201961%20-%20Salar%20Jung%20Museum_djvu.txt>
+
+- “so also Prof. E. E. Speight of the Osmania University, Hyderabad, who tried for the revival of the art of Bidri Ware” (note on the collection)
+- “a pamphlet issued by the Commerce and Industry Department of H.E.H. the Nizam's Government, 1933” (footnote on Speight, Bidri Ware)
+
+**Why it waits.** SUPPORT: not stated: "the pamphlet was on Bidri Ware" (Quote 2 does not say what the pamphlet was about.)
+
+**View.** **Stands as written.** The catalogue's own footnote reads "E. E. Speight, Bidri Ware, a pamphlet issued by the Commerce and Industry Department of H.E.H. the Nizam's Government, 1933". The quote left out its first five words, which name the subject. Put the whole footnote as the quote.
 
 ### bdr-t-e04-dailywage · `459e203c-a995-4275-8740-53e0b0cb454d`
 
@@ -625,3 +638,17 @@ The replacement texts have not been tested, except where they repeat the quote.
 **Why it waits.** SUPPORT: not stated: "The Salar Jung Museum's bidri includes a changair for carrying garlands" (Quote 1 names the changair as a garland carrier but does not tie it to the museum's collection, and joining it with quote 2 makes a claim neither quote states.) not stated: "The Salar Jung Museum's bidri includes a gulab-pash for sprinkling rose water" (Quote 1 names the gulab-pash as a rose water sprinkler but no quote places it in the museum's collection.) not stated: "The Salar Jung Museum's bidri includes an ittardan for scent" (Quote 1 names the ittardan as a scent box but no quote places it in the museum's collection.)
 
 **View.** **Stands if narrowed.** Proposed text: "Among bidri articles, a changair carries garlands, a gulab-pash sprinkles rose water and an ittardan is a scent box."
+
+### bdr-t-k07-arsenicbox · `3df799d9-8827-4b47-b48e-f4b7bb55c1c5`
+
+**Text.** Traces of arsenic were detected in a cosmetic box of handy size in a Czech bidri collection, decorated with single flowers in mid-seventeenth century Mughal style.
+
+**Source.** The Collection of Bidri Ware in the Naprstek Museum and the National Gallery, Prague, Czech Republic · <https://publikace.nm.cz/en/file/9c620b2549dff3fd6b6bb73f30ccde9c/28592/ANpM_2001_1_Pospisilova_ocred.pdf>
+
+- “cosmetic box of handy size, in which were detected traces of arsenic” (p. 5)
+- “Single flowers in mid-seventeenth century Mughal style also decorate a” (p. 5)
+- “The bidri collection is kept in two locations in the Czech Republic” (p. 4)
+
+**Why it waits.** SUPPORT: not stated: "The cosmetic box is decorated with single flowers in mid-seventeenth century Mughal style" (Quote 2 is a truncated fragment that does not say which object the single flowers decorate, so it is not shown to be the cosmetic box.)
+
+**View.** **Stands if narrowed.** Proposed text: "Traces of arsenic were detected in a cosmetic box of handy size in a Czech bidri collection." The flowers and the box are one sentence on p. 5, broken by a line of the scan. The narrow text needs no second quote. Do not read a hazard to the maker into it.
