@@ -68,27 +68,33 @@ export const CONTENT_SECURITY_POLICY = [
   `media-src 'self' ${MEDIA_BUCKET_ORIGIN}`
 ].join("; ");
 
+export const SCAN_ROUTES = "/scans/:piece";
+export const CAMERA_FEATURES = ["xr-spatial-tracking"];
+export const USDZ_FILES = "/scans/:folder/:file(.+\\.usdz)";
+
+export function permissionsPolicy(ownOrigin: readonly string[] = []): string {
+  const features: [string, string][] = [
+    ["microphone", "(self)"],
+    ["camera", "()"],
+    ["geolocation", "()"],
+    ["clipboard-write", "(self)"],
+    ["autoplay", "(self)"],
+    ["accelerometer", "()"],
+    ["gyroscope", "()"],
+    ["magnetometer", "()"],
+    ["payment", "()"],
+    ["usb", "()"],
+    ["xr-spatial-tracking", "()"]
+  ];
+  return features.map(([feature, allowed]) => `${feature}=${ownOrigin.includes(feature) ? "(self)" : allowed}`).join(", ");
+}
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  {
-    key: "Permissions-Policy",
-    value: [
-      "microphone=(self)",
-      "camera=()",
-      "geolocation=()",
-      "clipboard-write=(self)",
-      "autoplay=(self)",
-      "accelerometer=()",
-      "gyroscope=()",
-      "magnetometer=()",
-      "payment=()",
-      "usb=()",
-      "xr-spatial-tracking=()"
-    ].join(", ")
-  }
+  { key: "Permissions-Policy", value: permissionsPolicy() }
 ];
 
 export const PICTURE_WIDTHS = [330, 500, 960, 1280, 1920];
@@ -131,6 +137,8 @@ const nextConfig: NextConfig = {
           ...(isProduction ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }] : [])
         ]
       },
+      { source: SCAN_ROUTES, headers: [{ key: "Permissions-Policy", value: permissionsPolicy(CAMERA_FEATURES) }] },
+      { source: USDZ_FILES, headers: [{ key: "Content-Type", value: "model/vnd.usdz+zip" }] },
       { source: APPROVED_MONOGRAPHS, headers: [{ key: "X-Robots-Tag", value: "noindex" }] }
     ];
   }
