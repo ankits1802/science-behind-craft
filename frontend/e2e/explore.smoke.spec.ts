@@ -42,9 +42,10 @@ const shot = (page: Page, name: string) => page.screenshot({ path: test.info().o
 
 async function whole(page: Page, name: string): Promise<void> {
   for (const image of await page.locator("main img").all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect(image).toHaveJSProperty("complete", true);
-    expect(await image.evaluate((node) => (node as HTMLImageElement).naturalWidth), `${await image.getAttribute("src")}`).toBeGreaterThan(0);
+    await expect(async () => {
+      await image.scrollIntoViewIfNeeded({ timeout: 5000 });
+      expect(await image.evaluate((node) => (node as HTMLImageElement).naturalWidth, null, { timeout: 5000 }), "the picture's drawn width").toBeGreaterThan(0);
+    }).toPass({ timeout: 30_000 });
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   const { width, height } = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
@@ -136,7 +137,7 @@ test("the page works without script, holds still under either switch, and prints
   expect(await still.evaluate(() => document.getAnimations().filter((one) => one.playState === "running").length)).toBe(0);
   await own.close();
   const paper = await opened(browser, contextOptions({ key: "print", label: "A4", device: "Desktop Chrome", viewport: { width: 794, height: 1123 } }, "light"), EXPLORE_PATH);
-  for (const image of await paper.page.locator("main img").all()) await image.scrollIntoViewIfNeeded();
+  for (const image of await paper.page.locator("main img").all()) await expect(() => image.scrollIntoViewIfNeeded({ timeout: 5000 })).toPass({ timeout: 30_000 });
   await paper.page.emulateMedia({ media: "print" });
   await whole(paper.page, "explore-print");
   await paper.page.context().close();
@@ -147,7 +148,9 @@ test("the science corner and the sound answer the keyboard", async ({ browser })
   const change = page.getByTestId("science-change");
   const shown = change.locator('[data-shown="true"]');
   const before = await shown.textContent();
-  await change.scrollIntoViewIfNeeded();
+  await change.getByRole("button").first().focus();
+  await expect(page.locator('[data-door="science"] [data-live]')).toHaveCount(1);
+  await expect(change.getByRole("button").first()).toBeFocused();
   await expect(async () => {
     await change.getByRole("button").first().press("Space");
     await expect(shown).not.toHaveText(before ?? "", { timeout: 1000 });

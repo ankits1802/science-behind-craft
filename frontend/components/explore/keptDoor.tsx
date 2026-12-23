@@ -8,20 +8,29 @@ import { MapRetry } from "@/components/map/MapRetry";
 
 const DOOR_MARGIN = "50% 0px";
 const AS_SERVED = { __html: "" };
+const WORKED = "a[href], button, summary";
 
 export type DoorUse = "worked" | "looked at";
+
+function workedParts(holder: HTMLElement | null): HTMLElement[] {
+  return holder ? [...holder.querySelectorAll<HTMLElement>(WORKED)] : [];
+}
 
 export function keptDoor<P extends object>(load: () => Promise<ComponentType<P>>, purpose: DoorUse): ComponentType<P> {
   const served = typeof window === "undefined" ? load() : null;
   function KeptDoor(props: P) {
     const holder = useRef<HTMLDivElement | null>(null);
     const kept = useRef<HTMLDivElement | null>(null);
+    const focused = useRef(-1);
     const [live, setLive] = useState<{ View: ComponentType<P> } | null>(null);
     const [failed, setFailed] = useState(false);
     const open = useCallback(() => {
       setFailed(false);
       load().then(
-        (View) => setLive({ View }),
+        (View) => {
+          focused.current = workedParts(holder.current).findIndex((part) => part === document.activeElement);
+          setLive({ View });
+        },
         () => setFailed(true)
       );
     }, []);
@@ -29,9 +38,12 @@ export function keptDoor<P extends object>(load: () => Promise<ComponentType<P>>
       if (purpose === "looked at" && kept.current?.hasChildNodes()) return;
       return whenNear(holder.current, open, undefined, DOOR_MARGIN);
     }, [open]);
+    useEffect(() => {
+      if (live && focused.current >= 0) workedParts(holder.current)[focused.current]?.focus({ preventScroll: true });
+    }, [live]);
     const View = served ? use(served) : null;
     return (
-      <div ref={holder} className="min-h-64 min-w-0">
+      <div ref={holder} className="min-h-64 min-w-0" data-live={live ? "" : undefined}>
         {live ? (
           createElement(live.View, props)
         ) : View ? (
