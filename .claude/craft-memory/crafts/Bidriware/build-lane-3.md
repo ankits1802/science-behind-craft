@@ -9,7 +9,10 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 | 51219612854 | chapter 15 | gates pass; one blank column, dark strokes on the balance and the gridlines, fixed |
 | 51220070160 | 15, 16, 18 | gates pass; blank columns in 15 and 18, card edges that fade in dark, fixed |
 | 51220825160 | 15 to 19 | gates pass; rims on the balance, the lac and the skin, the door's fill, fixed |
-| @@RUN@@ | @@HELD@@ | @@RESULT@@ |
+| 51221539010 | 15 to 21, the full render | cancelled by the next run, before its gates; nothing read from it |
+| 51224213036 | 15 to 21 | gates pass; the bath's column still 286 px short, the differ board's heading in the rail and its buttons unstyled, fixed |
+| 51225133996 | 15 to 21, commit `9dbc0666` | gates pass; first load 831,119 bytes; one check left in my chapters, `blankColumns` 211 px in `fig-what-if` |
+| @@RUN@@ | 15 to 21, commit @@COMMIT@@, the page as it stands | @@RESULT@@ |
 
 ## Not cleared, and why
 
@@ -29,6 +32,9 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 ## For other lanes
 
 - Lane 2: `a9953c46` and `c5a838de` are told in chapter 14 only; mine link to `fig-purnea`. The account `c5a838de` calls 1817 was printed in 1813, in the source `0dcab299` cites; the date needs care. Chapter 18's list of open questions links `fig-heat`, `fig-extras`, `fig-shelter`, `fig-count-steps` and `fig-two-clocks`: keep those ids.
+
+- Lane 1, the frame or the stitch: in the numbered list of sources, "Open the source" sits on the hairline under its entry, so the rule runs through the link, at 360 and at 1440.
+- "Fig. 12" can break between the word and the number in other chapters. Mine set `a[data-fig-ref] { white-space: nowrap; }`; the frame could do it for all.
 
 ## Forms that differ from the storyboard
 
@@ -50,10 +56,11 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 | 18 | 2 of 16 | 5 of 17 |
 | 19 | 6 of 35 | 8 of 32 |
 | 20 | 44 of 110 | 28 of 30 |
-| 21 | 19 of 43, with 54 quoted readings | 31 of 45 |
+| 21 | 21 of 43, with 60 quoted readings | 34 of 45 |
 
 - **16** rests on one dental survey. Nobody has measured fumes, lungs or backs at a bidri bench, and the figure says that.
 - **18** mostly links: its facts are told at home, and telling them twice would fail the check.
 - **19** is the weakest beside Agra's and Bamboo's kin chapters until the kin's facts can be cited.
 - **20** has no second language and no quiz of its own, which both best pages have; the guessing is in `fig-what-if`.
+- Weight after scrolling is 2.99 MB on this branch with chapters 8 to 14 still stubs. Only the first load has a budget, but lane 2's pictures will add to it.
 - No 3D scan of a bidri piece exists among the Centre's, so nothing in these chapters can be turned in the hand.
