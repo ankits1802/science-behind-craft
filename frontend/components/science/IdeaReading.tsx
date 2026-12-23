@@ -6,15 +6,13 @@ import { usePathname } from "next/navigation";
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
 import { useUrlSearch } from "@/components/hooks/useUrlSearch";
-import { PictureRights } from "@/components/science/CraftPhoto";
-import { IdeaLead } from "@/components/science/IdeaLead";
+import { ChangeOpening } from "@/components/science/ChangeOpening";
 import { IdeaStrip } from "@/components/science/IdeaStrip";
 import { IdeaTable } from "@/components/science/IdeaTable";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { listedSourceNumbers } from "@/lib/citations";
-import { SCIENCE_PATH, choiceStatus, chosenCrafts, joinedSources, phoneCrafts, scienceHref, shownCrafts, toggledChoice, type IdeaView } from "@/lib/scienceView";
-import type { ScienceFigure } from "@/lib/scienceViewFigure";
+import { SCIENCE_PATH, choiceStatus, chosenCrafts, phoneCrafts, scienceHref, shownCrafts, toggledChoice, type IdeaView } from "@/lib/scienceView";
 import { cn } from "@/lib/utils";
 
 const COMPARE_QUERY = "compare";
@@ -59,13 +57,12 @@ function IdeaCraftPicker({ idea, chosen, onChoose }: { idea: IdeaView; chosen: r
   );
 }
 
-export function IdeaReading({ idea, figure, asked }: { idea: IdeaView; figure: ScienceFigure | null; asked: string | null }) {
+export function IdeaReading({ idea, asked }: { idea: IdeaView; asked: string | null }) {
   const pathname = usePathname();
   const { params, known, reader } = useUrlSearch();
   const chosen = chosenCrafts(known ? params.get(COMPARE_QUERY) : asked, idea.crafts);
-  const sources = useMemo(() => joinedSources(idea.sources, figure?.sources ?? []), [idea, figure]);
+  const { sources } = idea;
   const numbers = useMemo(() => listedSourceNumbers(sources), [sources]);
-  const drawn = figure !== null && idea.figure !== null;
   const choose = (next: readonly string[]) => window.history.replaceState(null, "", next.length > 0 ? `${pathname}?${COMPARE_QUERY}=${next.map(encodeURIComponent).join(",")}` : pathname);
 
   return (
@@ -78,20 +75,20 @@ export function IdeaReading({ idea, figure, asked }: { idea: IdeaView; figure: S
               Science across crafts
             </TextLink>
           </div>
-          <p className="kicker">{idea.crafts.length} crafts</p>
           <h1 className="font-headline text-h1 text-ink-1">{idea.title}</h1>
           <p className="max-w-[52ch] font-reading text-lede text-ink-1">
             <ExplainerSentence sentence={idea.lede} />
           </p>
         </header>
-        <div className={cn("grid min-w-0 gap-8", idea.strip ? "lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : null)}>
-          <IdeaLead idea={idea} figure={figure} />
-          {idea.strip ? <IdeaStrip strip={idea.strip} /> : null}
-        </div>
+        <ChangeOpening changes={idea.changes} />
+        {idea.strip ? (
+          <div className="max-w-3xl min-w-0">
+            <IdeaStrip strip={idea.strip} />
+          </div>
+        ) : null}
         <IdeaCraftPicker idea={idea} chosen={chosen} onChoose={choose} />
-        <IdeaTable title={idea.title} crafts={shownCrafts(idea.crafts, chosen)} all={idea.crafts} chosen={chosen} pictured={drawn || !idea.picture.photograph ? null : idea.picture.slug} />
+        <IdeaTable title={idea.title} crafts={shownCrafts(idea.crafts, chosen)} all={idea.crafts} chosen={chosen} />
         <ListedSources sources={sources} idPrefix="science-source" />
-        <PictureRights crafts={idea.crafts} />
       </CitedReading>
     </div>
   );

@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
@@ -22,7 +22,7 @@ import {
   type ScienceCraft,
   type ScienceFacts
 } from "@/lib/scienceView";
-import { pagePhotograph, scienceFigure } from "@/lib/scienceViewFigure";
+import { changeStatus, changeViews, restingStep, shownState } from "@/lib/scienceChange";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
 
@@ -34,8 +34,16 @@ const IDEA: ScienceIdea = {
   slug: "heat",
   title: "Heat",
   lede: "a2",
-  picture: "A",
-  figure: { craft: "D", kind: "indigo_vat" },
+  changes: [
+    {
+      title: "Heat it",
+      steps: ["Before", "After"],
+      lanes: [
+        { craft: "A", states: [{ step: 0, label: "Red", claim: "a1", words: "q" }, { step: 1, label: "Blue", claim: "a2", words: "q" }] },
+        { craft: "D", states: [{ step: 1, label: "Black", claim: "d1", words: "q" }] }
+      ]
+    }
+  ],
   crafts: [
     { slug: "A", states: "done", cells: { done: ["a1"], out: ["a2"] } },
     { slug: "B", states: "done", cells: { in: ["b1", "b2"], done: ["b3"] } },
@@ -44,7 +52,7 @@ const IDEA: ScienceIdea = {
   ]
 };
 
-const KNOWN = new Map<string, ScienceCraft>(["A", "B", "C", "D"].map((slug) => [slug, { slug, name: `Craft ${slug}`, photograph: null, material: "misc" }]));
+const KNOWN = new Map<string, ScienceCraft>(["A", "B", "C", "D"].map((slug) => [slug, { slug, name: `Craft ${slug}` }]));
 
 function read(ids: readonly string[]): ScienceFacts {
   return {
@@ -67,7 +75,6 @@ test("an idea shows its crafts in aligned rows and never repeats its opening sen
   expect(view && ideaRows(view.crafts)).toEqual(["done", "differs"]);
   expect(view?.lede.text).toBe("Text a2");
   expect(view?.crafts[0].cells.out).toBeUndefined();
-  expect(view?.crafts.map((craft) => craft.opening)).toEqual(["out", undefined, undefined, undefined]);
   expect(view?.crafts[1].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1", "Text b2"]);
 });
 
@@ -96,10 +103,10 @@ test("a strip draws the crafts whose facts are still held, and nothing for one c
   expect(stripView(strip, crafts, sentences(["a1"]))).toBeNull();
 });
 
-test("a craft that loses the fact stating the idea leaves it, and its figure with it", () => {
+test("a craft that loses the fact stating the idea leaves it, and its lane with it", () => {
   const view = ideaView(IDEA, without("d1"), KNOWN);
   expect(slugsOf(view)).toEqual(["A", "B", "C"]);
-  expect(view?.figure).toBeNull();
+  expect(view?.changes[0].lanes.map((lane) => lane.slug)).toEqual(["A"]);
 });
 
 test("a withdrawn opening fact is replaced by a fact of the first craft", () => {
@@ -127,41 +134,61 @@ test("every listed idea states itself in three or more crafts, within one read",
     const slugs = idea.crafts.map((craft) => craft.slug);
     expect(new Set(slugs).size, idea.slug).toBeGreaterThanOrEqual(3);
     for (const craft of idea.crafts) expect(craft.cells[craft.states]?.length, `${idea.slug} ${craft.slug}`).toBeGreaterThan(0);
-    expect(slugs, idea.slug).toContain(idea.picture);
-    expect(Boolean(idea.figure || idea.strip), `${idea.slug} shows something`).toBe(true);
+    expect(idea.changes.length, `${idea.slug} shows its change`).toBeGreaterThan(0);
+    expect(idea.changes.flatMap((change) => change.lanes).length, `${idea.slug} shows two crafts`).toBeGreaterThanOrEqual(2);
     for (const line of idea.strip?.lines ?? []) {
       const quotes = facts[line.claim].citations.map((citation) => citation.quote);
       expect(quotes.some((quote) => quote?.includes(line.quote)), `${idea.slug} ${line.craft}: ${line.quote}`).toBe(true);
       expect(slugs, idea.slug).toContain(line.craft);
     }
-    if (idea.figure) expect(slugs, idea.slug).toContain(idea.figure.craft);
     const ids = ideaFactIds(idea);
     expect(ids.length, idea.slug).toBeLessThanOrEqual(SCIENCE_FACTS_QUERY_MAX);
     expect(ids.filter((id) => !facts[id]), idea.slug).toEqual([]);
   }
 });
 
-test("each idea's figure is read from its craft page, keeping only the steps about the idea", () => {
-  const { pages } = scienceFixture();
+test("every state of an opening is stated by its fact's own words", () => {
+  const { facts } = scienceFixture();
   for (const idea of SCIENCE_IDEAS) {
-    if (!idea.figure) continue;
-    const figure = scienceFigure(pages[idea.figure.craft], idea.figure);
-    expect(figure?.block.kind, idea.slug).toBe(idea.figure.kind);
-    expect(figure?.sources.length, idea.slug).toBeGreaterThan(0);
-    if (figure?.block.kind === "reaction_player") expect(figure.block.steps.length, idea.slug).toBeGreaterThan(0);
+    const slugs = idea.crafts.map((craft) => craft.slug);
+    for (const change of idea.changes) {
+      for (const lane of change.lanes) {
+        expect(slugs, `${idea.slug} ${change.title}`).toContain(lane.craft);
+        const steps = lane.states.map((state) => state.step);
+        expect(steps, `${idea.slug} ${lane.craft}`).toEqual([...new Set(steps)].sort());
+        for (const state of lane.states) {
+          expect(change.steps[state.step], `${idea.slug} ${state.label}`).toBeTruthy();
+          expect(Boolean(state.picture) !== Boolean(state.drawing), `${idea.slug} ${state.label} is a photograph or a drawing`).toBe(true);
+          const quotes = facts[state.claim].citations.map((citation) => citation.quote);
+          expect(quotes.some((quote) => quote?.includes(state.words)), `${idea.slug} ${lane.craft}: ${state.words}`).toBe(true);
+        }
+      }
+    }
   }
-  expect(scienceFigure({}, { craft: "A", kind: "indigo_vat" })).toBeNull();
 });
 
-test("a photograph chosen from a craft page is the page's own, credited, and goes when the page drops it", () => {
-  const { pages } = scienceFixture();
-  for (const [slug, id] of SCIENCE_IDEAS.flatMap((idea) => Object.entries(idea.photographs ?? {}))) {
-    const photograph = pagePhotograph(pages[slug], id);
-    expect(photograph?.url, slug).toMatch(/^https:\/\//);
-    expect(photograph?.credit, slug).toMatch(/^Photo: /);
-    if (id.startsWith("FIELD_REPOSITORY:")) expect(photograph?.rights, slug).toContain("Not openly licensed");
-    expect(pagePhotograph({ pictures: [], fieldPhotos: [] }, id), slug).toBeNull();
+test("every photograph of an opening is on the site with its maker named", () => {
+  const states = SCIENCE_IDEAS.flatMap((idea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states)));
+  for (const picture of states.flatMap((state) => state.picture ?? [])) {
+    const file = join(__dirname, "..", "public", picture.src);
+    expect(existsSync(file), picture.src).toBe(true);
+    if (picture.src.startsWith("/landing/")) continue;
+    const { pictures } = JSON.parse(readFileSync(join(dirname(file), "credits.json"), "utf8")) as { pictures: Record<string, { files: string[]; author: string; licence: string }> };
+    const held = Object.values(pictures).find((entry) => entry.files.includes(basename(file)));
+    expect(held, picture.src).toBeTruthy();
+    expect(picture.credit, picture.src).toContain(held!.author);
+    if (!held!.author.startsWith("a still")) expect(picture.credit, picture.src).toContain(held!.licence);
   }
+});
+
+test("an opening rests on its last step, and a craft without a step keeps the state it has", () => {
+  const states = [{ step: 0 }, { step: 2 }];
+  expect([0, 1, 2].map((step) => shownState(states, step))).toEqual([0, 0, 1]);
+  expect(shownState([{ step: 1 }], 0)).toBe(0);
+  const [change] = changeViews(IDEA.changes, [...KNOWN.values()], new Map(read(ALL).facts.map((fact) => [fact.claimId, fact.sentence])));
+  expect(restingStep(change)).toBe(1);
+  expect(changeStatus(change, 0)).toBe("Before. Craft A: Red. Craft D: Black.");
+  expect(changeStatus(change, 1)).toBe("After. Craft A: Blue. Craft D: Black.");
 });
 
 test("the facts of an idea are asked for by id", () => {

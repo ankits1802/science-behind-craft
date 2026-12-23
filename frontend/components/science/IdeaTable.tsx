@@ -1,13 +1,12 @@
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
-import { CraftCredit, CraftPhoto } from "@/components/science/CraftPhoto";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { craftHref } from "@/lib/atlasCollection";
 import { COMPARED_MAX, ROW_PHRASES, ideaRows, phoneCrafts, type IdeaCraftView } from "@/lib/scienceView";
 import { cn } from "@/lib/utils";
 
-type TableProps = { title: string; crafts: readonly IdeaCraftView[]; all: readonly IdeaCraftView[]; chosen: readonly string[]; pictured: string | null };
+type TableProps = { title: string; crafts: readonly IdeaCraftView[]; all: readonly IdeaCraftView[]; chosen: readonly string[] };
 
-export function IdeaTable({ title, crafts, all, chosen, pictured }: TableProps) {
+export function IdeaTable({ title, crafts, all, chosen }: TableProps) {
   const phone = phoneCrafts(crafts, chosen);
   const column = (slug: string) => cn("sm:w-56", phone.has(slug) ? null : "hidden sm:table-cell print:table-cell");
   return (
@@ -25,26 +24,8 @@ export function IdeaTable({ title, crafts, all, chosen, pictured }: TableProps) 
             ))}
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            {crafts.map((craft) => (
-              <td key={craft.slug} className={cn("pe-4 pb-4 align-top", column(craft.slug))}>
-                {craft.slug === pictured ? (
-                  <p className="font-ui text-caption text-ink-3">Pictured above</p>
-                ) : (
-                  <>
-                    <CraftPhoto craft={craft} role="plate" />
-                    <p className="mt-1 font-ui text-caption text-ink-3">
-                      <CraftCredit craft={craft} />
-                    </p>
-                  </>
-                )}
-              </td>
-            ))}
-          </tr>
-        </tbody>
         {ideaRows(all).map((row) => (
-          <tbody key={row} data-row={row} className={crafts.some((craft) => phone.has(craft.slug) && (craft.cells[row] || craft.opening === row)) ? undefined : "hidden sm:table-row-group print:table-row-group"}>
+          <tbody key={row} data-row={row} className={crafts.some((craft) => phone.has(craft.slug) && craft.cells[row]) ? undefined : "hidden sm:table-row-group print:table-row-group"}>
             <tr>
               <th scope="rowgroup" colSpan={Math.min(crafts.length, COMPARED_MAX)} className="border-t border-rule pt-4 pb-1.5 text-start font-ui text-label font-semibold text-ink-2 sm:hidden print:hidden">
                 {ROW_PHRASES[row]}
@@ -60,7 +41,7 @@ export function IdeaTable({ title, crafts, all, chosen, pictured }: TableProps) 
                     <p key={sentence.id}>
                       <ExplainerSentence sentence={sentence} />
                     </p>
-                  )) ?? (craft.opening !== row && row === "differs" ? null : <span className="font-ui text-label font-normal text-ink-3">{craft.opening === row ? "In the opening sentence" : "No separate fact"}</span>)}
+                  ))}
                 </td>
               ))}
             </tr>

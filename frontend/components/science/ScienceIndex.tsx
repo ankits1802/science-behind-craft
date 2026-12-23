@@ -4,19 +4,21 @@ import { useMemo } from "react";
 
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
-import { CraftCredit, CraftPhoto, PictureRights } from "@/components/science/CraftPhoto";
+import { ChangeCover } from "@/components/science/ChangeCover";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { listedSourceNumbers } from "@/lib/citations";
+import { laneCredits } from "@/lib/scienceChange";
 import { citedSourceIdsOf, joinedSources, scienceHref, type IdeaView } from "@/lib/scienceView";
 
 function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
+  const lane = idea.changes[0].lanes[0];
   return (
     <li className="grid min-w-0 content-start gap-2" data-testid="science-idea">
       <SiteLink href={scienceHref(idea.slug)} tabIndex={-1} aria-hidden className="block min-w-0">
-        <CraftPhoto craft={idea.picture} role="lead" priority={priority} />
+        <ChangeCover lane={lane} priority={priority} />
       </SiteLink>
       <p className="font-ui text-caption text-ink-3">
-        {idea.picture.name}. <CraftCredit craft={idea.picture} />
+        {[`${lane.name}: ${lane.states.map((state) => state.label).join(", then ")}`, ...laneCredits(lane)].join(". ")}.
       </p>
       <h2 className="font-headline text-h2 text-ink-1">
         <SiteLink href={scienceHref(idea.slug)} className="hover:text-indigo hover:underline hover:underline-offset-3">
@@ -51,7 +53,6 @@ export function ScienceIndex({ ideas }: { ideas: readonly IdeaView[] }) {
           ))}
         </ul>
         <ListedSources sources={sources} idPrefix="science-source" />
-        <PictureRights crafts={ideas.map((idea) => idea.picture)} />
       </CitedReading>
     </div>
   );

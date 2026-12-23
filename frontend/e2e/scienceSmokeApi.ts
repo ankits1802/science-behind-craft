@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
 import { CRAFT_CATALOGUE_PATH } from "../lib/craftCatalogueContract";
-import { CRAFT_PAGE_PATH } from "../lib/craftPageContract";
 import type { ExplainerSentence } from "../lib/explainerBlockBase";
 import { SCIENCE_IDEAS } from "../lib/scienceViewIdeas";
 import type { SourceRef } from "../lib/types";
@@ -12,11 +11,9 @@ export type ScienceFixture = {
   catalogue: unknown;
   facts: Record<string, ExplainerSentence>;
   sources: SourceRef[];
-  pages: Record<string, unknown>;
 };
 
 export const UNREADABLE_IDEA = "melted-metal-takes-the-mould";
-export const UNREADABLE_PAGE = "Sanganeri-Hand-Block-Printing";
 export const SMOKE_READABLE_PATH = "/science-smoke/readable";
 
 export function scienceFixture(): ScienceFixture {
@@ -44,10 +41,6 @@ export function scienceRoutes(): [string, Route][] {
   return [
     [SMOKE_READABLE_PATH, switched],
     ["/api/science/facts", facts],
-    [`/api${CRAFT_CATALOGUE_PATH}`, stored(fixture.catalogue)],
-    ...Object.entries(fixture.pages).map(([slug, page]): [string, Route] => {
-      const read = stored(page);
-      return [`/api${CRAFT_PAGE_PATH(slug)}`, (query) => (!readable && slug === UNREADABLE_PAGE ? { status: 500, body: JSON.stringify({ detail: "Unavailable" }) } : read(query))];
-    })
+    [`/api${CRAFT_CATALOGUE_PATH}`, stored(fixture.catalogue)]
   ];
 }

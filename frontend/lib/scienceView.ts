@@ -1,7 +1,7 @@
 import { UUID, sourceRefShape } from "@/lib/answerShapes";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
-import type { PlateMaterial } from "@/components/editorial/TypographicPlate";
-import type { IdeaFigure, IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
+import { changeViews, type IdeaChangeView } from "@/lib/scienceChange";
+import type { IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
 import { list, object, oneOf, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
 
@@ -28,9 +28,8 @@ export const scienceFactsShape: Shape<ScienceFacts> = object<ScienceFacts>({
   sources: list(sourceRefShape)
 });
 
-export type SciencePhotograph = { url: string; width: number | null; height: number | null; alt: string; credit: string; rights: string | null };
-export type ScienceCraft = { slug: string; name: string; photograph: SciencePhotograph | null; material: PlateMaterial };
-export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>>; opening?: IdeaRow };
+export type ScienceCraft = { slug: string; name: string };
+export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>> };
 export type StripEntry<T> = T & { sentence: ExplainerSentence };
 export type StripRow<T> = { slug: string; name: string; entries: StripEntry<T>[] };
 export type IdeaStripView =
@@ -40,16 +39,17 @@ export type IdeaView = {
   slug: string;
   title: string;
   lede: ExplainerSentence;
-  picture: IdeaCraftView;
-  figure: IdeaFigure | null;
+  changes: IdeaChangeView[];
   strip: IdeaStripView | null;
   crafts: IdeaCraftView[];
   sources: SourceRef[];
 };
 
+const stateClaims = (idea: ScienceIdea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.map((state) => state.claim)));
+
 export function ideaFactIds(idea: ScienceIdea): string[] {
   const cells = idea.crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []));
-  return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? [])])];
+  return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? []), ...stateClaims(idea)])];
 }
 
 export function citedSourceIdsOf(sentences: readonly ExplainerSentence[]): Set<string> {
@@ -88,7 +88,7 @@ export function comparedCells(crafts: readonly IdeaCraftView[], lede: ExplainerS
       const rest = (craft.cells[row] ?? []).filter((sentence) => sentence.id !== lede.id);
       if (rest.length > 0) cells[row] = rest;
     }
-    return { ...craft, cells, opening: ROWS.find((row) => craft.cells[row]?.some((sentence) => sentence.id === lede.id)) };
+    return { ...craft, cells };
   });
   const thin = ROWS.filter((row) => row !== "differs" && unsaid.filter((craft) => craft.cells[row]).length * 2 < unsaid.length);
   return unsaid.map((craft) => {
@@ -115,21 +115,20 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
   const states = new Map(idea.crafts.map((entry) => [entry.slug, entry.states]));
   const lede = sentences.get(idea.lede) ?? found[0].cells[states.get(found[0].slug)!]![0];
   const crafts = comparedCells(found, lede);
-  const listed = (slug: string) => crafts.find((craft) => craft.slug === slug);
-  const chosen = listed(idea.picture);
-  const picture = chosen?.photograph ? chosen : (crafts.find((craft) => craft.photograph) ?? crafts[0]);
+  const changes = changeViews(idea.changes, crafts, sentences);
+  if (changes.length === 0) return null;
   const strip = idea.strip ? stripView(idea.strip, crafts, sentences) : null;
   const cited = citedSourceIdsOf([
     lede,
     ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? [])),
+    ...changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states.flatMap((state) => sentences.get(state.claim) ?? []))),
     ...(strip?.rows.flatMap((row) => row.entries.map((entry) => entry.sentence)) ?? [])
   ]);
   return {
     slug: idea.slug,
     title: idea.title,
     lede,
-    picture,
-    figure: idea.figure && listed(idea.figure.craft) ? idea.figure : null,
+    changes,
     strip,
     crafts,
     sources: read.sources.filter((source) => cited.has(source.id))

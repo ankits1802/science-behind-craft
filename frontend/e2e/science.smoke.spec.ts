@@ -4,12 +4,13 @@ import { scienceHref } from "../lib/scienceView";
 import { SCIENCE_IDEAS } from "../lib/scienceViewIdeas";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
-import { SMOKE_READABLE_PATH, UNREADABLE_IDEA, UNREADABLE_PAGE } from "./scienceSmokeApi";
+import { SMOKE_READABLE_PATH, UNREADABLE_IDEA } from "./scienceSmokeApi";
 import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 15_000;
 const AIR = "air-turns-the-dye-blue";
+const RESIST = "keeping-colour-out";
 const COMPARED = `${scienceHref(AIR)}?compare=Kutch-Ajrakh,Dabu-Hand-Block-Printing`;
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const PAGES: readonly { name: string; path: string }[] = [
@@ -68,9 +69,6 @@ test("one idea that cannot be read leaves the others listed, and returns once it
   const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/science");
   await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length - 1);
   await expect(page.locator(`a[href="${scienceHref(UNREADABLE_IDEA)}"]`)).toHaveCount(0);
-  await page.goto(scienceHref("ferment-before-use"), { waitUntil: "networkidle" });
-  await expect(page.getByTestId("science-table").locator("thead th"), `${UNREADABLE_PAGE} keeps its place without its photograph`).toHaveCount(4);
-  await expect(page.getByTestId("picture-rights").getByText("Sanganeri", { exact: false })).toHaveCount(0);
   await page.goto(scienceHref(UNREADABLE_IDEA), { waitUntil: "networkidle" });
   await expect(page.locator('[data-testid^="error-"]').first()).toBeVisible();
   await expect(page.getByTestId("error-not-found")).toHaveCount(0);
@@ -110,6 +108,27 @@ test("two crafts are chosen with the keyboard", async ({ browser }) => {
   await page.context().close();
 });
 
+for (const width of WIDTHS) {
+  test(`every opening starts in the first screen at ${width.key} and shows each step when it is pressed`, async ({ browser }) => {
+    for (const idea of SCIENCE_IDEAS) {
+      const { page, errors } = await visit(browser, contextOptions(width, "light"), scienceHref(idea.slug));
+      const change = page.getByTestId("science-change").first();
+      const plate = change.locator(".kv-change-plate").first();
+      expect.soft(await plate.evaluate((node) => node.getBoundingClientRect().top < window.innerHeight - 80), `${idea.slug} opens in the first screen`).toBe(true);
+      await page.screenshot({ path: test.info().outputPath(`science-first-${idea.slug}-${width.key}.png`) });
+      const first = change.getByRole("group").getByRole("button").first();
+      await first.press("Enter");
+      await expect(first).toHaveAttribute("aria-pressed", "true");
+      await expect(change.getByRole("status")).toContainText(idea.changes[0].lanes[0].states[0].label);
+      await expect(change.locator('.kv-change-panel[data-shown="true"]').first()).toContainText(idea.changes[0].lanes[0].states[0].label);
+      await settled(page);
+      await page.screenshot({ path: test.info().outputPath(`science-pressed-${idea.slug}-${width.key}.png`), animations: "disabled" });
+      expect.soft(errors, "errors the page threw").toEqual([]);
+      await page.context().close();
+    }
+  });
+}
+
 test("a citation opens on a phone", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref("heat-changes-colour"));
   await page.locator('[data-testid="science-table"] td button').first().click();
@@ -135,6 +154,8 @@ test("an idea is complete with reduced motion, without script and in print", asy
   await expect(plain.page.getByTestId("science-table")).toBeVisible();
   await plain.page.getByRole("group", { name: "Choose two crafts to compare" }).getByRole("link", { name: "Kutch Ajrakh" }).click();
   await expect(plain.page.getByRole("status").filter({ hasText: "Kutch Ajrakh chosen" })).toBeVisible();
+  await expect(plain.page.getByTestId("science-opening").getByText("Bright green")).toBeVisible();
+  await expect(plain.page.getByTestId("science-opening").getByText("Blue", { exact: false }).first()).toBeVisible();
   await settled(plain.page);
   await still(plain.page, "science-air-no-script");
   await plain.page.context().close();
@@ -143,8 +164,8 @@ test("an idea is complete with reduced motion, without script and in print", asy
   await settled(paper.page);
   await paper.page.emulateMedia({ media: "print" });
   await still(paper.page, "science-mordant-print");
-  await paper.page.goto(scienceHref("ferment-before-use"), { waitUntil: "networkidle" });
+  await paper.page.goto(scienceHref(RESIST), { waitUntil: "networkidle" });
   await settled(paper.page);
-  await still(paper.page, "science-ferment-print");
+  await still(paper.page, "science-resist-print");
   await paper.page.context().close();
 });
