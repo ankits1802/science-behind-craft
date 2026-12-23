@@ -1,9 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 import { GENERATED_LABEL } from "../lib/soundsClips";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE } from "./production/matrix";
 
 const PATH = "/sounds";
+
+async function capture(page: Page, info: TestInfo, name: string, fullPage: boolean) {
+  await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage });
+}
 
 async function opened(page: Page) {
   await page.goto(PATH);
@@ -21,7 +25,7 @@ for (const [name, viewport] of [["360", SMALL_PHONE], ["1440", DESKTOP]] as cons
       const page = await context.newPage();
       await opened(page);
       await noSidewaysScroll(page);
-      await info.attach(`sounds-${name}-${scheme}`, { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+      await capture(page, info, `sounds-${name}-${scheme}`, true);
       await context.close();
     });
   }
@@ -37,7 +41,7 @@ test("nothing loads until a press, then one clip plays with its label and a stop
   await page.getByRole("button", { name: "Play: Splitting a rock, Konark Stone Carving" }).click();
   const bar = page.getByTestId("sounds-playing");
   await expect(bar).toContainText(GENERATED_LABEL);
-  await info.attach("sounds-playing", { body: await page.screenshot(), contentType: "image/png" });
+  await capture(page, info, "sounds-playing", false);
   expect(asked.every((url) => url.endsWith("konark-chisel-split.mp3"))).toBe(true);
   expect(asked.length).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Play: Trimming side roots, Bamboo Root Carving" }).click();
@@ -72,7 +76,7 @@ test("without script every sound has its own controls and its label", async ({ b
   await expect(page.getByTestId("sound-origin").filter({ hasText: GENERATED_LABEL })).toHaveCount(20);
   await expect(page.getByTestId("sound-play").first()).toBeHidden();
   await noSidewaysScroll(page);
-  await info.attach("sounds-no-script", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+  await capture(page, info, "sounds-no-script", true);
   await context.close();
 });
 
@@ -82,7 +86,7 @@ test("under reduced motion a clip still plays and stops", async ({ browser }, in
   await opened(page);
   await page.getByRole("button", { name: "Play: Pounding dry clay, Nizamabad Black Pottery" }).click();
   await expect(page.getByTestId("sounds-playing")).toContainText(GENERATED_LABEL);
-  await info.attach("sounds-reduced-motion", { body: await page.screenshot(), contentType: "image/png" });
+  await capture(page, info, "sounds-reduced-motion", false);
   await page.getByRole("button", { name: "Stop: Pounding dry clay, Nizamabad Black Pottery" }).click();
   await expect(page.locator("[data-playing]")).toHaveCount(0);
   await context.close();
