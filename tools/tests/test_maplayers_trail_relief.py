@@ -5,10 +5,11 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-import numpy as np
-from PIL import Image
+import pytest
 
-from maplayers import trail_relief as relief
+np = pytest.importorskip("numpy")
+Image = pytest.importorskip("PIL.Image")
+relief = pytest.importorskip("maplayers.trail_relief")
 
 AREA = relief.Area("made-up", 75.50, 26.80, 75.62, 26.89, (20, 100), ())
 COLUMNS, ROWS = 100, 75
