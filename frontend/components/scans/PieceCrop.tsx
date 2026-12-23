@@ -15,7 +15,10 @@ export function PieceCrop({ piece, eager = false }: { piece: ScanPiece; eager?: 
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         className="block h-auto max-w-none"
-        style={{ width: `${(POSTER.width / width) * 100}%`, transform: `translate(${(-left / POSTER.width) * 100}%, ${(-top / POSTER.height) * 100}%)` }}
+        style={{
+          width: `${(POSTER.width / width) * 100}%`,
+          transform: `translate(${(-left / POSTER.width) * 100}%, ${(-top / POSTER.height) * 100}%)`
+        }}
       />
     </div>
   );

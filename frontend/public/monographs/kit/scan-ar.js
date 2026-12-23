@@ -1,5 +1,5 @@
 (function () {
-  'use strict';
+  "use strict";
 
   var TEXTURE_SIDE = 2048;
 
@@ -18,15 +18,24 @@
 
   function jpeg(image) {
     var shrink = Math.min(1, TEXTURE_SIDE / Math.max(image.width, image.height));
-    var canvas = document.createElement('canvas');
+    var canvas = document.createElement("canvas");
     canvas.width = Math.round(image.width * shrink);
     canvas.height = Math.round(image.height * shrink);
-    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
     return new Promise(function (done, failed) {
-      canvas.toBlob(function (blob) {
-        if (!blob) { failed(new Error('a scan texture could not be written')); return; }
-        blob.arrayBuffer().then(function (bytes) { done(new Uint8Array(bytes)); }, failed);
-      }, 'image/jpeg', 0.9);
+      canvas.toBlob(
+        function (blob) {
+          if (!blob) {
+            failed(new Error("a scan texture could not be written"));
+            return;
+          }
+          blob.arrayBuffer().then(function (bytes) {
+            done(new Uint8Array(bytes));
+          }, failed);
+        },
+        "image/jpeg",
+        0.9
+      );
     });
   }
 
@@ -58,14 +67,19 @@
 
   function order(geometry) {
     if (geometry.index) return Array.from(geometry.index.array);
-    return Array.from({ length: geometry.attributes.position.count }, function (unused, at) { return at; });
+    return Array.from({ length: geometry.attributes.position.count }, function (unused, at) {
+      return at;
+    });
   }
 
   function mesh(node) {
     var T = window.THREE;
     var geometry = node.geometry;
     var material = node.material;
-    var place = { linear: new T.Matrix3().setFromMatrix4(node.matrixWorld), shift: new T.Vector3().setFromMatrixPosition(node.matrixWorld) };
+    var place = {
+      linear: new T.Matrix3().setFromMatrix4(node.matrixWorld),
+      shift: new T.Vector3().setFromMatrixPosition(node.matrixWorld)
+    };
     var turn = { linear: new T.Matrix3().getNormalMatrix(node.matrixWorld) };
     var out = {
       positions: vectors(geometry.attributes.position, place, false),
@@ -85,14 +99,19 @@
   function meshes(piece) {
     return sized(piece).then(function (root) {
       var found = [];
-      root.traverse(function (node) { if (node.isMesh) found.push(mesh(node)); });
+      root.traverse(function (node) {
+        if (node.isMesh) found.push(mesh(node));
+      });
       return Promise.all(found);
     });
   }
 
   function reticle() {
     var T = window.THREE;
-    var ring = new T.Mesh(new T.RingGeometry(0.045, 0.06, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff }));
+    var ring = new T.Mesh(
+      new T.RingGeometry(0.045, 0.06, 40).rotateX(-Math.PI / 2),
+      new T.MeshBasicMaterial({ color: 0xffffff })
+    );
     ring.matrixAutoUpdate = false;
     ring.visible = false;
     return ring;
@@ -116,9 +135,19 @@
   }
 
   function aim(view, session) {
-    session.requestReferenceSpace('viewer')
-      .then(function (space) { return session.requestHitTestSource({ space: space }); })
-      .then(function (source) { view.source = source; }, function () { session.end(); });
+    session
+      .requestReferenceSpace("viewer")
+      .then(function (space) {
+        return session.requestHitTestSource({ space: space });
+      })
+      .then(
+        function (source) {
+          view.source = source;
+        },
+        function () {
+          session.end();
+        }
+      );
   }
 
   function run(session, piece) {
@@ -128,14 +157,21 @@
     var view = { renderer: renderer, ring: reticle(), model: null, source: null, placed: piece.onPlaced };
     set.scene.add(view.ring);
     renderer.xr.enabled = true;
-    renderer.xr.setReferenceSpaceType('local');
-    sized(piece).then(function (model) {
-      view.model = model;
-      model.visible = false;
-      set.scene.add(model);
-    }, function () { session.end(); });
-    session.addEventListener('select', function () { setDown(view); });
-    session.addEventListener('end', function () {
+    renderer.xr.setReferenceSpaceType("local");
+    sized(piece).then(
+      function (model) {
+        view.model = model;
+        model.visible = false;
+        set.scene.add(model);
+      },
+      function () {
+        session.end();
+      }
+    );
+    session.addEventListener("select", function () {
+      setDown(view);
+    });
+    session.addEventListener("end", function () {
       renderer.setAnimationLoop(null);
       renderer.dispose();
       piece.onEnd();
@@ -146,13 +182,23 @@
         track(view, frame);
         renderer.render(set.scene, set.camera);
       });
-      return { end: function () { session.end(); } };
+      return {
+        end: function () {
+          session.end();
+        }
+      };
     });
   }
 
   function place(piece) {
-    var wanted = { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: piece.overlay } };
-    return navigator.xr.requestSession('immersive-ar', wanted).then(function (session) { return run(session, piece); });
+    var wanted = {
+      requiredFeatures: ["hit-test"],
+      optionalFeatures: ["dom-overlay"],
+      domOverlay: { root: piece.overlay }
+    };
+    return navigator.xr.requestSession("immersive-ar", wanted).then(function (session) {
+      return run(session, piece);
+    });
   }
 
   window.KVScanAR = { place: place, meshes: meshes };

@@ -5,12 +5,25 @@ export type Scan = ScanPiece & { size: ScanSize };
 
 export type EverydayObject = { label: string; name: string; widthCm: number; heightCm: number };
 
-export const BANK_CARD: EverydayObject = { label: "Card", name: "A bank card, 8.6 × 5.4 cm", widthCm: 8.56, heightCm: 5.4 };
-export const A4_SHEET: EverydayObject = { label: "A4", name: "A sheet of A4, 21 × 29.7 cm", widthCm: 21, heightCm: 29.7 };
+export const BANK_CARD: EverydayObject = {
+  label: "Card",
+  name: "A bank card, 8.6 × 5.4 cm",
+  widthCm: 8.56,
+  heightCm: 5.4
+};
+export const A4_SHEET: EverydayObject = {
+  label: "A4",
+  name: "A sheet of A4, 21 × 29.7 cm",
+  widthCm: 21,
+  heightCm: 29.7
+};
 export const CARD_UP_TO_CM = 25;
 export const SHELF_CELL_CM = { width: 52, height: 58 };
 
-export const SCANS: readonly Scan[] = SCAN_PIECES.map((piece) => ({ ...piece, size: SCAN_SIZES[piece.piece] }));
+export const SCANS: readonly Scan[] = SCAN_PIECES.map((piece) => ({
+  ...piece,
+  size: SCAN_SIZES[piece.piece]
+}));
 
 export function scanByPiece(piece: string): Scan | undefined {
   return SCANS.find((scan) => scan.piece === piece);

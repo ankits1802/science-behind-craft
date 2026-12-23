@@ -28,7 +28,9 @@ function useShelf(piece: ScanPiece) {
       },
       reduced: () => !motionAllowedNow(),
       seen: (changed) => {
-        watcher = new IntersectionObserver((entries) => changed(entries.some((entry) => entry.isIntersecting)));
+        watcher = new IntersectionObserver((entries) =>
+          changed(entries.some((entry) => entry.isIntersecting))
+        );
         if (figure.current) watcher.observe(figure.current);
       },
       onMotion: (changed) => {
@@ -59,7 +61,15 @@ export function ScanViewer({ piece }: { piece: ScanPiece }) {
       </div>
       <p ref={status} role="status" className="m-0 min-h-[3em] font-ui text-caption text-ink-3" />
       <div hidden>
-        <button type="button" data-scan={modelUrl(piece)} data-finish={piece.finish} data-name={piece.name} data-alt={piece.alt} data-poster={posterUrl(piece)} aria-pressed="true">
+        <button
+          type="button"
+          data-scan={modelUrl(piece)}
+          data-finish={piece.finish}
+          data-name={piece.name}
+          data-alt={piece.alt}
+          data-poster={posterUrl(piece)}
+          aria-pressed="true"
+        >
           {piece.name}
         </button>
       </div>

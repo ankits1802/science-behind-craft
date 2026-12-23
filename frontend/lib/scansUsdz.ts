@@ -69,7 +69,9 @@ function textureShaders(at: number): string[] {
 
 function materialPrim(mesh: UsdMesh, at: number): string {
   const textured = mesh.image !== null && mesh.uvs !== null;
-  const colour = textured ? `color3f inputs:diffuseColor.connect = </Root/M${at}/map.outputs:rgb>` : `color3f inputs:diffuseColor = (${mesh.color.join(",")})`;
+  const colour = textured
+    ? `color3f inputs:diffuseColor.connect = </Root/M${at}/map.outputs:rgb>`
+    : `color3f inputs:diffuseColor = (${mesh.color.join(",")})`;
   return [
     `def Material "M${at}" {`,
     `token outputs:surface.connect = </Root/M${at}/surface.outputs:surface>`,
@@ -162,6 +164,8 @@ function storedZip(entries: readonly Entry[]): Uint8Array<ArrayBuffer> {
 
 export function writeUsdz(meshes: readonly UsdMesh[]): Uint8Array<ArrayBuffer> {
   const model = { name: "model.usda", data: new TextEncoder().encode(usdaText(meshes)) };
-  const textures = meshes.flatMap((mesh, at) => (mesh.image && mesh.uvs ? [{ name: `textures/t${at}.jpg`, data: mesh.image }] : []));
+  const textures = meshes.flatMap((mesh, at) =>
+    mesh.image && mesh.uvs ? [{ name: `textures/t${at}.jpg`, data: mesh.image }] : []
+  );
   return storedZip([model, ...textures]);
 }

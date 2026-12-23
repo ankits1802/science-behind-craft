@@ -51,9 +51,21 @@ function useCameraSession(scan: Scan) {
 
 type CameraState = ReturnType<typeof useCameraSession>[1];
 
-function Overlay({ scan, camera, root }: { scan: Scan; camera: CameraState; root: RefObject<HTMLDivElement | null> }) {
+function Overlay({
+  scan,
+  camera,
+  root
+}: {
+  scan: Scan;
+  camera: CameraState;
+  root: RefObject<HTMLDivElement | null>;
+}) {
   return (
-    <div ref={root} hidden={!camera.open} className="fixed inset-0 z-dialog flex flex-col items-center justify-between p-4">
+    <div
+      ref={root}
+      hidden={!camera.open}
+      className="fixed inset-0 z-dialog flex flex-col items-center justify-between p-4"
+    >
       <p className="m-0 rounded-card bg-raised px-4 py-2 text-center font-ui text-ui text-ink-1">
         {sizeSentence(scan.size)}
         <br />
@@ -78,7 +90,12 @@ export function ScanHandoff({ scan }: { scan: Scan }) {
   }
   return (
     <div className="grid gap-2" data-testid="handoff-camera">
-      <Button variant="primary" busy={!ready} busyLabel="Getting it ready" onClick={() => (camera === "quicklook" && usdz ? openQuickLook(usdz, scan.piece) : session.start())}>
+      <Button
+        variant="primary"
+        busy={!ready}
+        busyLabel="Getting it ready"
+        onClick={() => (camera === "quicklook" && usdz ? openQuickLook(usdz, scan.piece) : session.start())}
+      >
         Put it on your table
       </Button>
       <p className={NOTE}>Opens your camera. The picture stays on your phone.</p>

@@ -18,7 +18,11 @@ function Origin({ scan }: { scan: Scan }) {
       </p>
     );
   }
-  return <p className="m-0 font-ui text-ui text-ink-2">{scan.source ? "An openly licensed scan by its maker." : "From the Centre’s workshops."}</p>;
+  return (
+    <p className="m-0 font-ui text-ui text-ink-2">
+      {scan.source ? "An openly licensed scan by its maker." : "From the Centre’s workshops."}
+    </p>
+  );
 }
 
 function Estimate({ size }: { size: ScanSize }) {
@@ -29,7 +33,8 @@ function Estimate({ size }: { size: ScanSize }) {
       <div className="grid gap-2 pt-2">
         <p className="m-0">{size.reasoning}</p>
         <p className="m-0">
-          Our range: {low === high ? `${low}` : `${low} to ${high}`} cm. The scan keeps the piece’s proportions, not its size.
+          Our range: {low === high ? `${low}` : `${low} to ${high}`} cm. The scan keeps the piece’s
+          proportions, not its size.
         </p>
         <p className="m-0">{size.comparables.length === 1 ? "One comparable:" : "Compared with:"}</p>
         <ul className="m-0 grid gap-1 ps-5">
@@ -47,8 +52,24 @@ function Estimate({ size }: { size: ScanSize }) {
   );
 }
 
+function Neighbours({ piece }: { piece: string }) {
+  const { previous, next } = neighbours(piece);
+  return (
+    <nav
+      aria-label="More pieces"
+      className="flex flex-wrap justify-between gap-4 border-t border-rule pt-4 font-ui text-ui"
+    >
+      <SiteLink href={scanHref(previous.piece)} className={LINK}>
+        Before: {previous.name}
+      </SiteLink>
+      <SiteLink href={scanHref(next.piece)} className={LINK}>
+        Next: {next.name}
+      </SiteLink>
+    </nav>
+  );
+}
+
 export function ScanPiecePage({ scan }: { scan: Scan }) {
-  const { previous, next } = neighbours(scan.piece);
   return (
     <article className="grid min-w-0 gap-6 pb-section">
       <header className="grid gap-2 pt-6">
@@ -75,14 +96,7 @@ export function ScanPiecePage({ scan }: { scan: Scan }) {
           <Estimate size={scan.size} />
         </div>
       </div>
-      <nav aria-label="More pieces" className="flex flex-wrap justify-between gap-4 border-t border-rule pt-4 font-ui text-ui">
-        <SiteLink href={scanHref(previous.piece)} className={LINK}>
-          Before: {previous.name}
-        </SiteLink>
-        <SiteLink href={scanHref(next.piece)} className={LINK}>
-          Next: {next.name}
-        </SiteLink>
-      </nav>
+      <Neighbours piece={scan.piece} />
     </article>
   );
 }

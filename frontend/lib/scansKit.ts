@@ -22,7 +22,9 @@ declare global {
   interface Window {
     KVScan?: { shelf: (figure: HTMLElement, kit: ShelfKit) => { dispose: () => void } | undefined };
     KVScanAR?: {
-      place: (piece: ArPiece & { overlay: HTMLElement; onPlaced: () => void; onEnd: () => void }) => Promise<ArSession>;
+      place: (
+        piece: ArPiece & { overlay: HTMLElement; onPlaced: () => void; onEnd: () => void }
+      ) => Promise<ArSession>;
       meshes: (piece: ArPiece) => Promise<UsdMesh[]>;
     };
   }

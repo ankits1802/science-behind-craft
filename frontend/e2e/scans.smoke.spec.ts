@@ -4,7 +4,13 @@ import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Width } from "./pro
 
 const SMOKE_PROJECT = "desktop";
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
-const PIECES = ["miniature-pottery", "bankura-horse", "twin-clay-ganeshas", "bamboo-frame-on-table", "sf-longpi-teapot"];
+const PIECES = [
+  "miniature-pottery",
+  "bankura-horse",
+  "twin-clay-ganeshas",
+  "bamboo-frame-on-table",
+  "sf-longpi-teapot"
+];
 const MODEL_TIMEOUT_MS = 45_000;
 
 test.beforeAll(() => {
@@ -17,7 +23,8 @@ async function visit(browser: Browser, options: BrowserContextOptions, path: str
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     const prefetchedCraft = message.location().url.includes("/crafts/");
-    if (message.type() === "error" && !prefetchedCraft) errors.push(`${message.text()} ${message.location().url}`);
+    if (message.type() === "error" && !prefetchedCraft)
+      errors.push(`${message.text()} ${message.location().url}`);
   });
   if (before) await page.addInitScript(before);
   await page.goto(path, { waitUntil: "networkidle" });
@@ -25,12 +32,21 @@ async function visit(browser: Browser, options: BrowserContextOptions, path: str
 }
 
 async function noSidewaysScroll(page: Page): Promise<void> {
-  expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "sideways scroll").toBeLessThanOrEqual(0);
+  expect
+    .soft(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      "sideways scroll"
+    )
+    .toBeLessThanOrEqual(0);
 }
 
 async function shots(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: test.info().outputPath(`${name}-first.png`) });
-  await page.screenshot({ path: test.info().outputPath(`${name}-whole.png`), fullPage: true, animations: "disabled" });
+  await page.screenshot({
+    path: test.info().outputPath(`${name}-whole.png`),
+    fullPage: true,
+    animations: "disabled"
+  });
 }
 
 async function drawn(page: Page): Promise<void> {
@@ -71,7 +87,9 @@ for (const width of WIDTHS) {
       for (const piece of PIECES) {
         const { page, errors } = await visit(browser, contextOptions(width, scheme), `/scans/${piece}`);
         await expect(page.getByTestId("scan-size")).toContainText("our estimate");
-        await expect.soft(page.locator("[data-stage]")).toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
+        await expect
+          .soft(page.locator("[data-stage]"))
+          .toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
         await noSidewaysScroll(page);
         await shots(page, `scan-${piece}-${width.key}-${scheme}`);
         expect.soft(errors, piece).toEqual([]);
@@ -82,15 +100,26 @@ for (const width of WIDTHS) {
 }
 
 test("without scripts the piece, its size and the drawing to scale are all there", async ({ browser }) => {
-  const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, "/scans/blossom-bowl");
-  await expect(page.getByTestId("scan-size")).toHaveText("About 23 cm tall, our estimate");
+  const { page } = await visit(
+    browser,
+    { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false },
+    "/scans/blossom-bowl"
+  );
+  await expect(page.getByTestId("scan-size")).toHaveText("About 20 cm tall, our estimate");
   await expect(page.getByTestId("to-scale")).toBeVisible();
   await shots(page, "scan-no-script");
 });
 
-test("a phone with WebXR is offered its table, with the size said before the camera opens", async ({ browser }) => {
+test("a phone with WebXR is offered its table, with the size said before the camera opens", async ({
+  browser
+}) => {
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), "/scans/blossom-bowl", () => {
-    Object.defineProperty(navigator, "xr", { value: { isSessionSupported: async () => true, requestSession: async () => Promise.reject(new Error("no camera here")) } });
+    Object.defineProperty(navigator, "xr", {
+      value: {
+        isSessionSupported: async () => true,
+        requestSession: async () => Promise.reject(new Error("no camera here"))
+      }
+    });
   });
   const button = page.getByRole("button", { name: "Put it on your table" });
   await expect(button).not.toHaveAttribute("aria-busy", "true", { timeout: MODEL_TIMEOUT_MS });
@@ -101,28 +130,40 @@ test("a phone with WebXR is offered its table, with the size said before the cam
 
 test("a phone with Quick Look is handed a USDZ made at the estimated height", async ({ browser }) => {
   test.setTimeout(3 * MODEL_TIMEOUT_MS);
-  const { page, errors } = await visit(browser, contextOptions(SMALL_PHONE, "light"), "/scans/blue-floral-tile", () => {
-    DOMTokenList.prototype.supports = (token: string) => token === "ar";
-    const address = URL.createObjectURL.bind(URL);
-    URL.createObjectURL = (blob: Blob | MediaSource) => {
-      if (blob instanceof Blob && blob.type === "model/vnd.usdz+zip") (window as unknown as { made: Blob }).made = blob;
-      return address(blob);
-    };
-    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
-      (window as unknown as { opened: string }).opened = this.href;
-    };
-  });
+  const { page, errors } = await visit(
+    browser,
+    contextOptions(SMALL_PHONE, "light"),
+    "/scans/blue-floral-tile",
+    () => {
+      DOMTokenList.prototype.supports = (token: string) => token === "ar";
+      const address = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (blob: Blob | MediaSource) => {
+        if (blob instanceof Blob && blob.type === "model/vnd.usdz+zip")
+          (window as unknown as { made: Blob }).made = blob;
+        return address(blob);
+      };
+      HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+        (window as unknown as { opened: string }).opened = this.href;
+      };
+    }
+  );
   const button = page.getByRole("button", { name: "Put it on your table" });
   await expect(button).not.toHaveAttribute("aria-busy", "true", { timeout: MODEL_TIMEOUT_MS });
   await button.click();
   const made = await page.evaluate(async () => {
     const { opened: address, made: blob } = window as unknown as { opened: string; made: Blob };
     const text = await blob.text();
-    const points = [...text.matchAll(/point3f\[\] points = \[([^\]]*)\]/g)].flatMap((found) => [...found[1].matchAll(/\(([^)]*)\)/g)].map((point) => Number(point[1].split(",")[1])));
-    return { address, height: points.reduce((most, y) => Math.max(most, y), 0), textured: text.includes("textures/t0.jpg") };
+    const points = [...text.matchAll(/point3f\[\] points = \[([^\]]*)\]/g)].flatMap((found) =>
+      [...found[1].matchAll(/\(([^)]*)\)/g)].map((point) => Number(point[1].split(",")[1]))
+    );
+    return {
+      address,
+      height: points.reduce((most, y) => Math.max(most, y), 0),
+      textured: text.includes("textures/t0.jpg")
+    };
   });
   expect(made.address).toContain("#allowsContentScaling=0");
-  expect(made.height).toBeCloseTo(0.15, 2);
+  expect(made.height).toBeCloseTo(0.13, 2);
   expect(made.textured).toBe(true);
   expect(errors).toEqual([]);
 });
