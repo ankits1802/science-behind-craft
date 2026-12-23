@@ -32,7 +32,7 @@ test("every page lets pictures load from https sites, so a move to the ask page 
   expect(CONTENT_SECURITY_POLICY).not.toMatch(/img-src[^;]*(\*|http:)/);
   for (const path of ["/", "/ask", "/settings", "/crafts/Kutch-Ajrakh", "/map", "/monographs/kutch-ajrakh/index.html"]) expect(await policyFor(path), path).toBe(CONTENT_SECURITY_POLICY);
   const rules = await nextConfig.headers!();
-  expect(rules.map((rule) => rule.source)).toEqual(["/:path*", APPROVED_MONOGRAPHS]);
+  expect(rules.map((rule) => rule.source)).toEqual(["/:path*", SCAN_ROUTES, APPROVED_MONOGRAPHS]);
 });
 
 function pictureTags(text: string): string[] {
