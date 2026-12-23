@@ -91,8 +91,8 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
         pin: [0.1, 0.36]
       },
       {
-        title: "An even black ground",
-        facts: ["359e19ef-21d5-4f59-91eb-b45013af4059", "d84f758a-6823-433e-8679-998c0b6b436d", "c96ffd62-cf88-505f-8056-e4620dd021a0"],
+        title: "Black ground against bright silver",
+        facts: ["d84f758a-6823-433e-8679-998c0b6b436d", "c96ffd62-cf88-505f-8056-e4620dd021a0"],
         area: [0.52, 0.47, 0.09, 0.2],
         pin: [0.91, 0.36]
       },
