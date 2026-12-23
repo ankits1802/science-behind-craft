@@ -7,6 +7,7 @@ import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
 import { useUrlSearch } from "@/components/hooks/useUrlSearch";
 import { ChangeOpening } from "@/components/science/ChangeOpening";
+import { DepthRest, DepthStart, Part } from "@/components/science/IdeaDepth";
 import { IdeaStrip } from "@/components/science/IdeaStrip";
 import { IdeaTable } from "@/components/science/IdeaTable";
 import { SiteLink } from "@/components/ui/SiteLink";
@@ -81,13 +82,17 @@ export function IdeaReading({ idea, asked }: { idea: IdeaView; asked: string | n
           </p>
         </header>
         <ChangeOpening changes={idea.changes} />
-        {idea.strip ? (
-          <div className="max-w-3xl min-w-0">
-            <IdeaStrip strip={idea.strip} />
-          </div>
-        ) : null}
-        <IdeaCraftPicker idea={idea} chosen={chosen} onChoose={choose} />
-        <IdeaTable title={idea.title} crafts={shownCrafts(idea.crafts, chosen)} all={idea.crafts} chosen={chosen} />
+        {idea.depth ? <DepthStart depth={idea.depth} /> : null}
+        <Part part="compare" title={`${idea.crafts.length} crafts, set beside each other`}>
+          {idea.strip ? (
+            <div className="max-w-3xl min-w-0">
+              <IdeaStrip strip={idea.strip} />
+            </div>
+          ) : null}
+          <IdeaCraftPicker idea={idea} chosen={chosen} onChoose={choose} />
+          <IdeaTable title={idea.title} crafts={shownCrafts(idea.crafts, chosen)} all={idea.crafts} chosen={chosen} />
+        </Part>
+        {idea.depth ? <DepthRest depth={idea.depth} /> : null}
         <ListedSources sources={sources} idPrefix="science-source" />
       </CitedReading>
     </div>

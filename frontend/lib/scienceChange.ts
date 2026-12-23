@@ -1,4 +1,5 @@
 import type { ExplainerSentence } from "@/lib/explainerBlockBase";
+import type { SceneName } from "@/lib/scienceScenes";
 import type { Citation } from "@/lib/types";
 
 export type ChangePicture = { src: string; width: number; height: number; alt: string; credit: string; focus?: string; tint?: "leuco" };
@@ -10,6 +11,7 @@ export type ChangeDrawing =
   | { kind: "cloth"; ground: string; marks: readonly ClothMark[]; hung?: boolean }
   | { kind: "wax-mould" | "mirror-mould"; stage: "before" | "pour" | "out" }
   | { kind: "cast-disc" }
+  | { kind: "scene"; scene: SceneName }
   | { kind: "words" };
 
 export type QuotedWords = { claim: string; words: string };

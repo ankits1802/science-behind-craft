@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 
 import { scienceHref } from "../lib/scienceView";
@@ -75,6 +77,8 @@ test("one idea that cannot be read leaves the others listed, and returns once it
   await makeReadable(true);
   await page.goto("/science", { waitUntil: "networkidle" });
   await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length);
+  const words = await page.locator("main").evaluate((main) => (main as HTMLElement).innerText.split(/\s+/).filter(Boolean).length);
+  writeFileSync(test.info().outputPath("science-words-index.txt"), String(words));
   await page.context().close();
 });
 
@@ -109,8 +113,8 @@ test("two crafts are chosen with the keyboard", async ({ browser }) => {
 });
 
 for (const width of WIDTHS) {
-  test(`every opening starts in the first screen at ${width.key} and shows each step when it is pressed`, async ({ browser }) => {
-    for (const idea of SCIENCE_IDEAS) {
+  for (const idea of SCIENCE_IDEAS) {
+    test(`${idea.slug} opens in the first screen at ${width.key} and shows each step when it is pressed`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, "light"), scienceHref(idea.slug));
       const change = page.getByTestId("science-change").first();
       const plate = change.locator(".kv-change-plate").first();
@@ -135,7 +139,20 @@ for (const width of WIDTHS) {
       }
       expect.soft(errors, "errors the page threw").toEqual([]);
       await page.context().close();
-    }
+    });
+  }
+}
+
+for (const idea of SCIENCE_IDEAS) {
+  test(`${idea.slug} is explained in every part its contents line names`, async ({ browser }) => {
+    const { page } = await visit(browser, contextOptions(DESKTOP, "light"), scienceHref(idea.slug));
+    const words = await page.locator("main").evaluate((main) => (main as HTMLElement).innerText.split(/\s+/).filter(Boolean).length);
+    writeFileSync(test.info().outputPath(`science-words-${idea.slug}.txt`), String(words));
+    const links = page.getByTestId("science-contents").getByRole("link");
+    expect(await links.count()).toBeGreaterThanOrEqual(7);
+    for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")!))) await expect(page.locator(href)).toBeVisible();
+    await expect(page.getByTestId("science-mechanism").locator("svg")).toHaveCount(idea.depth!.happening.figure.panels.length);
+    await page.context().close();
   });
 }
 
@@ -165,6 +182,26 @@ test("a phone shows two crafts at a time and nothing to swipe", async ({ browser
   const table = page.getByTestId("science-table");
   await expect(table.locator("thead th").filter({ visible: true })).toHaveCount(2);
   expect(await table.evaluate((region) => region.scrollWidth - region.clientWidth)).toBeLessThanOrEqual(0);
+  await page.context().close();
+});
+
+test("a phone keeps every heading of the marks tables unbroken", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref(AIR));
+  for (const { slug } of SCIENCE_IDEAS) {
+    await page.goto(scienceHref(slug), { waitUntil: "networkidle" });
+    const broken = await page.locator('[data-testid="science-strip"] thead th').evaluateAll((heads) =>
+      heads.flatMap((head) => {
+        const text = head.firstChild!;
+        return [...text.textContent!.matchAll(/[^\s\u00ad]+/g)].flatMap((word) => {
+          const range = document.createRange();
+          range.setStart(text, word.index);
+          range.setEnd(text, word.index + word[0].length);
+          return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1 ? [word[0]] : [];
+        });
+      })
+    );
+    expect.soft(broken, `${slug} heads its columns with whole words`).toEqual([]);
+  }
   await page.context().close();
 });
 
