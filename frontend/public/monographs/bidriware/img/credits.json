@@ -958,6 +958,75 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-09",
       "changes": "converted from PNG to JPEG; resized"
+    },
+    "wire-meets-tile-detail": {
+      "files": [
+        "wire-meets-tile-detail-500.jpg",
+        "wire-meets-tile-detail-960.jpg"
+      ],
+      "shows": "A flat chisel holds a thread of silver on a darkened tile; behind it the border is filled with cut lines and wire",
+      "author": "TWAS",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_craft,_Hyderabad,_India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the chisel and the tile; resized"
+    },
+    "wire-coil-detail": {
+      "files": [
+        "wire-coil-detail-500.jpg",
+        "wire-coil-detail-960.jpg"
+      ],
+      "shows": "A coil of fine silver wire lies on the wax block and runs up towards the tile",
+      "author": "TWAS",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_craft,_Hyderabad,_India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the coil of wire; resized"
+    },
+    "salver-lost-silver-detail": {
+      "files": [
+        "salver-lost-silver-detail-500.jpg",
+        "salver-lost-silver-detail-580.jpg"
+      ],
+      "shows": "Dark patches on a bidri salver of about 1675 to 1700, where wavy silver wire and part of a flower are gone",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Salver_LACMA_M.89.19.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one damaged part"
+    },
+    "madrasa-tower-tiles-detail": {
+      "files": [
+        "madrasa-tower-tiles-detail-460.jpg"
+      ],
+      "shows": "Zigzag bands of yellow, green and blue tile on the shaft of the madrasa’s tower at Bidar",
+      "author": "Sngmsh8666",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Madarsa_Mahmud_Gawan-Bidar-Karnataka-PhotoFour.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the lower shaft of the tower"
+    },
+    "pandan-chevron-panel-detail": {
+      "files": [
+        "pandan-chevron-panel-detail-500.jpg",
+        "pandan-chevron-panel-detail-933.jpg"
+      ],
+      "shows": "Two sides of the betel box, each filled with silver chevrons between leafy black bands",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.206",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to two sides of the box"
     }
   }
 }

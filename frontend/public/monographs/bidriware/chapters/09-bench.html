@@ -1,17 +1,258 @@
-<section class="kv-ch" id="bench" data-stub data-label="Draw, cut, hammer, vanish" data-rail="The bench" aria-labelledby="bench-h">
+<section class="kv-ch" id="bench" data-label="Draw, cut, hammer, vanish" data-rail="The bench" aria-labelledby="bench-h">
+<style>
+#bench .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#bench .kv-pick button { min-height: var(--target); }
+#bench .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#bench [hidden] { display: none; }
+#bench .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bench .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#bench .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#bench .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#bench .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#bench .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#bench .m-alloy { fill: var(--dye-bidri-white); } #bench .m-black { fill: var(--dye-bidri-black); } #bench .m-silver { fill: var(--dye-bidri-silver); } #bench .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #bench .m-brass { fill: var(--dye-bdr-brass); } #bench .m-copper { fill: var(--dye-bdr-copper); } #bench .m-cup { fill: var(--dye-bdr-cuprite); } #bench .m-earth { fill: var(--dye-bdr-earth); } #bench .m-bath { fill: var(--dye-bdr-bath); } #bench .m-lead { fill: var(--dye-bdr-lead); } #bench .m-card { fill: var(--dye-bdr-card); }
+#bench svg[data-fit] .on-card { fill: var(--dye-bdr-ink); }
+#bench svg[data-fit] .on-card2 { fill: var(--dye-bdr-ink-2); }
+#bench .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#bench .an a, #bench .chart-dek a, #bench .fig-cap a, #bench .t-lede a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#bench .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#bench .ak { font: 600 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#bench .cardp { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); border-radius: var(--radius-plate); }
+#bench .fig-body > * + * { margin-top: var(--space-5); }
+@media print { #bench .kv-pick, #bench input[type="range"] { display: none; } }
+#fig-vanish .tb { fill: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); }
+#fig-vanish .g1 { stop-color: var(--photo-ink-1); stop-opacity: 0.34; } #fig-vanish .g0 { stop-color: var(--photo-ink-1); stop-opacity: 0; } #fig-vanish .g2 { stop-color: var(--dye-bdr-ink); stop-opacity: 0.1; }
+#fig-vanish .w-cut { fill: none; stroke: var(--dye-bidri-white); stroke-width: 1.5; opacity: 0.8; }
+#fig-vanish .w-sil { fill: none; stroke: color-mix(in srgb, var(--dye-bidri-silver) 62%, var(--photo-ink-1)); stroke-width: 3.6; }
+#fig-vanish .w-pale { fill: none; stroke: color-mix(in srgb, var(--dye-bidri-silver) 26%, var(--dye-bidri-white)); stroke-width: 3.6; }
+#fig-vanish .hal-t, #fig-vanish .hal-b, #fig-vanish .hal-a { stroke-width: 6; stroke-linejoin: round; }
+#fig-vanish .hal-t { stroke: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); fill: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); }
+#fig-vanish .hal-b { stroke: var(--dye-bidri-black); fill: var(--dye-bidri-black); }
+#fig-vanish .hal-a { stroke: var(--dye-bidri-white); fill: var(--dye-bidri-white); }
+#fig-vanish .cutl { fill: none; stroke: var(--dye-bidri-white); stroke-width: 1.7; stroke-linejoin: round; }
+#fig-vanish .sil { fill: color-mix(in srgb, var(--dye-bidri-silver) 55%, var(--photo-ink-1)); fill-rule: evenodd; }
+#fig-vanish .pale { fill: color-mix(in srgb, var(--dye-bidri-silver) 30%, var(--dye-bidri-white)); fill-rule: evenodd; }
+#fig-vanish .find { fill: none; stroke: var(--dye-bdr-cuprite); stroke-width: 2; opacity: 0; }
+#fig-vanish.found .find { opacity: 1; }
+#fig-vanish .rimt { fill: none; stroke: var(--dye-bdr-card); stroke-width: 3; }
+#fig-vanish .edgeg.off { opacity: 0; }
+#fig-vanish .ed-o { stroke: var(--dye-bdr-ink); stroke-width: 7; } #fig-vanish .ed-i { stroke: var(--dye-bdr-card); stroke-width: 3; }
+#fig-vanish .ed-b { stroke: var(--dye-bdr-earth); stroke-width: 6; }
+#fig-vanish .vn { display: grid; gap: var(--space-6); }
+#fig-vanish .vn > * { min-width: 0; }
+#fig-vanish .vn-l svg { touch-action: pan-y; cursor: ew-resize; }
+#fig-vanish .vn-ctl { margin-top: var(--space-4); }
+#fig-vanish .vn-ctl input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--indigo); }
+#fig-vanish .vn-e { display: flex; justify-content: space-between; margin-bottom: var(--space-3); font: 500 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); }
+#fig-vanish .vn-s { display: grid; align-content: space-between; gap: var(--space-3); }
+#fig-vanish .vn-s li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); }
+#fig-vanish .vn-s li:last-child { border-bottom: 0; }
+#fig-vanish .vn-t { display: block; width: 96px; height: 96px; border: 2px solid var(--dye-bdr-card); }
+#fig-vanish .vn-b { min-height: var(--target); padding: 0; border: 0; background: none; font: inherit; color: var(--indigo); text-align: start; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#fig-vanish .vn-b:disabled { color: var(--ink-1); text-decoration: none; cursor: default; }
+#fig-vanish li.on .vn-t { outline: 3px solid var(--indigo); }
+#fig-vanish .vn-real { display: grid; gap: var(--space-5); }
+#fig-vanish .vn-real .plate { max-width: 300px; }
+#fig-bench .bn-2 { display: grid; gap: var(--space-5); }
+#fig-bench .bn-n { display: grid; gap: var(--space-4); align-content: start; }
+#fig-groove .gr-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+#fig-groove .gr-g svg { background: var(--dye-bdr-card); border: 1px solid var(--dye-bdr-card); }
+#fig-groove .gr-g .ah { margin-top: var(--space-2); }
+#fig-groove .ske { stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-groove .skin { fill: none; stroke: var(--dye-bidri-black); stroke-width: 5; }
+#fig-groove .tool { fill: var(--dye-bdr-lead); stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-wire .wi-2 { display: grid; gap: var(--space-5); align-items: start; }
+#fig-wire .wi-p { padding: var(--space-4); }
+#fig-wire .wi-p .an, #fig-wire .wi-p .kcite { color: var(--dye-bdr-ink); }
+#fig-wire .wi-p .an { margin-top: var(--space-3); }
+#fig-wire .steel { fill: var(--dye-bdr-lead); stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-wire .hole { fill: var(--dye-bdr-ink); }
+#fig-wire .hole.on { fill: var(--dye-bidri-silver); stroke: var(--dye-bdr-cuprite); stroke-width: 3; }
+#fig-wire .wr { stroke: var(--dye-bdr-line); stroke-width: 0.6; }
+#fig-wire [data-pull].off { opacity: 0; }
+#fig-wire .v-w { display: none; }
+#fig-freehand .fh-2 { display: grid; gap: var(--space-6); }
+#fig-freehand .fh-2 svg { margin-block: var(--space-2) var(--space-3); border: 2px solid var(--dye-bdr-card); }
+#fig-freehand.trying .fh-2 > div:first-child svg { touch-action: none; cursor: crosshair; }
+#fig-freehand .tb { fill: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); }
+#fig-freehand .scr { fill: none; stroke: var(--dye-bidri-white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#fig-freehand .scd { fill: none; stroke: var(--dye-bdr-ink-2); stroke-width: 2.4; }
+#fig-freehand .mesh { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 0.8; }
+#fig-freehand .fr { stroke: var(--dye-bdr-brass); stroke-width: 7; }
+#fig-freehand .fh-g { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 2.2; stroke-dasharray: 3 6; opacity: 0; }
+#fig-freehand .fh-y { fill: none; stroke: var(--dye-bidri-white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#fig-freehand.trying .fh-g { opacity: 0.75; }
+#fig-freehand.trying .fh-m { opacity: 0; }
+#fig-count-steps .cs { display: grid; grid-template-columns: minmax(0, 0.9fr) repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(10, minmax(30px, auto)); gap: 3px; font: 500 var(--text-caption)/1.25 var(--font-ui); }
+#fig-count-steps .cs > * { grid-column: var(--c); grid-row: var(--a, 1) / var(--b, 2); min-width: 0; }
+#fig-count-steps .cs-h { font-weight: 600; color: var(--ink-3); padding-bottom: 4px; }
+#fig-count-steps .cs-o { display: grid; align-items: center; color: var(--ink-1); border-top: 1px solid var(--rule-strong); }
+#fig-count-steps .cs-s { display: grid; place-items: center; text-align: center; padding: 4px; background: var(--dye-bidri-black); color: var(--photo-ink-1); border: 2px solid var(--dye-bdr-card); hyphens: auto; }
+#fig-count-steps .cs-x { background: none; color: var(--ink-3); border: 1px dashed var(--rule-strong); }
+#fig-count-steps .cs-u { display: grid; gap: var(--space-4); }
+#fig-count-steps .cs-t { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; margin-top: var(--space-2); }
+#fig-count-steps .cs-36 { grid-template-columns: repeat(36, minmax(0, 1fr)); gap: 2px; }
+#fig-count-steps .cs-t i { height: 26px; border: 1px solid var(--rule-strong); background: var(--raised); }
+@media (min-width: 768px) {
+#fig-vanish .vn { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+#fig-vanish .vn-real { grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
+#fig-bench .bn-2 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+#fig-bench .bn-n { align-content: space-evenly; }
+#fig-groove .gr-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fig-wire .wi-2, #fig-freehand .fh-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-count-steps .cs { grid-template-columns: 6.5rem repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(40px, auto)); }
+#fig-count-steps .cs > * { grid-row: var(--c); grid-column: var(--a, 1) / var(--b, 2); }
+#fig-count-steps .cs-h { align-self: center; padding: 0; }
+#fig-count-steps .cs-o { border-top: 0; border-inline-start: 1px solid var(--rule-strong); padding-inline-start: 6px; }
+}
+@media (min-width: 1200px) {
+#fig-wire .v-w { display: block; }
+#fig-wire .v-n { display: none; }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="bench-h">Draw, cut, hammer, vanish</h2>
+<h2 class="t-h2" id="bench-h">The maker finishes a picture nobody can see</h2>
+<p class="t-lede"><span class="s" data-src="d84f758a">Bidri is blackened only when every inlay is in place and the piece is fully finished, because any more work would risk the thin skin.</span> So the drawing must be cut, filled and then filed until it is nearly lost, before one bath brings it back.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-vanish" aria-labelledby="fig-vanish-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-vanish-t">The picture disappears, then develops</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-bench" aria-labelledby="fig-bench-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-bench-t">What is on the bench</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-groove" aria-labelledby="fig-groove-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-groove-t">A wire, a groove, a hammer</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-wire" aria-labelledby="fig-wire-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-wire-t">Pulled through a diamond hole</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-freehand" aria-labelledby="fig-freehand-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-freehand-t">Drawn without a copy</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-count-steps" aria-labelledby="fig-count-steps-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-count-steps-t">Eight stages, four, or three?</h3></figcaption></figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-vanish" data-script="/monographs/bidriware/figures/fig-vanish.js" data-facts="2b90646f 654d3cf4 db7c6258 5daf44e5" aria-labelledby="fig-vanish-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-vanish-t">The picture disappears, then develops</h3>
+<p class="chart-dek">Here the tile is half way into its last bath. Above the line, the same flowers are there: pale silver, filed flush into pale metal.</p>
+</figcaption>
+<div class="fig-body"><div class="vn"><div class="vn-l"><svg viewBox="0 0 328 328" data-fit role="img" aria-labelledby="fig-vanish-st fig-vanish-sd"><title id="fig-vanish-st">One tile, half developed</title><desc id="fig-vanish-sd">A square tile with a flower of eight petals, two leaves and a lotus over a ground of wavy lines. The upper half is almost blank: silver and alloy are both pale. The lower half, below a line of bath, is black with the leaves, the lotus and the waves in bright silver.</desc><defs><path id="fig-vanish-m" d="M159.8 18.6l-13.4 14.9l-2.2 9.5l6.1 21.6l6.7 13.2l3.2 1.3l2.6-1.3l6.7-13.2l6.1-23.7l-4.8-11.3zM207.8 40.6l-5-0.2l-1.5 4.1l-3.2-3.9l-6.5 0.3l-10.6 5.2l-11.9 26.8l-1.1 4.9l1.9 2.4l5 1.7l19.5-7.3l8.8-6.5l6.7-11.7l0-11zM231.1 87.1l-15.7-10.3l-10.4-2.2l-26.4 8.9l-4.1 3.4l-0.7 5.6l3.5 3.9l14.9 7l15.4 2.5l6-1l12.1-7.2zM169.9 103.1l0 7.2l7.4 15.8l-0.2 3l4.1 4.5l14.3 7.4l6.4 0l10.2-3.1l-0.2-14.9l-4.5-8l-6.3-6l-19.9-7.4l-7.4-0.2zM159.4 104l-4.4 2.8l-3.6 10.6l-3.9 3.7l-4.8 11.4l-0.6 5.9l4.5 13.6l4.8 2.4l1.2 3.9l5.7 3.4l3.2 0l6.5-4.3l0.9-3.5l4.3-1.9l4.1-10.4l0.4-6.2l-5.4-14.3l-4.9-5.9l-2.6-8.4zM149.8 103.1l-3.9-1.7l-7.3 0.2l-19.9 7.4l-6.3 6l-4.5 8l-0.2 14.9l10.1 3.1l6.5 0l14.3-7.4l4.1-4.5l-0.2-3l7.3-15.8zM88.6 87.1l5.5 10.6l12.1 7.2l6 1l15.4-2.5l14.9-7l3.4-3.9l-0.6-5.6l-4.1-3.4l-26.4-8.9l-10.4 2.2zM112 40.6l-2.2 4.8l0 11l6.7 11.7l8.9 6.5l19.5 7.3l4.9-1.7l2-2.4l-1.1-4.9l-11.9-26.8l-10.6-5.2l-6.5-0.3l-3.2 3.9l-1.5-4.1zM187 25.9l-9.7 1.8l-1.7 1.9l4.7 11.3l3.7-0.5l8.4-5.2zM213.4 59.9l-4.8 4.5l-1.7 4.8l3.7 3l7.6 1.7l7.7-9l-2.1-2.2zM222.7 105.5l-5.8-0.4l-7.2 4.5l-0.2 3.3l4.6 6.2l4.7 0.9l8.4-4.1l0.5-4.3zM182.7 138.8l-4.1 5.2l-1.3 5.6l1.7 2l10 2.1l4.3-6.7l-0.2-2.4l-7.8-5.6zM137.1 138.8l-2.6 0.2l-7.8 5.6l-0.2 2.4l4.3 6.7l10-2.1l1.7-2l-0.9-4.7zM96.6 105.7l-4.5 5.9l0.4 4.3l8.5 4.1l4.7-0.9l4.6-6.2l-0.2-3.3l-7.2-4.5zM106.4 59.9l-10.4 2.8l-2.2 2.2l7.8 9l7.6-1.7l3.7-3l-1.8-4.8zM132.8 25.9l-5.4 9.3l8.4 5.2l3.7 0.5l4.7-11.3l-1.7-1.9zM288.4 158.7l-8.4-4.8l-5.8-0.8l-2.4-4.3l-5.2 1.5l-14.9-2.8l-6.3 1.5l-14.7 8l-5.4 10.6l2.8 2.3l9.3 1.6l14.9-6.3l17.3-1.3l-16.4 3.9l-16.9 8.2l-3.2 5.4l0.2 3l5.4 4.6l5.2 0.2l2.4 2.8l2.6 0.2l22-7.8l21.4-18.6zM217.9 161.5l-1.7 2l0.4 2.6l-3.6 1.9l-5.9 9.9l0.3 9.3l1.7 2l3.7-0.9l19 4.6l1.7-3.5l-5.4-3l-1.5-4.3l5.4-7.4l-1.7-1.9l-6.9-1.1l-2-9.1zM31.4 158.7l-3.9 7.1l21.4 18.6l22 7.8l2.6-0.2l2.4-2.8l4.7 0l5.9-4.8l0.2-3l-3.2-5.4l-16.9-8.2l-16.4-3.9l17.3 1.3l14.9 6.3l9.3-1.6l2.8-2.3l-5.4-10.6l-14.7-8l-6.3-1.5l-14.9 2.8l-5.2-1.5l-2.4 4.3l-5.8 0.8zM101.8 161.5l-3.4 1.1l-2 9.1l-6.9 1.1l-1.7 1.9l5.4 7.4l-1.5 4.3l-5.4 3l1.7 3.5l19-4.6l3.7 0.9l1.7-2l0.2-9.3l-5.8-9.9l-3.7-1.9l0.5-2.6zM65.5 282.6l1.7 3.9l2.9 0.2l8-7.8l20.5-5.2l7.6 1.3l5.4-8.6l5.4-3.5l13.4-13.8l7.5-2.4l10.2 2.2l12.3-4.8l11.3 4.8l10.1-2.2l7.6 2.4l13.4 13.8l5.4 3.5l5.4 8.6l7.6-1.3l20.5 5.2l8 7.8l2.8-0.2l1.8-2.4l-3.7-16l-6.7-7.6l-6.3-2.1l0.9-4.8l-2-3.2l0.5-3.3l-5.4-5.6l-7.2-5l-9.9-1.7l-6.1-4.7l-1-6.3l-7-5.6l-5.2-1.8l-6.9 0.5l-9.1 4.7l-3.6-6.2l-5.4-4.8l-8.3-1.5l-12.3 1.5l-5.4 4.8l-3.7 6.2l-8-4.5l-11.2 0.2l-8.9 6.5l-1 6.3l-6.1 4.7l-9.9 1.7l-7.2 5l-5.4 5.6l0.4 3.3l-1.9 3.2l0.9 4.8l-6.3 2.1l-6.7 7.6zM135.6 253.4l-5.7 6.5l-2.3 9.3l-7.2 3.4l-1.5 7.6l5.9 12.8l15.3 11.6l11.9-0.6l5.2-2.4l0-3l-3-2l-4.4-8l-0.8-8.2l3.2-8.4l6.9-2.8l7.6 1.9l3.7 5.9l0.4 8.8l-5.2 10.8l-3.4 2.9l1.3 3l15.7 2.4l15.8-11.9l5.9-12.8l-1.1-6.7l-7.6-4.3l-2.4-9.3l-5.6-6.5l-5.8-1.9l-8 1.7l-10-6.9l-5.8 2.1l-5.2 4.8l-8-1.7z"/><pattern id="fig-vanish-pe" width="21" height="8.65" patternUnits="userSpaceOnUse"><path class="w-cut" d="M0 4.3q5.25-4.8 10.5 0t10.5 0"/></pattern><pattern id="fig-vanish-ps" width="21" height="8.65" patternUnits="userSpaceOnUse"><path class="w-sil" d="M0 4.3q5.25-4.8 10.5 0t10.5 0"/></pattern><pattern id="fig-vanish-pf" width="21" height="8.65" patternUnits="userSpaceOnUse"><path class="w-pale" d="M0 4.3q5.25-4.8 10.5 0t10.5 0"/></pattern><linearGradient id="fig-vanish-g" x2="1" y2="1"><stop class="g1" offset="0"/><stop class="g0" offset="0.3"/><stop class="g1" offset="0.52"/><stop class="g0" offset="0.74"/><stop class="g2" offset="1"/></linearGradient><clipPath id="fig-vanish-c2"><rect data-clip="2" x="0" y="0" width="320" height="320"/></clipPath><clipPath id="fig-vanish-c2b"><rect data-clip="2b" x="0" y="0" width="320" height="320"/></clipPath><clipPath id="fig-vanish-c3"><rect data-clip="3" x="0" y="0" width="320" height="320"/></clipPath><clipPath id="fig-vanish-c4"><rect data-clip="4" x="0" y="0" width="320" height="320"/></clipPath><clipPath id="fig-vanish-c5"><rect data-clip="5" x="0" y="160" width="320" height="160"/></clipPath></defs>
+<g transform="translate(4 4)"><rect class="m-alloy" width="320" height="320"/><rect fill="url(#fig-vanish-g)" width="320" height="320"/>
+<g clip-path="url(#fig-vanish-c2)"><rect class="tb" width="320" height="320"/></g>
+<g clip-path="url(#fig-vanish-c2b)"><rect fill="url(#fig-vanish-pe)" width="320" height="320"/><use class="hal-t" href="#fig-vanish-m"/><use class="cutl" href="#fig-vanish-m"/></g>
+<g clip-path="url(#fig-vanish-c3)"><rect class="tb" width="320" height="320"/><rect fill="url(#fig-vanish-ps)" width="320" height="320"/><use class="hal-t" href="#fig-vanish-m"/><use class="sil" href="#fig-vanish-m"/></g>
+<g clip-path="url(#fig-vanish-c4)"><rect class="m-alloy" width="320" height="320"/><rect fill="url(#fig-vanish-pf)" width="320" height="320"/><use class="hal-a" href="#fig-vanish-m"/><use class="pale" href="#fig-vanish-m"/><use class="find" href="#fig-vanish-m"/><rect fill="url(#fig-vanish-g)" width="320" height="320"/></g>
+<g clip-path="url(#fig-vanish-c5)"><rect class="m-black" width="320" height="320"/><rect fill="url(#fig-vanish-ps)" width="320" height="320"/><use class="hal-b" href="#fig-vanish-m"/><use class="sil" href="#fig-vanish-m"/></g>
+<g data-edge="v" class="edgeg off"><path class="ed-o" d="M0-3V323"/><path class="ed-i" d="M0-3V323"/></g>
+<g data-edge="h" class="edgeg"><path class="ed-b" d="M-3 160H323"/></g>
+<rect class="rimt" x="0" y="0" width="320" height="320"/></g></svg>
+<div class="vn-ctl" hidden><label class="ah" for="fig-vanish-r">Work on the tile</label><input id="fig-vanish-r" type="range" min="0" max="400" step="1" value="350"><p class="vn-e" aria-hidden="true"><span>bare metal</span><span>out of the bath</span></p>
+<div class="kv-pick" data-acts><button class="kv-btn sm" type="button" data-a="play">Run the whole work</button><button class="kv-btn sm" type="button" data-a="find" aria-pressed="false">Find the silver</button><button class="kv-btn sm" type="button" data-a="dip">Dip it</button></div></div></div>
+<ol class="vn-s"><li data-stop="0"><svg class="vn-t" viewBox="66 0 188 188" aria-hidden="true" focusable="false"><rect class="m-alloy" x="66" y="0" width="188" height="188"/></svg><div><p class="ah"><button class="vn-b" type="button" data-t="0" disabled>1. Bare metal</button></p><p class="an"><span class="s" data-src="2b90646f">The smoothed casting is greyish white.</span></p></div></li><li data-stop="1"><svg class="vn-t" viewBox="66 0 188 188" aria-hidden="true" focusable="false"><rect class="tb" x="66" y="0" width="188" height="188"/><rect fill="url(#fig-vanish-pe)" x="66" y="0" width="188" height="188"/><use class="hal-t" href="#fig-vanish-m"/><use class="cutl" href="#fig-vanish-m"/></svg><div><p class="ah"><button class="vn-b" type="button" data-t="100" disabled>2. A black that will not last</button></p><p class="an"><span class="s" data-src="2b90646f">Copper sulphate blackens it for a while, so that the maker can see the lines as they are cut, silvery grey.</span></p></div></li><li data-stop="2"><svg class="vn-t" viewBox="66 0 188 188" aria-hidden="true" focusable="false"><rect class="tb" x="66" y="0" width="188" height="188"/><rect fill="url(#fig-vanish-ps)" x="66" y="0" width="188" height="188"/><use class="hal-t" href="#fig-vanish-m"/><use class="sil" href="#fig-vanish-m"/></svg><div><p class="ah"><button class="vn-b" type="button" data-t="200" disabled>3. Silver in the cuts</button></p><p class="an">Wire in the grooves, sheet in the flowers. For the hammering, see <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a>.</p></div></li><li data-stop="3"><svg class="vn-t" viewBox="66 0 188 188" aria-hidden="true" focusable="false"><rect class="m-alloy" x="66" y="0" width="188" height="188"/><rect fill="url(#fig-vanish-pf)" x="66" y="0" width="188" height="188"/><use class="hal-a" href="#fig-vanish-m"/><use class="pale" href="#fig-vanish-m"/></svg><div><p class="ah"><button class="vn-b" type="button" data-t="300" disabled>4. Filed level</button></p><p class="an"><span class="s" data-src="654d3cf4">In wire work and flush sheet work, file and sandpaper bring silver and alloy to one level; the passing black goes with the dust, and the face is left zinc-white.</span></p></div></li><li data-stop="4"><svg class="vn-t" viewBox="66 0 188 188" aria-hidden="true" focusable="false"><rect class="m-black" x="66" y="0" width="188" height="188"/><rect fill="url(#fig-vanish-ps)" x="66" y="0" width="188" height="188"/><use class="hal-b" href="#fig-vanish-m"/><use class="sil" href="#fig-vanish-m"/></svg><div><p class="ah"><button class="vn-b" type="button" data-t="400" disabled>5. Out of the bath</button></p><p class="an">The drawing is back. For what the bath does, see <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a>.</p></div></li></ol></div>
+<div class="vn-real"><figure class="plate " id="pic-test-disc-silver-wave-rolla">
+<div class="ph"><img src="/monographs/bidriware/img/test-disc-silver-wave-rolla-466.jpg" width="466" height="460" alt="A flat black metal disc on a grey ground, with one bright wavy line of silver running across its right half." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A real one: a laboratory test disc after its bath, with one wave of silver.</p><p class="credit" data-credit="test-disc-silver-wave-rolla"></p></figcaption>
+</figure>
+<div class="fig-notes"><div><h4>The dangerous step</h4><p><span class="s" data-src="db7c6258">Smoothing needs great care, a Kannada account warns, for the silver can be wasted.</span> What the file takes is the metal the customer pays most for: <a class="kv-figref inline" href="#fig-cost" data-fig-ref></a>.</p></div><div><h4>Why the black waits</h4><p>The last bath has to be last. The reason stands at the head of this chapter: a skin this thin (<a class="kv-figref inline" href="#fig-thin" data-fig-ref></a>) would not outlive the file.</p></div></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The motif is traced from the photograph of a salver of about 1675 to 1700 in Los Angeles, one half mirrored to mend its losses; the wavy wire is redrawn evenly. The whole salver is in <a class="kv-figref inline" href="#fig-towns" data-fig-ref></a>. The surfaces are drawn, not photographed.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-bench" data-facts="a5f7b6dd 31b59f80 1bbc056a 301fd438" aria-labelledby="fig-bench-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-bench-t">What is on the bench</h3>
+<p class="chart-dek"><span class="s" data-src="301fd438">The chisel is held in the left hand and the hammer in the right, and the chisel works from right to left.</span></p>
+</figcaption>
+<div class="fig-body"><figure class="plate " id="pic-hands-setting-wire-hyderabad">
+<div class="ph"><img src="/monographs/bidriware/img/hands-setting-wire-hyderabad-960.jpg" srcset="/monographs/bidriware/img/hands-setting-wire-hyderabad-500.jpg 500w, /monographs/bidriware/img/hands-setting-wire-hyderabad-960.jpg 960w, /monographs/bidriware/img/hands-setting-wire-hyderabad-1600.jpg 1600w" sizes="(min-width: 1200px) 990px, 100vw" width="960" height="638" alt="Two hands at work over a small square tile set in a block of dark wax. One holds an iron chisel upright on the tile; the other holds a hammer and guides a thread of silver wire from a coil." loading="lazy" decoding="async"><svg viewBox="0 0 960 638" data-fit role="img" aria-labelledby="fig-bench-a-st fig-bench-a-sd"><title id="fig-bench-a-st">The bench, labelled</title><desc id="fig-bench-a-sd">Labels on the photograph: a flat chisel upright in the maker’s left hand, a hammer in the right, a coil of silver wire, the piece, and the bed of dark wax that holds it.</desc><path class="pd" d="M752 98L580 160"/><path class="pw" d="M752 98L580 160"/><text class="pl" x="758" y="92">flat chisel</text><path class="pd" d="M150 62L240 80"/><path class="pw" d="M150 62L240 80"/><text class="pl" x="36" y="68">hammer</text><path class="pd" d="M150 520L222 424"/><path class="pw" d="M150 520L222 424"/><text class="pl" x="20" y="556">coil of silver wire</text><path class="pd" d="M520 566L506 392"/><path class="pw" d="M520 566L506 392"/><text class="pl" x="460" y="602">the piece</text><path class="pd" d="M790 470L742 380"/><path class="pw" d="M790 470L742 380"/><text class="pl" x="690" y="508">bed of wax</text></svg></div>
+<figcaption><p class="cap">Setting silver wire, Hyderabad.</p><p class="credit" data-credit="hands-setting-wire-hyderabad"></p></figcaption>
+</figure>
+<div class="bn-2"><figure class="plate " id="pic-engraving-disc-in-wax">
+<div class="ph"><img src="/monographs/bidriware/img/engraving-disc-in-wax-960.jpg" srcset="/monographs/bidriware/img/engraving-disc-in-wax-500.jpg 500w, /monographs/bidriware/img/engraving-disc-in-wax-960.jpg 960w, /monographs/bidriware/img/engraving-disc-in-wax-1600.jpg 1600w" sizes="(min-width: 768px) 560px, 100vw" width="960" height="640" alt="A grey-haired engraver in spectacles leans over a dark oval disc and taps a pointed chisel with a small hammer; fine pale lines of a design show on the disc." loading="lazy" decoding="async"><svg viewBox="0 0 960 640" data-fit role="img" aria-labelledby="fig-bench-b-st fig-bench-b-sd"><title id="fig-bench-b-st">Engraving, labelled</title><desc id="fig-bench-b-sd">Labels on the photograph: a hammer with a pale wooden handle, a pointed chisel, and a dark oval disc set in lumps of wax, its design showing as pale lines.</desc><path class="pd" d="M730 262L632 318"/><path class="pw" d="M730 262L632 318"/><text class="pl" x="700" y="250">hammer</text><path class="pd" d="M730 388L564 432"/><path class="pw" d="M730 388L564 432"/><text class="pl" x="740" y="398">chisel point</text><path class="pd" d="M700 560L540 480"/><path class="pw" d="M700 560L540 480"/><text class="pl" x="612" y="598">dark disc in wax</text></svg></div>
+<figcaption><p class="cap">Cutting comes first: a design showing pale on a darkened disc.</p><p class="credit" data-credit="engraving-disc-in-wax"></p></figcaption>
+</figure>
+<div class="bn-n"><div><p class="ah">The bed</p><p class="an"><span class="s" data-src="a5f7b6dd">The piece is held fast in melted wax mixed with ash or sawdust.</span> For one recipe, see <a class="kv-figref inline" href="#fig-kit" data-fig-ref></a>.</p></div><div><p class="ah">Khodna, the cutting</p><p class="an"><span class="s" data-src="31b59f80">Fine pointed chisels, struck with a hammer, cut the design to the depth it needs.</span></p></div><div><p class="ah">Bithana, the seating</p><p class="an"><span class="s" data-src="1bbc056a">A flat chisel holds the wire on the cut line while the hammer drives it in; the word means to make sit.</span></p></div></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Two photographs of two workers. Every label names only what the picture shows.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-groove" data-script="/monographs/bidriware/figures/fig-groove.js" data-facts="0be170f7 09f2cc25 1bbc056a 31b59f80" aria-labelledby="fig-groove-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-groove-t">A wire, a groove, a hammer</h3>
+<p class="chart-dek"><span class="s" data-src="0be170f7">Wire is laid into engraved grooves, thin sheet is cut to shape, and both are gently hammered into the design.</span></p>
+</figcaption>
+<div class="fig-body"><figure class="plate " id="pic-wire-meets-tile-detail">
+<div class="ph"><img src="/monographs/bidriware/img/wire-meets-tile-detail-960.jpg" srcset="/monographs/bidriware/img/wire-meets-tile-detail-500.jpg 500w, /monographs/bidriware/img/wire-meets-tile-detail-960.jpg 960w" sizes="(min-width: 1200px) 990px, 100vw" width="960" height="617" alt="Close view of the tile: a flat iron chisel stands on a thread of silver; round the edge a border of small triangles is already filled with fine lines, and the middle holds only a scratched grid." loading="lazy" decoding="async"><svg viewBox="0 0 960 617" data-fit role="img" aria-labelledby="fig-groove-p-st fig-groove-p-sd"><title id="fig-groove-p-st">The tile, labelled</title><desc id="fig-groove-p-sd">Labels: the wire comes in from the left, the flat chisel holds it down, the border is filled with lines, and a grid is scratched in the middle.</desc><path class="pd" d="M120 190L150 262"/><path class="pw" d="M120 190L150 262"/><text class="pl" x="30" y="176">the wire</text><path class="pd" d="M640 90L514 180"/><path class="pw" d="M640 90L514 180"/><text class="pl" x="650" y="84">flat chisel</text><path class="pd" d="M330 560L345 400"/><path class="pw" d="M330 560L345 400"/><text class="pl" x="210" y="596">filled border</text><path class="pd" d="M690 520L445 310"/><path class="pw" d="M690 520L445 310"/><text class="pl" x="640" y="560">scratched grid</text></svg></div>
+<figcaption><p class="cap">The same tile, close to. The border is filled; the middle is still a scratched grid.</p><p class="credit" data-credit="wire-meets-tile-detail"></p></figcaption>
+</figure>
+<ol class="gr-g"><li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-1-st fig-groove-1-sd"><title id="fig-groove-1-st">The groove</title><desc id="fig-groove-1-sd">A narrow groove in pale metal, a little wider at its foot than at its mouth.</desc><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/></svg><p class="ah">1. Cut</p><p class="an">A groove, a little wider below: see <a class="kv-figref inline" href="#fig-kalams" data-fig-ref></a>.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-2-st fig-groove-2-sd"><title id="fig-groove-2-st">The wire laid</title><desc id="fig-groove-2-sd">A round silver wire sits on the mouth of the groove under the tip of a flat chisel.</desc><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/><path class="m-silver ske" d="M80 38a15 15 0 1 0 .1 0Z"/><path class="tool" d="M66 0H94L90 37H70Z"/></svg><p class="ah">2. Lay</p><p class="an">The wire over the cut, under the flat chisel.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-3-st fig-groove-3-sd"><title id="fig-groove-3-st">The wire struck</title><desc id="fig-groove-3-sd">Silver fills the groove and stands a little proud of the face, spread over its edges.</desc><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="skin" d="M0 58H62M98 58H160"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/><path class="m-silver ske blow" data-blow="0" d="M80 38a15 15 0 1 0 .1 0Z" hidden/><path class="m-silver ske blow" data-blow="1" d="M80 42C96 42 98 52 97 60C97 74 95 84 80 84S63 74 63 60C62 52 64 42 80 42Z" hidden/><path class="m-silver ske blow" data-blow="2" d="M80 45C100 45 103 53 99 59C99 76 102 88 98 93C92 97 68 97 62 93C58 88 61 76 61 59C57 53 60 45 80 45Z" hidden/><path class="m-silver ske blow" data-blow="3" d="M80 47C104 47 110 55 98 58L104 100H56L62 58C50 55 56 47 80 47Z"/></svg><p class="ah">3. Strike</p><p class="an">The silver spreads into the groove and over its lips.</p></li>
+<li><svg viewBox="0 0 160 132" data-fit role="img" aria-labelledby="fig-groove-4-st fig-groove-4-sd"><title id="fig-groove-4-st">Filed level</title><desc id="fig-groove-4-sd">The silver fills the groove and ends level with the face.</desc><path class="m-alloy" d="M0 58H62L56 100H104L98 58H160V132H0Z"/><path class="m-silver ske" d="M62 58H98L104 100H56Z"/><path class="ink" d="M0 58H62L56 100H104L98 58H160"/></svg><p class="ah">4. File</p><p class="an">Silver and metal end in one face.</p></li></ol>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="strike">Strike the wire</button><button class="kv-btn sm" type="button" data-a="again">A fresh wire</button></div>
+<div class="fig-notes"><div><h4>The hammer’s signature</h4><p><span class="s" data-src="09f2cc25">On one old box, an optical instrument found small, neat, round dents in the inlay; its examiners took them for the marks of the hammer.</span></p></div><div class="keep"><h4>Not known</h4><p>No source we read shows the wire in section, or measures how tightly it holds.</p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The four sections are drawn from the described steps. Shapes and depths are not measured.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-wire" data-script="/monographs/bidriware/figures/fig-wire.js" data-facts="8ced89db ec261a6d 08ce2938 acb41863 5d8260f8 809c783d 5c4c037f" aria-labelledby="fig-wire-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-wire-t">Pulled through a diamond hole</h3>
+<p class="chart-dek"><span class="s" data-src="ec261a6d">Wire is thinned by drawing it through the pautha, or tarpatti, a steel plate with diamond-drilled holes of different sizes.</span></p>
+</figcaption>
+<div class="fig-body"><div class="wi-2"><figure class="plate " id="pic-wire-coil-detail">
+<div class="ph"><img src="/monographs/bidriware/img/wire-coil-detail-960.jpg" srcset="/monographs/bidriware/img/wire-coil-detail-500.jpg 500w, /monographs/bidriware/img/wire-coil-detail-960.jpg 960w" sizes="(min-width: 768px) 480px, 100vw" width="960" height="549" alt="A small loose coil of bright silver wire lies on a block of dark wax; its free end rises between two fingers and runs towards the tile." loading="lazy" decoding="async"><svg viewBox="0 0 960 549" data-fit role="img" aria-labelledby="fig-wire-p-st fig-wire-p-sd"><title id="fig-wire-p-st">The coil, labelled</title><desc id="fig-wire-p-sd">One label: silver wire, drawn thin.</desc><path class="pd" d="M330 470L240 400"/><path class="pw" d="M330 470L240 400"/><text class="pl" x="340" y="496">silver, drawn thin</text></svg></div>
+<figcaption><p class="cap">What the plate makes: the coil on the bench in Hyderabad.</p><p class="credit" data-credit="wire-coil-detail"></p></figcaption>
+</figure>
+<div class="cardp wi-p"><svg viewBox="0 0 328 118" data-fit role="img" aria-labelledby="fig-wire-h-st fig-wire-h-sd"><title id="fig-wire-h-st">The drawplate</title><desc id="fig-wire-h-sd">A long steel plate with a row of eight round holes, each smaller than the last.</desc><rect class="steel" x="8" y="16" width="312" height="60" rx="3"/><circle class="hole" data-hole="1" cx="34" cy="46" r="11.0"/><circle class="hole" data-hole="2" cx="71.5" cy="46" r="8.8"/><circle class="hole" data-hole="3" cx="109" cy="46" r="7.0"/><circle class="hole" data-hole="4" cx="146.5" cy="46" r="5.6"/><circle class="hole" data-hole="5" cx="184" cy="46" r="4.5"/><circle class="hole" data-hole="6" cx="221.5" cy="46" r="3.6"/><circle class="hole" data-hole="7" cx="259" cy="46" r="2.9"/><circle class="hole" data-hole="8" cx="296.5" cy="46" r="2.3"/><path class="ink" d="M8 92H320M8 87V97M320 87V97"/><text class="lab on-card" x="164" y="111" text-anchor="middle">about 8 inches</text></svg>
+<p class="an"><span class="s" data-src="08ce2938">The plate is about 8 inches long, and the worker holds it between two feet.</span></p></div></div>
+<div class="wi-r"><svg viewBox="0 0 328 221" data-fit class="v-n" role="img" aria-labelledby="fig-wire-n-st fig-wire-n-sd"><title id="fig-wire-n-st">A stub of silver drawn through eight holes</title><desc id="fig-wire-n-sd">Nine bars of silver, one under another. The first is a short thick stub. Each next one is four fifths as thick and about 1.56 times as long; after eight holes the wire is as thin as a thread and 36 times as long, as wide as the whole drawing.</desc><g data-pull="0"><rect class="m-silver wr" x="2" y="14.00" width="8.8" height="13.00" rx="2.0"/><text class="lab" x="18.8" y="24.5">the stub</text></g><g data-pull="1"><rect class="m-silver wr" x="2" y="37.80" width="13.8" height="10.40" rx="2.0"/><text class="lab" x="23.8" y="47.0">1.6 times as long</text></g><g data-pull="2"><rect class="m-silver wr" x="2" y="61.34" width="21.5" height="8.32" rx="2.0"/><text class="lab" x="31.5" y="69.5">2.4 times as long</text></g><g data-pull="3"><rect class="m-silver wr" x="2" y="84.67" width="33.6" height="6.66" rx="2.0"/><text class="lab" x="43.6" y="92.0">3.8 times as long</text></g><g data-pull="4"><rect class="m-silver wr" x="2" y="107.84" width="52.5" height="5.32" rx="2.0"/><text class="lab" x="62.5" y="114.5">6.0 times as long</text></g><g data-pull="5"><rect class="m-silver wr" x="2" y="130.87" width="82.0" height="4.26" rx="2.0"/><text class="lab" x="92.0" y="137.0">9.3 times as long</text></g><g data-pull="6"><rect class="m-silver wr" x="2" y="153.80" width="128.1" height="3.41" rx="1.7"/><text class="lab" x="138.1" y="159.5">15 times as long</text></g><g data-pull="7"><rect class="m-silver wr" x="2" y="176.64" width="200.1" height="2.73" rx="1.4"/><text class="lab" x="210.1" y="182.0">23 times as long</text></g><g data-pull="8"><rect class="m-silver wr" x="2" y="199.41" width="312.6" height="2.18" rx="1.1"/><text class="lab" x="326" y="191.5" text-anchor="end">36 times as long</text></g></svg><svg viewBox="0 0 980 252" data-fit class="v-w" role="img" aria-labelledby="fig-wire-w-st fig-wire-w-sd"><title id="fig-wire-w-st">A stub of silver drawn through eight holes</title><desc id="fig-wire-w-sd">Nine bars of silver, one under another. The first is a short thick stub. Each next one is four fifths as thick and about 1.56 times as long; after eight holes the wire is as thin as a thread and 36 times as long, as wide as the whole drawing.</desc><g data-pull="0"><rect class="m-silver wr" x="2" y="14.00" width="27.4" height="20.00" rx="2.0"/><text class="lab" x="37.4" y="28.0">the stub</text></g><g data-pull="1"><rect class="m-silver wr" x="2" y="42.00" width="42.8" height="16.00" rx="2.0"/><text class="lab" x="52.8" y="54.0">1.6 times as long</text></g><g data-pull="2"><rect class="m-silver wr" x="2" y="69.60" width="66.9" height="12.80" rx="2.0"/><text class="lab" x="76.9" y="80.0">2.4 times as long</text></g><g data-pull="3"><rect class="m-silver wr" x="2" y="96.88" width="104.5" height="10.24" rx="2.0"/><text class="lab" x="114.5" y="106.0">3.8 times as long</text></g><g data-pull="4"><rect class="m-silver wr" x="2" y="123.90" width="163.3" height="8.19" rx="2.0"/><text class="lab" x="173.3" y="132.0">6.0 times as long</text></g><g data-pull="5"><rect class="m-silver wr" x="2" y="150.72" width="255.2" height="6.55" rx="2.0"/><text class="lab" x="265.2" y="158.0">9.3 times as long</text></g><g data-pull="6"><rect class="m-silver wr" x="2" y="177.38" width="398.7" height="5.24" rx="2.0"/><text class="lab" x="408.7" y="184.0">15 times as long</text></g><g data-pull="7"><rect class="m-silver wr" x="2" y="203.90" width="623.0" height="4.19" rx="2.0"/><text class="lab" x="633.0" y="210.0">23 times as long</text></g><g data-pull="8"><rect class="m-silver wr" x="2" y="230.32" width="973.4" height="3.36" rx="1.7"/><text class="lab" x="978" y="223.0" text-anchor="end">36 times as long</text></g></svg></div>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="pull">Pull through the next hole</button><button class="kv-btn sm" type="button" data-a="again">Start from the stub</button><button class="kv-btn sm" type="button" data-a="all">Show every pull</button></div>
+<div class="fig-notes"><div><h4>From bar to thread</h4><p><span class="s" data-src="8ced89db">A goldsmith turns the bars into wire or sheet, and the bidri workers thin it further themselves.</span> <span class="s" data-src="809c783d">The goldsmith’s charge was 10 paise a tola.</span></p></div><div><h4>Heated after drawing</h4><p><span class="s" data-src="acb41863">In Hyderabad the drawn wire is heated on a charcoal hearth and beaten slightly, so that it keeps its size.</span></p></div><div><h4>As pure as it comes</h4><p><span class="s" data-src="5d8260f8">The silver must be 99.9 per cent pure, so that it is soft enough to bend to the design.</span></p></div><div><h4>For sheet, a paper print</h4><p><span class="s" data-src="5c4c037f">One old account presses thin paper into the cut pattern, lays the print on a thin plate of silver, and cuts the silver to that exact shape.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The plate’s holes and the lengths are an example, computed: each hole is taken as four fifths as wide as the last, and the silver keeps its volume, so each pull makes the wire 1.56 times as long. No source gives the real sizes.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-freehand" data-script="/monographs/bidriware/figures/fig-freehand.js" data-facts="3955c079 5d4122a6" aria-labelledby="fig-freehand-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-freehand-t">Drawn without a copy</h3>
+<p class="chart-dek"><span class="s" data-src="3955c079">The design is drawn freehand with a sharp iron point called the kalam, and an experienced worker usually needs nothing to copy from.</span></p>
+</figcaption>
+<div class="fig-body"><div class="fh-2"><div><p class="ah">By hand</p><svg viewBox="0 0 320 220" data-fit role="img" aria-labelledby="fig-freehand-a-st fig-freehand-a-sd"><title id="fig-freehand-a-st">A vine scratched by hand</title><desc id="fig-freehand-a-sd">One flowing vine with leaves, scratched in pale lines on a black face.</desc><rect class="tb" width="320" height="220"/><path class="fh-g" d="M30 196C60 120 96 150 112 104S160 38 196 70S214 150 172 142S168 84 222 84S290 110 292 40"/><g class="fh-m"><path class="scr" d="M30 196C60 120 96 150 112 104S160 38 196 70S214 150 172 142S168 84 222 84S290 110 292 40"/><path class="scr" d="M112 104q-26-2-34-24q26-2 34 24M196 70q6-28 32-32q0 26-32 32M172 142q-14 24-38 22q8-24 38-22M250 88q10 22 32 20q-6-22-32-20M60 148q-22-4-30-24q24-2 30 24"/></g><path class="fh-y" d=""/></svg>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="try">Draw it yourself</button><button class="kv-btn sm" type="button" data-a="maker">Show the steady line</button></div></div>
+<div><p class="ah">By screen</p><svg viewBox="0 0 320 220" data-fit role="img" aria-labelledby="fig-freehand-b-st fig-freehand-b-sd"><title id="fig-freehand-b-st">The same vine printed through a screen</title><desc id="fig-freehand-b-sd">A mesh covers the left of the face; where it has been lifted, the whole vine is there at once in pale lines.</desc><defs><pattern id="fig-freehand-mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path class="mesh" d="M0 0H7M0 0V7"/></pattern></defs><rect class="tb" width="320" height="220"/><path class="scr" d="M30 196C60 120 96 150 112 104S160 38 196 70S214 150 172 142S168 84 222 84S290 110 292 40"/><path class="scr" d="M112 104q-26-2-34-24q26-2 34 24M196 70q6-28 32-32q0 26-32 32M172 142q-14 24-38 22q8-24 38-22M250 88q10 22 32 20q-6-22-32-20M60 148q-22-4-30-24q24-2 30 24"/><rect class="m-card scv" width="150" height="220"/><rect fill="url(#fig-freehand-mesh)" width="150" height="220"/><path class="scd" d="M30 196C60 120 96 150 112 104S160 38 196 70S214 150 172 142S168 84 222 84S290 110 292 40" clip-path="url(#fig-freehand-cl)"/><clipPath id="fig-freehand-cl"><rect width="150" height="220"/></clipPath><path class="fr" d="M150 0V220"/></svg>
+<p class="an"><span class="s" data-src="5d4122a6">To save time and labour, some makers have turned to screen-printed designs and to plain wire work.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The vine is drawn for this page, not taken from a piece. The colour of a screen’s print is not given by the source.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-count-steps" data-facts="69981fc3 449f1dbc 6064a0b7 abcda45b 2e65c333 ba8947ff bfc08614" aria-labelledby="fig-count-steps-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-count-steps-t">Three parts, four, eight, or thirty-six?</h3>
+<p class="chart-dek"><span class="s" data-src="69981fc3">The makers’ own application for the name runs from melting the alloy to rubbing the piece with oil.</span> Three writers rule that one ribbon of work in different places.</p>
+</figcaption>
+<div class="fig-body"><div class="cs" role="img" aria-label="Ten operations in order: melt, cast, smooth, black for now, engrave, inlay, sand level, dip, dry, oil. The GI application groups them as casting, engraving and inlaying, and names no part for the end. The census groups them as mould making and casting, engraving and inlaying, finishing. Rolla and colleagues group them as moulding, carving and inlaying, oxidising and finishing, and leave a promised fourth unnamed."><span class="cs-h" style="--c:1">The work</span><span class="cs-o" style="--c:1;--a:2;--b:3">melt</span><span class="cs-o" style="--c:1;--a:3;--b:4">cast</span><span class="cs-o" style="--c:1;--a:4;--b:5">smooth</span><span class="cs-o" style="--c:1;--a:5;--b:6">black for now</span><span class="cs-o" style="--c:1;--a:6;--b:7">engrave</span><span class="cs-o" style="--c:1;--a:7;--b:8">inlay</span><span class="cs-o" style="--c:1;--a:8;--b:9">sand level</span><span class="cs-o" style="--c:1;--a:9;--b:10">dip</span><span class="cs-o" style="--c:1;--a:10;--b:11">dry</span><span class="cs-o" style="--c:1;--a:11;--b:12">oil</span>
+<span class="cs-h" style="--c:2">GI papers</span><span class="cs-s " style="--c:2;--a:2;--b:4">casting</span><span class="cs-s cs-x" style="--c:2;--a:4;--b:6">not named</span><span class="cs-s " style="--c:2;--a:6;--b:7">engraving</span><span class="cs-s " style="--c:2;--a:7;--b:8">inlaying</span><span class="cs-s cs-x" style="--c:2;--a:8;--b:12">not named</span>
+<span class="cs-h" style="--c:3">Census</span><span class="cs-s " style="--c:3;--a:2;--b:4">mould and casting</span><span class="cs-s cs-x" style="--c:3;--a:4;--b:6">not named</span><span class="cs-s " style="--c:3;--a:6;--b:8">engraving and inlaying</span><span class="cs-s " style="--c:3;--a:8;--b:12">finishing</span>
+<span class="cs-h" style="--c:4">Rolla, 2023</span><span class="cs-s " style="--c:4;--a:2;--b:4">moulding, or casting</span><span class="cs-s cs-x" style="--c:4;--a:4;--b:6">not named</span><span class="cs-s " style="--c:4;--a:6;--b:8">carving and inlaying</span><span class="cs-s " style="--c:4;--a:8;--b:12">oxidising and finishing</span></div>
+<div class="cs-u"><div><p class="ah">Eight stages, none named</p><p class="cs-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></div><div><p class="ah">Thirty-six stages, none named</p><p class="cs-t cs-36" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></div></div>
+<div class="fig-notes"><div><h4>Three parts</h4><p><span class="s" data-src="449f1dbc">The GI application counts casting, engraving and inlaying.</span></p></div><div><h4>Three phases</h4><p><span class="s" data-src="6064a0b7">The census monograph counts mould making and casting, engraving and inlaying, and finishing.</span></p></div><div><h4>Four, but three listed</h4><p><span class="s" data-src="abcda45b">Rolla and colleagues announce four stages and list three.</span></p></div><div><h4>Eight</h4><p><span class="s" data-src="2e65c333">A bidri artisan, Khwaja, told a reporter of an eight-stage process.</span></p></div><div><h4>Thirty-six</h4><p><span class="s" data-src="ba8947ff">One press account says 36 stages.</span></p></div><div><h4>Or count hands</h4><p><span class="s" data-src="bfc08614">A single piece can pass through around eight pairs of hands.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Where each writer’s part begins and ends along the ribbon is our reading of their words. No count here is the right one.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
 </div>
 </section>
