@@ -149,8 +149,9 @@ test("every listed idea states itself in three or more crafts, within one read",
     expect(idea.changes.flatMap((change) => change.lanes).length, `${idea.slug} shows two crafts`).toBeGreaterThanOrEqual(2);
     for (const line of idea.strip?.lines ?? []) {
       const quotes = facts[line.claim].citations.map((citation) => citation.quote);
-      expect(quotes.some((quote) => quote?.includes(line.quote)), `${idea.slug} ${line.craft}: ${line.quote}`).toBe(true);
-      expect(slugs, idea.slug).toContain(line.craft);
+      expect(quotes.some((quote) => quote?.includes(line.quote)), `${idea.slug}: ${line.quote}`).toBe(true);
+      if ("craft" in line) expect(slugs, idea.slug).toContain(line.craft);
+      else expect(line.general, `${idea.slug} names what it measures`).toBeTruthy();
     }
     const ids = ideaFactIds(idea);
     expect(ids.length, idea.slug).toBeLessThanOrEqual(SCIENCE_FACTS_QUERY_MAX);
