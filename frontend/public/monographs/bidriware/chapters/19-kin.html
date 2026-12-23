@@ -23,7 +23,15 @@
 #fig-mirror .mi-t th, #fig-mirror .mi-t td { padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; font: 400 var(--text-ui)/1.5 var(--font-ui); color: var(--ink-1); }
 #fig-mirror .mi-t th { font-weight: 600; }
 #fig-mirror .mi-t thead > tr > * { border-bottom: 1px solid var(--ink-1); }
-#fig-mirror .dim { opacity: 0.25; }
+#fig-mirror .dim { opacity: 0.68; }
+#kin #fig-mirror .dim * { color: var(--ink-1); }
+#fig-mirror tbody:has(.dim) tr:not(.dim) { background: var(--indigo-wash); }
+#fig-copy .cy { display: grid; }
+#fig-copy .cy li { position: relative; padding: 0 0 var(--space-5) var(--space-6); border-inline-start: 3px solid var(--dye-bidri-black); }
+#fig-copy .cy li:last-child { padding-bottom: 0; }
+#fig-copy .cy li::before { content: ""; position: absolute; inset-inline-start: -10px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: var(--dye-bidri-silver); border: 3px solid var(--dye-bidri-black); box-shadow: 0 0 0 1px var(--dye-bdr-card); }
+#fig-copy .cy b { display: block; font: 480 var(--text-h4)/1.2 var(--font-headline); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#fig-copy .cy i { display: block; margin-block: 2px var(--space-2); font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); }
 #fig-mirror .mi-z { margin-top: var(--space-5); }
 #kin td a, #kin .an a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
 #fig-inlay-kin .ik { display: grid; gap: var(--space-6); }
@@ -32,6 +40,7 @@
 #fig-inlay-kin .ld { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.6; }
 #fig-inlay-kin [data-s="pull"] .ld, #fig-inlay-kin [data-s="melt"] .ld { opacity: 0; }
 #fig-inlay-kin .lac .m-black { stroke: var(--dye-bdr-card); stroke-width: 2.6; }
+#fig-inlay-kin .pdr > * { stroke: var(--dye-bdr-card); stroke-width: 1.4; }
 #fig-inlay-kin .rimk { stroke: var(--dye-bdr-card); stroke-width: 2.8; }
 #fig-inlay-kin .stn { fill: var(--dye-bdr-cuprite); }
 #fig-inlay-kin .ar { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
@@ -39,6 +48,7 @@
 #fig-inlay-kin .lift { transition: transform 600ms var(--ease-inout); }
 #fig-inlay-kin [data-s="melt"] > div:nth-child(2) .lift { transform: translateY(-24px); }
 #fig-inlay-kin [data-s="melt"] .m-brass { opacity: 0; }
+#fig-inlay-kin [data-s="melt"] .gl { opacity: 0; }
 #fig-inlay-kin .ik-c { margin-top: var(--space-4); }
 #fig-inlay-kin .ik .m-black { stroke: var(--dye-bdr-card); stroke-width: 2.4; }
 #fig-inlay-kin .sti { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 2.2; stroke-dasharray: 6 2.4; }
@@ -54,7 +64,10 @@
 #fig-inlay-kin .ik-g .ph img { width: 100%; height: 100%; object-fit: contain; }
 }
 @media (min-width: 1024px) {
-#fig-inlay-kin .ik-n { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#fig-copy .cy { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); }
+#fig-copy .cy li { padding: var(--space-5) 0 0; border-inline-start: 0; border-top: 3px solid var(--dye-bidri-black); }
+#fig-copy .cy li::before { inset-inline-start: 0; top: -10px; }
+#fig-inlay-kin .ik-n { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
 #fig-inlay-kin .lift { transition: none; }
@@ -67,11 +80,11 @@ html[data-reduced-motion="true"] #fig-inlay-kin .lift { transition: none; }
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="kin-h">Kin</h2>
-<p class="t-lede">Bidri has a double in clay, a cousin in steel, and a namesake in thread. Setting them side by side shows what is bidri’s alone.</p>
+<p class="t-lede"><span class="s" data-src="40353b15">Bidri is known only in the Indian subcontinent.</span> Yet it has a double in clay, a cousin in steel, and a namesake in thread. Setting them side by side shows what is its own.</p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-mirror" data-script="/monographs/bidriware/figures/fig-mirror.js" data-facts="ba429e0f 5daf44e5 1bbc056a" aria-labelledby="fig-mirror-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-mirror" data-script="/monographs/bidriware/figures/fig-mirror.js" data-facts="cca7886a db3b6553 17e2257a 50a5fa07 d21e6e77 c0cd7c6d" aria-labelledby="fig-mirror-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-mirror-t">Two blacks, two silvers</h3>
@@ -87,29 +100,48 @@ html[data-reduced-motion="true"] #fig-inlay-kin .lift { transition: none; }
 <div class="mi-c" hidden><div class="kv-pick" role="toolbar" aria-label="Compare one thing" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All five</button><button class="kv-btn sm" type="button" data-c="body" aria-pressed="false">The body</button><button class="kv-btn sm" type="button" data-c="black" aria-pressed="false">The black</button><button class="kv-btn sm" type="button" data-c="silver" aria-pressed="false">The silver</button><button class="kv-btn sm" type="button" data-c="hold" aria-pressed="false">What holds it</button><button class="kv-btn sm" type="button" data-c="name" aria-pressed="false">The name</button></div></div>
 <table class="mi-t"><thead><tr><td></td><th scope="col">Bidri</th><th scope="col">Nizamabad</th></tr></thead><tbody>
 <tr data-r="body"><th scope="row">The body</th><td>Metal: zinc with a little copper, cast. <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-seven-hands">Clay</a></td></tr>
-<tr data-r="black"><th scope="row">The black</th><td>A bath of fort earth and salt. <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-close-the-lid">Smoke</a></td></tr>
-<tr data-r="silver"><th scope="row">The silver</th><td>Silver, as wire and sheet. <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-amalgam">A paste, not silver</a></td></tr>
-<tr data-r="hold"><th scope="row">What holds it</th><td>Hammered into its groove. <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-groove-filled">Rubbed into its groove</a></td></tr>
-<tr data-r="name"><th scope="row">The name</th><td>From Bidar. <a class="kv-figref inline" href="#fig-pandan" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">A word close to bidri</a></td></tr></tbody></table>
-<p class="an mi-z">For what the pottery owes to bidri, in its sources’ words, see <a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">the Nizamabad page</a>.</p></div>
+<tr data-r="black"><th scope="row">The black</th><td>A bath of fort earth and salt. <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-close-the-lid">Smoke</a>: <span class="s" data-src="cca7886a db3b6553">given off by the fuel and shut in with the pots.</span></td></tr>
+<tr data-r="silver"><th scope="row">The silver</th><td>Silver, as wire and sheet. <a class="kv-figref inline" href="#fig-five" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-amalgam">A paste</a>: <span class="s" data-src="17e2257a">lead, zinc and mercury in several accounts;</span> <span class="s" data-src="50a5fa07">tin, in the GI journal.</span></td></tr>
+<tr data-r="hold"><th scope="row">What holds it</th><td>Hammered into its groove. <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-groove-filled">Rubbed</a> <span class="s" data-src="d21e6e77">into its groove with the thumbs.</span></td></tr>
+<tr data-r="name"><th scope="row">The name</th><td>From Bidar. <a class="kv-figref inline" href="#fig-pandan" data-fig-ref></a></td><td><a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">Bindri</a>: <span class="s" data-src="c0cd7c6d">so the silver work is called there, though it is made another way.</span></td></tr></tbody></table>
+</div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-inlay-kin" data-script="/monographs/bidriware/figures/fig-inlay-kin.js" data-facts="f725c420 8c78c802 44a25cc8 9a82fbab e755b089 fd354aee 1bbc056a 81a1b4a3" aria-labelledby="fig-inlay-kin-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-copy" data-facts="8ca69c5e 860ceac4 ac23cb71 8a5a89f2 45317475" aria-labelledby="fig-copy-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-copy-t">A pot that is called bidri</h3>
+<p class="chart-dek">For more than a century writers have looked at Azamgarh’s black pots and named the metal. What they say in order.</p>
+</figcaption>
+<div class="fig-body"><ol class="cy">
+<li><b>1888</b><i>It looks like it</i><p class="an"><span class="s" data-src="8ca69c5e">T. N. Mukharji finds the pottery jet black, with silvery flowers that make it look like Bidri ware. How it is made is a family secret.</span></p></li>
+<li><b>1889</b><i>It imitates it</i><p class="an"><span class="s" data-src="860ceac4">Watt’s dictionary writes of black pottery etched and rubbed with tin and mercury “in imitation of metal bidri-ware”.</span></p></li>
+<li><b>2000</b><i>It once held silver</i><p class="an"><span class="s" data-src="ac23cb71">Jane Perryman records that the metal in Nizamabad’s lines was once silver, and is now lead, zinc and mercury.</span></p></li>
+<li><b>2014</b><i>It is called by its name</i><p class="an"><span class="s" data-src="8a5a89f2">A ceramics magazine says people call the pottery Bidri work, and that it draws on the metal craft.</span></p></li>
+<li><b>2015</b><i>It came by a road</i><p class="an"><span class="s" data-src="45317475">The pottery’s own GI application says its silver grew from bidri metalwork brought by Muslims from Hyderabad.</span></p></li></ol></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Dates are of the writing, not of the pots. The pottery’s side of the story is on <a href="/crafts/Nizamabad-Black-Pottery#fig-bidri-influence">the Nizamabad page</a>.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-inlay-kin" data-script="/monographs/bidriware/figures/fig-inlay-kin.js" data-facts="e948191f 786eb00e f57d5aa5 f725c420 8c78c802 44a25cc8 9a82fbab e755b089 fd354aee 1bbc056a 81a1b4a3" aria-labelledby="fig-inlay-kin-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-inlay-kin-t">Metal into metal, stone into stone</h3>
 <p class="chart-dek">One word, “inlay”, for two ways to fill a groove. Pull at each and see what gives.</p>
 </figcaption>
-<div class="fig-body"><div class="ik"><div><p class="ah">Bidri</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-m"><title id="fig-inlay-kin-m">Cut through bidri: a silver wire sits in a narrow groove, its foot spread against the walls</title><path class="m-alloy cutl" d="M10 74H138L128 128H192L182 74H310V190H10Z"/><path class="m-black" d="M10 66H138V76H10ZM182 66H310V76H182Z"/><g class="lift"><path class="m-silver cutl" d="M139 66H181L191 127H129Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">zinc alloy</text><path class="ld" d="M250 46V64M108 38L146 76"/><text class="lab" x="250" y="38" text-anchor="middle">black skin</text><text class="lab" x="104" y="34" text-anchor="end">silver wire</text></svg><p class="an">For the hammer and the flat chisel, see <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a>.</p></div><div><p class="ah">Agra</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-s"><title id="fig-inlay-kin-s">Cut through an Agra table top: a flat stone sits in a shallow bed on a layer of glue</title><path class="m-card cutl" d="M10 66H92V120H228V66H310V190H10Z"/><path class="m-brass" d="M93 108H227V120H93Z"/><g class="lift"><path class="stn cutl" d="M94 66H226V108H94Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">marble</text><text class="lab on-card" x="160" y="146" text-anchor="middle">glue</text><path class="ld" d="M108 38L130 76"/><text class="lab" x="104" y="34" text-anchor="end">cut stone</text></svg><p class="an">For what holds the stone, in four accounts, see <a href="/crafts/Agra-Marble-Inlay#fig-cut-glue">Agra’s glue line</a>.</p></div></div>
+<div class="fig-body"><div class="ik"><div><p class="ah">Bidri</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-m"><title id="fig-inlay-kin-m">Cut through bidri: a silver wire sits in a narrow groove, its foot spread against the walls</title><path class="m-alloy cutl" d="M10 74H138L128 128H192L182 74H310V190H10Z"/><path class="m-black" d="M10 66H138V76H10ZM182 66H310V76H182Z"/><g class="lift"><path class="m-silver cutl" d="M139 66H181L191 127H129Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">zinc alloy</text><path class="ld" d="M250 46V64M108 38L146 76"/><text class="lab" x="250" y="38" text-anchor="middle">black skin</text><text class="lab" x="104" y="34" text-anchor="end">silver wire</text></svg><p class="an">For the hammer and the flat chisel, see <a class="kv-figref inline" href="#fig-groove" data-fig-ref></a>.</p></div><div><p class="ah">Agra</p><svg viewBox="0 0 320 200" data-fit role="img" aria-labelledby="fig-inlay-kin-s"><title id="fig-inlay-kin-s">Cut through an Agra table top: a flat stone sits in a shallow bed on a layer of glue</title><path class="m-card cutl" d="M10 66H92V120H228V66H310V190H10Z"/><path class="m-brass" d="M93 108H227V120H93Z"/><g class="lift"><path class="stn cutl" d="M94 66H226V108H94Z"/></g><path class="ar" d="M160 52V18m-9 11l9 -11 9 11"/><text class="lab on-card" x="24" y="164">marble</text><text class="lab on-card gl" x="160" y="146" text-anchor="middle">glue</text><path class="ld" d="M108 38L130 76"/><text class="lab" x="104" y="34" text-anchor="end">cut stone</text></svg><p class="an"><span class="s" data-src="e948191f">The bed is cut with a chisel so that the shaped stone fits it.</span> <span class="s" data-src="786eb00e">Glue holds the stone: set with burning charcoal in the old way, araldite in the new.</span> Four accounts of it are on <a href="/crafts/Agra-Marble-Inlay#fig-cut-glue">the Agra page</a>.</p></div></div>
 <div class="ik-c" hidden><div class="kv-pick" role="toolbar" aria-label="Try to pull the inlay out" hidden><button class="kv-btn sm" type="button" data-c="in" aria-pressed="true">Leave them in</button><button class="kv-btn sm" type="button" data-c="pull" aria-pressed="false">Pull</button><button class="kv-btn sm" type="button" data-c="melt" aria-pressed="false">Take the glue away, then pull</button></div></div>
 <p class="fig-cap">Sections drawn to explain, not to scale. Neither pull was measured.</p>
 <div class="ik-n">
 <div><h4>Damascening</h4><p class="an"><span class="s" data-src="f725c420">The census files bidri under damascene work: one metal encrusted on another.</span> <span class="s" data-src="44a25cc8">It began, a history of Bidar says, with the Arab and Persian inlay of silver and gold on steel; putting an alloy in the steel’s place was the Deccan’s own idea.</span></p></div>
 <div><h4>Bidri without silver</h4><div class="lac"><svg viewBox="0 0 300 74" data-fit role="img" aria-labelledby="fig-inlay-kin-l"><title id="fig-inlay-kin-l">Three cuts through a tinned copper wall: whole, with its background punched down, and with the hollows filled with black lac</title><g><path class="m-copper cutl" d="M6 26H92V48H6Z"/><path class="m-silver cutl" d="M6 20H92V26H6Z"/></g><g transform="translate(102 0)"><path class="m-copper cutl" d="M6 26H30V38H66V26H92V48H6Z"/><path class="m-silver cutl" d="M6 20H30V26H6ZM66 20H92V26H66Z"/></g><g transform="translate(204 0)"><path class="m-copper cutl" d="M6 26H30V38H66V26H92V48H6Z"/><path class="m-silver cutl" d="M6 20H30V26H6ZM66 20H92V26H66Z"/><path class="m-black cutl" d="M30 20H66V38H30Z"/></g><text class="lab" x="49" y="68" text-anchor="middle">tin on copper</text><text class="lab" x="151" y="68" text-anchor="middle">punched</text><text class="lab" x="253" y="68" text-anchor="middle">black lac</text></svg></div><p class="an"><span class="s" data-src="9a82fbab">Some vessels only copied it: copper was tinned, the background punched away and the hollows filled with black lac, melted in with a hot bolt.</span></p></div>
 <div><h4>Bidri in thread</h4><div class="emb"><svg viewBox="0 0 300 74" role="img" aria-labelledby="fig-inlay-kin-e"><title id="fig-inlay-kin-e">A strip of black cloth with a creeper in silver-coloured stitches</title><rect class="m-black rimk" x="4" y="4" width="292" height="66"/><path class="sti" d="M18 44C46 12 74 12 100 38S154 64 182 38 236 12 282 40"/><path class="sti" d="M58 21m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/><path class="sti" d="M100 38m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/><path class="sti" d="M142 53m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/><path class="sti" d="M182 38m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/><path class="sti" d="M224 22m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/><path class="sti" d="M262 28m-9 0l18 0m-9 -9l0 18m-6 -15l12 12m0 -12l-12 12"/></svg></div><p class="an"><span class="s" data-src="e755b089">Bidar has a Bidri embroidery too, silver-coloured thread on black cloth, close to Zardosi in its stitches.</span> <span class="s" data-src="fd354aee">Its patterns come mostly from inside the fort, and from the frescos of Ajanta.</span></p></div>
+<div><h4>Colour on black, in Florence</h4><div class="emb"><svg viewBox="0 0 300 74" role="img" aria-labelledby="fig-inlay-kin-p"><title id="fig-inlay-kin-p">A strip of black stone with flat coloured stones let into it as leaves and a flower</title><rect class="m-black rimk" x="4" y="4" width="292" height="66"/><g class="pdr"><path class="m-earth" d="M40 40Q58 16 82 38Q60 58 40 40Z"/><path class="m-earth" d="M218 38Q242 16 260 40Q240 58 218 38Z"/><path class="m-brass" d="M88 38Q104 20 122 37Q104 54 88 38Z"/><path class="m-brass" d="M178 37Q196 20 212 38Q196 54 178 37Z"/><path class="stn" d="M150 37L136 14Q150 6 164 14ZM150 37L176 26Q184 40 172 52ZM150 37L166 61Q150 70 134 61ZM150 37L124 26Q116 40 128 52Z"/><circle class="m-card" cx="150" cy="37" r="6"/></g></svg></div><p class="an"><span class="s" data-src="f57d5aa5">Florentine stone tables from the early 1600s were set in black Belgian marble, polished until it threw the coloured stones into relief.</span> There the black is the stone itself; in bidri it is a skin.</p></div>
 </div>
 <div class="ik-g"><div><figure class="plate " id="pic-betel-box-marwar">
 <div class="ph"><img src="/monographs/bidriware/img/betel-box-marwar-960.jpg" srcset="/monographs/bidriware/img/betel-box-marwar-500.jpg 500w, /monographs/bidriware/img/betel-box-marwar-960.jpg 960w" sizes="(min-width: 768px) 460px, 100vw" width="960" height="720" alt="An oval box with a scalloped foot and lid, covered edge to edge in fine gold scrolls on a dark ground, a ring key in its lock." loading="lazy" decoding="async"></div>

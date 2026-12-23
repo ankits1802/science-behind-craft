@@ -385,6 +385,20 @@
       "retrieved": "2026-12-23",
       "changes": "cropped to the subject; resized"
     },
+    "bowl-foot-detail-auckland": {
+      "files": [
+        "bowl-foot-detail-auckland-500.jpg",
+        "bowl-foot-detail-auckland-960.jpg"
+      ],
+      "shows": "Inside the foot of the covered bowl: rough grey metal and the edge of the black, AM 565528",
+      "author": "Auckland Museum",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-4).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the foot; resized"
+    },
     "covered-bowl-whole-auckland": {
       "files": [
         "covered-bowl-whole-auckland-500.jpg",
@@ -441,6 +455,21 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "resized"
+    },
+    "engraving-point-detail": {
+      "files": [
+        "engraving-point-detail-500.jpg",
+        "engraving-point-detail-960.jpg",
+        "engraving-point-detail-1600.jpg"
+      ],
+      "shows": "The point of a chisel at the end of its cut on a darkened disc, the hammer over it",
+      "author": "Footlooseinme",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Making_Bidriware.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the hands and the tools; resized"
     },
     "maker-at-bench-bidar": {
       "files": [
@@ -612,36 +641,6 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bidar_fort_160.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "resized"
-    },
-    "madrasa-minaret-tiles": {
-      "files": [
-        "madrasa-minaret-tiles-500.jpg",
-        "madrasa-minaret-tiles-960.jpg",
-        "madrasa-minaret-tiles-1600.jpg"
-      ],
-      "shows": "The minaret of Mahmud Gawan’s madrasa at Bidar with its zigzag tiles",
-      "author": "Sngmsh8666",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Madarsa_Mahmud_Gawan-Bidar-Karnataka-PhotoFour.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "resized"
-    },
-    "madrasa-wall-minaret": {
-      "files": [
-        "madrasa-wall-minaret-500.jpg",
-        "madrasa-wall-minaret-960.jpg",
-        "madrasa-wall-minaret-1600.jpg"
-      ],
-      "shows": "Wall and minaret of Mahmud Gawan’s madrasa, Bidar",
-      "author": "Sharvarism",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Colourful_wall_and_minaret_of_Mahmud_Gawan_Madrasa.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "resized"

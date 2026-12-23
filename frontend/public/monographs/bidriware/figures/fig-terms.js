@@ -30,6 +30,6 @@ BP.figure('fig-terms', function (fig, kit) {
       one.hidden = choice !== 'all' && one.getAttribute('data-group') !== choice;
       return !one.hidden;
     }).length;
-    kit.say(shown + ' words shown.');
+    kit.say(shown + (shown === 1 ? ' word' : ' words') + ' shown.');
   });
 });

@@ -26,5 +26,8 @@ BP.figure('fig-pandan', function (fig, kit) {
   var photo = fig.querySelector('.pn-a .ph');
   if (!box || !photo) return;
   var SAID = { all: 'The box as photographed.', silver: 'Lit in gold: the silver.', black: 'Lit in gold: the black skin, in the outlines, the leaf bands and the ribs.' };
-  pick(box, function (choice) { photo.setAttribute('data-light', choice); kit.say(SAID[choice]); });
+  pick(box, function (choice) {
+    photo.querySelectorAll('image[data-href]').forEach(function (one) { one.setAttribute('href', one.getAttribute('data-href')); one.removeAttribute('data-href'); });
+    photo.setAttribute('data-light', choice); kit.say(SAID[choice]);
+  });
 });

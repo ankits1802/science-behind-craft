@@ -32,7 +32,7 @@ BP.figure('fig-words', function (fig, kit) {
       one.classList.toggle('dim', !on);
       shown += on ? 1 : 0;
     });
-    kit.say(choice === 'all' ? 'All eight voices.' : shown + ' of the eight voices speak of this.');
+    kit.say(choice === 'all' ? 'All eight voices.' : (shown === 1 ? 'One of the eight voices speaks' : shown + ' of the eight voices speak') + ' of this.');
   });
   box.hidden = false;
 });

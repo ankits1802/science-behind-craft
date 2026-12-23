@@ -30,6 +30,6 @@ BP.figure('fig-differ', function (fig, kit) {
       one.hidden = choice !== 'all' && one.getAttribute('data-group') !== choice;
       return !one.hidden;
     }).length;
-    kit.say(shown + ' questions shown.');
+    kit.say(shown + (shown === 1 ? ' question' : ' questions') + ' shown.');
   });
 });

@@ -27,7 +27,7 @@
 #fig-two-clocks .sol { fill: var(--dye-bdr-line); stroke: var(--dye-bdr-line); stroke-width: 2; }
 #fig-two-clocks .gapb { fill: none; stroke: var(--dye-bdr-cuprite); stroke-width: 2.2; stroke-dasharray: 5 4; }
 #fig-two-clocks .v-w { display: none; }
-#fig-two-clocks.bare .told { opacity: 0.12; }
+#fig-two-clocks.bare .told { visibility: hidden; }
 #fig-two-clocks .tf { display: grid; gap: var(--space-5) var(--space-6); }
 #fig-two-clocks .tf-h { padding-bottom: 6px; border-bottom: 1px solid var(--ink-1); font: 480 var(--text-h4)/1.25 var(--font-headline); color: var(--ink-1); }
 #fig-two-clocks dl > div { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
@@ -35,7 +35,10 @@
 #fig-two-clocks dd { margin: 2px 0 0; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-road .rl { display: grid; gap: var(--space-5) var(--space-6); }
 #fig-road .rl svg { margin-block: var(--space-2) 4px; }
-#fig-road .rl > li.off { opacity: 0.25; }
+#fig-road .rl > li.off { opacity: 0.68; }
+#fig-road .rl > li.off svg { opacity: 0.4; }
+#fig-road .rl > li.off * { color: var(--ink-1); }
+#fig-road .rl:has(> li.off) > li:not(.off) { background: var(--indigo-wash); box-shadow: 0 0 0 var(--space-2) var(--indigo-wash); }
 #fig-road .rr { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
 #fig-road .rn { fill: var(--dye-bdr-line); }
 #fig-road .rd { fill: none; stroke: var(--dye-bdr-copper); stroke-width: 7; stroke-linecap: round; }
@@ -54,7 +57,7 @@
 #fig-schools .yb { position: relative; height: 14px; margin-block: var(--space-3); border-bottom: 2px solid var(--dye-bdr-ink); }
 #fig-schools .yb i { position: absolute; bottom: 0; inset-inline-start: var(--a); width: var(--w); height: 12px; background: var(--dye-bdr-ink); }
 #fig-schools .yb .op { background: linear-gradient(to right, var(--dye-bdr-ink) 40%, transparent); }
-@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) :is(#fig-two-clocks .told, #fig-road .rl > li) { transition: opacity var(--dur-state) var(--ease-out); } }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-road .rl > li { transition: opacity var(--dur-state) var(--ease-out); } }
 @media (min-width: 768px) {
 #origins .op2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 #fig-two-clocks .v-w { display: block; } #fig-two-clocks .v-n { display: none; }

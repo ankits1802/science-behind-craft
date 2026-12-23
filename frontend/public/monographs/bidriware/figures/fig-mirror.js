@@ -22,6 +22,12 @@ BP.figure('fig-mirror', function (fig, kit) {
     bar.hidden = false;
     return press;
   }
+  function plain(cell) {
+    var copy = cell.cloneNode(true);
+    copy.querySelectorAll('.kcite, [data-fig-ref]').forEach(function (one) { one.remove(); });
+    var text = copy.textContent.replace(/\s+/g, ' ').trim();
+    return /[.!?]$/.test(text) ? text : text + '.';
+  }
   var box = fig.querySelector('.mi-c');
   var rows = Array.prototype.slice.call(fig.querySelectorAll('.mi-t tbody tr'));
   if (!box || !rows.length) return;
@@ -30,7 +36,7 @@ BP.figure('fig-mirror', function (fig, kit) {
     rows.forEach(function (row) {
       var on = choice === 'all' || row.getAttribute('data-r') === choice;
       row.classList.toggle('dim', !on);
-      if (on && choice !== 'all') said = row.cells[0].textContent + '. Bidri: ' + row.cells[1].firstChild.textContent.trim() + ' Nizamabad: ' + row.cells[2].textContent.trim() + '.';
+      if (on && choice !== 'all') said = row.cells[0].textContent + '. Bidri: ' + plain(row.cells[1]) + ' Nizamabad: ' + plain(row.cells[2]);
     });
     kit.say(said || 'Five differences, and one look.');
   });

@@ -8,7 +8,7 @@ const CHAPTERS = join(PAGE, "chapters");
 const held = JSON.parse(readFileSync(join(CRAFT, "citations.json"), "utf8"));
 const titles = JSON.parse(readFileSync(join(CRAFT, "source-titles.json"), "utf8"));
 const OWN = ["20-reading.html", "21-differ.html"];
-const OWN_FIGURES = new Set(["fig-languages", "fig-terms", "fig-ask", "fig-differ"]);
+const OWN_FIGURES = new Set(["fig-languages", "fig-terms", "fig-ask", "fig-quiz", "fig-differ"]);
 
 const fact = (short) => {
   const keys = Object.keys(held.facts).filter((key) => key.startsWith(short));
@@ -176,6 +176,17 @@ const DIFFER = [
     reads: [["96 per cent", "0e9c5316", 1], ["92.1 per cent", "5d5c72db", 0]] }
 ];
 
+const QUIZ = [
+  { file: "black-flowers-on-silver-lacma-468", size: [468, 616], at: [160, 150, 130], from: "fig-aftabi", q: "A pale ground and a black flower. Which part is the silver?", say: ["The flower", "*The ground", "Both"], id: "da08c645", text: "In aftabi work the silver covers the ground and the design is left in black." },
+  { file: "star-net-detail-960", size: [960, 641], at: [320, 290, 120], from: "fig-motifs", q: "The best known design in wire alone. What is it called?", say: ["*Phooljhadi, star work", "Mahi-pusht, fish scale", "Kairi, the mango"], id: "0a27a0f7", text: "Phooljhadi, also called star work, is the best known of the wire designs." },
+  { file: "huqqa-base-brass-plants-honolulu-960", size: [960, 1040], at: [330, 800, 170], from: "fig-brass", q: "Yellow leaves among the silver. When did brass go out of favour?", say: ["*About 1700 to 1725", "About 1850", "In the 1960s"], id: "cc917b24", text: "Brass was favoured at first; silver took its place around 1700 to 1725." },
+  { file: "wire-meets-tile-detail-960", size: [960, 617], at: [500, 390, 150], from: "fig-groove", q: "The wire is in and the chisel stands on it. What keeps the wire there?", say: ["Glue", "Solder", "*Hammer blows"], id: "0be170f7", text: "Wire is laid into the cut, sheet is trimmed to its shape, and both are gently hammered in." },
+  { file: "fish-plate-lucknow-lacma-960", size: [960, 969], at: [484, 495, 150], from: "fig-five", q: "Two fish, nose to tail. Which town made fish its own ornament?", say: ["Bidar", "*Lucknow", "Hyderabad"], id: "64616ba3", text: "Boxes shaped as fish come from Lucknow and Bidar both; fish as ornament belongs to Lucknow." },
+  { file: "piece-after-bath-rolla-316", size: [316, 372], at: [128, 285, 62], from: "fig-bath", q: "Straight from the mud. A visitor timed another piece in it: how long to go black?", say: ["*About a minute", "A night", "Four days"], id: "88ce11ec", text: "Rasheed Qadri put a dull grey vase into boiling mud, stirred, and lifted it out black about a minute later." },
+  { file: "salver-lost-silver-detail-580", size: [580, 440], at: [380, 262, 110], from: "fig-ageing", q: "The wires stop at a bare patch. What does Chennai’s museum put lost inlay back with?", say: ["Hot wax", "*Acrylic resin", "New solder"], id: "bf738891", text: "The Government Museum in Chennai says to refit lost inlay with acrylic resin, and to store the piece dry." },
+  { file: "huqqa-base-poppies-lacma-960", size: [960, 1104], at: [470, 860, 220], from: "fig-huqqa", q: "A flat foot, made to stand on the floor. Its name, farshi, comes from the Persian for what?", say: ["A bell", "A poppy", "*A carpet"], id: "4089928d", text: "Farshi is from farsh, the Persian word for carpet." }
+];
+
 const quoted = (text, repairs = []) => repairs.reduce((out, [from, to]) => {
   if (!out.includes(from)) throw new Error(`"${from}" is not in the quote`);
   return out.replace(from, `[${to}]`);
@@ -212,13 +223,13 @@ ${pick}  var bar = fig.querySelector('${toolbarHost}');
       one.hidden = choice !== 'all' && one.getAttribute('data-group') !== choice;
       return !one.hidden;
     }).length;
-    kit.say(shown + ' ${noun}.');
+    kit.say(shown + (shown === 1 ? ' ${noun[0]}' : ' ${noun[1]}') + ' shown.');
   });
 });
 `);
 };
-script("fig-terms", ".tm > div", '[role="toolbar"]', "words shown");
-script("fig-differ", ".dr-card", '[role="toolbar"]', "questions shown");
+script("fig-terms", ".tm > div", '[role="toolbar"]', ["word", "words"]);
+script("fig-differ", ".dr-card", '[role="toolbar"]', ["question", "questions"]);
 
 const languages = figure({ id: "fig-languages", title: "The page in eight sentences", facts: ids(SHORT.map((one) => one[1])),
   dek: "One question from each part of the page, and the shortest true answer to it.",
@@ -229,6 +240,14 @@ const terms = figure({ id: "fig-terms", title: "The bench’s words", script: tr
 const ask = figure({ id: "fig-ask", title: "Questions people ask", facts: ids(ASK.map((one) => one[1])),
   dek: "Twelve, each with one answer and the figure it comes from.",
   body: `<div class="qa">${ASK.map(([q, id, text, at]) => `<details><summary>${q}</summary><p>${cite(id, text)} ${link(id, at)}</p></details>`).join("")}</div>` });
+
+const loupe = ({ file, size: [w, h], at: [x, y, r] }, index) => {
+  const k = 100 / r;
+  return `<svg class="qz-l" viewBox="0 0 208 208" aria-hidden="true" focusable="false"><defs><clipPath id="fig-quiz-c${index}"><circle cx="104" cy="104" r="100"/></clipPath></defs><circle class="qz-g" cx="104" cy="104" r="100"/><g clip-path="url(#fig-quiz-c${index})"><image data-href="/monographs/bidriware/img/${file}.jpg" x="${(104 - x * k).toFixed(1)}" y="${(104 - y * k).toFixed(1)}" width="${(w * k).toFixed(1)}" height="${(h * k).toFixed(1)}"/></g><circle class="qz-r" cx="104" cy="104" r="100"/></svg>`;
+};
+const quiz = figure({ id: "fig-quiz", title: "Eight looks through a loupe", script: true, facts: ids(QUIZ.map((one) => one.id)),
+  dek: "Each circle is a close view from a photograph already on this page. Look first, then choose. The answer opens under it, with its source.",
+  body: `<ol class="qz-list">${QUIZ.map((one, index) => `<li class="qz">${loupe(one, index)}<div class="qz-b"><p class="qz-q" id="fig-quiz-q${index}"><b>${index + 1}</b> ${one.q}</p><div class="qz-o" role="toolbar" aria-labelledby="fig-quiz-q${index}">${one.say.map((text) => `<button class="kv-btn sm" type="button" aria-pressed="false"${text.startsWith("*") ? " data-ok" : ""}>${text.replace("*", "")}</button>`).join("")}</div><details class="qz-a"><summary>The answer</summary><p><b>${one.say.find((text) => text.startsWith("*")).slice(1)}.</b> ${cite(one.id, one.text)} The picture is from ${link(one.id, one.from)}.</p></details></div></li>`).join("")}</ol><p class="qz-t" data-tally hidden></p>` });
 
 const readingCss = `
 #reading a[data-fig-ref] { white-space: nowrap; }
@@ -252,7 +271,23 @@ const readingCss = `
 #fig-ask summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-end: 4px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }
 #fig-ask details[open] summary::after { transform: rotate(-135deg); }
 #fig-ask details p { padding-bottom: var(--space-4); font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-list { display: grid; gap: var(--space-6); }
+#fig-quiz .qz { display: grid; gap: var(--space-3) var(--space-4); align-content: start; }
+#fig-quiz .qz-l { width: 200px; height: 200px; }
+#fig-quiz .qz-g { fill: var(--dye-bidri-black); }
+#fig-quiz .qz-r { fill: none; stroke: var(--dye-bdr-line); stroke-width: 5; }
+#fig-quiz .qz-q { font: 400 var(--text-body)/1.45 var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-q b { margin-inline-end: 4px; font: 480 var(--text-h4)/1 var(--font-headline); font-variant-numeric: lining-nums; }
+#fig-quiz .qz-o { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+#fig-quiz .qz-o button { min-height: var(--target); }
+#fig-quiz .qz-o button[aria-pressed="true"] { border-color: var(--ink-1); border-width: 2px; }
+#fig-quiz .done .qz-o [data-ok] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#fig-quiz .qz-a summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-ui)/1.3 var(--font-ui); color: var(--indigo); cursor: pointer; }
+#fig-quiz .qz-a p { font: 400 var(--text-body-sm)/1.5 var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-t { margin-top: var(--space-5); font: 480 var(--text-h4)/1.3 var(--font-headline); color: var(--ink-1); }
 @media (min-width: 640px) {
+#fig-quiz .qz { grid-template-columns: 180px minmax(0, 1fr); }
+#fig-quiz .qz-l { width: 180px; height: 180px; }
 #fig-ask .qa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
@@ -260,9 +295,11 @@ const readingCss = `
 #fig-terms .tm { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
 }
 @media (min-width: 1200px) {
+#fig-quiz .qz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #fig-terms .tm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media print {
+#fig-quiz .qz-a::details-content { content-visibility: visible; display: block; }
 #fig-ask details::details-content { content-visibility: visible; display: block; }
 }`;
 writeFileSync(join(CHAPTERS, "20-reading.html"), `<section class="kv-ch" id="reading" data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
@@ -275,12 +312,13 @@ ${common("reading")}${readingCss.trim()}
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="reading-h">Reading tools</h2>
-<p class="t-lede">The page in short, its words, and the questions a visitor brings to the shop.</p>
+<p class="t-lede">The page in short, its words, the questions a visitor brings to the shop, and a last look at the pieces with their names taken off.</p>
 </div>
 </div>
 ${languages}
 ${terms}
 ${ask}
+${quiz}
 </div>
 </section>
 `);
