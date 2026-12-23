@@ -322,7 +322,7 @@ jobs:
       !cancelled() && github.repository == 'craftecosystem-ui/KalaVigyan' &&
       github.event_name == 'workflow_run' && needs.served.outputs.verdict == 'served'
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: frontend

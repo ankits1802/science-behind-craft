@@ -187,6 +187,56 @@ async def test_one_subject_is_checked_one_proposal_at_a_time(session: AsyncSessi
     assert (keys[first], keys[second], third) == ("subject-run:a", "subject-run:c", None)  # type: ignore[index]
 
 
+async def claimed_keys(session: AsyncSession, count: int, *, first: int = 1) -> list[str]:
+    keys = []
+    for turn in range(first, first + count):
+        moment = NOW + timedelta(minutes=turn)
+        picked = await claim_next(session, now=moment)
+        row = await session.get(QueuedProposal, picked, populate_existing=True)
+        assert row is not None
+        keys.append(row.idempotencyKey)
+        row.state, row.finishedAt, row.leaseUntil = "FAILED", moment, None
+        await session.flush()
+    return keys
+
+
+async def positions(session: AsyncSession, user: User, batch: ProposalBatch) -> list[int | None]:
+    ids = [item.ticket.proposal_id for item in batch.items if item.ticket is not None]
+    return [(await own_ticket(session, user, proposal_id)).position for proposal_id in ids]
+
+
+async def test_proposers_of_one_subject_take_turns_and_each_is_told_its_place(
+    session: AsyncSession,
+) -> None:
+    many = await person(session, "RESEARCHER")
+    one = await person(session, "PROFESSOR")
+    texts = [STATEMENT, OTHER_STATEMENT, OTHER_STATEMENT.replace("running", "flowing")]
+    first = await queued(
+        session, many, *(QueuedFact(n, fact(t), f"many-run:{n}") for n, t in enumerate(texts))
+    )
+    second = await enqueue_facts(
+        session, one, [QueuedFact(0, fact(), "one-run:0")], origin="AGENT", now=NOW + timedelta(seconds=1)
+    )
+    assert second.items[0].ticket is not None and second.items[0].ticket.position == 1
+    assert await positions(session, many, first) == [0, 2, 3]
+    assert await claimed_keys(session, 4) == ["many-run:0", "one-run:0", "many-run:1", "many-run:2"]
+
+
+async def test_a_proposer_who_arrives_later_waits_one_check_not_the_whole_backlog(
+    session: AsyncSession,
+) -> None:
+    many = await person(session, "RESEARCHER")
+    late = await person(session, "PROFESSOR")
+    texts = [STATEMENT, OTHER_STATEMENT, OTHER_STATEMENT.replace("running", "flowing")]
+    await queued(session, many, *(QueuedFact(n, fact(t), f"back-run:{n}") for n, t in enumerate(texts)))
+    assert await claimed_keys(session, 1) == ["back-run:0"]
+    arrived = await enqueue_facts(
+        session, late, [QueuedFact(0, fact(), "late-run:0")], origin="AGENT", now=NOW + timedelta(seconds=90)
+    )
+    assert arrived.items[0].ticket is not None and arrived.items[0].ticket.position == 1
+    assert await claimed_keys(session, 3, first=2) == ["back-run:1", "late-run:0", "back-run:2"]
+
+
 async def test_the_hour_s_allowance_refuses_the_facts_beyond_it(session: AsyncSession) -> None:
     researcher = await person(session, "RESEARCHER")
     for _ in range(29):

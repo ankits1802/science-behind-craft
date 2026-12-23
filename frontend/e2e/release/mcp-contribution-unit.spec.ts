@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 import {
+  LATE_WAIT_MS,
+  PROPOSAL_WAIT_MS,
   SOURCE_CRAFTS_MAX,
+  awaitedReply,
+  checkFacts,
   closedReading,
   documentHolds,
   fieldClaims,
@@ -15,6 +19,7 @@ import {
   readerProblems,
   readText,
   recordHolds,
+  slowQueueProblem,
   sourceChoices,
   sourceCrafts,
   unlistedSlugs
@@ -131,3 +136,33 @@ test("a fact a page draws in its comparison table counts as shown, and one held 
   const quiz = { block: { kind: "quiz", questions: [{ answer: { citations: [{ claimId: CLAIM }] } }] } };
   expect(documentHolds({ content: { units: {}, components: [{ label }] }, specs: { [label]: quiz } }, CLAIM)).toBe(false);
 });
+
+test("a fact checked late is waited for once more, and only a late one is called late", async () => {
+  const waits: number[] = [];
+  const answering = (on: number) => async (waitMs: number) => (waits.push(waitMs) === on ? SHOWN_REPLY : null);
+  expect(await awaitedReply(answering(1))).toEqual({ reply: SHOWN_REPLY, late: false });
+  expect(waits).toEqual([PROPOSAL_WAIT_MS]);
+  waits.length = 0;
+  expect(await awaitedReply(answering(2))).toEqual({ reply: SHOWN_REPLY, late: true });
+  expect(waits).toEqual([PROPOSAL_WAIT_MS, LATE_WAIT_MS]);
+  expect(await awaitedReply(answering(9))).toEqual({ reply: null, late: true });
+});
+
+test("a slow queue is said plainly, with what became of the fact", () => {
+  const waited = "the queue was slow: the fact was not checked within 4 minutes";
+  expect(slowQueueProblem(SHOWN_REPLY, 200)).toBe(`${waited}; it finished later, and its retraction answered 200`);
+  expect(slowQueueProblem({ outcome: "REFUSED" }, null)).toBe(`${waited}; it finished later and published nothing`);
+  expect(slowQueueProblem(null, null)).toBe(`${waited}, nor within 14; the next run retracts it if it is published`);
+});
+
+test("only the check's own proposals that stored a fact are swept", () => {
+  const ticket = (idempotencyKey: string, claimId: string | null) => ({
+    idempotencyKey,
+    subject: { kind: "craft", slug: SLOT.slug },
+    field: SLOT.field,
+    reply: claimId ? { claimId } : null
+  });
+  const tickets = [ticket("release-check:1", CLAIM), ticket("agent-run:1", "another"), ticket("release-check:2", null)];
+  expect(checkFacts({ proposals: tickets })).toEqual([{ ...SLOT, claimId: CLAIM }]);
+});
+
