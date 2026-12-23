@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type CDPSession, type Page } from "@playwright/test";
 
 import { MOMENTS } from "../components/landing/moments/momentList";
+import { OFFLINE_WORKER_OFF } from "../lib/exhibitOffline";
 import { IDLE_MS } from "../lib/exhibitPlayer";
 import { REVALIDATE_ROUTE, REVALIDATE_SECRET_HEADER } from "../lib/server/revalidation";
 
@@ -189,6 +190,69 @@ test("with a worker keeping it, a reload with the network gone plays on", async 
   await expect.poll(() => page.locator(".kv-exhibit-reel").evaluate((video: HTMLVideoElement) => video.currentTime), { timeout: 20_000 }).toBeGreaterThan(0);
   await page.screenshot({ path: test.info().outputPath("exhibit-offline-reload.png") });
   await context.close();
+});
+
+const controlled = (page: Page) => page.evaluate(() => navigator.serviceWorker.controller !== null);
+const caching = (page: Page) => page.evaluate(() => caches.has("kv-exhibit"));
+
+async function keptShow(browser: Browser): Promise<Page> {
+  const page = await openedShow(browser, DESKTOP);
+  await expect.poll(() => page.evaluate(async () => (await caches.match("/exhibit-release")) !== undefined), { timeout: 60_000 }).toBe(true);
+  expect(await controlled(page)).toBe(true);
+  return page;
+}
+
+test("after a player page the setup page is not controlled, and opens the show without loading a page", async ({ browser }) => {
+  const page = await keptShow(browser);
+  await page.goto("/exhibit");
+  expect(await controlled(page)).toBe(false);
+  await page.evaluate(() => caches.delete("kv-exhibit"));
+  await page.evaluate(() => Object.assign(window, { stayed: true }));
+  await page.getByRole("link", { name: "Open full screen" }).click();
+  await expect(player(page)).toBeVisible();
+  expect(await page.evaluate(() => "stayed" in window)).toBe(true);
+  await expect.poll(() => page.evaluate(async () => (await caches.match("/exhibit-release")) !== undefined), { timeout: 60_000 }).toBe(true);
+  await page.context().close();
+});
+
+test("with the switch off a controlled page reloads once and keeps nothing", async ({ browser }) => {
+  const page = await keptShow(browser);
+  const context = page.context();
+  const off = (body: string) => body.replace(/offline(\\?)":true/g, 'offline$1":false');
+  await context.route(/\/exhibit\/all(\/show)?$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: off(await response.text()) });
+  });
+  for (const worker of context.serviceWorkers())
+    await worker.evaluate(() => {
+      const real = self.fetch.bind(self);
+      Object.assign(self, {
+        fetch: async (request: Request, init?: RequestInit) => {
+          const response = await real(request, init);
+          return request.url.endsWith("/show") ? new Response((await response.text()).replace('"offline":true', '"offline":false'), { headers: { "Content-Type": "application/json" } }) : response;
+        }
+      });
+    });
+  let loads = 0;
+  page.on("load", () => (loads += 1));
+  await page.keyboard.press("Home");
+  await expect.poll(() => loads).toBe(1);
+  await expect(player(page)).toBeVisible();
+  await page.keyboard.press("Home");
+  await page.waitForTimeout(TURN_MS);
+  expect(loads).toBe(1);
+  expect(await controlled(page)).toBe(false);
+  expect(await caching(page)).toBe(false);
+  await context.close();
+});
+
+test("the worker served with the switch off clears its cache and unregisters itself", async ({ browser }) => {
+  const page = await keptShow(browser);
+  await page.goto("/exhibit");
+  await page.evaluate((worker) => navigator.serviceWorker.register(worker, { scope: "/exhibit/" }), OFFLINE_WORKER_OFF);
+  await expect.poll(() => caching(page)).toBe(false);
+  await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+  await page.context().close();
 });
 
 async function held(session: CDPSession): Promise<Record<string, number>> {

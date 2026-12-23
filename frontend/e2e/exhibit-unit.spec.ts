@@ -10,6 +10,7 @@ import { AJRAKH_FACTS, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/sc
 import type { CraftPage } from "@/lib/craftPageContract";
 import { chunked, exhibitCraft, fittedScenes, sceneKey, holdMs, receivedShow, sceneSources, showScenes, SHORTEST_HOLD_MS, type ExhibitCraft, type ExhibitParts } from "@/lib/exhibit";
 import { exhibitFilm, exhibitStill, type ExhibitShape } from "@/lib/exhibitFilm";
+import { OFFLINE_SCOPE } from "@/lib/exhibitOffline";
 import { PLAYER_START, playerState } from "@/lib/exhibitPlayer";
 import { makingView } from "@/lib/making";
 import { stageAfters } from "@/lib/makingRecord";
@@ -140,4 +141,9 @@ test("a scene too long for its screen is shown in parts that lose no word and ke
   for (const { scene: part } of parts) expect(sceneSources(craft, part).length).toBeGreaterThan(0);
   keys.add(`${key}~1`);
   expect(fittedScenes(whole, keys).length).toBeGreaterThan(2);
+});
+
+test("the offline worker's scope takes the player pages and not the setup page", () => {
+  expect("/exhibit".startsWith(OFFLINE_SCOPE)).toBe(false);
+  expect("/exhibit/all".startsWith(OFFLINE_SCOPE)).toBe(true);
 });
