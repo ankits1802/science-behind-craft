@@ -302,6 +302,10 @@
     grid-template-rows: minmax(0, 11fr) minmax(0, 9fr);
   }
 
+  .kv-exhibit[data-kind="made"] {
+    grid-template-rows: minmax(0, 19fr) minmax(0, 21fr);
+  }
+
   .kv-exhibit .kv-exhibit-film {
     aspect-ratio: 9 / 10;
   }
