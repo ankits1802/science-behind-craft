@@ -2730,6 +2730,23 @@
         }
       ]
     },
+    "d83dec8d-6741-4eed-b880-cf9fdf23fa15": {
+      "text": "Experiments in bleaching designs on carnelian found that the stone cracks and spalls above 400 °C, while accounts from Khambhat give 350 to 380 °C for that firing.",
+      "field": "CHEMISTRY",
+      "page": "Agates-Of-Cambay",
+      "citations": [
+        {
+          "sourceId": "5ffeef78-2961-5f36-bb3b-46f987553514",
+          "quote": "the bead was painted with a paste of alkaline plant ash and heated briefly, three to five minutes in his experiments, until the painted surface turned white",
+          "locator": "paragraph 43"
+        },
+        {
+          "sourceId": "5ffeef78-2961-5f36-bb3b-46f987553514",
+          "quote": "Ethnographic accounts from Khambhat give 350-380 °C for this firing, and above 400 °C, he found, carnelian cracks and spalls",
+          "locator": "paragraph 43"
+        }
+      ]
+    },
     "4c6581bb-f723-4bb7-a8ff-ddaeceedc18b": {
       "text": "For flint, which contains chalcedony, the highest useful heating temperature is limited by the start of internal fracturing, which makes the stone chip less well.",
       "field": "CHEMISTRY",
@@ -2756,6 +2773,28 @@
           "sourceId": "39d5cf2b-c9f4-5e38-af6e-1b483812b6f4",
           "quote": "Les pièces sont mises dans des petits pots en terre cuite remplis de cendre qui joue le rôle d'isolant thermique. La chauffe dure 12 heures (refroidissement compris). Les températures atteintes lors des chauffes couleurs",
           "locator": "line 503"
+        }
+      ]
+    },
+    "5ce37108-f5b0-45b6-8189-b51addc9ff56": {
+      "text": "Goethite, whose change to hematite reddens heated carnelian, made that change between 300 and 325 °C in an experiment that heated goethite held inside rubies and sapphires.",
+      "field": "CHEMISTRY",
+      "page": "Agates-Of-Cambay",
+      "citations": [
+        {
+          "sourceId": "5ffeef78-2961-5f36-bb3b-46f987553514",
+          "quote": "Goethite colours chalcedony yellow to brown and hematite colours it red, so a brownish stone turns redder in the fire.",
+          "locator": "paragraph 33"
+        },
+        {
+          "sourceId": "31d452c5-9985-58bb-b6b2-2eeefd93ebd5",
+          "quote": "goethite transforms to hematite between 300 and 325 ◦C",
+          "locator": "line 42"
+        },
+        {
+          "sourceId": "31d452c5-9985-58bb-b6b2-2eeefd93ebd5",
+          "quote": "For this study, selected corundum samples containing diaspore and goethite inclusions were heated step-by-step to a maximum of 1000 ◦C",
+          "locator": "lines 38-39"
         }
       ]
     },
@@ -3078,6 +3117,23 @@
           "sourceId": "2216dd7c-0573-5eaa-8eb6-ed1e323a9dbd",
           "quote": "Agate is stained red, so as to form carnelian and sardonyx, by means of ferric oxide. This may be derived from any iron compound naturally present in the stone, especially from limonite by dehydration on baking.",
           "locator": "line 10"
+        }
+      ]
+    },
+    "afaac54c-deba-408f-9381-d67dcc7adcd7": {
+      "text": "Which iron mineral makes carnelian red may differ from deposit to deposit and with its treatment: hematite was found in heated ancient beads, but ferrihydrite in treated and natural carnelian of Southeast Asia.",
+      "field": "CHEMISTRY",
+      "page": "Agates-Of-Cambay",
+      "citations": [
+        {
+          "sourceId": "5ffeef78-2961-5f36-bb3b-46f987553514",
+          "quote": "The answer may differ from deposit to deposit and with the treatment a stone has had.",
+          "locator": "paragraph 47"
+        },
+        {
+          "sourceId": "5ffeef78-2961-5f36-bb3b-46f987553514",
+          "quote": "Li and colleagues (2023) found hematite formed by heating in ancient beads, and Saminpanya and colleagues (2020) found ferrihydrite, with or without goethite, in both treated and natural Southeast Asian carnelian.",
+          "locator": "paragraph 47"
         }
       ]
     },
@@ -50923,6 +50979,16 @@
       "reliability": "A",
       "page": "Agates-Of-Cambay"
     },
+    "5ffeef78-2961-5f36-bb3b-46f987553514": {
+      "title": "Carnelian: Red Chalcedony, Heat Treatment and Indus Beads",
+      "authors": [],
+      "publisher": "Geoscopy",
+      "year": 2026,
+      "url": "https://geoscopy.com/rock/carnelian/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agates-Of-Cambay"
+    },
     "9575660c-f37d-503b-bc35-67b97c4432da": {
       "title": "Crystallographic and structural transformations of sedimentary chalcedony in flint upon heat treatment",
       "authors": [
@@ -50933,6 +50999,18 @@
       "url": "https://hal.science/hal-01461428v1/file/2012_Schmidt%20et%20al_Crystallographic%20and%20structural%20transformations%20of%20sedimentary%20chalcedony%20in.pdf",
       "kind": "PAPER",
       "reliability": "A",
+      "page": "Agates-Of-Cambay"
+    },
+    "31d452c5-9985-58bb-b6b2-2eeefd93ebd5": {
+      "title": "Dehydration of Diaspore and Goethite during Low-Temperature Heating as Criterion to Separate Unheated from Heated Rubies and Sapphires",
+      "authors": [
+        "Michael S. Krzemnicki, Pierre Lefèvre, Wei Zhou, Judith Braun and Georg Spiekermann"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://ssef.ch/wp-content/uploads/2024/02/2023_Krzemnicki_corundum_diaspore-goethite-dehydration_Raman.pdf",
+      "kind": "OTHER",
+      "reliability": "C",
       "page": "Agates-Of-Cambay"
     },
     "c00c66b0-28d5-571a-9e4a-3114bd7a7e16": {

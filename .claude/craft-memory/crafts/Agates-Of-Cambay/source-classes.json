@@ -21,7 +21,8 @@
   "kind": "printed book",
   "grade": "B",
   "group": "Scholarship",
-  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article",
+  "year": null
  },
  "https://collections.vam.ac.uk/item/O428521/": {
   "kind": "museum record",
@@ -4776,5 +4777,26 @@
   "reason": "A recording at one of the Centre’s 2026 craft workshops, transcribed by the Centre",
   "apart": false,
   "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://journals.uoregon.edu/beads/article/download/6436/8275": {
+  "kind": "journal",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "The yearly journal of the Society of Bead Researchers, volume 21; the record’s year is that of the web copy",
+  "year": null
+ },
+ "https://ssef.ch/wp-content/uploads/2024/02/2023_Krzemnicki_corundum_diaspore-goethite-dehydration_Raman.pdf": {
+  "kind": "peer-reviewed article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Minerals 2023, 13, 1557, peer-reviewed; the laboratory’s own copy",
+  "byline": "Michael S. Krzemnicki and others, Minerals",
+  "year": 2023
+ },
+ "https://geoscopy.com/rock/carnelian/": {
+  "kind": "web page",
+  "grade": "C",
+  "group": "Press and web",
+  "reason": "A geology website’s article that names its papers"
  }
 }

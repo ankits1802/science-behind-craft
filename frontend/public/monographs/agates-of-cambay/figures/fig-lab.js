@@ -5,7 +5,7 @@ BP.figure('fig-lab', function (fig, kit) {
   var reset = fig.querySelector('[data-reset]');
   var buttons = Array.prototype.slice.call(fig.querySelectorAll('.sw .kv-btn'));
   if (!stage || !verdict || !reset || !buttons.length) return;
-  var words = {sun: 'cracked', low: 'salmon, not red', high: 'without its colour', raw: 'rough, because raw stone is harder to chip', one: 'holed only half way, so the cord stops inside', dry: 'ground in a cloud of dust'};
+  var words = {sun: 'cracked', low: 'salmon, not red', high: 'without its colour', mach: 'cracked out from its hole by the heat of the drill', pol: 'scarred by flakes at both mouths of its hole', dry: 'ground in a cloud of dust'};
   var against = { low: 'high', high: 'low' };
   var sound = verdict.textContent;
   function draw() {

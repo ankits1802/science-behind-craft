@@ -169,20 +169,6 @@
       "retrieved": "2026-12-23",
       "changes": null
     },
-    "cup-brown": {
-      "files": [
-        "cup-brown-500.jpg",
-        "cup-brown-768.jpg"
-      ],
-      "shows": "A cup of translucent brown agate, Cambay, 19th century, V&A 693-1903",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O472591/",
-      "via": null,
-      "retrieved": "2026-12-23",
-      "changes": null
-    },
     "cup-honey": {
       "files": [
         "cup-honey-500.jpg",
@@ -197,20 +183,6 @@
       "retrieved": "2026-12-23",
       "changes": null
     },
-    "cup-grey-dark-marks": {
-      "files": [
-        "cup-grey-dark-marks-500.jpg",
-        "cup-grey-dark-marks-768.jpg"
-      ],
-      "shows": "A cup and saucer of grey agate with dark markings, Cambay, about 1850, V&A 01383(IS) to 01383A/(IS)",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O472588/",
-      "via": null,
-      "retrieved": "2026-12-23",
-      "changes": null
-    },
     "cup-white-dark-marks": {
       "files": [
         "cup-white-dark-marks-500.jpg",
@@ -221,20 +193,6 @@
       "licence": "V&A non-commercial terms",
       "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
       "source": "https://collections.vam.ac.uk/item/O472613/",
-      "via": null,
-      "retrieved": "2026-12-23",
-      "changes": null
-    },
-    "cup-ringed-marks": {
-      "files": [
-        "cup-ringed-marks-500.jpg",
-        "cup-ringed-marks-768.jpg"
-      ],
-      "shows": "A cup and saucer of pale grey agate with dark brown to black markings, Cambay, about 1850, V&A 1585&A-1882",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O472599/",
       "via": null,
       "retrieved": "2026-12-23",
       "changes": null
@@ -281,20 +239,6 @@
       "retrieved": "2026-12-23",
       "changes": null
     },
-    "cup-cover-mounted": {
-      "files": [
-        "cup-cover-mounted-500.jpg",
-        "cup-cover-mounted-549.jpg"
-      ],
-      "shows": "An agate cup and cover in silver-gilt mounts hallmarked in London, 1815 to 1816, V&A 428:1, 2-1882",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O7771/",
-      "via": null,
-      "retrieved": "2026-12-23",
-      "changes": null
-    },
     "map-gulf-1896": {
       "files": [
         "map-gulf-1896-500.jpg",
@@ -306,21 +250,6 @@
       "licence": "No known copyright restrictions",
       "licenceUrl": "https://www.flickr.com/commons/usage/",
       "source": "https://commons.wikimedia.org/wiki/File:Gulf_of_Cambay_(North_part)_1896.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "resized"
-    },
-    "map-cambay-state-1896": {
-      "files": [
-        "map-cambay-state-1896-500.jpg",
-        "map-cambay-state-1896-960.jpg",
-        "map-cambay-state-1896-1600.jpg"
-      ],
-      "shows": "A printed map of Cambay State, 1896",
-      "author": "The British Library",
-      "licence": "No known copyright restrictions",
-      "licenceUrl": "https://www.flickr.com/commons/usage/",
-      "source": "https://commons.wikimedia.org/wiki/File:Cambay_Gujarat_1896.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "resized"

@@ -10,9 +10,9 @@ BP.figure('fig-not-agate', function (fig, kit) {
     "labradorite": "A stone, and one of the kinds in the photograph.",
     "quartz": "A stone, and one of the kinds in the photograph.",
     "jadeite": "A stone, and one of the kinds in the photograph.",
-    "lapis": "A stone. Possehl found it in use at Cambay, from Badakhshan.",
-    "rose": "A stone. Possehl found it in use at Cambay, from Tamil Nadu.",
-    "fuchsite": "A stone. Possehl found it in use at Cambay, from Karnataka.",
+    "lapis": "A stone. Possehl found it in use at Khambhat, from Badakhshan.",
+    "rose": "A stone. Possehl found it in use at Khambhat, from Tamil Nadu.",
+    "fuchsite": "A stone. Possehl found it in use at Khambhat, from Karnataka.",
     "blue": "Yes, this is the one. It was a composition from China that looked like blue glass."
   };
   function hold(index) {

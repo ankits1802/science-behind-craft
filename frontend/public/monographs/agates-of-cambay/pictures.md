@@ -23,17 +23,12 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | `cup-moss-fluted` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-engraved` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-dark-patches` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
-| `cup-brown` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-honey` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
-| `cup-grey-dark-marks` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-white-dark-marks` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
-| `cup-ringed-marks` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-brown-saucer` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-fluted` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `cup-cream` | chapter 2 shelf | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
-| `cup-cover-mounted` | spare (fact b395ff6d) | 1 | 500 × 699, 549 × 768 | © Victoria and Albert Museum, London | V&A terms, to December 2031 |
 | `map-gulf-1896` | fig-gulf | 1 | 500 × 314, 960 × 603, 1600 × 1005 | The British Library | No known copyright restrictions |
-| `map-cambay-state-1896` | spare for fig-gulf or fig-ports | 1 | 500 × 767, 960 × 1473, 1600 × 2455 | The British Library | No known copyright restrictions |
 | `gulf-silt-from-space` | fig-gulf | 1 | 500 × 394, 960 × 757, 1600 × 1262 | MODIS Land Rapid Response Team, NASA GSFC | Public domain |
 | `beads-ur-cemetery` | fig-ur | 3 | 500 × 750, 960 × 1440, 1600 × 2400 | Zunkir | CC BY-SA 4.0 |
 | `bead-shulgi` | fig-ur, beside it | 3 | 500 × 168, 960 × 322, 1600 × 538 | Zunkir | CC BY-SA 4.0 |
