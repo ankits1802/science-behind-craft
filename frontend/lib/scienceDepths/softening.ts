@@ -9,32 +9,33 @@ export const SOFTENING_DEPTH: IdeaDepth = {
   happening: {
     title: "Warm it until it gives, then let it set",
     figure: {
-      title: "Glass and lac under heat",
+      title: "Glass and cane, enlarged",
       note: "Drawn by us as a guide, not to scale. The circles stand for silica and soda ash, not for single atoms.",
       keys: [
         { swatch: "var(--dye-quartz-white)", label: "Silica" },
         { swatch: "var(--dye-turmeric)", label: "Soda ash, a flux" },
-        { swatch: "var(--dye-madder)", label: "Lac" }
+        { swatch: "var(--plate-wood)", label: "Bundles of fibre" }
       ],
       panels: [
         panel("soft-silica", "Silica alone", "Sand is about 96% silica, and silica melts only at a very high temperature.", "0cd379e5-bd0f-5adb-83dc-7381fa452915"),
         panel("soft-flux", "With soda ash", "Soda ash and potash go in as fluxes. They bring the melting temperature down.", "0cd379e5-bd0f-5adb-83dc-7381fa452915"),
-        panel("soft-lac-spread", "Lac on turning wood", "The heat of rubbing melts the lac stick, and it spreads evenly over the toy.", "a50d1264-d8d5-5fc0-bfce-e370a2f2bba1")
+        panel("soft-cane-stem", "Inside a cane", "A rattan stem is built of long bundles sheathed in fibre, set in a softer tissue with thin walls.", "95cb856a-4c53-545f-a4d7-8e5fdcd38687")
       ]
     },
     paragraphs: [
       [
-        said("Glass passes through a long soft stage as it cools. In a Firozabad works it leaves the furnace at around 1300 °C.", "813cb240-d1a5-5d1c-885c-103bff1316b1"),
-        said("At around 500 °C it is still soft enough to be drawn out.", "2a953cc9-f113-503f-b07a-a3f879339c16"),
-        said("Then it stiffens. When it has cooled too far to be worked it goes back into a furnace to be made soft again.", "f526f046-ed7c-5058-b4cb-e8db76e063fc")
+        said("In a Firozabad works molten glass leaves the furnace at around 1300 °C.", "813cb240-d1a5-5d1c-885c-103bff1316b1"),
+        said("At around 500 °C it is still soft, and can be drawn out.", "2a953cc9-f113-503f-b07a-a3f879339c16"),
+        said("When it has cooled too far to be worked it goes back into a furnace to be made soft again.", "f526f046-ed7c-5058-b4cb-e8db76e063fc"),
+        said("Soft glass can be pushed as well as drawn. For beads, a sheet of it is curled and pushed through a die by compressed air, and comes out as a pipe.", "c580ea87-85ea-5815-8d9f-fac52b6a0882"),
+        said("Heat then rounds the cut beads. They are packed with carbon, so that the holes stay open, and go through a hot turning pipe.", "7491119d-5e06-5dce-8b52-2a658ebbe404")
       ],
       [
-        said("Lac behaves in the same way at a far smaller fire. Warm, it is like a paste that can be shaped. Cool, it can be cut into sticks.", "2fbf8f6d-97da-55c6-9ac2-cf55c5afe6f0"),
+        said("Lac is softened over a coal fire. Colour goes in as it melts, and the paste is cooled and cut.", "2fbf8f6d-97da-55c6-9ac2-cf55c5afe6f0"),
         said("It is a resin that an insect leaves on forest trees.", "1f904d85-a91a-5277-8080-1ee7ff3b7375")
       ],
       [
-        said("Bamboo and cane do not melt. They only become easy to bend, and that is all the maker needs.", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"),
-        said("A rattan cane is built of long bundles sheathed in fibre, set in a softer tissue with thin walls.", "95cb856a-4c53-545f-a4d7-8e5fdcd38687")
+        said("Cane starts out strong and uniform, and yet very flexible. A slow fire makes it more so, for the bend.", "919ab535-4dcd-582f-9294-854a8727a41a", "ea9cfc86-03c6-5ec7-b481-9d62684b11cb")
       ]
     ]
   },
@@ -44,12 +45,13 @@ export const SOFTENING_DEPTH: IdeaDepth = {
       {
         craft: GLASS,
         steps: [
-          named("Melt overnight", "The charge melts in pots at 1250 to 1280 °C, for about 16 to 18 hours.", "2e033bd5-bfa3-5a7c-a235-93a5fec1493e"),
+          named("Melt overnight", "A furnace holds 10 to 12 pots. The charge melts at 1250 to 1280 °C, for about 16 to 18 hours.", "a5054cc6-b37d-5bfe-8a3e-8482f862db62", "2e033bd5-bfa3-5a7c-a235-93a5fec1493e"),
           named("Gather and shape", "A glob on an iron pole is worked until it looks rather like an ice-cream bar.", "4a92e382-52d4-510e-b87a-8b6858194cf7"),
           named("Even it out", "At a coal furnace the sekaiwalla turns the rod until the half-soft glass is roughly a cylinder. Three workers at another furnace then draw it into a spiral.", "4a1156e6-bc97-57a8-a153-dd78e6e5ce98", "2a953cc9-f113-503f-b07a-a3f879339c16"),
           named("Cut the spiral", "The glass spiral is cut along one side with a diamond, and falls into open rings.", "26b627e0-068b-513a-8f22-5dc61a153d62"),
           named("Straighten each ring", "A raw bangle is warmed over a small flame and pressed on an iron plate. The step is called sedhai.", "65cd8987-0dc7-5479-9b1c-463d94bab1d0"),
-          named("Join the ends", "The two ends, now level, are heated over a kerosene lamp until they are one. This is judai, joining.", "f8e53ebb-849e-5ab1-ae7a-1636675c7565")
+          named("Join the ends", "The two ends, now level, are heated over a kerosene lamp until they are one. This is judai, joining.", "f8e53ebb-849e-5ab1-ae7a-1636675c7565"),
+          named("Or melt several into one", "Several bangles melted together make a thick one, a kada. Designs are drawn on it with a thin glass stick.", "0482f3d0-4d61-5132-9cf9-a1b6a071d7ff")
         ]
       },
       {
@@ -73,7 +75,7 @@ export const SOFTENING_DEPTH: IdeaDepth = {
   controls: {
     title: "How hot, how even, how slow to cool",
     rows: [
-      ofCraft(GLASS, "Reading heat by colour", "Firemen once had no instruments. They judged the furnace by its glow, from first red at 500 to 550 °C to full white at 1500 °C.", "df3a49ff-1b86-5893-8404-654c598753fd"),
+      ofCraft(GLASS, "Three shelves of heat", "Finished bangles are baked in a furnace with three clay shelves, one above another. The lowest is the hottest.", "6f729419-1b8c-56fe-8ad6-4c21546bec94"),
       ofCraft(GLASS, "Is the melt ready?", "A steel rod is dipped into the pot, and the glass on it is judged by eye.", "75463759-2f25-58e2-8652-e187a312805a"),
       ofCraft(GLASS, "Where the heat goes", "In a pot furnace hot gas rises to the roof, sweeps down over the pots and leaves by a channel under the floor.", "ae96f7af-879c-5bd4-a17f-abe865c0e0a6"),
       ofCraft(GLASS, "Open pot or closed", "Bangle glass melts in open pots. A closed one, called a Japanese pot, keeps furnace dust out of small batches of better glass.", "6975e1f9-63b8-54f5-a785-2d25deb9c38b"),
@@ -98,9 +100,9 @@ export const SOFTENING_DEPTH: IdeaDepth = {
   found: {
     title: "A chart of glowing colours",
     lines: [
-      said("The energy institute TERI wrote the firemen's skill down as a table that sets the colour inside the furnace beside a temperature.", "df3a49ff-1b86-5893-8404-654c598753fd"),
+      said("Firemen once had no instruments. They judged a furnace by its glow, and the energy institute TERI wrote their skill down as a table, from first red at 500 to 550 °C to full white at 1500 °C.", "df3a49ff-1b86-5893-8404-654c598753fd"),
       said("Broken bangles are a raw material too. They are sorted by colour, pounded to powder and sent back to be melted.", "966364fd-3a75-50e8-a9e9-babf79a944a7"),
-      said("On the lathe the lac goes on dry. The heat of friction is enough to lay it on the wood.", "7fee6004-37be-50ae-9cac-54807ee91807")
+      said("The furnaces came from tradition too. The masons who built them, called mistrys, used materials that held heat badly, and a furnace barely lasted a year.", "c794160e-7f2a-5e57-8abb-76aa34ebff64")
     ]
   },
   differ: {
@@ -110,7 +112,7 @@ export const SOFTENING_DEPTH: IdeaDepth = {
         question: "When does a glass pot crack?",
         readings: [
           said("Around 20 days on average, a survey was told.", "1031bdf1-c234-5e93-a0a9-f16f2c5bd5aa"),
-          said("Up to 75 days in one furnace of a single works. In the furnace beside it, which melts red glass, no pot passed 52. The selenium in that glass eats into the pot.", "e5e33bd3-0919-5a78-addf-5955fc0c1b20")
+          said("Up to 75 days in one furnace of a single works. In its other furnace, which melts red glass, no pot passed 52. The selenium in that glass eats into the pot.", "e5e33bd3-0919-5a78-addf-5955fc0c1b20")
         ]
       }
     ]

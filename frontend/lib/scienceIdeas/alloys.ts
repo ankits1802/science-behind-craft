@@ -5,7 +5,7 @@ import type { ScienceIdea } from "@/lib/scienceViewIdeas";
 export const ALLOYS: ScienceIdea = {
   slug: "two-metals-make-a-third",
   title: "Two metals make a third",
-  question: "How can red copper and white tin make a mirror?",
+  question: "What do you get when two metals are melted together?",
   lede: "7bebb2c0-6533-581a-9953-609881b5c934",
   wording: {
     text: "Copper and tin melted together in the right share make a new metal, very hard, silvery and bright. In Aranmula it is polished into a mirror.",
@@ -20,19 +20,19 @@ export const ALLOYS: ScienceIdea = {
       steps: ["Two metals", "One alloy"],
       lanes: [
         {
-          craft: "Aranmula-Kannadi",
-          note: "The two metals are a drawing.",
-          states: [
-            { step: 0, label: "Copper and tin", claim: "22c2b7e6-fd45-52ce-b846-c997770d76c7", words: "an alloy of copper and tin", drawing: { kind: "scene", scene: "alloy-copper-and-tin" } },
-            { step: 1, label: "A mirror of metal", claim: "22c2b7e6-fd45-52ce-b846-c997770d76c7", words: "They are metal mirrors", picture: { src: "/science/img/aranmula-mirror-574.jpg", width: 574, height: 460, alt: "An Aranmula kannadi, its metal face polished to a mirror", credit: "Photo: Rajesh Nair, CC BY 2.0, via Wikimedia Commons" } }
-          ]
-        },
-        {
           craft: "Bidriware",
           note: "The two metals are a drawing.",
           states: [
             { step: 0, label: "Zinc and a little copper", claim: "ba429e0f-5db6-522b-a10f-48b51bad81dd", words: "16 parts of zinc and one part of copper", drawing: { kind: "scene", scene: "alloy-zinc-and-copper" } },
             { step: 1, label: "The cast alloy, before its bath", claim: "ba429e0f-5db6-522b-a10f-48b51bad81dd", words: "form the base material for all the articles", picture: { ...pictureOf("bidriware", "piece-before-bath-rolla-310", [310, 372], "A hand holding a pale metal piece with a faint flower inlaid, before it is blackened", "Photo: Krishna Priya Rolla and others, CC BY-NC 4.0"), focus: "30% 90%" } }
+          ]
+        },
+        {
+          craft: "Aranmula-Kannadi",
+          note: "The two metals are a drawing.",
+          states: [
+            { step: 0, label: "Copper and tin", claim: "22c2b7e6-fd45-52ce-b846-c997770d76c7", words: "an alloy of copper and tin", drawing: { kind: "scene", scene: "alloy-copper-and-tin" } },
+            { step: 1, label: "A mirror of metal", claim: "22c2b7e6-fd45-52ce-b846-c997770d76c7", words: "They are metal mirrors", picture: { src: "/science/img/aranmula-mirror-574.jpg", width: 574, height: 460, alt: "An Aranmula kannadi, its metal face polished to a mirror", credit: "Photo: Rajesh Nair, CC BY 2.0, via Wikimedia Commons" } }
           ]
         }
       ]

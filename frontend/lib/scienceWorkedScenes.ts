@@ -124,6 +124,12 @@ export const WORKED_SCENES = {
     { kind: "path", d: "M92 30 H148 C156 62 132 74 130 104 V160 H110 V104 C108 74 84 62 92 30 Z", fill: HOT_GLASS },
     { kind: "arrows", lines: [[154, 96, 154, 140]] }
   ],
+  "soft-cane-stem": [
+    { kind: "fill", fill: BAMBOO },
+    { kind: "specks", mark: "ring", count: 70, size: 4, fill: "color-mix(in srgb, var(--plate-wood) 45%, var(--dye-cloth))", box: [4, 16, 232, 142] },
+    { kind: "path", d: "M29 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M69 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M109 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M149 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M189 30 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M9 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M49 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M89 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M129 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M169 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M209 66 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M29 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M69 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M109 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M149 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M189 102 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M9 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M49 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M89 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M129 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M169 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M209 138 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z", fill: WOOD },
+    { kind: "path", d: "M0 0 H240 V12 H0 Z", fill: WOOD_LINE }
+  ],
   "alloy-dissolved": [
     { kind: "fill", fill: AIR },
     { kind: "atoms", rows: ["zzzzzzz", "zzzzzz", "zzzczzz", "zzzzzz", "zzzzzzz"], size: 13, fills: { z: ZINC, c: COPPER } }

@@ -86,6 +86,7 @@ export const AIR_DEPTH: IdeaDepth = {
       ofCraft(BAGRU, "Feeding the vat", "Once ready, a vat is kept “alive” by adding indigo, lime and jaggery all the time.", "ce32ea1f-8d6c-5512-861c-9d5acfdd5e6c"),
       ofCraft(BAGRU, "The dyer's eye", "A practised dyer reads the vat by its colour. There is no written recipe, and each family has its own way.", "17acc968-5872-573e-adae-4d531d12f277"),
       ofCraft(BAGRU, "A second dye on top", "After indigo, a bath of pomegranate peel and then one of alum give Bagru its green.", "4f5ca2b5-07ab-55fb-9a8d-8b999cfc06d9"),
+      ofCraft(BAGRU, "More than one blue", "More mud can be printed after a dip and an airing. Where it goes, the blue stays as it is while the rest grows deeper.", "47a437ea-1831-5091-88ce-bb16f8a459d4"),
       ofCraft(AJRAKH, "A quicker vat", "Synthetic indigo with sodium hydrosulphite and caustic soda is ready in 3 to 4 days.", "94ec92f4-70e4-53be-80e9-ac0128ee0c10"),
       ofCraft(AKOLA, "Which indigo", "Indigo made by chemists is now used more often than the plant dye, even where the rest of the process is traditional.", "0d470d0d-15b3-566b-95e7-baa03b8b9c6c")
     ]

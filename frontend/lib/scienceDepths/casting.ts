@@ -78,6 +78,7 @@ export const CASTING_DEPTH: IdeaDepth = {
       ofCraft(DHOKRA, "Solid or hollow", "A solid piece has no clay core. The whole figure is made in wax.", "d960aad9-f56d-58e2-9fa8-5e5956b608a0"),
       ofCraft(BIDRI, "One piece or two", "Vases and other hollow things can be cast in two parts and soldered.", "5554d73a-422e-5de2-8c92-3a526d119ac1"),
       ofCraft(BIDRI, "Weight on the box", "The worker stands on the mould box while pouring, because it takes a strong press to hold what is inside in place.", "82abaa98-bc8d-471c-819c-8be7ad6c2ad3"),
+      ofCraft(BIDRI, "How thick the wall is", "Captain Newbold saw a mould coated with wax and rosin, half and half, with a little oil. The coat was as thick as the vessel was to be.", "2126b94c-a52b-464b-a1a6-3fd7205b6ade"),
       ofCraft(BIDRI, "Nothing thrown away", "Alloy lost in smoothing and engraving goes back into the crucible for the next cast.", "8b8519b4-767b-414b-9616-e77464e9a8bb")
     ]
   },

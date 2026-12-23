@@ -31,7 +31,7 @@ export const HARDNESS_DEPTH: IdeaDepth = {
         said("The steps are not even. Diamond is about three times as hard as the mineral just below it.", "1311870e-1523-4a7c-86da-e0fa159ebc15")
       ],
       [
-        said("The number tells who scratches whom. It does not say how fast a stone wears away. Bloodstone and red jasper are both 7, yet on a grinding wheel bloodstone scored 167 and jasper 54.", "b223ac42-0035-4215-81b2-771600e84d3a"),
+        said("The number tells who scratches whom. It does not say how fast a stone wears away. Bloodstone and red jasper are both 7, yet on a grinding wheel bloodstone scored 167 and jasper 54.", "b223ac42-0035-4215-81b2-771600e84d3a", "10c151df-9227-42dc-a654-7e50a7408ff4"),
         said("The testers' guess is that a thin coat of hematite between jasper's quartz grains might help it come apart.", "08b64e02-fbb9-4a3f-8818-262f5ab48234")
       ],
       [

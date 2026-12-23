@@ -300,6 +300,11 @@ test("every idea is in one group of the index, and every craft leads to its idea
   ]);
 });
 
+test("no picture opens two cards of the index", () => {
+  const covers = SCIENCE_IDEAS.flatMap((idea) => idea.changes[0].lanes[0].states.flatMap((state) => state.picture?.src ?? []));
+  expect(covers.filter((src, at) => covers.indexOf(src) !== at)).toEqual([]);
+});
+
 const COUNT_WORDS: Readonly<Record<number, string>> = { 3: "Three", 4: "Four", 5: "Five", 12: "Twelve" };
 
 test("an idea leads only to other ideas on the site, and the index counts what it lists", () => {
