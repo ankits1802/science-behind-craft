@@ -62,13 +62,13 @@
 }
 #fig-no-fort .nb { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
 #fig-no-fort .nb-b { display: flex; margin-top: var(--space-2); border: 1.5px solid var(--dye-bdr-line); }
-#fig-no-fort .nb-b span { flex: 0 0 var(--w); min-width: 0; display: grid; align-content: center; min-height: 62px; padding: 6px; color: var(--dye-bdr-ink); font: 500 var(--text-caption)/1.25 var(--font-ui); font-variant-numeric: tabular-nums lining-nums; }
+#fig-no-fort .nb-b span { flex: 0 0 var(--w); min-width: 0; display: grid; row-gap: 4px; align-content: center; min-height: 62px; padding: 6px; color: var(--dye-bdr-ink); font: 500 var(--text-caption)/1.25 var(--font-ui); font-variant-numeric: tabular-nums lining-nums; }
 #fig-no-fort .nb-b b { font: 480 var(--text-h4)/1.1 var(--font-headline); }
 #fig-no-fort .nb-b span + span { border-inline-start: 1.5px solid var(--dye-bdr-line); }
 #fig-no-fort .nb-c { background: color-mix(in srgb, var(--dye-bdr-copper) 62%, var(--dye-bdr-card)); } #fig-no-fort .nb-o { background: var(--dye-bdr-card); } #fig-no-fort .nb-z { background: var(--dye-bidri-white); }
 #fig-no-fort .nb-b .nb-h { flex: 1 1 0; background: repeating-linear-gradient(135deg, var(--ground) 0 9px, var(--rule) 9px 11px); color: var(--ink-1); }
 @media (min-width: 1200px) {
-#fig-soil-lives .fig-dn { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+#fig-soil-lives .fig-dn { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); align-items: stretch; }
 #fig-soil-lives .fig-dn > .fig-drawing { max-width: 440px; }
 #fig-soil-lives .fig-dn > .fig-notes { display: grid; align-content: space-between; }
 #fig-soil-lives .fig-dn > .fig-notes > * + * { margin-top: 0; }
