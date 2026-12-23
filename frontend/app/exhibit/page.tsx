@@ -21,7 +21,7 @@ export default async function ExhibitPage() {
   return (
     <ConfirmProvider>
       <ReadingShell>
-        <ExhibitSetup intro={DESCRIPTION} choices={choices} />
+        <ExhibitSetup intro={DESCRIPTION} choices={choices} offline={show.offline} />
       </ReadingShell>
     </ConfirmProvider>
   );
