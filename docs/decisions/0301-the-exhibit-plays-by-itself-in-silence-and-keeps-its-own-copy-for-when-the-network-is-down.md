@@ -21,8 +21,9 @@ or a dimmed screen ends the show. The home page's films carry that page's own te
 ## Decision
 
 1. The player has no site navigation and no sound, and is kept out of search.
-2. A service worker keeps what the screen has shown. It serves `/exhibit` only, asks the network
-   first, and steps aside when `EXHIBIT_OFFLINE` is `off`.
+2. A service worker keeps what the screen has shown. It serves only the player pages,
+   `/exhibit/<slug>` (scope `/exhibit/`), asks the network first, and retires itself when
+   `EXHIBIT_OFFLINE` is `off` at a deploy.
 3. The exhibit has its own cuts of the films, landscape and portrait, 30 MB in all at most.
 4. Words are never cut off or shrunk below the size that reads at two metres.
 
@@ -31,4 +32,4 @@ or a dimmed screen ends the show. The home page's films carry that page's own te
 - A craft whose film joins the home page needs its exhibit cuts in the same change; a unit spec holds
   that.
 - A screen needs one full round online before it can play without the network.
-- A worker outside `/exhibit` would be a new decision.
+- A worker outside `/exhibit/` would be a new decision.
