@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import { CitationChips } from "@/components/answer/CitationContext";
 import { RealCredit, RealWindow } from "@/components/real/RealPhoto";
+import { SaidList } from "@/components/real/RealSection";
 import { windowRatio, type RealView } from "@/lib/realView";
 
 const percent = (share: number) => `${share * 100}%`;
@@ -70,12 +70,14 @@ export function MarkedPhoto({ view }: { view: RealView }) {
               <div className="kv-real-detail" data-testid="real-detail">
                 <RealWindow picture={picture} shown={mark.detail} src={view.detailSrc} alt={`Close view: ${mark.title}`} sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
-              {mark.claims.map((claim) => (
-                <p key={claim.id} className="font-reading text-body text-ink-1" data-cite-host="">
-                  {claim.text}
-                  <CitationChips citations={claim.citations} />
-                </p>
-              ))}
+              <p className="font-ui text-ui text-ink-2">{mark.look}</p>
+              <SaidList claims={mark.claims} />
+              {mark.how.length > 0 ? (
+                <>
+                  <h3 className="kicker">How the work leaves it</h3>
+                  <SaidList claims={mark.how} />
+                </>
+              ) : null}
             </div>
           ))}
         </fieldset>
