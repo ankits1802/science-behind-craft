@@ -179,6 +179,7 @@
     .kv-trail-map-inner {
       width: 100%;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: auto 1fr;
       align-items: start;
       column-gap: 2rem;
     }
@@ -226,6 +227,7 @@
     html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
       width: min(100%, 40svh);
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
       gap: 0.25rem;
     }
 
