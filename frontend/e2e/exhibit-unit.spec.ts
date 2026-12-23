@@ -8,7 +8,7 @@ import { MOMENTS, type FilmDefinition } from "@/components/landing/moments/momen
 import { filmMoment } from "@/components/landing/moments/resolveMoment";
 import { AJRAKH_FACTS, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
 import type { CraftPage } from "@/lib/craftPageContract";
-import { chunked, exhibitCraft, holdMs, receivedShow, sceneSources, showScenes, SHORTEST_HOLD_MS, type ExhibitCraft, type ExhibitParts } from "@/lib/exhibit";
+import { chunked, exhibitCraft, fittedScenes, sceneKey, holdMs, receivedShow, sceneSources, showScenes, SHORTEST_HOLD_MS, type ExhibitCraft, type ExhibitParts } from "@/lib/exhibit";
 import { exhibitFilm, exhibitStill, type ExhibitShape } from "@/lib/exhibitFilm";
 import { PLAYER_START, playerState } from "@/lib/exhibitPlayer";
 import { makingView } from "@/lib/making";
@@ -125,4 +125,19 @@ test("every film of a moment has the exhibit's own cut, both shapes, both format
     }
   }
   expect(bytes).toBeLessThan(25 * 1024 * 1024);
+});
+
+test("a scene too long for its screen is shown in parts that lose no word and keep their own sources", () => {
+  const craft = madeCraft() as ExhibitCraft;
+  const scene = craft.scenes[0];
+  const whole = [{ craft, scene }];
+  const key = sceneKey(whole[0]);
+  const said = [...scene.sentences, ...scene.colours].map((entry) => entry.text).join(" ");
+  const keys = new Set([key]);
+  const parts = fittedScenes(whole, keys);
+  expect(parts.map(sceneKey)).toEqual([`${key}~1`, `${key}~2`]);
+  expect(parts.flatMap(({ scene: part }) => [...part.sentences, ...part.colours].map((entry) => entry.text)).join(" ").replace(/ … …/g, "")).toBe(said);
+  for (const { scene: part } of parts) expect(sceneSources(craft, part).length).toBeGreaterThan(0);
+  keys.add(`${key}~1`);
+  expect(fittedScenes(whole, keys).length).toBeGreaterThan(2);
 });

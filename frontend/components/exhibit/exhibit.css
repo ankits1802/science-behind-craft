@@ -241,12 +241,6 @@
   fill: var(--dye-kut);
 }
 
-.kv-exhibit-beside {
-  display: grid;
-  gap: var(--space-3);
-  min-inline-size: 0;
-}
-
 .kv-exhibit-code p {
   display: grid;
   gap: var(--space-2);

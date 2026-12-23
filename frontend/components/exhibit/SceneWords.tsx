@@ -3,36 +3,44 @@ import { Fragment, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { sceneSources, type ExhibitCraft, type ExhibitScene, type Marked } from "@/lib/exhibit";
 
-const SMALLEST_FIT = 0.6;
-const FIT_STEP = 0.04;
+const SMALLEST_FIT = 0.85;
+const FIT_STEP = 0.03;
+
+const overflows = (node: HTMLElement): boolean => node.scrollHeight > node.clientHeight + 1;
 
 function fitted(node: HTMLElement): void {
   let fit = 1;
   node.style.setProperty("--fit", "1");
-  while (fit > SMALLEST_FIT && node.scrollHeight > node.clientHeight + 1) {
-    fit -= FIT_STEP;
+  while (fit > SMALLEST_FIT && overflows(node)) {
+    fit = Math.max(SMALLEST_FIT, fit - FIT_STEP);
     node.style.setProperty("--fit", fit.toFixed(2));
   }
 }
 
-function useFitted() {
+function useFitted(tooLong: () => void) {
   const words = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
     const node = words.current;
     if (!node) return;
     let live = true;
+    let ready = false;
     const fit = () => {
-      if (live) fitted(node);
+      if (!live) return;
+      fitted(node);
+      if (ready && overflows(node)) tooLong();
     };
     const resized = new ResizeObserver(fit);
     resized.observe(node);
     fit();
-    void document.fonts.ready.then(fit);
+    void document.fonts.ready.then(() => {
+      ready = true;
+      fit();
+    });
     return () => {
       live = false;
       resized.disconnect();
     };
-  }, []);
+  }, [tooLong]);
   return words;
 }
 
@@ -62,8 +70,8 @@ function Colours({ craft, scene }: { craft: ExhibitCraft; scene: ExhibitScene })
   );
 }
 
-export function SceneWords({ craft, scene }: { craft: ExhibitCraft; scene: ExhibitScene }) {
-  const words = useFitted();
+export function SceneWords({ craft, scene, tooLong }: { craft: ExhibitCraft; scene: ExhibitScene; tooLong: () => void }) {
+  const words = useFitted(tooLong);
   return (
     <div ref={words} className="kv-exhibit-words" data-testid="exhibit-words">
       <p className="kv-exhibit-craft">{craft.name}</p>
@@ -75,11 +83,18 @@ export function SceneWords({ craft, scene }: { craft: ExhibitCraft; scene: Exhib
       ))}
       <Colours craft={craft} scene={scene} />
       {scene.differs ? <p className="kv-exhibit-differs">Sources differ about this step. The craft’s page gives both readings.</p> : null}
+      <ul className="kv-exhibit-sources" aria-label="Sources of this scene" data-testid="exhibit-sources">
+        {sceneSources(craft, scene).map((source) => (
+          <li key={source.number}>
+            <b>{source.number}</b> {[source.title, source.byline, source.rights].filter(Boolean).join(" · ")}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-export function CraftCode({ craft, scene }: { craft: ExhibitCraft; scene: ExhibitScene }) {
+export function CraftCode({ craft }: { craft: ExhibitCraft }) {
   const { address, path, side } = craft.link;
   return (
     <div className="kv-exhibit-code" data-testid="exhibit-code">
@@ -87,27 +102,18 @@ export function CraftCode({ craft, scene }: { craft: ExhibitCraft; scene: Exhibi
         <rect width={side} height={side} />
         <path d={path} />
       </svg>
-      <div className="kv-exhibit-beside">
-        <p>
-          <span>Scan to read the whole page and every source</span>
-          <b>
-            {address.split("/").map((part, index) => (
-              <Fragment key={`${part}-${index}`}>
-                {index > 0 ? "/" : null}
-                <wbr />
-                {part}
-              </Fragment>
-            ))}
-          </b>
-        </p>
-        <ul className="kv-exhibit-sources" aria-label="Sources of this scene" data-testid="exhibit-sources">
-          {sceneSources(craft, scene).map((source) => (
-            <li key={source.number}>
-              <b>{source.number}</b> {[source.title, source.byline, source.rights].filter(Boolean).join(" · ")}
-            </li>
+      <p>
+        <span>Scan to read the whole page and every source</span>
+        <b>
+          {address.split("/").map((part, index) => (
+            <Fragment key={`${part}-${index}`}>
+              {index > 0 ? "/" : null}
+              <wbr />
+              {part}
+            </Fragment>
           ))}
-        </ul>
-      </div>
+        </b>
+      </p>
     </div>
   );
 }

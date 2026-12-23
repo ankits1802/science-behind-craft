@@ -73,15 +73,17 @@ async function problems(page: Page): Promise<string[]> {
 
 async function photographEach(page: Page, width: Width, settleMs: number): Promise<string[]> {
   const faults: string[] = [];
-  const total = await sceneCount(page);
-  for (let at = 0; at < total; at += 1) {
+  let at = 0;
+  do {
+    expect(at, "the show comes round again").toBeLessThan(200);
     await page.waitForTimeout(settleMs);
     const id = await sceneId(page);
     for (const fault of await problems(page)) faults.push(`${id}: ${fault}`);
     const name = `exhibit-${width.key}-${String(at + 1).padStart(2, "0")}-${id.replace(/\W+/g, "-")}.png`;
     await page.screenshot({ path: test.info().outputPath(name), fullPage: width.viewport.width < 640 });
     await stepped(page);
-  }
+    at += 1;
+  } while (!(await page.locator(".kv-exhibit-place").textContent())?.startsWith("1 of "));
   return faults;
 }
 

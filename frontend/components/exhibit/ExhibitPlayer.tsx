@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ExhibitControls } from "@/components/exhibit/ExhibitControls";
 import { FilmStage } from "@/components/exhibit/FilmStage";
@@ -10,7 +10,7 @@ import { useExhibitShow } from "@/components/exhibit/useExhibitShow";
 import { useKeptOffline } from "@/components/exhibit/useKeptOffline";
 import { useKiosk, useScenePace, useVisitorInput } from "@/components/exhibit/useKiosk";
 import { VatStage } from "@/components/exhibit/VatStage";
-import { showScenes, type ExhibitCraft, type ExhibitScene, type ExhibitShow } from "@/lib/exhibit";
+import { fittedScenes, sceneKey, showScenes, type ExhibitCraft, type ExhibitScene, type ExhibitShow } from "@/lib/exhibit";
 import { SITE_ORIGIN } from "@/lib/siteOrigin";
 
 const ASK_AGAIN_MS = 60_000;
@@ -38,24 +38,38 @@ function Withdrawn({ ask }: { ask: () => void }) {
   );
 }
 
+function useFittedScenes(show: ExhibitShow) {
+  const [split, setSplit] = useState<ReadonlySet<string>>(new Set<string>());
+  const scenes = useMemo(() => fittedScenes(showScenes(show), split), [show, split]);
+  const halve = useCallback((key: string) => setSplit((held) => (held.has(key) ? held : new Set([...held, key]))), []);
+  useEffect(() => {
+    const whole = () => setSplit(new Set<string>());
+    window.addEventListener("resize", whole);
+    return () => window.removeEventListener("resize", whole);
+  }, []);
+  return { scenes, halve };
+}
+
 export function ExhibitPlayer({ slug, initial }: { slug: string; initial: ExhibitShow }) {
   const { state, dispatch } = useKiosk();
   const show = useExhibitShow(slug, initial, state.round);
-  const scenes = useMemo(() => showScenes(show), [show]);
+  const { scenes, halve } = useFittedScenes(show);
   useKeptOffline(slug, show, state.round);
   const askAgain = useCallback(() => dispatch({ type: "restart" }), [dispatch]);
   useVisitorInput(scenes.length, dispatch);
   const at = scenes.length > 0 ? state.index % scenes.length : 0;
   const current = scenes[at];
   useScenePace(state, current?.scene.holdMs ?? 0, scenes.length, dispatch);
+  const key = current ? sceneKey(current) : "";
+  const tooLong = useCallback(() => halve(key), [halve, key]);
   if (!current) return <Withdrawn ask={askAgain} />;
   const { craft, scene } = current;
   return (
-    <main className="kv-exhibit" lang="en" data-testid="exhibit" data-scene={`${craft.slug}/${scene.id}`} data-kind={scene.kind} data-paused={state.paused}>
+    <main className="kv-exhibit" lang="en" data-testid="exhibit" data-scene={key} data-kind={scene.kind} data-paused={state.paused}>
       <Stage craft={craft} scene={scene} round={state.round} paused={state.paused} />
       <div className="kv-exhibit-panel">
-        <SceneWords key={`${craft.slug}-${scene.id}`} craft={craft} scene={scene} />
-        <CraftCode craft={craft} scene={scene} />
+        <SceneWords key={key} craft={craft} scene={scene} tooLong={tooLong} />
+        <CraftCode craft={craft} />
         <p className="kv-exhibit-place">{`${at + 1} of ${scenes.length}${state.paused ? " · paused" : ""}`}</p>
       </div>
       <p className="sr-only" role="status" aria-live={state.awake ? "polite" : "off"}>

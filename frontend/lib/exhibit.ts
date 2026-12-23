@@ -150,7 +150,7 @@ export function sceneSources(craft: ExhibitCraft, shown: ExhibitScene): ExhibitS
   return craft.sources.filter((source) => cited.has(source.number));
 }
 
-type Played = { craft: ExhibitCraft; scene: ExhibitScene };
+export type Played = { craft: ExhibitCraft; scene: ExhibitScene };
 
 export function showScenes(show: ExhibitShow): Played[] {
   const all = show.crafts.flatMap((craft) => craft.scenes.map((entry) => ({ craft, scene: entry })));
@@ -160,6 +160,46 @@ export function showScenes(show: ExhibitShow): Played[] {
   if (films.length === 0) return all;
   const share = Math.ceil(drawn.length / films.length);
   return [...opening, ...films.flatMap((film, index) => [...film, ...drawn.slice(index * share, (index + 1) * share)])];
+}
+
+export const sceneKey = ({ craft, scene: shown }: Played): string => `${craft.slug}/${shown.id}`;
+
+function halvedText<T extends Marked>(entry: T): T[] | null {
+  const words = entry.text.split(" ");
+  if (words.length < 2) return null;
+  const half = Math.ceil(words.length / 2);
+  return [
+    { ...entry, id: `${entry.id}~1`, text: `${words.slice(0, half).join(" ")} …` },
+    { ...entry, id: `${entry.id}~2`, text: `… ${words.slice(half).join(" ")}` }
+  ];
+}
+
+type Entries = Pick<ExhibitScene, "sentences" | "colours">;
+
+function halves({ sentences, colours }: Entries): Entries[] | null {
+  const count = sentences.length + colours.length;
+  if (count > 1) {
+    const half = Math.ceil(count / 2);
+    const spare = Math.max(0, half - sentences.length);
+    return [
+      { sentences: sentences.slice(0, half), colours: colours.slice(0, spare) },
+      { sentences: sentences.slice(half), colours: colours.slice(spare) }
+    ];
+  }
+  if (sentences.length === 1) return halvedText(sentences[0])?.map((entry) => ({ sentences: [entry], colours: [] })) ?? null;
+  return colours.length === 1 ? (halvedText(colours[0])?.map((entry) => ({ sentences: [], colours: [entry] })) ?? null) : null;
+}
+
+export function fittedScenes(scenes: readonly Played[], split: ReadonlySet<string>): Played[] {
+  return scenes.flatMap((played) => {
+    const parts = split.has(sceneKey(played)) ? halves(played.scene) : null;
+    if (!parts) return [played];
+    const shown = parts.map((part, index) => ({
+      craft: played.craft,
+      scene: { ...played.scene, ...part, id: `${played.scene.id}~${index + 1}`, differs: played.scene.differs && index === parts.length - 1, holdMs: holdMs([...part.sentences, ...part.colours]) }
+    }));
+    return fittedScenes(shown, split);
+  });
 }
 
 export function receivedShow(body: unknown): ExhibitShow | null {
