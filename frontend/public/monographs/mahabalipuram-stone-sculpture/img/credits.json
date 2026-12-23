@@ -1005,6 +1005,47 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "cropped to one elephant; resized"
+    },
+    "granite-tool-lines": {
+      "files": [
+        "granite-tool-lines-500.jpg",
+        "granite-tool-lines-900.jpg"
+      ],
+      "shows": "Lines of tool marks on a carved slab beside a polished dark figure, Mahabalipuram",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(18).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the marks"
+    },
+    "kin-soft-stone": {
+      "files": [
+        "kin-soft-stone-421.jpg"
+      ],
+      "shows": "Roughed figures in pink soft stone, their hollows full of dust",
+      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1DaIKjJVNqSk5wD_zI1d4BfxH9n_jp68e/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-09",
+      "changes": "frame at 2:19.250; cropped to remove the burned-in logos; cropped again"
+    },
+    "kin-marble": {
+      "files": [
+        "kin-marble-500.jpg",
+        "kin-marble-900.jpg"
+      ],
+      "shows": "Flowers carved in marble under an inlaid border, the Taj Mahal",
+      "author": "Adam Jones from Kelowna, BC, Canada",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Detail_of_Marble_Carving_and_Inlay_-_Mausoleum_-_Taj_Mahal_-_Agra_-_Uttar_Pradesh_-_India_(12650273685).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": "cropped; resized"
     }
   }
 }
