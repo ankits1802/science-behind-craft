@@ -12,12 +12,17 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 | 51221539010 | 15 to 21, the full render | cancelled by the next run, before its gates; nothing read from it |
 | 51224213036 | 15 to 21 | gates pass; the bath's column still 286 px short, the differ board's heading in the rail and its buttons unstyled, fixed |
 | 51225133996 | 15 to 21, commit `9dbc0666` | gates pass; first load 831,119 bytes; one check left in my chapters, `blankColumns` 211 px in `fig-what-if` |
-| @@RUN@@ | 15 to 21, commit @@COMMIT@@, the page as it stands | @@RESULT@@ |
+| 51225808982 | 15 to 21, commit `846f6e96` | gates pass; every check clear in my chapters |
+| **51226623560** | 15 to 21, commit `f853bc1f`, the page as it stands, the full render | **every hard gate passes; every check is clear but lane 1's `toldTwice`**; first load 826,648 bytes |
 
 ## Not cleared, and why
 
 - `toldTwice` on this branch lists five facts, all lane 1's (see `build-lane-1.md`). None is told in a chapter of mine.
 - **The working states were not seen.** The render photographs figures at rest. Nobody has yet looked at: the dip, the covered answers and the tally in `fig-what-if`; the shares in `fig-cost`; a year picked in `fig-societies`; the questions in `fig-eighty`; the filters in `fig-words`, `fig-hands`, `fig-terms` and `fig-differ`; the sorted counts in `fig-makers-count`; the pull in `fig-inlay-kin`; an opened card in `fig-differ` or question in `fig-ask`.
+
+- **1440 dark was not looked at.** The full render makes it and its accessibility gate passes there, but the workflow does not keep those screens: `craft-page.yml` uploads only 1440 light, 360 light and 360 dark.
+- **Screens looked at by eye:** every chapter whole at 1440 light. At 360 dark: 15 to 17 and 19 to 21, the last to the first screens of the source list, and 18 in an earlier form. At 360 light: 18 and 19 whole, and the first parts of 17 and 21; not 15, 16 or 20.
+- The words and bylines of all 59 readings in `fig-differ` were read as text, not on a screen: they sit in closed cards.
 
 ## For the integration
 
@@ -56,7 +61,7 @@ Branch `craft-bdr-lane-3`, from the scaffold `bd55f930` with lane 1's `c1b860fb`
 | 18 | 2 of 16 | 5 of 17 |
 | 19 | 6 of 35 | 8 of 32 |
 | 20 | 44 of 110 | 28 of 30 |
-| 21 | 21 of 43, with 60 quoted readings | 34 of 45 |
+| 21 | 21 of 43, with 59 quoted readings | 34 of 45 |
 
 - **16** rests on one dental survey. Nobody has measured fumes, lungs or backs at a bidri bench, and the figure says that.
 - **18** mostly links: its facts are told at home, and telling them twice would fail the check.
