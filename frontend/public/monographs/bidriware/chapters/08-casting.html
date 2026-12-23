@@ -1,15 +1,153 @@
-<section class="kv-ch" id="casting" data-stub data-label="From crucible to blank" data-rail="Casting" aria-labelledby="casting-h">
+<section class="kv-ch" id="casting" data-label="From crucible to blank" data-rail="Casting" aria-labelledby="casting-h">
+<style>
+#casting .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#casting .kv-pick button { min-height: var(--target); }
+#casting .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#casting [hidden] { display: none; }
+#casting .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#casting .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#casting .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#casting .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#casting .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#casting .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#casting .m-alloy { fill: var(--dye-bidri-white); } #casting .m-black { fill: var(--dye-bidri-black); } #casting .m-silver { fill: var(--dye-bidri-silver); } #casting .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #casting .m-brass { fill: var(--dye-bdr-brass); } #casting .m-copper { fill: var(--dye-bdr-copper); } #casting .m-cup { fill: var(--dye-bdr-cuprite); } #casting .m-earth { fill: var(--dye-bdr-earth); } #casting .m-bath { fill: var(--dye-bdr-bath); } #casting .m-lead { fill: var(--dye-bdr-lead); } #casting .m-card { fill: var(--dye-bdr-card); }
+#casting svg[data-fit] .on-card { fill: var(--dye-bdr-ink); }
+#casting svg[data-fit] .on-card2 { fill: var(--dye-bdr-ink-2); }
+#casting .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#casting .an a, #casting .chart-dek a, #casting .fig-cap a, #casting .t-lede a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#casting .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#casting .ak { font: 600 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#casting .cardp { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); border-radius: var(--radius-plate); }
+#casting .fig-body > * + * { margin-top: var(--space-5); }
+@media print { #casting .kv-pick, #casting input[type="range"] { display: none; } }
+#fig-flask .fk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+#fig-flask .fk svg { background: var(--dye-bdr-card); border: 1px solid var(--dye-bdr-card); }
+#fig-flask .fk .ah { margin-block: var(--space-2) 2px; }
+#fig-flask .iron { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 5; stroke-linecap: square; }
+#fig-flask .ln2 { fill: none; stroke: var(--dye-bdr-ink-2); stroke-width: 2.4; }
+#fig-flask .patt { fill: var(--dye-bdr-lead); stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-flask .finec { fill: color-mix(in srgb, var(--dye-bdr-earth) 60%, var(--dye-bdr-ink)); }
+#fig-flask .cav { fill: var(--dye-bdr-card); stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-flask .dust { fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink-2); stroke-width: 0.8; }
+#casting .ske { stroke: var(--dye-bdr-ink); stroke-width: 1.4; }
+#fig-flask .strm { fill: none; stroke: var(--dye-bidri-white); stroke-width: 7; paint-order: stroke; }
+#fig-flask .gas { fill: none; stroke: var(--dye-bdr-ink-2); stroke-width: 2; stroke-linecap: round; }
+#fig-flask .load { fill: var(--dye-bdr-ink); }
+#fig-furnace { --fig-drawing-max: 620px; }
+#fig-furnace .axis { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; }
+#fig-furnace .hot { fill: none; stroke: var(--dye-bdr-cuprite); stroke-width: 6; }
+#fig-furnace .mz { stroke: var(--dye-bdr-line); stroke-width: 2; stroke-dasharray: 5 4; }
+#fig-furnace .mc { stroke: var(--dye-bdr-copper); stroke-width: 2.6; stroke-dasharray: 5 4; }
+#fig-furnace .cruc { fill: var(--dye-bdr-ink-2); stroke: var(--dye-bdr-card); stroke-width: 2.6; }
+#fig-hollow .hw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+#fig-hollow .hw > .hw-m { grid-column: 1 / -1; }
+#fig-hollow .hw-x { background: var(--dye-bdr-card); border-radius: var(--radius-plate); }
+#fig-hollow .cutr { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 3; stroke-linejoin: round; }
+#fig-hollow .hw-c input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--indigo); }
+#fig-hollow .hw-c { margin-top: var(--space-3); }
+#fig-hollow .cap2 { margin-top: 12px; font: italic 400 var(--text-figcaption)/var(--lh-figcaption) var(--font-reading); color: var(--ink-2); }
+#fig-hollow .hw-d { padding: var(--space-3); }
+#fig-hollow .hw-m .an { margin-top: var(--space-3); }
+#fig-hollow .pin { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 5; stroke-linecap: round; }
+#fig-hollow .hal { stroke: var(--dye-bdr-card); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+#fig-skin-off .sk { display: grid; gap: var(--space-5); }
+#fig-skin-off .sk svg { margin-top: var(--space-2); }
+#fig-skin-off .rawc { fill: color-mix(in srgb, var(--dye-bidri-white) 45%, var(--dye-bdr-lead)); stroke: var(--dye-bdr-line); stroke-width: 1; }
+#fig-skin-off .pit { fill: var(--dye-bdr-ink-2); } #fig-skin-off .pit2 { fill: var(--dye-bidri-white); }
+#fig-skin-off .msk0 { fill: var(--photo-ink-1); }
+#fig-skin-off .msk { fill: none; stroke: var(--photo-ink-1); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+#fig-skin-off.filing .dipped { opacity: 0; }
+#fig-skin-off.filing .sk li:last-child svg { touch-action: none; cursor: crosshair; }
+@media (min-width: 768px) {
+#fig-flask .fk { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fig-hollow .hw { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#fig-hollow .hw > .hw-m { grid-column: auto; }
+#fig-skin-off .sk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="casting-h">From crucible to blank</h2>
+<h2 class="t-h2" id="casting-h">Cast pale, in a box of clay</h2>
+<p class="t-lede"><span class="s" data-src="5f50cc57">Bidri is cast in sand today, though earlier writers describe lost wax.</span> Either way the piece begins as a plain, pale casting with no picture on it at all.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-flask" aria-labelledby="fig-flask-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-flask-t">A plate cast in two boxes of clay</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-furnace" aria-labelledby="fig-furnace-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-furnace-t">Zinc first, then copper</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-hollow" aria-labelledby="fig-hollow-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-hollow-t">How to cast a hollow</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-skin-off" aria-labelledby="fig-skin-off-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-skin-off-t">Take off the casting’s skin</h3></figcaption></figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-flask" data-facts="f5e0939c 9ce01059 fc51a842 94506dd5 82abaa98 58f97019" aria-labelledby="fig-flask-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-flask-t">A mould in eight moves</h3>
+<p class="chart-dek">The box is shut exactly when the interesting thing happens, so here it is cut open.</p>
+</figcaption>
+<div class="fig-body"><ol class="fk"><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-1-st fig-flask-1-sd"><title id="fig-flask-1-st">The pattern in its frame</title><desc id="fig-flask-1-sd">An iron frame with a low domed pattern on its floor.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="patt" d="M44 100L50 88Q80 72 110 88L116 100Z"/></svg><p class="ah">1. The pattern in its frame</p><p class="an"><span class="s" data-src="f5e0939c">Moulds are made in hollow iron frames, the darza boxes, with fine red clay over the pattern and ordinary red clay for the rest.</span></p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-2-st fig-flask-2-sd"><title id="fig-flask-2-st">White dust</title><desc id="fig-flask-2-sd">White dust lies over the pattern.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="patt" d="M44 100L50 88Q80 72 110 88L116 100Z"/><circle class="dust" cx="40" cy="92" r="1.8"/><circle class="dust" cx="48" cy="84" r="1.8"/><circle class="dust" cx="58" cy="78" r="1.8"/><circle class="dust" cx="69" cy="74" r="1.8"/><circle class="dust" cx="80" cy="72" r="1.8"/><circle class="dust" cx="91" cy="74" r="1.8"/><circle class="dust" cx="102" cy="78" r="1.8"/><circle class="dust" cx="112" cy="84" r="1.8"/><circle class="dust" cx="120" cy="92" r="1.8"/><circle class="dust" cx="28" cy="97" r="1.8"/><circle class="dust" cx="132" cy="97" r="1.8"/><circle class="dust" cx="64" cy="70" r="1.8"/><circle class="dust" cx="88" cy="68" r="1.8"/><circle class="dust" cx="52" cy="76" r="1.8"/><circle class="dust" cx="108" cy="75" r="1.8"/><circle class="dust" cx="36" cy="86" r="1.8"/><circle class="dust" cx="124" cy="86" r="1.8"/></svg><p class="ah">2. White dust</p><p class="an"><span class="s" data-src="9ce01059">Sangjeera, a white stone powder, keeps the clay from sticking to the pattern.</span></p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-3-st fig-flask-3-sd"><title id="fig-flask-3-st">A thin fine coat</title><desc id="fig-flask-3-sd">A thin layer of dark fine clay follows the pattern.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="patt" d="M44 100L50 88Q80 72 110 88L116 100Z"/><path class="finec" d="M16 100V92H36L44 80Q80 60 116 80L124 92H144V100H116L110 88Q80 72 50 88L44 100Z"/></svg><p class="ah">3. A thin fine coat</p><p class="an"><span class="s" data-src="fc51a842">Fine clay with resin and castor oil gives a smooth casting and avoids the cracks that dry clay alone may bring.</span></p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-4-st fig-flask-4-sd"><title id="fig-flask-4-st">Common clay to the top</title><desc id="fig-flask-4-sd">Red clay fills the frame above the thin fine layer.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="patt" d="M44 100L50 88Q80 72 110 88L116 100Z"/><path class="m-earth" d="M16 92V34H144V92H124L116 80Q80 60 44 80L36 92Z"/><path class="finec" d="M16 100V92H36L44 80Q80 60 116 80L124 92H144V100H116L110 88Q80 72 50 88L44 100Z"/></svg><p class="ah">4. Common clay to the top</p><p class="an">Layer on layer, until the frame is full.</p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-5-st fig-flask-5-sd"><title id="fig-flask-5-st">The pattern out, dust again</title><desc id="fig-flask-5-sd">The pattern is gone; an empty space of its shape remains, dusted white.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="m-earth" d="M16 92V34H144V92H124L116 80Q80 60 44 80L36 92Z"/><path class="finec" d="M16 100V92H36L44 80Q80 60 116 80L124 92H144V100H116L110 88Q80 72 50 88L44 100Z"/><path class="cav" d="M44 100L50 88Q80 72 110 88L116 100Z"/><circle class="dust" cx="52" cy="90" r="1.8"/><circle class="dust" cx="66" cy="82" r="1.8"/><circle class="dust" cx="80" cy="79" r="1.8"/><circle class="dust" cx="94" cy="82" r="1.8"/><circle class="dust" cx="108" cy="90" r="1.8"/></svg><p class="ah">5. The pattern out, dust again</p><p class="an">What is left is a space in the shape of the piece.</p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-6-st fig-flask-6-sd"><title id="fig-flask-6-st">Tilted, and poured</title><desc id="fig-flask-6-sd">The frame leans; pale metal runs in at a channel and gas curls out.</desc><path class="ln2" d="M4 114H156"/><g transform="rotate(-13 14 102)"><path class="iron" d="M14 28V100M146 28V100"/><path class="m-earth" d="M16 92V34H144V92H124L116 80Q80 60 44 80L36 92Z"/><path class="finec" d="M16 100V92H36L44 80Q80 60 116 80L124 92H144V100H116L110 88Q80 72 50 88L44 100Z"/><path class="m-alloy ske" d="M44 100L50 88Q80 72 110 88L116 100Z"/><path class="m-alloy ske" d="M136 30L148 30L142 84L112 92L110 88L134 78Z"/></g><path class="strm" d="M134 -2Q136 4 137 10"/><path class="gas" d="M40 24q-8-8 0-14t0-12M62 18q-8-8 0-12"/></svg><p class="ah">6. Tilted, and poured</p><p class="an"><span class="s" data-src="94506dd5">The frame is tilted so that the metal can enter at the ingate while the gases escape.</span></p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-7-st fig-flask-7-sd"><title id="fig-flask-7-st">Held down</title><desc id="fig-flask-7-sd">Two broad arrows press down on the closed frame.</desc><path class="iron" d="M14 28V100M146 28V100"/><path class="ln2" d="M4 102H156"/><path class="m-earth" d="M16 92V34H144V92H124L116 80Q80 60 44 80L36 92Z"/><path class="finec" d="M16 100V92H36L44 80Q80 60 116 80L124 92H144V100H116L110 88Q80 72 50 88L44 100Z"/><path class="m-alloy ske" d="M44 100L50 88Q80 72 110 88L116 100Z"/><path class="m-alloy ske" d="M136 30L148 30L142 84L112 92L110 88L134 78Z"/><path class="iron" d="M14 28H130"/><path class="load" d="M40 0V14H32L46 26L60 14H52V0ZM88 0V14H80L94 26L108 14H100V0Z"/></svg><p class="ah">7. Held down</p><p class="an"><span class="s" data-src="82abaa98">In Hyderabad the worker stood on the box while pouring, for only a heavy load keeps the arrangement in place.</span></p></li><li><svg viewBox="0 0 160 124" data-fit role="img" aria-labelledby="fig-flask-8-st fig-flask-8-sd"><title id="fig-flask-8-st">Opened after five minutes</title><desc id="fig-flask-8-sd">The clay lies broken and the pale casting stands free, its channel still attached.</desc><path class="ln2" d="M4 102H156"/><path class="m-earth" d="M6 100L14 84L30 90L36 100ZM124 100L132 88L148 86L156 100Z"/><g transform="translate(0 -20)"><path class="m-alloy ske" d="M44 100L50 88Q80 72 110 88L112 90L134 78L136 60H146L142 84L116 98V100Z"/></g></svg><p class="ah">8. Opened after five minutes</p><p class="an"><span class="s" data-src="58f97019">The metal sets within a few minutes, and the box is taken apart after five.</span></p></li></ol>
+<div class="fig-notes"><div><h4>What it takes to hold liquid metal</h4><p><span class="s" data-src="020f892c">Mohammed Abdul Bari of Bidar calls the mould the hardest stage: soil, castor oil and resin must bind perfectly to hold the molten metal.</span></p></div><div><h4>Another mixture</h4><p><span class="s" data-src="6dfbace6">A Kannada account mixes castor oil and ranja into sieved rangoli powder until it turns sticky, then presses it into the pete.</span></p></div><div><h4>Clay for nothing</h4><p><span class="s" data-src="9e1abee1">The red clay came from the ground near the workshop, fetched by its small boys, and cost nothing.</span></p></div><div><h4>Before sand, wax?</h4><p><span class="s" data-src="2126b94c">Captain Newbold describes a mould coated with wax and rosin in equal parts, with a little oil, as thick as the vessel’s sides were to be.</span> <span class="s" data-src="4161fdc7">One writer doubts that lost wax was the rule, since such simple vessels and boxes are easy to cast in two-piece clay moulds or in sand.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Drawn from the words of the census monograph and of La Niece, who describe different workshops: no open photograph of a bidri mould was found. The shapes of the pattern and of the channel are ours.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-furnace" data-facts="db219978 2931b0bd fe3ef7ee 31f405e4 8b8519b4" aria-labelledby="fig-furnace-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-furnace-t">Zinc first, then copper</h3>
+<p class="chart-dek"><span class="s" data-src="db219978">The alloy is melted in a crucible in a coal furnace: the zinc first, and the copper added to it.</span> No source we read says why.</p>
+</figcaption>
+<div class="fig-body"><div class="fig-dn"><div class="fig-drawing"><svg viewBox="0 0 328 330" data-fit role="img" aria-labelledby="fig-furnace-st fig-furnace-sd"><title id="fig-furnace-st">Two heats and two melting points on one scale</title><desc id="fig-furnace-sd">A scale from 0 to 1300 degrees Celsius. Zinc melts at 420 and copper at 1083. One workshop’s heat, 800 degrees Fahrenheit or 427 Celsius, stands just above zinc’s mark; beside it a crucible holds pale liquid with solid pieces of copper. A laboratory’s 1200 degrees stands above both marks; beside it a crucible holds one pale liquid.</desc><path class="axis" d="M164 306V32"/><path class="axis" d="M160 306H168"/><path class="axis" d="M160 263.8H168"/><path class="axis" d="M160 221.7H168"/><path class="axis" d="M160 179.5H168"/><path class="axis" d="M160 137.4H168"/><path class="axis" d="M160 95.2H168"/><path class="axis" d="M160 53.1H168"/>
+<path class="hot" d="M164 306V216"/>
+<path class="mz" d="M164 217.5H322"/><text class="lab strong" x="322" y="233.5" text-anchor="end">zinc melts, 420 °C</text>
+<path class="mc" d="M6 77.7H164"/><text class="lab strong" x="6" y="93.7">copper melts, 1083 °C</text>
+<path class="ln" d="M6 216H164"/><text class="lab strong" x="6" y="196">One workshop</text><text class="lab" x="6" y="210">800 °F, or 427 °C</text>
+<path class="ln" d="M164 53.1H322"/><text class="lab strong" x="322" y="33.1" text-anchor="end">Test pieces</text><text class="lab" x="322" y="47.1" text-anchor="end">1200 °C</text>
+<text class="ax" x="174" y="310">0 °C</text>
+<g transform="translate(80 262)"><path class="cruc" d="M-40-28H40L28 34Q0 44-28 34Z"/><path class="m-alloy" d="M-37-14H37L28 32Q0 41-28 32Z"/><path class="m-copper ske" d="M-22 8l14-6 8 9-14 7ZM6-2l13 3-4 11-12-3ZM-4 20l12-3 6 8-12 5Z"/></g>
+<g transform="translate(248 96)"><path class="cruc" d="M-40-28H40L28 34Q0 44-28 34Z"/><path class="m-alloy" d="M-37-14H37L28 32Q0 41-28 32Z"/><path class="ink" d="M-26 2q8-5 16 0t16 0 16 0"/></g></svg></div>
+<div class="fig-notes"><div><h4>Warm enough for one</h4><p><span class="s" data-src="2931b0bd">One account melts 95 per cent zinc and 5 per cent copper at 800 °F, and casts each piece separately.</span> That is a few degrees above zinc’s own melting point, and far below copper’s.</p></div><div><h4>Hot enough for both</h4><p><span class="s" data-src="fe3ef7ee">For test pieces in Madras the same mixture was taken to 1200 °C, above the melting points of both metals.</span></p></div><div><h4>Coal the railway threw away</h4><p><span class="s" data-src="31f405e4">Hyderabad’s furnaces burnt spent coal thrown out by locomotives, which poor women picked from the tracks and sold at 50 paise a basket.</span></p></div><div><h4>Nothing swept out</h4><p><span class="s" data-src="8b8519b4">Much of the alloy that comes off in smoothing and engraving goes back into the crucible.</span></p></div></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The crucibles are drawn. 427 °C is computed from 800 °F. The solid copper in the left one shows only that copper’s own melting point lies far above that heat; no source says how fast it goes into liquid zinc.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 temperatures</summary><div class="fig-scroll" role="region" aria-label="Temperatures, °C" tabindex="0"><table><caption>Temperatures, °C</caption><thead><tr><th scope="col">What</th><th scope="col">°C</th></tr></thead><tbody><tr><th scope="row">Zinc melts</th><td>420</td></tr><tr><th scope="row">One workshop’s melt, 800 °F</th><td>427 (computed)</td></tr><tr><th scope="row">Copper melts</th><td>1083</td></tr><tr><th scope="row">Test pieces</th><td>1200</td></tr></tbody></table></div></details>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-hollow" data-script="/monographs/bidriware/figures/fig-hollow.js" data-facts="dc1e23a2 5554d73a 4c0d3597 58f97019" aria-labelledby="fig-hollow-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hollow-t">How to cast a hollow</h3>
+<p class="chart-dek"><span class="s" data-src="dc1e23a2">For a goglet, the long-necked water vessel, the round belly, the neck and the base are made separately and then soldered together.</span></p>
+</figcaption>
+<div class="fig-body"><div class="hw"><figure class="plate " id="pic-vase-silver-net">
+<div class="ph"><img src="/monographs/bidriware/img/vase-silver-net-960.jpg" srcset="/monographs/bidriware/img/vase-silver-net-500.jpg 500w, /monographs/bidriware/img/vase-silver-net-960.jpg 960w" sizes="(min-width: 768px) 320px, 46vw" width="960" height="1708" alt="A tall black bidri vase with a flaring lip, a long neck, a round belly and a low foot, covered in a fine net of silver stars." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">One vase, whole.</p><p class="credit" data-credit="vase-silver-net"></p></figcaption>
+</figure>
+<div><div class="hw-x"><svg viewBox="80 200 760 1690" data-fit role="img" aria-labelledby="fig-hollow-st fig-hollow-sd"><title id="fig-hollow-st">The vase in three parts</title><desc id="fig-hollow-sd">The same photograph cut at two rings: the long neck, the round belly and the low base stand apart, one above another.</desc><defs><clipPath id="fig-hollow-n"><polygon points="335,250 345,232 400,222 460,219 520,222 570,232 583,250 560,300 546,340 547,375 538,395 528,640 514,895 524,915 520,930 458,940 398,928 392,912 402,895 390,640 376,400 366,380 372,340 362,300"/></clipPath><clipPath id="fig-hollow-b"><polygon points="398,928 458,940 520,930 560,950 625,985 640,1008 690,1048 738,1105 764,1170 771,1240 758,1310 725,1368 680,1420 622,1468 540,1484 400,1484 298,1468 240,1425 190,1372 158,1310 145,1240 150,1180 175,1120 222,1062 288,1012 300,985 370,950"/></clipPath><clipPath id="fig-hollow-f"><polygon points="298,1468 400,1484 540,1484 622,1468 622,1495 608,1535 570,1563 480,1583 390,1572 330,1537 297,1497"/></clipPath></defs><g data-part="f" transform="translate(0 260)"><image href="/monographs/bidriware/img/vase-silver-net-960.jpg" width="960" height="1708" clip-path="url(#fig-hollow-f)"/><polygon class="cutr" points="298,1468 400,1484 540,1484 622,1468 622,1495 608,1535 570,1563 480,1583 390,1572 330,1537 297,1497"/></g><g data-part="b" transform="translate(0 130)"><image href="/monographs/bidriware/img/vase-silver-net-960.jpg" width="960" height="1708" clip-path="url(#fig-hollow-b)"/><polygon class="cutr" points="398,928 458,940 520,930 560,950 625,985 640,1008 690,1048 738,1105 764,1170 771,1240 758,1310 725,1368 680,1420 622,1468 540,1484 400,1484 298,1468 240,1425 190,1372 158,1310 145,1240 150,1180 175,1120 222,1062 288,1012 300,985 370,950"/></g><g data-part="n" transform="translate(0 0)"><image href="/monographs/bidriware/img/vase-silver-net-960.jpg" width="960" height="1708" clip-path="url(#fig-hollow-n)"/><polygon class="cutr" points="335,250 345,232 400,222 460,219 520,222 570,232 583,250 560,300 546,340 547,375 538,395 528,640 514,895 524,915 520,930 458,940 398,928 392,912 402,895 390,640 376,400 366,380 372,340 362,300"/></g><text class="lab strong on-card" x="600" y="600">neck</text><text class="lab strong on-card" x="650" y="1060">belly</text><text class="lab strong on-card" x="650" y="1800">base</text></svg></div>
+<div class="hw-c" hidden><label class="ah" for="fig-hollow-r">Pull it apart</label><input id="fig-hollow-r" type="range" min="0" max="100" value="100"></div><p class="cap2">The same vase, cut in the photograph where such joins would fall.</p></div>
+<div class="hw-m"><div class="cardp hw-d"><svg viewBox="0 0 300 300" data-fit role="img" aria-labelledby="fig-hollow-c-st fig-hollow-c-sd"><title id="fig-hollow-c-st">Inside the mould for the belly</title><desc id="fig-hollow-c-sd">A ball of clay hangs inside an outer clay form. Iron pins run through both and keep an even space between them, which the metal fills.</desc><rect class="m-earth" x="12" y="30" width="276" height="250" rx="6"/><circle class="m-alloy ske" cx="150" cy="158" r="92"/><path class="m-alloy ske" d="M140 32H160V70H140Z"/><circle class="m-earth ske" cx="150" cy="158" r="74"/><path class="pin" d="M44 108L98 128M256 108L202 128M70 246L106 210M230 246L194 210"/><text class="lab strong on-card hal" x="150" y="154" text-anchor="middle">clay ball</text><text class="lab on-card hal" x="150" y="170" text-anchor="middle">inside</text><path class="ink" d="M160 50H196"/><text class="lab on-card hal" x="200" y="54">metal in</text><text class="lab on-card hal" x="20" y="100">iron pin</text><text class="lab on-card hal" x="150" y="273" text-anchor="middle">clay outside</text></svg></div>
+<p class="an"><span class="s" data-src="4c0d3597">The 1813 account has iron pins driven through the mould to fasten the outer clay to the inner.</span> The metal takes the space between.</p><p class="an"><span class="s" data-src="5554d73a">A vase can also be cast in two pieces and soldered later.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The vase is a maker’s piece photographed for Commons; nobody recorded how this one was joined. The mould is drawn from the words, not to scale.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-skin-off" data-script="/monographs/bidriware/figures/fig-skin-off.js" data-facts="1ea648de f4adfe25" aria-labelledby="fig-skin-off-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-skin-off-t">Take off the casting’s skin</h3>
+<p class="chart-dek"><span class="s" data-src="1ea648de">The casting is smoothed to shape on a lathe and with files, or with buffing machines.</span> It looks like tidying. The bath makes it decide everything: <a class="kv-figref inline" href="#fig-bath" data-fig-ref></a>.</p>
+</figcaption>
+<div class="fig-body"><ol class="sk"><li><p class="ah">As it left the mould</p><svg viewBox="0 0 328 84" data-fit role="img" aria-labelledby="fig-skin-off-1-st fig-skin-off-1-sd"><title id="fig-skin-off-1-st">A rough bar</title><desc id="fig-skin-off-1-sd">A dull, pitted bar of cast metal.</desc><defs><pattern id="fig-skin-off-r1" width="17" height="13" patternUnits="userSpaceOnUse"><circle class="pit" cx="3" cy="4" r="1.5"/><circle class="pit" cx="11" cy="9" r="1"/><circle class="pit2" cx="14" cy="2" r="1.2"/><circle class="pit2" cx="7" cy="11" r="1"/></pattern></defs><rect class="rawc" x="3" y="6" width="322" height="72" rx="6"/><rect fill="url(#fig-skin-off-r1)" x="3" y="6" width="322" height="72" rx="6"/></svg></li><li><p class="ah">One patch filed</p><svg viewBox="0 0 328 84" data-fit role="img" aria-labelledby="fig-skin-off-2-st fig-skin-off-2-sd"><title id="fig-skin-off-2-st">A bar with one bright patch</title><desc id="fig-skin-off-2-sd">The same bar with a smooth pale patch in the middle.</desc><defs><pattern id="fig-skin-off-r2" width="17" height="13" patternUnits="userSpaceOnUse"><circle class="pit" cx="3" cy="4" r="1.5"/><circle class="pit" cx="11" cy="9" r="1"/><circle class="pit2" cx="14" cy="2" r="1.2"/><circle class="pit2" cx="7" cy="11" r="1"/></pattern></defs><rect class="rawc" x="3" y="6" width="322" height="72" rx="6"/><rect fill="url(#fig-skin-off-r2)" x="3" y="6" width="322" height="72" rx="6"/><path class="m-alloy" d="M118 14Q140 6 206 10L222 34L214 68Q160 78 122 70L110 40Z"/></svg></li><li><p class="ah">The whole bar dipped</p><svg viewBox="0 0 328 84" data-fit role="img" aria-labelledby="fig-skin-off-3-st fig-skin-off-3-sd"><title id="fig-skin-off-3-st">Only the filed patch is black</title><desc id="fig-skin-off-3-sd">The same bar after the bath: the filed patch is black and the rough skin round it is as it was.</desc><defs><pattern id="fig-skin-off-r3" width="17" height="13" patternUnits="userSpaceOnUse"><circle class="pit" cx="3" cy="4" r="1.5"/><circle class="pit" cx="11" cy="9" r="1"/><circle class="pit2" cx="14" cy="2" r="1.2"/><circle class="pit2" cx="7" cy="11" r="1"/></pattern></defs><rect class="rawc" x="3" y="6" width="322" height="72" rx="6"/><rect fill="url(#fig-skin-off-r3)" x="3" y="6" width="322" height="72" rx="6"/><defs><mask id="fig-skin-off-m"><path class="msk0" d="M118 14Q140 6 206 10L222 34L214 68Q160 78 122 70L110 40Z"/><path class="msk" d=""/></mask></defs><rect class="m-alloy fresh" x="3" y="6" width="322" height="72" rx="6" mask="url(#fig-skin-off-m)"/><rect class="m-black dipped" x="3" y="6" width="322" height="72" rx="6" mask="url(#fig-skin-off-m)"/></svg></li></ol>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="raw">File it yourself</button><button class="kv-btn sm" type="button" data-a="edge">File one stroke</button><button class="kv-btn sm" type="button" data-a="dip">Dip the bar</button></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Drawn. Rub the last bar with a finger or the mouse, or press for one stroke at a time, then dip it.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
 </div>
 </section>
