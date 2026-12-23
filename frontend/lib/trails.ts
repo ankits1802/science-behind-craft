@@ -19,7 +19,7 @@ export type TrailStop = {
   town: TownKey;
   change?: TrailChange;
   see: readonly string[];
-  tell?: readonly TrailTelling[];
+  tell: readonly TrailTelling[];
   season?: TrailSeason;
   photo: TrailPhoto;
   detail?: TrailPhoto;
@@ -33,10 +33,10 @@ export type Trail = {
   kind: TrailKind;
   cities: readonly CityKey[];
   needsSeason?: true;
-  why?: readonly Cited[];
+  why: readonly Cited[];
   stops: readonly TrailStop[];
-  asks?: readonly TrailAsk[];
-  leaves?: readonly Cited[];
+  asks: readonly TrailAsk[];
+  leaves: readonly Cited[];
 };
 
 export const TRAILS: readonly Trail[] = [jaipurInTheSun, kachchhKeepingOut, printingAndTheRains, workingRoundTheMonsoon, wheelAndHeat, polishedUntilItShines];

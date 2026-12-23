@@ -78,7 +78,7 @@ test("every trail draws every stop with its sentences, its photograph and its cl
     for (const [index, stop] of view.stops.entries()) {
       expect(stop.see.map((claim) => claim.id)).toEqual(trail.stops[index].see);
       expect(stop.season?.claim.id).toBe(trail.stops[index].season?.claim);
-      expect(stop.tell.map((telling) => telling.claims.map((claim) => claim.id))).toEqual((trail.stops[index].tell ?? []).map((telling) => telling.claims));
+      expect(stop.tell.map((telling) => telling.claims.map((claim) => claim.id))).toEqual(trail.stops[index].tell.map((telling) => telling.claims));
       expect(stop.tell.every((telling) => telling.title !== null)).toBe(true);
       expect(stop.change?.said.map((line) => line.text)).toEqual(trail.stops[index].change?.said.map((line) => line.text));
       expect(stop.picture, `${trail.slug} ${stop.craft.slug}`).not.toBeNull();
@@ -87,18 +87,18 @@ test("every trail draws every stop with its sentences, its photograph and its cl
       expect(stop.climate).not.toBeNull();
     }
     expect(view.cover).not.toBeNull();
-    expect(view.why.map((line) => line.text)).toEqual((trail.why ?? []).map((line) => line.text));
-    expect(view.asks.map((row) => row.ask)).toEqual((trail.asks ?? []).map((row) => row.ask));
-    expect(view.leaves.map((line) => line.text)).toEqual((trail.leaves ?? []).map((line) => line.text));
+    expect(view.why.map((line) => line.text)).toEqual(trail.why.map((line) => line.text));
+    expect(view.asks.map((row) => row.ask)).toEqual(trail.asks.map((row) => row.ask));
+    expect(view.leaves.map((line) => line.text)).toEqual(trail.leaves.map((line) => line.text));
   }
 });
 
-const authored = (trail: Trail) => [...(trail.why ?? []), ...trail.stops.flatMap((stop) => stop.change?.said ?? []), ...(trail.asks ?? []).flatMap((row) => row.cells)];
+const authored = (trail: Trail) => [...trail.why, ...trail.stops.flatMap((stop) => stop.change?.said ?? []), ...trail.asks.flatMap((row) => row.cells)];
 
 test("every written sentence names its facts, and only what is left out may speak of the trail itself", () => {
   for (const trail of TRAILS) {
     expect(authored(trail).filter((line) => line.claims.length === 0), trail.slug).toEqual([]);
-    expect((trail.asks ?? []).every((row) => row.cells.length === trail.stops.length), trail.slug).toBe(true);
+    expect(trail.asks.every((row) => row.cells.length === trail.stops.length), trail.slug).toBe(true);
     for (const [index, stop] of trail.stops.entries()) expect(stop.change?.from ?? trail.stops[index - 1]?.craft, trail.slug).toBe(trail.stops[index - 1]?.craft);
   }
 });
@@ -115,14 +115,14 @@ test("no sentence is printed twice on a trail and every source listed is one it 
 });
 
 test("a withdrawn fact takes the sentences that rest on it, a section keeps the rest without its title", () => {
-  const shape = jaipur.stops[1].tell![0];
+  const shape = jaipur.stops[1].tell[0];
   const fixture = withdraw(trailsFixture(), "Sanganeri-Hand-Block-Printing", [shape.claims[0]]);
   const view = trailView(jaipur, reads(fixture))!;
   expect(view.stops[1].tell[0]).toMatchObject({ part: shape.part, title: null });
   expect(view.stops[1].tell[0].claims.map((claim) => claim.id)).toEqual(shape.claims.slice(1));
   const resting = (lines: readonly { text: string; claims: readonly string[] }[]) => lines.filter((line) => !line.claims.includes(shape.claims[0])).map((line) => line.text);
-  expect(view.asks.map((row) => row.ask)).toEqual(jaipur.asks!.filter((row) => resting(row.cells).length === row.cells.length).map((row) => row.ask));
-  expect(view.asks.length).toBeLessThan(jaipur.asks!.length);
+  expect(view.asks.map((row) => row.ask)).toEqual(jaipur.asks.filter((row) => resting(row.cells).length === row.cells.length).map((row) => row.ask));
+  expect(view.asks.length).toBeLessThan(jaipur.asks.length);
 });
 
 test("what changes between two stops is told only while both stand next to each other", () => {

@@ -204,7 +204,7 @@ function placedStop(plan: TrailStop, at: number, needsSeason: boolean, reads: Tr
     latitude: town.latitude,
     longitude: town.longitude,
     see,
-    tell: saidTelling(plan.tell ?? [], claims),
+    tell: saidTelling(plan.tell, claims),
     season,
     picture: stopPicture(page, plan.photo),
     detail: plan.detail ? stopPicture(page, plan.detail) : null,
@@ -225,10 +225,10 @@ export function trailView(trail: Trail, reads: TrailReads): TrailView | null {
   const placed = trail.stops.flatMap((stop, at) => placedStop(stop, at, trail.needsSeason === true, reads) ?? []);
   if (placed.length < MIN_STOPS) return null;
   const record = heldRecord(placed.map((one) => one.page));
-  const why = saidLines(trail.why ?? [], record.claims);
+  const why = saidLines(trail.why, record.claims);
   const stops = walkedStops(placed, record.claims);
-  const asks = saidAsks(trail.asks ?? [], placed.map((one) => one.at), record.claims);
-  const leaves = saidLines(trail.leaves ?? [], record.claims);
+  const asks = saidAsks(trail.asks, placed.map((one) => one.at), record.claims);
+  const leaves = saidLines(trail.leaves, record.claims);
   const districts = [...new Set(stops.map((stop) => stop.district))].flatMap((lgd) => reads.districts.get(lgd) ?? []);
   const datasets = [...new Map(districts.flatMap((read) => read.datasets).map((dataset) => [dataset.code, dataset])).values()];
   return {
