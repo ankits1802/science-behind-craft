@@ -3,7 +3,7 @@ BP.figure('fig-lab', function (fig, kit) {
   var stage = fig.querySelector('[data-stage]');
   var verdict = fig.querySelector('[data-verdict]');
   var reset = fig.querySelector('[data-reset]');
-  var buttons = Array.prototype.slice.call(fig.querySelectorAll('button[data-c]'));
+  var buttons = Array.prototype.slice.call(fig.querySelectorAll('.sw .kv-btn'));
   if (!stage || !verdict || !reset || !buttons.length) return;
   var words = {sun: 'cracked', low: 'salmon, not red', high: 'without its colour', raw: 'rough, because raw stone is harder to chip', one: 'holed only half way, so the cord stops inside', dry: 'well cut, in a cloud of dust'};
   var against = { low: 'high', high: 'low' };
