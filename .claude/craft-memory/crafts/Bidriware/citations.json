@@ -2240,6 +2240,11 @@
           "sourceId": "abf73c67-fcdd-5679-894f-43272bd4c712",
           "quote": "The wire is held fast on the engraved design by a flat pointed chisel grasped by the craftsman with left hand, and by the right hand it is hammered into the interstices",
           "locator": "lines 1305-1308"
+        },
+        {
+          "sourceId": "abf73c67-fcdd-5679-894f-43272bd4c712",
+          "quote": "chappat ka lam-chisel with a blunt Or :flat end used for embedd,. ing the silver wire into the furrows of the engraved designs",
+          "locator": "lines 943-946"
         }
       ]
     },
@@ -3399,28 +3404,6 @@
         }
       ]
     },
-    "ed275586-ec4f-4fc6-b688-8e4973d11a19": {
-      "text": "The official catalogue of the Delhi Exhibition of 1902-1903 has bidri coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal.",
-      "field": "CHEMISTRY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
-          "quote": "quality or kind of bidri that is desired to be produced",
-          "locator": "p. 47"
-        },
-        {
-          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
-          "quote": "coloured to a dark green or black colour by means of a paste made by sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal",
-          "locator": "p. 47"
-        },
-        {
-          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
-          "quote": "Being the Official Catalogue of the Delhi Exhibition, 1902-1903.",
-          "locator": "title page"
-        }
-      ]
-    },
     "764eedf7-5191-56c6-81b9-d771785ebf50": {
       "text": "Black copper II oxide, tenorite, had been expected in the bidri patina but was only rarely found.",
       "field": "CHEMISTRY",
@@ -3675,9 +3658,9 @@
           "locator": "line 81"
         },
         {
-          "sourceId": "12e103cb-9182-54c6-8fbc-a16182b0c815",
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
           "quote": "None of the commonly occurring zinc compounds is black and no adequate explanation for the colour of the patina has yet been published.",
-          "locator": "line 1"
+          "locator": "p. 185, abstract"
         }
       ]
     },
@@ -3907,6 +3890,28 @@
           "sourceId": "cfe48e61-e62b-5ef1-93ec-58ec1a283d5f",
           "quote": "it is treated with a solution of clay that contains saltpetre, sal ammoniac, sodium chloride and other chemicals",
           "locator": "line 15"
+        }
+      ]
+    },
+    "ed275586-ec4f-4fc6-b688-8e4973d11a19": {
+      "text": "The official catalogue of the Delhi Exhibition of 1902-1903 has bidri coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal.",
+      "field": "CHEMISTRY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
+          "quote": "quality or kind of bidri that is desired to be produced",
+          "locator": "p. 47"
+        },
+        {
+          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
+          "quote": "coloured to a dark green or black colour by means of a paste made by sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal",
+          "locator": "p. 47"
+        },
+        {
+          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
+          "quote": "Being the Official Catalogue of the Delhi Exhibition, 1902-1903.",
+          "locator": "title page"
         }
       ]
     },
@@ -4201,21 +4206,6 @@
       "page": "Bidriware",
       "citations": [
         {
-          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
-          "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick.",
-          "locator": "p. 188"
-        },
-        {
-          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
-          "quote": "Figure 7a SEM Secondary electron image of a part-patinated piece of experimental bidri alloy.",
-          "locator": "p. 188, caption of figure 7a"
-        },
-        {
-          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
-          "quote": "To provide more information, the experimental patina was examined using FE SEM-EDX.",
-          "locator": "p. 188"
-        },
-        {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The depth of the patina was measured in cross- section using the SEM and found to be only of the order of three to ten micrometres thick.",
           "locator": "lines 371-372"
@@ -4231,9 +4221,24 @@
           "locator": "line 369"
         },
         {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "To provide more information, the experimental patina was examined using FE SEM-EDX.",
+          "locator": "p. 188"
+        },
+        {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The alloy composition of the unpatinated surface is approximately 4% copper and 96% zinc.",
           "locator": "lines 373-374"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick.",
+          "locator": "p. 188"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "Figure 7a SEM Secondary electron image of a part-patinated piece of experimental bidri alloy.",
+          "locator": "p. 188, caption of figure 7a"
         }
       ]
     },
@@ -4292,12 +4297,12 @@
       "page": "Bidriware",
       "citations": [
         {
-          "sourceId": "202cfe1c-1215-5db4-ba86-ae8e978b9418",
+          "sourceId": "d3ee75f9-5602-5aca-a284-79e8b88742cc",
           "quote": "This base for a water pipe (huqqa) was made in the Deccan region of India in the mid-17th century and belongs to a class of metalwares known as \"bidri\"",
           "locator": "summary"
         },
         {
-          "sourceId": "202cfe1c-1215-5db4-ba86-ae8e978b9418",
+          "sourceId": "d3ee75f9-5602-5aca-a284-79e8b88742cc",
           "quote": "This example is unusual in being inlaid only with brass.",
           "locator": "summary"
         }
@@ -4427,23 +4432,6 @@
           "sourceId": "7e4056c4-753f-5e87-87d1-7aae444b693a",
           "quote": "also executed in the same way with copper leaf, but the artistic effect I think, is inferior to the silver",
           "locator": "p. 83"
-        }
-      ]
-    },
-    "4f87f22d-6bf3-5a74-adab-b40dfbcbfba7": {
-      "text": "La Niece says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
-      "field": "MATERIALS",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
-          "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
-          "locator": "p. 187"
-        },
-        {
-          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
-          "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
-          "locator": "lines 308-309"
         }
       ]
     },
@@ -4684,6 +4672,23 @@
           "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
           "quote": "early bidris of two metals were never made after 1725, the reason being that brass is a hard metal and it took more time to work on.",
           "locator": "line 12"
+        }
+      ]
+    },
+    "4f87f22d-6bf3-5a74-adab-b40dfbcbfba7": {
+      "text": "La Niece says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
+      "field": "MATERIALS",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
+          "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
+          "locator": "lines 308-309"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
+          "locator": "p. 187"
         }
       ]
     },
@@ -5404,6 +5409,28 @@
         }
       ]
     },
+    "2dcb2e84-687c-4df9-a4be-d34174939ed7": {
+      "text": "Quadri explains that sunlight breaks down nitrate, which would be why the soil in the parts of the fort at Bidar sheltered from sunlight is rich in nitrates.",
+      "field": "GEOGRAPHY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "Quadri explains the scientific reason behind it.",
+          "locator": "paragraph 19"
+        },
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "Bidri artisans use unique soil from a 15th–century fort in Bidar to blacken their wares",
+          "locator": "paragraph 16"
+        },
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "Sunlight breaks down nitrate, which would explain why the soil in the parts of the fort sheltered from sunlight is rich in nitrates",
+          "locator": "paragraph 19"
+        }
+      ]
+    },
     "905dc10e-cb4b-4b4f-a8eb-1b22d3b310e3": {
       "text": "RuTAG at IIT Madras developed a lab-treated nitrogenous compound that replicates the Bidar fort clay-sand used for Bidriware's black and silver finish.",
       "field": "GEOGRAPHY",
@@ -5442,28 +5469,6 @@
           "sourceId": "585b42a8-8ed8-5c2d-9b10-fc0a7316561c",
           "quote": "Today, barely 150 artisans practice the art in Bidar, mostly in the quarters made in the Bidri colony",
           "locator": "paragraph 27"
-        }
-      ]
-    },
-    "2dcb2e84-687c-4df9-a4be-d34174939ed7": {
-      "text": "Quadri explains that sunlight breaks down nitrate, which would be why the soil in the parts of the fort at Bidar sheltered from sunlight is rich in nitrates.",
-      "field": "GEOGRAPHY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
-          "quote": "Quadri explains the scientific reason behind it.",
-          "locator": "paragraph 19"
-        },
-        {
-          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
-          "quote": "Bidri artisans use unique soil from a 15th–century fort in Bidar to blacken their wares",
-          "locator": "paragraph 16"
-        },
-        {
-          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
-          "quote": "Sunlight breaks down nitrate, which would explain why the soil in the parts of the fort sheltered from sunlight is rich in nitrates",
-          "locator": "paragraph 19"
         }
       ]
     },
@@ -5700,28 +5705,6 @@
         }
       ]
     },
-    "49b157d5-2ef0-538c-adf7-6c0f374ef796": {
-      "text": "La Niece says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
-      "field": "GEOLOGY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
-          "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine.",
-          "locator": "p. 188"
-        },
-        {
-          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
-          "quote": "The sand is rich in nitrate due to there being a latrine nearby.",
-          "locator": "lines 435-436"
-        },
-        {
-          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
-          "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine.",
-          "locator": "lines 331-332"
-        }
-      ]
-    },
     "31d7bd76-9b19-5b42-a4a8-142f80827ffb": {
       "text": "Analysis of unused Bidar fort clay found silica, aluminium, magnesium, iron, antimony, carbon and sulphur in elemental and oxide forms.",
       "field": "GEOLOGY",
@@ -5770,6 +5753,28 @@
           "sourceId": "a504d23e-e5dc-59c8-8505-469bf4bbadc7",
           "quote": "It was recognized that the Bidar fort clay loses its ability to bestow the black sheen (i.e., oxidize) after a few uses (Fig. 7).",
           "locator": "lines 200-201"
+        }
+      ]
+    },
+    "49b157d5-2ef0-538c-adf7-6c0f374ef796": {
+      "text": "La Niece says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
+      "field": "GEOLOGY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
+          "quote": "The sand is rich in nitrate due to there being a latrine nearby.",
+          "locator": "lines 435-436"
+        },
+        {
+          "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
+          "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine.",
+          "locator": "lines 331-332"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine.",
+          "locator": "p. 188"
         }
       ]
     },
@@ -6029,6 +6034,38 @@
         }
       ]
     },
+    "c5a838de-342a-54bc-a19e-119ffc5014af": {
+      "text": "An 1813 account reports the makers of Biddery ware complaining that their work, which had once supported a numerous class, scarcely yielded food to the five families that remained.",
+      "field": "HISTORY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
+          "quote": "Stronge also mentions a short note on the industry at Bidar from the Asiatic Journal, III, March 1817, in which Benjamin Heyne notes that",
+          "locator": "line 42"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "complained of want, in an employment which in former times had been the means of subsisting a numerous class of their own cast, and of enriching the place",
+          "locator": "p. 261"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "1813.] An Account of the Biddery Ware in India",
+          "locator": "p. 261, page head"
+        },
+        {
+          "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
+          "quote": "complained of want, in employment in which former times had been the means of substituting a numerous classis of their own cast [sic], and of enriching the place, but now scarcely yielded food for five families that remained",
+          "locator": "line 42"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "scarcely yielded food to five families that remained",
+          "locator": "p. 261"
+        }
+      ]
+    },
     "a67d5ca3-4af7-58bd-a8e7-fa6ca6277c68": {
       "text": "An IIT Madras thesis says Abdullah bin Kaiser, a craftsman from Iran, was invited by Sultan Ahmed Shah Bahmani to decorate the royal palaces and courts.",
       "field": "HISTORY",
@@ -6050,23 +6087,6 @@
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "Since then, the craft has been handed down succeeding generations mostly among the local Muslim and Lingayat sects.",
           "locator": "lines 268-269"
-        }
-      ]
-    },
-    "28ff8d15-a45d-4205-bb3b-b39c1544824e": {
-      "text": "An old glossary gives bidar as damascene-work, for the inlaid work in silver on a basis of inferior metal.",
-      "field": "HISTORY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "a8195a8c-0f40-53d9-ad2a-44f50a04c0bb",
-          "quote": "This is inlaid work in silver on a basis of inferior metal.",
-          "locator": "Bidarsaz"
-        },
-        {
-          "sourceId": "a8195a8c-0f40-53d9-ad2a-44f50a04c0bb",
-          "quote": "Bidar, damascene-work.",
-          "locator": "Glossary"
         }
       ]
     },
@@ -6101,6 +6121,23 @@
           "sourceId": "7d151072-963b-50f1-a383-4f7620f6ae11",
           "quote": "Having no railway connexion, its industries, among which the Bidri-ware was the most notable",
           "locator": "p. 20"
+        }
+      ]
+    },
+    "28ff8d15-a45d-4205-bb3b-b39c1544824e": {
+      "text": "Bidar is damascene-work: inlaid work in silver on a basis of inferior metal.",
+      "field": "HISTORY",
+      "page": "Bidriware",
+      "citations": [
+        {
+          "sourceId": "a8195a8c-0f40-53d9-ad2a-44f50a04c0bb",
+          "quote": "This is inlaid work in silver on a basis of inferior metal.",
+          "locator": "Bidarsaz"
+        },
+        {
+          "sourceId": "a8195a8c-0f40-53d9-ad2a-44f50a04c0bb",
+          "quote": "Bidar, damascene-work.",
+          "locator": "Glossary"
         }
       ]
     },
@@ -6183,9 +6220,9 @@
       "page": "Bidriware",
       "citations": [
         {
-          "sourceId": "12e103cb-9182-54c6-8fbc-a16182b0c815",
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
           "quote": "produced in India from the 17th century or earlier and which is still being made today",
-          "locator": "line 1"
+          "locator": "p. 185, abstract"
         },
         {
           "sourceId": "91996145-8d80-51bf-bc07-04cca4359d08",
@@ -6269,18 +6306,6 @@
           "sourceId": "cfe48e61-e62b-5ef1-93ec-58ec1a283d5f",
           "quote": "Bidriware from the region was also exported to the Mughal court, Rajput courts of Rajasthan and Maratha kingdoms.",
           "locator": "line 9"
-        }
-      ]
-    },
-    "abba2c7f-6f27-5f81-9960-f319a1b42f3d": {
-      "text": "Bidriware has obtained a Geographical Indication (GI) registry and is highly valued for its complex artistry and historical significance.",
-      "field": "HISTORY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "20ccad9b-1287-5323-b175-aae96bf5eded",
-          "quote": "A Geographical Indication (GI) registry has been obtained by Bidriware, a craft form that is highly valued for its complex artistry and historical significance.",
-          "locator": "para 1"
         }
       ]
     },
@@ -6412,38 +6437,6 @@
           "sourceId": "be5e72f9-9a2e-5547-8c03-015669d1210c",
           "quote": "Scientists at IIT Madras, in coordination with the Development Commissioner of Handicrafts, and Sahayog, an NGO, have found a substitute medium for the traditional clay sourced from the Bidar Fort.",
           "locator": "Chemical alternative to sustain the Bidri craft"
-        }
-      ]
-    },
-    "c5a838de-342a-54bc-a19e-119ffc5014af": {
-      "text": "An 1813 account reports the makers of Biddery ware complaining that their work, which had once supported a numerous class, scarcely yielded food to the five families that remained.",
-      "field": "HISTORY",
-      "page": "Bidriware",
-      "citations": [
-        {
-          "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
-          "quote": "Stronge also mentions a short note on the industry at Bidar from the Asiatic Journal, III, March 1817, in which Benjamin Heyne notes that",
-          "locator": "line 42"
-        },
-        {
-          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
-          "quote": "complained of want, in an employment which in former times had been the means of subsisting a numerous class of their own cast, and of enriching the place",
-          "locator": "p. 261"
-        },
-        {
-          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
-          "quote": "1813.] An Account of the Biddery Ware in India",
-          "locator": "p. 261, page head"
-        },
-        {
-          "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
-          "quote": "complained of want, in employment in which former times had been the means of substituting a numerous classis of their own cast [sic], and of enriching the place, but now scarcely yielded food for five families that remained",
-          "locator": "line 42"
-        },
-        {
-          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
-          "quote": "scarcely yielded food to five families that remained",
-          "locator": "p. 261"
         }
       ]
     },
@@ -32703,7 +32696,7 @@
       "page": "Bidriware"
     },
     "abf73c67-fcdd-5679-894f-43272bd4c712": {
-      "title": "Census of India 1961, Volume II, Andhra Pradesh, Part VII-A (3): Selected Crafts of Andhra Pradesh (monograph: Bidriware of Hyderabad City)",
+      "title": "Census of India 1961, Volume II, Andhra Pradesh, Part VII-A (3): Selected Crafts of Andhra Pradesh (monograph: Bidriware of Hyderabad City; surveyed February 1966; undated, not before 1966)",
       "authors": [
         "K. V. N. Gowd"
       ],
@@ -32771,16 +32764,16 @@
       "reliability": "A",
       "page": "Bidriware"
     },
-    "12e103cb-9182-54c6-8fbc-a16182b0c815": {
+    "5891911f-90e5-597c-8c92-522c401ed018": {
       "title": "Bidri ware and its black patina",
       "authors": [
         "Susan La Niece"
       ],
-      "publisher": "National Institute of Advanced Studies",
+      "publisher": "National Institute of Advanced Studies, Bangalore",
       "year": 2015,
-      "url": "https://pennds.org/archaeobib/items/show/22389",
+      "url": "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
       "kind": "BOOK_CHAPTER",
-      "reliability": "B",
+      "reliability": "C",
       "page": "Bidriware"
     },
     "fc74668b-e26a-58f1-96fd-dc24f35468ac": {
@@ -32993,19 +32986,23 @@
     },
     "b0bd0604-041a-5141-892a-509b11076b33": {
       "title": "Art-manufactures of India",
-      "authors": [],
+      "authors": [
+        "T. N. Mukharji"
+      ],
       "publisher": "archive.org",
-      "year": 2016,
+      "year": 1888,
       "url": "https://archive.org/stream/artmanufactureso00mukhuoft/artmanufactureso00mukhuoft_djvu.txt",
       "kind": "BOOK",
       "reliability": "A",
       "page": "Bidriware"
     },
     "664e212e-83ec-5ffc-a52c-e93cd029e5a0": {
-      "title": "Annals of Philosophy",
-      "authors": [],
+      "title": "An Account of the Biddery Ware in India, Annals of Philosophy, vol. 2",
+      "authors": [
+        "Benjamin Heyne"
+      ],
       "publisher": "London",
-      "year": 1814,
+      "year": 1813,
       "url": "https://archive.org/stream/annalsofphilosop02anna/annalsofphilosop02anna_djvu.txt",
       "kind": "PAPER",
       "reliability": "A",
@@ -33015,7 +33012,7 @@
       "title": "India: Covid-19 killing bidriware sales and leaving artisans in the lurch",
       "authors": [],
       "publisher": "Khaleej Times",
-      "year": 2026,
+      "year": 2021,
       "url": "https://www.khaleejtimes.com/world/asia/india-covid-19-killing-bidriware-sales-and-leaving-artisans-in-the-lurch",
       "kind": "WEB_PAGE",
       "reliability": "C",
@@ -33104,7 +33101,7 @@
       "page": "Bidriware"
     },
     "7e4056c4-753f-5e87-87d1-7aae444b693a": {
-      "title": "Madras Journal of Literature and Science",
+      "title": "Description of Biddery Ware, Madras Journal of Literature and Science, October to December 1856",
       "authors": [
         "Madras Literary Society"
       ],
@@ -33254,21 +33251,11 @@
       "reliability": "C",
       "page": "Bidriware"
     },
-    "5891911f-90e5-597c-8c92-522c401ed018": {
-      "title": "Bidri ware and its black patina",
-      "authors": [
-        "Susan La Niece"
-      ],
-      "publisher": "National Institute of Advanced Studies, Bangalore",
-      "year": 2015,
-      "url": "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf",
-      "kind": "BOOK_CHAPTER",
-      "reliability": "C",
-      "page": "Bidriware"
-    },
     "edacec03-33c4-5e5e-bcf4-9160e060d8e7": {
       "title": "The Metal Casting Traditions of South Asia: Continuity and Innovation",
-      "authors": [],
+      "authors": [
+        "Paul T. Craddock"
+      ],
       "publisher": null,
       "year": 2015,
       "url": "https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol50_2015_1_Art05.pdf",
@@ -33289,8 +33276,7 @@
     "7b855405-b90f-5ab9-a3b1-de98700a197b": {
       "title": "Indian art at Delhi, 1903 : being the offical catalogue of the Delhi exhibition, 1902-1903",
       "authors": [
-        "India) Indian Art Exhibition (1902-1903 : Delhi",
-        "George Watt"
+        "Sir George Watt"
       ],
       "publisher": "Calcutta : Superintendent of Govt. Print.",
       "year": 1903,
@@ -33302,13 +33288,13 @@
     "152955b5-205c-5f59-867d-ff7cfbf80327": {
       "title": "Investigation of the patina on Bidri using advanced surface analysis techniques",
       "authors": [
-        "Victoria",
-        "Albert Museum",
-        "Online Museum",
-        "Web Team"
+        "Emma Beardmore",
+        "Graham Martin",
+        "David McPhail",
+        "Richard Chater"
       ],
       "publisher": "Victoria and Albert Museum, Cromwell Road, South Kensington, London SW7 2RL. Telephone +44 (0)20 7942 2000. Email vanda@vam.ac.uk",
-      "year": 2010,
+      "year": 2007,
       "url": "https://web.archive.org/web/20110801163646/http://www.vam.ac.uk/content/journals/conservation-journal/issue-55/investigation-of-the-patina-on-bidri-using-advanced-surface-analysis-techniques/",
       "kind": "WEB_PAGE",
       "reliability": "B",
@@ -33373,19 +33359,6 @@
       "publisher": "web.archive.org",
       "year": 2000,
       "url": "https://web.archive.org/web/20251212163544/https://www.metmuseum.org/art/collection/search/453243",
-      "kind": "WEB_PAGE",
-      "reliability": "B",
-      "page": "Bidriware"
-    },
-    "202cfe1c-1215-5db4-ba86-ae8e978b9418": {
-      "title": "Huqqa Base | Unknown | V&A Explore The Collections",
-      "authors": [
-        "Victoria",
-        "Albert Museum"
-      ],
-      "publisher": "Victoria and Albert Museum: Explore the Collections",
-      "year": 2013,
-      "url": "https://collections.vam.ac.uk/item/O153328/",
       "kind": "WEB_PAGE",
       "reliability": "B",
       "page": "Bidriware"
@@ -33478,10 +33451,10 @@
     "9f2f7d08-a93a-598a-bf9b-299ddef76b99": {
       "title": "Beautiful and breathtaking",
       "authors": [
-        "DHNS Last Updated"
+        "DHNS"
       ],
       "publisher": "Deccan Herald",
-      "year": 2026,
+      "year": 2012,
       "url": "https://www.deccanherald.com/content/228233/breathtaking.html",
       "kind": "WEB_PAGE",
       "reliability": "C",

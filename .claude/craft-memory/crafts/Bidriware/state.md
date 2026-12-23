@@ -81,17 +81,11 @@ The page follows three facts corrected in `backend/app/data/curation/Bidriware.j
 
 ## Last corrections, 2026-12-24
 
-The page follows the facts corrected by the release of merge f328b192. A fresh reviewer checks the changes and writes the verdict and the `Page:` line.
+The page follows the facts corrected by the release of merge f328b192 and the quote re-check that followed it. A fresh reviewer checks the changes and writes the verdict and the `Page:` line.
 
 - Changed on the page: Fig. 26 (`2dcb2e84`: "Quadri explains in a news report"), and in `fig-differ` the credit of "The shape and size of the particles", now p. 190.
-- Changed in the citation data, copied from the live facts: `2dcb2e84`, `ed275586` and `a6519d3a` each gain a quote; `50559522` and `4d03f226` give a page instead of "line 1"; `c5a838de`, on no figure, says 1813.
-- The live fact `a6519d3a` now lists its estimate third, so `reading-differ.mjs` reads quote 2 of it.
-- The edits for `4f87f22d`, `49b157d5` and `5704d0a9` were already on the page.
-- `--fetch` was run, and only the facts above were taken from it. It also brings these, not taken:
-  - `1bbc056a` gains a third quote (Census volume, lines 943-946, on the chisel).
-  - `8165426d` and `9ca6e159`: La Niece's "line 1" becomes "p. 185, abstract".
-  - `28ff8d15`: new text, same quotes. `abba2c7f` is retired; no figure cites it.
-  - `c66d682c`: the V&A record `202cfe1c` becomes `d3ee75f9`, whose reliability goes from A to B.
-  - `4f87f22d`, `49b157d5`, `5704d0a9`: the same quotes in another order. Taking it breaks two readings in `reading-differ.mjs`, `49b157d5` 1 and `5704d0a9` 0; point them at their quotes first.
-  - Source records corrected by the release. The source list already prints these values from `source-titles.json`. The census volume's record has a longer title.
+- `--fetch` was taken whole. In the citation data, `2dcb2e84`, `ed275586`, `a6519d3a` and `1bbc056a` each gain a quote; La Niece's quotes give a page instead of "line 1"; three facts list the same quotes in another order. `28ff8d15` has its corrected text, `c5a838de` says 1813, and `abba2c7f`, on no figure, is retired. The duplicate records of La Niece and of the V&A huqqa base are merged.
+- `reading-differ.mjs` reads quotes by position, so three positions follow the new order: `a6519d3a` 2, `49b157d5` 0, `5704d0a9` 5. The readings are the same as before.
+- `source-classes.json` is new. It keeps La Niece's chapter at grade B, which the page took from the merged record; the record that is left would print it as "general web".
+- Every fact the page cites is shown by KalaVigyan with a quote.
 - The three unused colours from `frontend/app/tokens.css` were again left out of `index.html`.
