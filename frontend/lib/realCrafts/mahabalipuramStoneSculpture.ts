@@ -22,7 +22,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
       pin: [0.2, 0.2]
     },
     {
-      title: "Smooth, rounded limbs",
+      title: "Smooth, curved limbs",
       look: "Look for flat places and small dents along the arm and the waist.",
       facts: ["5e4af7d5-942a-5164-b6ff-7d8a31d82204"],
       how: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0"],
@@ -86,7 +86,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
     {
       title: "Smooth the body",
       facts: ["ca117fe1-8ef6-42c6-9f2c-543b0debe133"],
-      mark: "Smooth, rounded limbs"
+      mark: "Smooth, curved limbs"
     },
     {
       title: "Cut the ornament",
