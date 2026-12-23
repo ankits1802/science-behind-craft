@@ -1,4 +1,4 @@
-# 0296. A generated workshop sound is labelled wherever it appears and never stands for a recording
+# 0297. A generated workshop sound is labelled wherever it appears and never stands for a recording
 
 `/sounds` may play sounds made by a generator where the Centre holds no clean recording. Every one
 carries the words "Generated sound, not a recording of this workshop" on its card and in the bar that

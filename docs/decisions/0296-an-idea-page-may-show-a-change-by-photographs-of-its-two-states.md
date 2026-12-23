@@ -1,4 +1,4 @@
-# 0295. A page about one idea across crafts may show the change with photographs of its two states, and says when they are not one object
+# 0296. A page about one idea across crafts may show the change with photographs of its two states, and says when they are not one object
 
 On `/science/[idea]` the opening shows a change as pictures the reader moves between. A state is a
 photograph where one shows it, and a drawing from the cited facts where none does. Craft figures
