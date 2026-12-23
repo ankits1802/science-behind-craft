@@ -19,6 +19,7 @@ from app.models import (
 )
 from app.research.fetcher import FetchRefused
 from app.research.named_corrections import CorrectionList
+from app.research.write_back import WRITE_BACK_ORIGIN
 from app.services.named_corrections import CorrectionTools, apply_corrections
 from app.services.work_grades import DoiRegistries
 
@@ -119,7 +120,7 @@ async def test_a_refused_edit_takes_its_added_quote_back(session: AsyncSession) 
 async def test_a_fact_held_twice_is_retired_only_beside_its_twin(session: AsyncSession) -> None:
     claim = await session.get(Claim, FAILING)
     assert claim is not None
-    claim.origin = "WRITE_BACK"
+    claim.origin = WRITE_BACK_ORIGIN
     await session.flush()
     entry = {"key": "retire", "claim": str(FAILING), "expected": STATEMENT, "keeper": str(uuid.uuid4())}
     assert await applied(session, listed(facts=[entry])) == ["REFUSED"]
@@ -173,7 +174,7 @@ async def test_a_page_that_gives_no_text_is_read_from_the_text_held_for_its_reco
             state="READY",
             citeUrl=PAGE_URL,
             title="Indigo in Ajrakh",
-            identity={"title": "Indigo in Ajrakh"},
+            identity={"title": "Indigo in Ajrakh", "url": PAGE_URL},
             accessKind="OWN_COPY",
             accessedOn=date(2026, 12, 9),
             grade="A",
