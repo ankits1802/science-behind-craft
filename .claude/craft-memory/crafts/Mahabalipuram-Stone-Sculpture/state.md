@@ -1,6 +1,6 @@
 # Mahabalipuram Stone Sculpture (Tamil Nadu): state
 
-**Phase:** BUILT, ready for its first review (2026-12-23). The three lanes are one page: 18 chapters, 61 numbered figures, 646 cited sentences against 844 wanted, 93 sources, nine of them from the kin pages. No reviewer has seen it. Pull request: #380, a draft. 58 facts wait for a reviewer (`waiting.md`) and none is used. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly". Built alongside Agates-Of-Cambay and Bidriware. **Branch:** `craft/Mahabalipuram-Stone-Sculpture`. Worktree `C:/dev/IIT/kv-mss`.
+**Phase:** LIVE (passed its third review, 2026-12-23; page f0080ba787af55fd). The three lanes are one page: 18 chapters, 61 numbered figures, 646 cited sentences against 844 wanted, 93 sources, nine of them from the kin pages. Pull request: #380. To follow: a full look at 1440 dark, chapter 15 is thin, a Tamil reader, and someone to hear the two generated sounds. 58 facts wait for a reviewer (`waiting.md`) and none is used. Claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly". Built alongside Agates-Of-Cambay and Bidriware. **Branch:** `craft/Mahabalipuram-Stone-Sculpture`. Worktree `C:/dev/IIT/kv-mss`.
 
 ## Held at start
 
