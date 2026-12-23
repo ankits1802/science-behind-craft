@@ -27,7 +27,7 @@ function TrailCard({ view, land, number }: Listed & { number: number }) {
     <li className="grid min-w-0 grid-rows-[auto_1fr_auto] gap-3 border-t border-ink-1 pt-4" data-testid="trail-card">
       <div className="grid min-w-0 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-stretch gap-2">
         {view.cover ? (
-          <TrailImage picture={view.cover} sizes="(min-width: 1024px) 28vw, 60vw" priority={false} className="kv-trail-cover border border-rule" />
+          <TrailImage picture={view.cover} sizes="(min-width: 1024px) 28vw, 50vw" priority={false} className="kv-trail-cover border border-rule" />
         ) : null}
         <div className="kv-trail-cardmap overflow-hidden rounded-plate border border-rule" aria-hidden="true">
           <TrailMap stops={mapStops} frame={coverFrame(mapStops)} land={land} gapPx={22} widthPx={130} />

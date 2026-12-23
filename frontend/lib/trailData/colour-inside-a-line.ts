@@ -50,7 +50,7 @@ export const colourInsideALine: Trail = {
         { part: "look", title: "Lotus, parrots and fine strokes", claims: ["40f2daba-6dad-5ff0-b61b-f1af50802df5", "d9636f57-e177-5545-aee5-3d5cf42d9443", "46487839-14a7-5ff0-ba96-5e46c7f75bb7", "30a9f3bb-2a45-5e17-80b5-a693d60dbbd4", "8bd43ae6-f641-56e5-8be0-993565cd8ea4"] },
         { part: "place", title: "Villages close to the town", claims: ["f5a061ec-98fe-5e0e-95f7-5a896f521833"] }
       ],
-      photo: { id: "895e83f0-acd5-58fe-bca7-62c68e20f323", caption: "A wall painting of Tulsi Puja, with a woman at a tulsi plant inside a painted border.", focal: [0, 0, 1, 0.3] },
+      photo: { id: "895e83f0-acd5-58fe-bca7-62c68e20f323", caption: "A wall painting of Tulsi Puja, with a woman at a tulsi plant inside a painted border.", focal: [0, 0.15, 1, 0.36] },
       detail: { id: "00ef9922-6350-51d8-bc27-3e6498fb7031", caption: "A line painting of peacocks, every space filled with fine strokes, at the Crafts Museum in New Delhi." }
     },
     {

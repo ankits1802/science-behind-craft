@@ -111,9 +111,11 @@ export function TrailsNumbers({ rows }: { rows: readonly TrailRow[] }) {
               <th scope="row" className={`${CELL} text-start font-medium`}>
                 {number} {view.title}
               </th>
-              <td className={CELL}>{kmText(view.totalKm)}</td>
               <td className={CELL}>
-                {kmText(longest.km)}
+                <span className="whitespace-nowrap">{kmText(view.totalKm)}</span>
+              </td>
+              <td className={CELL}>
+                <span className="whitespace-nowrap">{kmText(longest.km)}</span>
                 <span className="hidden text-ink-3 md:inline">
                   {" "}
                   {longest.from.town} to {longest.to.town}
