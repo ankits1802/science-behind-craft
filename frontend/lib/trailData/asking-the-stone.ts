@@ -29,7 +29,7 @@ export const askingTheStone: Trail = {
         { part: "look", title: "Three bends and a dance", claims: ["ee99db6b-1dd8-44b4-84e8-8c3b45db07a2", "dba2a089-e71b-5cd6-8920-2a647cb915e1", "41f73005-a085-569e-ad4b-8a708a698d6e", "ada0bde5-07ab-4f05-a6e9-ddbec935bea8"] },
         { part: "place", title: "Beside the bay", claims: ["723082ec-105f-5391-b6f6-cbdc69235ac3"] }
       ],
-      season: { claim: "978f7fba-157b-4a7d-a87c-f182323950d8", tag: "One carver can stock only a little stone for the rains" },
+      season: { claim: "978f7fba-157b-4a7d-a87c-f182323950d8", tag: "Small artisans can stock little stone for the rains, one carver says" },
       photo: { id: "93b6d239-5a93-58fb-809e-e211c72b6d3b", caption: "Figures in dancing poses on the Sun Temple at Konark." },
       detail: { id: "224d7006-231c-5774-a2b4-dd8d781ad939", caption: "A stone Ganesha, a handicraft of Odisha, photographed in Bhubaneswar." }
     },
@@ -80,15 +80,15 @@ export const askingTheStone: Trail = {
     {
       ask: "How is the stone chosen?",
       cells: [
-        { text: "By chisel blows that show the grain, one Odisha carver says", claims: ["41f4d626-86d1-4b85-b339-09eabded37c1"] },
+        { text: "By chisel blows that show the grain, one Odisha carver said in 2026", claims: ["41f4d626-86d1-4b85-b339-09eabded37c1"] },
         { text: "By ear as well, a 2026 field meeting was told", claims: ["87ce999f-2652-44cc-812f-481d1c30f99b"] },
-        { text: "For a slab free of cavities and damage, one sculptor said in 2019", claims: ["929eb7f5-84c7-5a5f-b042-f4501be7acc2"] }
+        { text: "For being free of cavities and damage, one sculptor said in 2019", claims: ["929eb7f5-84c7-5a5f-b042-f4501be7acc2"] }
       ]
     },
     {
       ask: "How the figure is set out",
       cells: [
-        { text: "In pencil, then scored with a tool, one Odisha carver says", claims: ["298aa044-7c24-4334-b6fc-d9b605e3f8e9"] },
+        { text: "In pencil, then scored with a tool, one Odisha carver said in 2026", claims: ["298aa044-7c24-4334-b6fc-d9b605e3f8e9"] },
         { text: "In red oxide solution, by one account", claims: ["60cb9beb-b967-5df1-8cf7-681d1f9013ef"] },
         { text: "As a rough sketch on the block, one sculptor said in 2019", claims: ["20fb6d08-3d8f-55b8-bff2-c2139bd87466"] }
       ]
@@ -96,8 +96,8 @@ export const askingTheStone: Trail = {
     {
       ask: "How long a piece takes",
       cells: [
-        { text: "For work that takes a month by hand, 20 to 25 days by machine, one carver says", claims: ["fb0474f7-56b2-4e9b-88d4-abaaa99538f7"] },
-        { text: "Around a month for an idol, in one interview", claims: ["df60618d-82e8-4e56-bab6-d31922853f6e"] },
+        { text: "For work that takes a month by hand, 20 to 25 days by machine, one carver said in 2026", claims: ["fb0474f7-56b2-4e9b-88d4-abaaa99538f7"] },
+        { text: "Around a month for an idol, in one 2026 interview", claims: ["df60618d-82e8-4e56-bab6-d31922853f6e"] },
         { text: "Two weeks to a month, by size, for one sculptor in 2020", claims: ["5dd14d76-a714-5ba4-9ceb-170efe48928a"] }
       ]
     }

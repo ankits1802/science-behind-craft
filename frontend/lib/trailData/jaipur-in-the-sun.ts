@@ -38,7 +38,7 @@ export const jaipurInTheSun: Trail = {
       change: {
         from: "Blue-Pottery-Of-Jaipur",
         said: [
-          { text: "The brush gives way to the block: the potter outlines a design in cobalt and fills it in with a brush, while the Sanganer printer keeps one block for the outline and others for the fill, as many as there are colours.", claims: ["3fe08915-d921-5325-bcea-77632f137580", "5f9e5900-4551-546a-a366-70f59e4104fb", "76c52386-ea1a-54d5-bc7a-6a27c01af451"] },
+          { text: "At Jaipur the potter outlines a design in cobalt and fills it in with a brush, while the Sanganer printer keeps one block for the outline and others for the fill, as many as there are colours.", claims: ["3fe08915-d921-5325-bcea-77632f137580", "5f9e5900-4551-546a-a366-70f59e4104fb", "76c52386-ea1a-54d5-bc7a-6a27c01af451"] },
           { text: "The sun dries the glaze at Jaipur; at Sanganer it whitens the ground of the cloth.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0"] }
         ]
       },
@@ -81,15 +81,15 @@ export const jaipurInTheSun: Trail = {
       ask: "What does the work start from?",
       cells: [
         { text: "A dough of ground quartz, glass, gum, fuller's earth and soda", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed"] },
-        { text: "Cotton cloth, sometimes cotton and silk", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d"] },
-        { text: "Cotton cloth for the most part, sometimes cotton-silk", claims: ["561f12d2-ed95-54df-b229-8eb2271ce06b"] }
+        { text: "Cotton cloth, sometimes cotton and silk, by the GI application", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d"] },
+        { text: "Cotton cloth for the most part, sometimes cotton-silk, by the GI journal of 2011", claims: ["561f12d2-ed95-54df-b229-8eb2271ce06b"] }
       ]
     },
     {
       ask: "What puts the pattern on?",
       cells: [
         { text: "A brush: every piece is painted by hand", claims: ["f19bf9d1-3fe7-5cef-92c4-8c45472db0cd", "3fe08915-d921-5325-bcea-77632f137580"] },
-        { text: "Wooden hand blocks, and no other device", claims: ["6ce8c623-43fe-58e5-a725-da60ec2bb127"] },
+        { text: "Wooden hand blocks and no other device, by the GI application", claims: ["6ce8c623-43fe-58e5-a725-da60ec2bb127"] },
         { text: "Wooden hand blocks, for colour and for mud", claims: ["91ff74ac-eb7d-5a31-8be1-f39edb084eaa", "8e519d5c-d248-5ebe-9485-eb96fa6760a7"] }
       ]
     },
@@ -97,24 +97,24 @@ export const jaipurInTheSun: Trail = {
       ask: "What does the sun do?",
       cells: [
         { text: "Dries the glaze before the kiln", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11"] },
-        { text: "Bleaches the ground white", claims: ["1683035f-9a82-57b2-a9e3-0a2a0cac31f0"] },
-        { text: "Dries the mud before the indigo", claims: ["8461eb35-27a5-52c2-af23-c3b342ad5fbc"] }
+        { text: "Bleaches the ground white, by the GI application", claims: ["1683035f-9a82-57b2-a9e3-0a2a0cac31f0"] },
+        { text: "Dries the mud before the indigo, by the GI journal of 2011", claims: ["8461eb35-27a5-52c2-af23-c3b342ad5fbc"] }
       ]
     },
     {
       ask: "What comes last?",
       cells: [
         { text: "A fire of four to five hours, then a slow cooling", claims: ["d4d26f09-ee70-5020-bd62-b3442457eff6", "c1a4d501-9861-55f6-a01d-57fdfe66c814"] },
-        { text: "A soak, then a beating on a stone slab where water flows", claims: ["33b4d33a-3b67-5db9-9f96-e33d8b0910fa"] },
-        { text: "A soak, then a beating on a flat stone", claims: ["890892bd-cc4a-55b0-9970-18f91f0b73b1", "88c0f2d5-9223-5adc-b6ed-2fdc6a9f3ee7"] }
+        { text: "A soak, then a beating on a stone slab where water flows, by the GI application", claims: ["33b4d33a-3b67-5db9-9f96-e33d8b0910fa"] },
+        { text: "A soak, then a beating on a flat stone, by the GI journal of 2011", claims: ["890892bd-cc4a-55b0-9970-18f91f0b73b1", "88c0f2d5-9223-5adc-b6ed-2fdc6a9f3ee7"] }
       ]
     },
     {
       ask: "What do the rains do?",
       cells: [
-        { text: "Leave potters without work, and some may not come back, one craft documentation says", claims: ["33509731-bbfd-469a-857f-26a67d4b48ac"] },
+        { text: "Leave potters without work, and some may not come back, by a craft documentation of 2024", claims: ["33509731-bbfd-469a-857f-26a67d4b48ac"] },
         { text: "Make a season that does not suit block printing, by a 2009 assessment", claims: ["391cd3bc-8866-4e8f-af68-12146be85994"] },
-        { text: "Stop the mud-resist work, since the cloth must dry first, writes one author", claims: ["c01b8191-7c8c-5f2d-92ea-82d59afc8e28"] }
+        { text: "Stop the mud-resist work, since the cloth must dry first, by an account of 2011", claims: ["c01b8191-7c8c-5f2d-92ea-82d59afc8e28"] }
       ]
     }
   ],

@@ -39,7 +39,7 @@ export const workingRoundTheMonsoon: Trail = {
       change: {
         from: "Ghurni-Clay-Doll-Craft",
         said: [
-          { text: "The clay gives way to cloth, but the sun still does the drying, of the models at Ghurni and of the pasted canvas here.", claims: ["5d503139-705e-558d-be5e-f267d50e7b61", "e920e5dc-fae6-5b44-8cc4-74ecf71e29f2"] },
+          { text: "The sun does the drying at both, of the clay models at Ghurni and of the pasted cloth here.", claims: ["5d503139-705e-558d-be5e-f267d50e7b61", "e920e5dc-fae6-5b44-8cc4-74ecf71e29f2"] },
           { text: "At Ghurni the surface is ready for paint after a firing; here it is made ready with glue, chalk and a polishing stone.", claims: ["9c0845c8-58ed-57e4-aa0a-848cdb41afff", "4e282980-2ba1-599b-bcc6-82e313729105"] }
         ]
       },
@@ -81,9 +81,9 @@ export const workingRoundTheMonsoon: Trail = {
     {
       ask: "What do the rains change?",
       cells: [
-        { text: "Drying, for which two researchers advise a hot chamber", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605"] },
-        { text: "The recipe, with more gum in the coating, by the GI application", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3"] },
-        { text: "The work itself: most casting families turn to farming", claims: ["cb5f9b57-ab8e-581d-9a81-967d7493ddab"] }
+        { text: "Drying, for which two researchers advised a hot chamber in 2024", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605"] },
+        { text: "The recipe, with more gum in the coating, by the GI application of 2008", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3"] },
+        { text: "The work itself: most casting families turn to farming, by one account", claims: ["cb5f9b57-ab8e-581d-9a81-967d7493ddab"] }
       ]
     },
     {
@@ -91,14 +91,14 @@ export const workingRoundTheMonsoon: Trail = {
       cells: [
         { text: "The clay model, before its firing", claims: ["5d503139-705e-558d-be5e-f267d50e7b61", "56b51dce-4cc3-51bc-9415-7ff3ea87dcbd"] },
         { text: "The cloth and glue, and every coat of chalk", claims: ["e920e5dc-fae6-5b44-8cc4-74ecf71e29f2", "f1cdc81a-5e0a-58fd-a22a-83d15175f88d"] },
-        { text: "The core, the second coat of soil, and the leaf paste", claims: ["c73728bb-7838-5853-b99c-174870327459"] }
+        { text: "The core, the second coat of soil, and the leaf paste, by the GI journal of 2008", claims: ["c73728bb-7838-5853-b99c-174870327459"] }
       ]
     },
     {
       ask: "What makes it ready?",
       cells: [
         { text: "Four to five hours in a furnace, before the paint", claims: ["56b51dce-4cc3-51bc-9415-7ff3ea87dcbd"] },
-        { text: "A polish with a stone, over glue and chalk", claims: ["4e282980-2ba1-599b-bcc6-82e313729105"] },
+        { text: "A polish with a stone, over glue and chalk, in a study of 1998", claims: ["4e282980-2ba1-599b-bcc6-82e313729105"] },
         { text: "A fire that turns the mould red, before the metal is poured", claims: ["ce27e50f-2373-58f5-9667-fa0ce474ef29"] }
       ]
     },
@@ -107,7 +107,7 @@ export const workingRoundTheMonsoon: Trail = {
       cells: [
         { text: "Small family firms, two to six workers to a family in a survey published in 2026", claims: ["9f379f75-732a-508b-b538-290ce9cc1a4e", "b25c6e08-0dfd-5480-a0fe-e259ccffe382"] },
         { text: "Members of one household, the finest lines kept for the master", claims: ["f0e8fb69-c971-552b-9eb8-6c35102e83e8", "cbd56c0c-910e-500a-a5e2-368ffc5b873f"] },
-        { text: "The whole Ghadwa family", claims: ["c378a07c-3b5d-5386-a011-ca9c4eb926b0"] }
+        { text: "The whole Ghadwa family, by one account", claims: ["c378a07c-3b5d-5386-a011-ca9c4eb926b0"] }
       ]
     },
     {
@@ -124,6 +124,6 @@ export const workingRoundTheMonsoon: Trail = {
     { text: "The painting of pattachitra on palm leaf is a branch of its own and is left out.", claims: ["ec39461e-6836-591e-9011-e8dcc8c41647"] },
     { text: "The block printers who stop or slow for the rains have a trail to themselves.", claims: [] },
     { text: "Three far-apart places are joined by straight lines; the trail does not say how to travel between them.", claims: [] },
-    { text: "Two accounts differ on the gum added to the coating in the rains: one says it is increased by 5%, the other to 5%.", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "2c09e27c-2445-51d2-b3bf-8dbce910229d"] }
+    { text: "The trail does not settle how much gum goes into the coating in the rains. One account has it increased by 5%, another to 5%.", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "2c09e27c-2445-51d2-b3bf-8dbce910229d"] }
   ]
 };

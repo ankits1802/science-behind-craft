@@ -79,7 +79,7 @@ export const whatTheFireDoes: Trail = {
       cells: [
         { text: "Pond clay, with a slip of bark and leaves in one potter’s account", claims: ["b6014980-dda6-5e18-9511-ada403078d05", "8b9b0612-d219-4861-ace5-787faac71941"] },
         { text: "Quartz and glass, 40 parts to 7 in one family workshop’s dough", claims: ["d17e84b4-ee39-57d4-8a0a-3a968d0a6bde"] },
-        { text: "Silica sand and soda ash", claims: ["16599bcc-77e6-533f-86bb-3f8348dae5cf"] }
+        { text: "Silica sand and soda ash, by the GI journal of 2013", claims: ["16599bcc-77e6-533f-86bb-3f8348dae5cf"] }
       ]
     },
     {
@@ -87,7 +87,7 @@ export const whatTheFireDoes: Trail = {
       cells: [
         { text: "Cow dung", claims: ["abb5d206-e240-5c6e-b915-06272d3636d9"] },
         { text: "Wood and charcoal, in one account", claims: ["5a67d571-41a4-5bb2-b4ce-d6e382bfc826"] },
-        { text: "Natural gas, in most units by 2013", claims: ["a03f5545-d41f-50bb-ab68-107b7fa4fed3"] }
+        { text: "Natural gas in most units, by one 2013 account", claims: ["a03f5545-d41f-50bb-ab68-107b7fa4fed3"] }
       ]
     },
     {

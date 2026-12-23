@@ -80,32 +80,32 @@ export const wheelAndHeat: Trail = {
       ask: "What shapes the piece?",
       cells: [
         { text: "An emery wheel, one small stone at a time", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1"] },
-        { text: "A turning iron rod, with the thread of glass laid on it", claims: ["57e2282a-213d-5064-bfdd-12f53663b58a"] },
-        { text: "A lamp or a blowlamp, and a wooden bending tool", claims: ["dbf22725-80ac-5f2f-9ff7-231d9176ccae", "9ee05160-fa23-5c26-a437-b24596cf5a8d", "fe045b68-890d-5de0-a4e8-02886841fea5"] }
+        { text: "A turning iron rod, with the thread of glass laid on it, in an account of 2008", claims: ["57e2282a-213d-5064-bfdd-12f53663b58a"] },
+        { text: "A lamp or a blowlamp, and a wooden bending tool, by the GI journal of 2023", claims: ["dbf22725-80ac-5f2f-9ff7-231d9176ccae", "9ee05160-fa23-5c26-a437-b24596cf5a8d", "fe045b68-890d-5de0-a4e8-02886841fea5"] }
       ]
     },
     {
       ask: "Where does the colour come from?",
       cells: [
-        { text: "The stones themselves, chosen by their shades", claims: ["22c17098-88b5-5b43-bfbe-91e7df874444"] },
-        { text: "Coloured glass, or colour laid on the upper edge", claims: ["b174794c-f099-58e3-9c7e-aed8672eaeb8"] },
-        { text: "No colour at all in many of the patterns", claims: ["f5976630-6191-5cfd-b5f3-b35eab021ac5"] }
+        { text: "The stones themselves, chosen by their shades, by the GI journal of 2024", claims: ["22c17098-88b5-5b43-bfbe-91e7df874444"] },
+        { text: "Coloured glass, or colour laid on the upper edge, by the GI journal of 2013", claims: ["b174794c-f099-58e3-9c7e-aed8672eaeb8"] },
+        { text: "No colour at all in many of the patterns, by the GI journal of 2023", claims: ["f5976630-6191-5cfd-b5f3-b35eab021ac5"] }
       ]
     },
     {
       ask: "How are the parts joined?",
       cells: [
         { text: "Glue, with the stones fitted into carved grooves", claims: ["786eb00e-256f-5678-9df1-f334c6d36633", "e948191f-4b41-58e4-a9e0-6389f9f322df"] },
-        { text: "Two ends of glass, heated together", claims: ["f8e53ebb-849e-5ab1-ae7a-1636675c7565"] },
-        { text: "Small nails, adhesive and strips of cane", claims: ["f256ae49-660e-5424-a2a5-dd247ad4491a", "b2140d53-fc6e-5734-9069-e7b34e4bd220"] }
+        { text: "Two ends of glass, heated together, in an account of 2008", claims: ["f8e53ebb-849e-5ab1-ae7a-1636675c7565"] },
+        { text: "Small nails, adhesive and strips of cane, by the GI journal of 2023", claims: ["f256ae49-660e-5424-a2a5-dd247ad4491a", "b2140d53-fc6e-5734-9069-e7b34e4bd220"] }
       ]
     },
     {
       ask: "How is it finished?",
       cells: [
         { text: "Hand polished with powder on a moist cloth", claims: ["f011cc7e-27c7-54a5-b076-74cc759b7ffe"] },
-        { text: "Baked in trays on three levels of a muffle furnace", claims: ["eb34e04e-f4c0-5bb8-9c36-3ccf96478fc0", "6f729419-1b8c-56fe-8ad6-4c21546bec94"] },
-        { text: "Sanded and varnished", claims: ["1cb4992d-c889-5ecd-9ddc-547875f47e60"] }
+        { text: "Baked in trays on three levels of a muffle furnace, in an account of 2008", claims: ["eb34e04e-f4c0-5bb8-9c36-3ccf96478fc0", "6f729419-1b8c-56fe-8ad6-4c21546bec94"] },
+        { text: "Sanded and varnished, by the GI journal of 2023", claims: ["1cb4992d-c889-5ecd-9ddc-547875f47e60"] }
       ]
     },
     {

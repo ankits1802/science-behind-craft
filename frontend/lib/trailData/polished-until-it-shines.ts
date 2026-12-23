@@ -60,7 +60,7 @@ export const polishedUntilItShines: Trail = {
         from: "Channapatna-Toys-Dolls",
         said: [
           { text: "On the lathe a leaf spreads the lac and burnishes it; the mirror blank is polished with cloth for several days.", claims: ["6a5493ef-6d03-50d0-8397-53ea5234b862", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"] },
-          { text: "On wood the sheen comes from lac. Here it is the metal itself that shines, and one metallurgist found it hard enough to take a high polish without distortion.", claims: ["8b80f0c3-de99-5148-9d46-e8cd11c93df3", "f4da6749-3110-56a8-b51a-303eb63c82ad"] }
+          { text: "On wood the sheen comes from lac. Here it is the metal itself that shines, and Srinivasan found it hard enough to take a high polish without distortion.", claims: ["8b80f0c3-de99-5148-9d46-e8cd11c93df3", "f4da6749-3110-56a8-b51a-303eb63c82ad"] }
         ]
       },
       see: ["90ce88d1-c79d-5a77-b284-c06ce50c7139", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"],
@@ -80,7 +80,7 @@ export const polishedUntilItShines: Trail = {
     {
       ask: "What does the polishing?",
       cells: [
-        { text: "An emery or grinding stone, by hand", claims: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0"] },
+        { text: "An emery or grinding stone, worked by hand, by the GI journal of 2017", claims: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0"] },
         { text: "A screw pine leaf, on the turning wood", claims: ["6a5493ef-6d03-50d0-8397-53ea5234b862"] },
         { text: "Powder and oil on jute, in one account, then velvet", claims: ["8254c53f-e882-5578-992f-be2b24955541", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"] }
       ]
@@ -88,7 +88,7 @@ export const polishedUntilItShines: Trail = {
     {
       ask: "How long does it take?",
       cells: [
-        { text: "About a month for an idol, in one interview", claims: ["df60618d-82e8-4e56-bab6-d31922853f6e"] },
+        { text: "About a month for an idol, in one 2026 interview", claims: ["df60618d-82e8-4e56-bab6-d31922853f6e"] },
         { text: "Ten days to a month for the wood to season before any turning, by an FAO study of 1991", claims: ["6d053b71-5a03-548d-9e52-d71f6d4a0abe"] },
         { text: "Not less than 14 days for a dozen mirrors", claims: ["f2bacedf-db70-5876-90bb-93af4f319900"] }
       ]
@@ -96,9 +96,9 @@ export const polishedUntilItShines: Trail = {
     {
       ask: "What can go wrong?",
       cells: [
-        { text: "A broken stone sells for half its rate, say its carvers", claims: ["6aa67a4c-8a98-466d-b688-3b4ab96b60d1"] },
+        { text: "A broken stone's rate falls to half, its carvers said in 2026", claims: ["6aa67a4c-8a98-466d-b688-3b4ab96b60d1"] },
         { text: "A coloured lac stick hardens after a month, by an FAO study of 1991", claims: ["a2a73a0f-2577-53e6-b803-865076f48e74"] },
-        { text: "Often three castings for one sound mirror, in one artisan's account", claims: ["d8bbc8ca-09be-5477-ba81-d70ba2708f1c"] }
+        { text: "Often three castings for one sound mirror, as one artisan told a paper in 2009", claims: ["d8bbc8ca-09be-5477-ba81-d70ba2708f1c"] }
       ]
     },
     {

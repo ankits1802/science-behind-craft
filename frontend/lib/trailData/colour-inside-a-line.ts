@@ -81,7 +81,7 @@ export const colourInsideALine: Trail = {
       cells: [
         { text: "Old cotton cloth, pasted in layers", claims: ["f395c728-6b5f-5dc8-9aa8-b758aafc068a"] },
         { text: "Mud walls, and now cloth, paper and canvas", claims: ["598c0843-47a7-5df3-b0a7-edf792e1547c"] },
-        { text: "Mill cloth in pieces of 10 to 15 metres, by the GI application", claims: ["6ef695bf-bd43-5862-88c4-f73b805a8c57"] }
+        { text: "Mill cloth in pieces of 10 to 15 metres, by the GI application of 2008", claims: ["6ef695bf-bd43-5862-88c4-f73b805a8c57"] }
       ]
     },
     {
@@ -95,15 +95,15 @@ export const colourInsideALine: Trail = {
     {
       ask: "What draws the line",
       cells: [
-        { text: "A brush of hair tied to bamboo", claims: ["af74b5d9-1cfe-54ec-9ee4-36643f8ba1db"] },
+        { text: "A brush of hair tied to bamboo, in an account of 2005", claims: ["af74b5d9-1cfe-54ec-9ee4-36643f8ba1db"] },
         { text: "Bamboo splints, or now a nib", claims: ["c360d30e-f210-5315-ba77-80c0c309af3c", "30248c61-4c3c-5bd0-813b-16845b21792d"] },
-        { text: "A carved wooden block", claims: ["aa8b24ea-ff35-571c-93bb-b8a369b3cc7a"] }
+        { text: "A carved wooden block, by the GI application of 2008", claims: ["aa8b24ea-ff35-571c-93bb-b8a369b3cc7a"] }
       ]
     }
   ],
   leaves: [
     { text: "Srikalahasti’s kalamkari, painted entirely with pens, would belong to this idea and is not on the trail.", claims: ["25204bfb-9bb2-532d-9742-9f869bfd29b4"] },
     { text: "The trail does not settle where Mithila painting began. Its link with tantric culture, which some scholars suggest, is still debated.", claims: ["00bfae92-bd5c-509d-804d-225aa8dd259d"] },
-    { text: "Two accounts differ on the gum added to the coating in the rains: one says it is increased by 5%, the other to 5%.", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "2c09e27c-2445-51d2-b3bf-8dbce910229d"] }
+    { text: "Nor does it settle how much gum goes into the canvas coating in the rains. One account has it increased by 5%, another to 5%.", claims: ["183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "2c09e27c-2445-51d2-b3bf-8dbce910229d"] }
   ]
 };

@@ -51,7 +51,7 @@ export const kachchhKeepingOut: Trail = {
         { part: "look", title: "Peacocks, camels and borrowed light", claims: ["815482f3-8e26-5d4e-b769-1036e16d7df9", "3e6397eb-abf6-5e05-9620-f4bf2073b84e", "11acd7c2-bfbd-5557-b49d-20cb86fc77d3"] },
         { part: "place", title: "Round houses with small openings", claims: ["d3e8fd5c-3228-5fa9-90c6-10d1194c57af", "f4327dc1-2376-4b36-885a-9ebf34d2da04"] }
       ],
-      season: { claim: "ebdb6bd6-f086-54ea-bb3a-8babdf78dac7", tag: "After the monsoon replastering helps, says a 2025 study" },
+      season: { claim: "ebdb6bd6-f086-54ea-bb3a-8babdf78dac7", tag: "Replastering helps disinfect the house after the monsoon, by a 2025 study" },
       photo: { id: "46362741-86a7-5c77-8b37-d31b7db236dd", caption: "A circular panel of Kutch mud work, set with mirror and coloured glass." },
       detail: { id: "01e88ad1-7eec-5745-bd6a-0737a3feb993", caption: "A round bhunga under thatch at Khavda, in use as the post office." }
     },
@@ -97,9 +97,9 @@ export const kachchhKeepingOut: Trail = {
     {
       ask: "How long does it take?",
       cells: [
-        { text: "About 15 to 21 days for 15 to 16 stages, by the GI journal", claims: ["bd3a7650-0c02-5396-8303-5be039f3b339"] },
+        { text: "About 15 to 21 days for 15 to 16 stages, by the GI journal of 2023", claims: ["bd3a7650-0c02-5396-8303-5be039f3b339"] },
         { text: "Two to seven days for one piece, says the craft body AIACA", claims: ["b2d2d509-cee2-5ac2-b614-23a77b179a80"] },
-        { text: "Four to ninety days for the tying, by the GI application", claims: ["88ff122f-f47a-560c-a6f6-31332cedd61b"] }
+        { text: "Four to ninety days for the tying, by the GI application of 2023", claims: ["88ff122f-f47a-560c-a6f6-31332cedd61b"] }
       ]
     },
     {

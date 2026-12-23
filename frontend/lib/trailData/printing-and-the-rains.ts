@@ -14,7 +14,7 @@ export const printingAndTheRains: Trail = {
     { text: "In all three crafts the rains cut the work short.", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] }
   ],
   why: [
-    { text: "Three printed cloths, and in each craft the rains interrupt the work: block printing stops in Kachchh, dabu work in Rajasthan is not done in the rainy season, and there is very little printing at Bagh.", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] },
+    { text: "Three printed cloths, and in each craft the rains interrupt the work: block printing stops in Kachchh, dabu work is not done in the rainy season, and there is very little printing at Bagh.", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] },
     { text: "The reasons given differ. Ajrakh follows a long process of washing and open drying, dabu must dry properly before more is applied, and Bagh's printing depends heavily on water in all its stages.", claims: ["6ecd3dab-9cdd-5e23-9330-2399ee81cd46", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] },
     { text: "Each also needs water: for washing ajrakh, for rinsing the dabu out, and for the river stage at Bagh.", claims: ["6ecd3dab-9cdd-5e23-9330-2399ee81cd46", "c2251b91-0f40-5daf-9c1d-a7b7072b5fc4", "c54af482-cd1e-5b01-ac56-5ca50dd2c750"] }
   ],
@@ -46,7 +46,7 @@ export const printingAndTheRains: Trail = {
       },
       see: ["dcb2a9ef-1fd4-54ec-9f40-cebf1da366aa", "9a40b2ee-b239-5442-b10e-6a5bf34a921c"],
       tell: [
-        { part: "material", title: "In accounts of dabu elsewhere, pond mud, lime and gum", claims: ["da08681e-61ea-5632-bc5a-4e1c88cf69a1", "5651e2ea-0456-55cf-a7fe-d586d10fb025", "88fd55fd-c2cf-52b5-a15a-325093593ff3", "46bc1b6c-dc4c-5c42-8559-929f06946062"] },
+        { part: "material", title: "In other accounts of dabu, pond mud, lime and gum", claims: ["da08681e-61ea-5632-bc5a-4e1c88cf69a1", "5651e2ea-0456-55cf-a7fe-d586d10fb025", "88fd55fd-c2cf-52b5-a15a-325093593ff3", "46bc1b6c-dc4c-5c42-8559-929f06946062"] },
         { part: "makers", title: "Phetia and nangna, two kinds of the Akola area", claims: ["1d0a13a8-9fb3-5d7a-a510-800a4f8816fb", "a11f62aa-dea1-540d-87a0-c1311d8a33d9", "b5241d71-0c71-511f-986b-7c04760bad04"] },
         { part: "work", title: "Printed, dusted, dried, dyed and washed clean", claims: ["0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", "7aeefc8f-74aa-5f80-9673-959b35a32d37", "8718b8f3-d1d3-5a12-adbb-11b82931ab90", "c2251b91-0f40-5daf-9c1d-a7b7072b5fc4"] },
         { part: "look", title: "Pale shapes in a run of blues", claims: ["48cd82f9-f02d-572c-aabb-a0279d599fef", "9172be6a-8018-5a8d-92c9-2e050a4bbf24", "69209556-f9f8-52c5-b341-740e10005eb1"] },
@@ -82,23 +82,23 @@ export const printingAndTheRains: Trail = {
       ask: "What do the rains do?",
       cells: [
         { text: "Block printing stops", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8"] },
-        { text: "Dabu work is not done, writes one author on Rajasthan", claims: ["3a8dbd10-0b67-59eb-8606-c6432dc10806"] },
-        { text: "Very little is printed, and maize and other crops take over", claims: ["969a0b11-aa84-5d30-8c7d-e66852dfe61a"] }
+        { text: "Dabu work is not done, by an account of 2011", claims: ["3a8dbd10-0b67-59eb-8606-c6432dc10806"] },
+        { text: "Very little is printed, and maize and other crops take over, by a 2014 account", claims: ["969a0b11-aa84-5d30-8c7d-e66852dfe61a"] }
       ]
     },
     {
       ask: "What makes the white?",
       cells: [
         { text: "A printed resist of lime and gum", claims: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520"] },
-        { text: "A dabu resist, over the printed part or over the background", claims: ["48cd82f9-f02d-572c-aabb-a0279d599fef"] },
-        { text: "The base of the cloth, which is predominantly white", claims: ["efc97a55-58d2-5ed2-a170-350a64673ec2"] }
+        { text: "A dabu resist, over the printed part or over the background, by an account of 2011", claims: ["48cd82f9-f02d-572c-aabb-a0279d599fef"] },
+        { text: "The base of the cloth, predominantly white by the GI journal of 2015", claims: ["efc97a55-58d2-5ed2-a170-350a64673ec2"] }
       ]
     },
     {
       ask: "What goes in the pot?",
       cells: [
         { text: "Indigo, in a vat dug into the ground, and madder", claims: ["6b70f138-fea8-5f60-b970-db7107beb21f", "cc35c164-2e3d-5920-ba04-4a6cfecfc7e8"] },
-        { text: "Indigo, dipped and aired half a dozen times in one account", claims: ["18da2714-86a7-5abe-b0bb-3838d2205fbd"] },
+        { text: "Indigo, dipped and aired half a dozen times in an account of 2011", claims: ["18da2714-86a7-5abe-b0bb-3838d2205fbd"] },
         { text: "Dhavda flowers and alizarine, with the cloth boiled in them", claims: ["f2dac7cd-4171-5a64-a8c1-aeab41d310e4"] }
       ]
     },
@@ -106,7 +106,7 @@ export const printingAndTheRains: Trail = {
       ask: "Where do the blocks come from?",
       cells: [
         { text: "Pethapur, near Ahmadabad, from makers of the Gajjar community", claims: ["d8f0a7d6-0e77-521d-a18e-688b2489221a"] },
-        { text: "Local carpenters called batkare, by one account of Rajasthan", claims: ["27f549e9-0f1a-56b4-bcfe-4f619f2915fd"] },
+        { text: "Local carpenters called batkare, by a 2011 account of Rajasthan", claims: ["27f549e9-0f1a-56b4-bcfe-4f619f2915fd"] },
         { text: "Pethapur, Gandhinagar and Jaipur", claims: ["315e839a-e05a-5bb8-b389-306dfbf69c5a"] }
       ]
     }

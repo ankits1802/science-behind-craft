@@ -94,6 +94,14 @@ export type TrailView = {
   boundaryCaption: string | null;
 };
 
+export type TrailCoverView = Pick<TrailView, "slug" | "title" | "cover" | "totalKm"> & {
+  stops: { key: string; name: string; latitude: number; longitude: number }[];
+};
+
+export function coverOfTrail({ slug, title, cover, totalKm, stops }: TrailView): TrailCoverView {
+  return { slug, title, cover, totalKm, stops: stops.map((stop) => ({ key: stop.craft.slug, name: stop.town, latitude: stop.latitude, longitude: stop.longitude })) };
+}
+
 export type TrailReads = {
   points: readonly TrailPoint[];
   pages: ReadonlyMap<string, TrailPageRead | null>;

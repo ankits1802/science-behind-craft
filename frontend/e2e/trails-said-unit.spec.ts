@@ -6,7 +6,7 @@ import { coverLand, trailLand } from "@/lib/server/trailsLand";
 import { TOWNS } from "@/lib/trailPlaces";
 import { TRAILS, type Trail } from "@/lib/trails";
 import { badgeSpots, indexSources, kmRange, madeRows, seasonRows, trailLine, trailRows } from "@/lib/trailsIndex";
-import { trailView } from "@/lib/trailsView";
+import { coverOfTrail, trailView } from "@/lib/trailsView";
 
 import { long, named, reads, withdraw } from "./trailsReads";
 import { trailsFixture } from "./trailsSmokeApi";
@@ -70,6 +70,14 @@ test("the index says why to choose each trail, with its sources, and numbers loc
   }
   const listed = new Set(indexSources(views).map((source) => source.id));
   expect(listed).toEqual(new Set(views.flatMap((view) => view.choose.flatMap((line) => line.citations.map((citation) => citation.sourceId)))));
+});
+
+test("Explore's door is handed a trail's cover and none of its facts", () => {
+  const view = trailView(jaipur, reads(trailsFixture()))!;
+  const cover = coverOfTrail(view);
+  expect(Object.keys(cover).sort()).toEqual(["cover", "slug", "stops", "title", "totalKm"]);
+  expect(cover.stops.map((stop) => stop.name)).toEqual(view.stops.map((stop) => stop.town));
+  expect(JSON.stringify(cover)).not.toContain(view.why[0].text);
 });
 
 test("a reason to choose falls with a fact it rests on", () => {
