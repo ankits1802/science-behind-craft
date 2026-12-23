@@ -20,6 +20,10 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 | 2026-12-23 | INTEGRATION | not counted | not counted | Three lanes merged; 591 cited sentences, 107 sources (18 of them the kin pages'), 79 numbered figures, 41 scripts. Commit 2da2d879, run 51271517304: every hard gate passes |
 | 2026-12-23 | FIX ROUND 1 | not counted | not counted | The review's 6 must, 14 should and the small defects worked through. 20 chapters (chapter 10 folded into 9), 75 numbered figures, 591 cited sentences. Dark at 1440: run 51286056459. Final page commit b2f4febe: full run 51291424668, pressed run 51291460674. |
 
+## After round 2, 2026-12-23
+
+Round 2 passed (`review-round2.md`). Folded in, words and removals only: D1 (Fig. 46 points to Fig. 26), D2 (Fig. 66's caption gives both spellings of the name and says no source read says whether they are one person; so the figure now does speak to it), D3 (Fig. 66's dek cited, its second station marked as not named), D4 (the bowl's foot out of Fig. 58), D5 (Fig. 50 titled for its cards), D6 (Fig. 41's empty boxes out), D7 (Fig. 7 gives both spellings), D11 (Fig. 49's caption). Left: D8, no better open photograph in `img/`; the shorter forms of Rauf's name; D9, D10 and D12 to D17.
+
 ## Fix round 1, 2026-12-23
 
 **File numbers.** Chapter 10 (the tools) went into chapter 9, so every chapter file from `11-keeping.html` on is one number ahead of the chapter a reader sees. The names were left. Figure numbers below are the new ones.
