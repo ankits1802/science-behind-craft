@@ -76,16 +76,17 @@ The skill's phases, with its new loop (`.claude/skills/kalavigyan-craft-monograp
 
 ## Last corrections, 2026-12-24
 
-The citation data follows two Bidriware facts corrected by the release of merge f328b192: under La Niece, source 135, `50559522` now gives "p. 185, abstract" and `4d03f226` "p. 190", where both gave "line 1". No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
+The citation data follows the release of merge f328b192 and the quote re-check that followed it. No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
 
-- "How deep" (`5704d0a9`) was already corrected.
-- `--fetch` was run, and only those two facts were taken from it. It also brings these, not taken. They need a pass of their own, since quotes this page shows are no longer held:
-  - `98c4bb03` loses "This black beauty was awarded the GI tag in 2015."; its register quotes move from `fdfa07f5` to `7773777e`.
-  - `b65e3c7c` loses two quotes on sharp twigs (`bad6eeb4`, `a540dab5`).
-  - `d6c2bbc9` loses the quote on lacquer (`877415cd`).
-  - `33ca3bf8` loses the quote on mustard oil (`a540dab5`).
-  - `8e3256e9` loses the quote on mica-rich clay (`6040ec15`).
-  - `5704d0a9`: the same quotes in another order.
-  - Records `fdfa07f5`, `6040ec15` and `a540dab5` are gone, and `12e103cb` is merged into `5891911f`. `f2bb4333` goes from reliability C to A and `d3ee75f9` from A to B. The records `b0bd0604`, `abf73c67` and `bdacaf4c` have corrected titles, authors or years.
-  - The page would have 151 sources, not 153.
+- Under La Niece, source 135, `50559522` gives "p. 185, abstract" and `4d03f226` "p. 190", where both gave "line 1". "How deep" (`5704d0a9`) was already corrected; its quotes are in a new order.
+- `--fetch` was taken, except for five facts left as they were, because KalaVigyan still does not show quotes this page prints. Each fact is still shown, by its other quotes:
+  - `98c4bb03`: "This black beauty was awarded the GI tag in 2015." (`6040ec15`, NABARD, paragraph 3)
+  - `b65e3c7c`: "Black clay pottery from Uttar Pradesh is made in Nizamabad, in the Azamgarh area. Sharp twigs are used to make floral-patterned geometric grooves." (`bad6eeb4`, p. 594) and "Sharp twigs are skillfully used to create detailed geometric and floral patterns." (`a540dab5`, Swadesh Online, paragraph 7)
+  - `d6c2bbc9`: "While still hot from the kiln, lacquer is applied to the pottery to enhance its shine." (`877415cd`, paragraph 3)
+  - `33ca3bf8`: "To achieve a shiny surface and protect it from scratches, the objects are then buffed with mustard oil." (`a540dab5`, paragraph 7)
+  - `8e3256e9`: "Nizamabad, famed for its lustrous black pottery, is ideal for the pottery due to the presence of the mica-rich clay from the local ponds." (`6040ec15`, paragraph 1)
+- The next whole `--fetch` drops these quotes again unless they have come back.
+- `source-classes.json` gains La Niece's chapter, so that source 135 keeps its author and grade B, which came from the merged record.
+- In the source list, the titles of 10 and 76 follow their records. The page still has 153 sources, with the same numbers.
+- Every fact the page cites is shown by KalaVigyan with a quote.
 - The three unused colours from `frontend/app/tokens.css` were again left out of `index.html`.
