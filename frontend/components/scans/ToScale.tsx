@@ -1,5 +1,6 @@
 import { PieceCrop } from "@/components/scans/PieceCrop";
 import { everydayObject, widthCm, type Scan } from "@/lib/scans";
+import { sizeSentence } from "@/lib/scansSizes";
 
 const GAP_CM = 4;
 const LEAST_FRAME_CM = 40;
@@ -12,7 +13,7 @@ export function ToScale({ scan }: { scan: Scan }) {
   const share = (cm: number) => `${(cm / frame) * 100}%`;
   return (
     <figure className="m-0 grid gap-2" data-testid="to-scale">
-      <div role="img" aria-label={`${scan.name}, about ${scan.size.heightCm} cm tall, beside this: ${object.name}`} className="rounded-plate bg-rule p-4">
+      <div role="img" aria-label={`${scan.name}. ${sizeSentence(scan.size)}. Beside this: ${object.name}`} className="rounded-plate bg-rule p-4">
         <div className="mx-auto flex items-end justify-center border-b border-ink-3" style={{ maxWidth: `${frame * MOST_PX_PER_CM}px`, columnGap: share(GAP_CM) }}>
           <div className="shrink-0" style={{ width: share(pieceWidth) }}>
             <PieceCrop piece={scan} eager />

@@ -18,7 +18,7 @@ export default function ScansPage() {
           Pick a piece and put it on your own table through your phone’s camera. On any screen, turn it in 3D.
         </p>
         <p className="m-0 max-w-measure font-ui text-ui text-ink-3">
-          All are drawn to one scale, beside a bank card. The sizes are our estimates; the scans keep proportions, not measurements.
+          All are drawn to one scale, beside a bank card. A scan keeps a piece’s proportions, not its size, so each says where its figure comes from.
         </p>
       </header>
       <ScanShelf />

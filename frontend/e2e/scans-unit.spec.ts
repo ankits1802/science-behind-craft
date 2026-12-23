@@ -51,7 +51,7 @@ test("a craft is named only on the workshop's word, never where the list asks fo
 
 test("every estimate carries its range, its comparables with addresses and its reasoning", () => {
   for (const [piece, size] of Object.entries(SCAN_SIZES)) {
-    expect(size.basis, piece).toBe("ESTIMATED");
+    if (size.basis === "MEASURED") continue;
     expect(size.rangeCm[0], piece).toBeLessThanOrEqual(size.heightCm);
     expect(size.rangeCm[1], piece).toBeGreaterThanOrEqual(size.heightCm);
     expect(size.comparables.length, piece).toBeGreaterThan(0);

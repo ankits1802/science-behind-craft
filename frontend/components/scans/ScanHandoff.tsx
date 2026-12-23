@@ -6,6 +6,7 @@ import { arPiece, useHandoff } from "@/components/scans/useHandoff";
 import { Button } from "@/components/ui/button";
 import type { Scan } from "@/lib/scans";
 import type { ArSession } from "@/lib/scansKit";
+import { sizeSentence } from "@/lib/scansSizes";
 
 const NOTE = "m-0 font-ui text-ui text-ink-2";
 const REFUSED = "The camera did not open. Allow the camera for this site and try again.";
@@ -54,7 +55,7 @@ function Overlay({ scan, camera, root }: { scan: Scan; camera: CameraState; root
   return (
     <div ref={root} hidden={!camera.open} className="fixed inset-0 z-dialog flex flex-col items-center justify-between p-4">
       <p className="m-0 rounded-card bg-raised px-4 py-2 text-center font-ui text-ui text-ink-1">
-        About {scan.size.heightCm} cm tall, our estimate
+        {sizeSentence(scan.size)}
         <br />
         {camera.placed ? "Tap again to move it." : "Point at your table, then tap the ring."}
       </p>
