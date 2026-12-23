@@ -9,7 +9,7 @@ import { listedSourceNumbers } from "@/lib/citations";
 import { boolean, list, nullable, number, object, text, type Shape } from "@/lib/shape";
 import { CITIES, TOWNS, type Place } from "@/lib/trailPlaces";
 import type { Trail, TrailKind, TrailStop } from "@/lib/trails";
-import { heldRecord, saidAsks, saidLines, saidTelling, usedSources, type AskView, type CitedLine, type TellingView } from "@/lib/trailsSaid";
+import { citedSources, heldRecord, saidAsks, saidLines, saidTelling, usedSources, type AskView, type CitedLine, type TellingView } from "@/lib/trailsSaid";
 import type { Citation, SourceRef } from "@/lib/types";
 
 export const TRAILS_PATH = "/trails";
@@ -81,6 +81,9 @@ export type TrailView = {
   cities: Place[];
   states: { name: string; latitude: number; longitude: number }[];
   cover: TrailPicture | null;
+  made: readonly string[];
+  choose: CitedLine[];
+  chooseSources: SourceRef[];
   why: CitedLine[];
   stops: TrailStopView[];
   asks: AskView[];
@@ -225,6 +228,7 @@ export function trailView(trail: Trail, reads: TrailReads): TrailView | null {
   const placed = trail.stops.flatMap((stop, at) => placedStop(stop, at, trail.needsSeason === true, reads) ?? []);
   if (placed.length < MIN_STOPS) return null;
   const record = heldRecord(placed.map((one) => one.page));
+  const choose = saidLines(trail.choose, record.claims);
   const why = saidLines(trail.why, record.claims);
   const stops = walkedStops(placed, record.claims);
   const asks = saidAsks(trail.asks, placed.map((one) => one.at), record.claims);
@@ -239,6 +243,9 @@ export function trailView(trail: Trail, reads: TrailReads): TrailView | null {
     cities: trail.cities.map((key) => CITIES[key]),
     states: reads.points.filter((point) => point.key.startsWith(STATE_POINT)).map(({ name, latitude, longitude }) => ({ name, latitude, longitude })),
     cover: (stops.find((stop) => stop.craft.slug === trail.cover) ?? stops[0]).picture,
+    made: trail.made,
+    choose,
+    chooseSources: citedSources(choose, record.sources),
     why,
     stops,
     asks,

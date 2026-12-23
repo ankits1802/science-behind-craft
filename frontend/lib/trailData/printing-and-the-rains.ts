@@ -8,6 +8,11 @@ export const printingAndTheRains: Trail = {
   kind: "ideas",
   cities: ["ahmedabad", "indore"],
   needsSeason: true,
+  made: ["Cloth"],
+  choose: [
+    { text: "Choose it if you know block printing and want to compare: a cloth that can take 15 to 21 days, a mud paste printed over the design, and a cloth boiled with flowers.", claims: ["bd3a7650-0c02-5396-8303-5be039f3b339", "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", "f2dac7cd-4171-5a64-a8c1-aeab41d310e4"] },
+    { text: "At all three the rainy months cut the work short.", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] }
+  ],
   why: [
     { text: "Three printed cloths, and at each one the rains interrupt the work: block printing stops in Kachchh, dabu work waits in Rajasthan, and there is very little printing at Bagh.", claims: ["7310acd2-7f3f-5bba-b69b-a2d05ecdf4a8", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "969a0b11-aa84-5d30-8c7d-e66852dfe61a"] },
     { text: "Each needs what a wet season takes away: ajrakh is dried in the open, dabu must dry properly before more is applied, and Bagh cloth is dried in the sun for hours.", claims: ["6ecd3dab-9cdd-5e23-9330-2399ee81cd46", "3a8dbd10-0b67-59eb-8606-c6432dc10806", "745db08b-edea-5c96-a809-731bf224cda1"] },

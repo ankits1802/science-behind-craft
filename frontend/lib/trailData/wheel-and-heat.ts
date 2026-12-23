@@ -7,6 +7,11 @@ export const wheelAndHeat: Trail = {
   cover: "Agra-Marble-Inlay",
   kind: "ideas",
   cities: ["delhi", "lucknow"],
+  made: ["Stone", "Glass", "Cane and bamboo"],
+  choose: [
+    { text: "Choose it for how things are shaped: stone slivers held to an emery wheel, glass wound on a turning rod, and cane bent over a flame.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "57e2282a-213d-5064-bfdd-12f53663b58a", "ea9cfc86-03c6-5ec7-b481-9d62684b11cb"] },
+    { text: "It does not look away from the cost of the work to the people who do it.", claims: ["5da27796-86a0-4aa6-b339-733ee049beab", "cad2bda9-5e21-5a7e-899a-0b6afae8c22a"] }
+  ],
   why: [
     { text: "Two tools run through these three crafts: a turning wheel, which shapes the stones at Agra and cuts the grooves in Firozabad's bangles, and heat, which melts the glass and bends the cane.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "21df0b91-5898-5cd7-9964-e143f69feedd", "2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "9ee05160-fa23-5c26-a437-b24596cf5a8d"] },
     { text: "In each, a stiff material has to be made to follow a curve: stone ground piece by piece, glass wound while it is soft, bamboo heated until it is easy to bend.", claims: ["5d8f2ca5-b289-5e2c-83ca-ca6237fc0cc1", "f526f046-ed7c-5058-b4cb-e8db76e063fc", "57e2282a-213d-5064-bfdd-12f53663b58a", "dbf22725-80ac-5f2f-9ff7-231d9176ccae"] },

@@ -45,8 +45,12 @@ export function saidAsks(asks: readonly TrailAsk[], stops: readonly number[], cl
   });
 }
 
+export function citedSources(lines: readonly { citations: Citation[] }[], sources: ReadonlyMap<string, SourceRef>): SourceRef[] {
+  const cited = lines.flatMap((line) => line.citations);
+  return [...new Set(cited.map((citation) => citation.sourceId))].flatMap((id) => sources.get(id) ?? []);
+}
+
 export function usedSources({ why, stops, asks, leaves }: Said, sources: ReadonlyMap<string, SourceRef>): SourceRef[] {
   const walked = stops.flatMap((stop) => [...(stop.change?.said ?? []), ...stop.see, ...stop.tell.flatMap((telling) => telling.claims), ...(stop.season ? [stop.season.claim] : [])]);
-  const cited = [...why, ...walked, ...asks.flatMap((ask) => ask.cells), ...leaves].flatMap((line) => line.citations);
-  return [...new Set(cited.map((citation) => citation.sourceId))].flatMap((id) => sources.get(id) ?? []);
+  return citedSources([...why, ...walked, ...asks.flatMap((ask) => ask.cells), ...leaves], sources);
 }

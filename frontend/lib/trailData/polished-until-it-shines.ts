@@ -7,6 +7,11 @@ export const polishedUntilItShines: Trail = {
   cover: "Aranmula-Kannadi",
   kind: "ideas",
   cities: ["chennai", "bengaluru", "kochi"],
+  made: ["Stone", "Wood", "Metal"],
+  choose: [
+    { text: "Choose it for the last stage of making: an idol rubbed by hand, a toy burnished with a leaf, and a metal disc polished into a mirror.", claims: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0", "6a5493ef-6d03-50d0-8397-53ea5234b862", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"] },
+    { text: "It ends with a mirror that has no glass in it.", claims: ["22c2b7e6-fd45-52ce-b846-c997770d76c7"] }
+  ],
   why: [
     { text: "At each stop a surface is rubbed until it changes: an idol is polished with an emery or grinding stone, a toy is burnished with a leaf, and a metal disc is polished until it reflects.", claims: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0", "6a5493ef-6d03-50d0-8397-53ea5234b862", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"] },
     { text: "The abrasive is different every time, and so is the pace, from hand work described as gruelling, to a lathe that does the turning, to several days with cloth.", claims: ["6fe6f922-206c-5418-ad0f-b1dd9432c3c0", "6a5493ef-6d03-50d0-8397-53ea5234b862", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"] },

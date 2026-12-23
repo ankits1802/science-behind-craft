@@ -33,6 +33,8 @@ export type Trail = {
   kind: TrailKind;
   cities: readonly CityKey[];
   needsSeason?: true;
+  made: readonly string[];
+  choose: readonly Cited[];
   why: readonly Cited[];
   stops: readonly TrailStop[];
   asks: readonly TrailAsk[];

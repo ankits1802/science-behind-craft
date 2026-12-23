@@ -80,7 +80,7 @@ export function TrailLeaves({ view }: { view: TrailView }) {
       <h2 id={`${LEAVES}-h`} className="font-headline text-h2 text-ink-1">
         What this trail leaves out
       </h2>
-      <TrailLines lines={view.leaves} className="max-w-measure" />
+      <TrailLines lines={view.leaves} className="text-body max-w-measure" />
     </section>
   ) : null;
 }

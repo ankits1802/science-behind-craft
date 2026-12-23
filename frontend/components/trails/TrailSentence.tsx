@@ -12,9 +12,9 @@ export function TrailSentence({ claim, className }: { claim: TrailClaim; classNa
   );
 }
 
-export function TrailLines({ lines, className }: { lines: readonly CitedLine[]; className?: string }) {
+export function TrailLines({ lines, className = "text-body" }: { lines: readonly CitedLine[]; className?: string }) {
   return (
-    <p className={cn("font-reading text-body text-ink-1", className)}>
+    <p className={cn("font-reading text-ink-1", className)}>
       {lines.map((line, index) => (
         <span key={line.text} className="kv-sentence" data-cite-host="" data-testid="trail-line">
           {index > 0 ? " " : null}

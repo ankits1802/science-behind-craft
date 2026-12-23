@@ -7,6 +7,11 @@ export const kachchhKeepingOut: Trail = {
   cover: "Mud-Mirror-Work-Lippon-Painting",
   kind: "local",
   cities: ["bhuj"],
+  made: ["Cloth", "Houses"],
+  choose: [
+    { text: "Choose it for three ways of putting up a barrier: a printed paste, a plastered wall and a tied thread.", claims: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520", "89f39bd1-96b5-51a6-8b04-21f3b16be08d", "552a8945-3901-5532-90a3-2575ccb06547"] },
+    { text: "It also shows what a lost river did to a printing village.", claims: ["c755d30c-02be-521c-9fbd-953de272487b", "9720923b-d389-57fa-9568-c1305a60aa20", "5b0a469f-e20c-57e2-a805-eecbbea5edd7"] }
+  ],
   why: [
     { text: "Each craft here puts up a barrier: a paste of lime and gum on ajrakh, a coat of clay and dung on a wall, a tight thread on bandhani.", claims: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520", "2495dd1a-c4bb-5fe6-8815-f06fa63067ca", "552a8945-3901-5532-90a3-2575ccb06547"] },
     { text: "The two cloths are mainly the work of one community, the Khatris, a caste of dyers and block printers.", claims: ["f2e2e3e9-4136-5d5e-ad9f-02b8a405f8cf", "68e1cd5c-9be4-5356-bffd-0010bd505aae", "625fa514-5011-52bb-885d-4c64ebaf4bc3"] },

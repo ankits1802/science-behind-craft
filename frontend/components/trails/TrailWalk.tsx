@@ -64,7 +64,7 @@ export function TrailWalk({ view, land, lead }: { view: TrailView; land: TrailLa
               <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} />
             </div>
           </div>
-          <TrailKey view={view} land={land} className="kv-trail-key-beside" />
+          <TrailKey view={view} land={land} seen={land.views[shown + 1]} className="kv-trail-key-beside" />
         </div>
       </div>
       <TrailWhy view={view} />
@@ -81,7 +81,7 @@ export function TrailWalk({ view, land, lead }: { view: TrailView; land: TrailLa
           </li>
         ))}
       </ol>
-      <TrailKey view={view} land={land} className="kv-trail-key-after" />
+      <TrailKey view={view} land={land} seen={land.seen} className="kv-trail-key-after" />
     </section>
   );
 }

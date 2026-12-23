@@ -8,6 +8,11 @@ export const workingRoundTheMonsoon: Trail = {
   kind: "ideas",
   cities: ["kolkata", "raipur"],
   needsSeason: true,
+  made: ["Clay figures", "Painting", "Metal"],
+  choose: [
+    { text: "Choose it for variety: small clay people, a painting on layers of old cloth, and brass figures shaped first in wax.", claims: ["2c119802-9a95-5ddb-b813-eb001a11fec6", "f395c728-6b5f-5dc8-9aa8-b758aafc068a", "47582abb-a06f-55c2-a9b7-4b0b2c4e1443"] },
+    { text: "What joins them is damp air, and what each maker does about it.", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605", "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "cb5f9b57-ab8e-581d-9a81-967d7493ddab"] }
+  ],
   why: [
     { text: "Three crafts, and three answers to the rain: a drying chamber is recommended for Ghurni's dolls, more gum goes into the coating of an Odisha canvas, and in Bastar most casting families turn to farming.", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605", "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "cb5f9b57-ab8e-581d-9a81-967d7493ddab"] },
     { text: "All three begin with something that must dry before the next step: a clay model, a glued canvas, and the clay core of a brass figure.", claims: ["5d503139-705e-558d-be5e-f267d50e7b61", "e920e5dc-fae6-5b44-8cc4-74ecf71e29f2", "c8a447a1-455a-5fa5-98ee-1d2616204aaf"] },

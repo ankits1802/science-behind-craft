@@ -4,18 +4,26 @@ import { DatasetCredit } from "@/components/DatasetCredit";
 import { MapSourceLine } from "@/components/map/MapSourceLine";
 import { GROUND_DATASETS, groundSteps } from "@/lib/trailsGround";
 import { PLACE_SOURCES } from "@/lib/trailPlaces";
-import type { TrailLand } from "@/lib/trailsLandView";
+import type { LandSeen, TrailLand } from "@/lib/trailsLandView";
 import type { TrailView } from "@/lib/trailsView";
 import { cn } from "@/lib/utils";
 
 const RIVER_EXTRA = { key: "rivers", label: "Rivers and streams", fill: "var(--map-river)" };
 const RANN_EXTRA = { key: "salt", label: "Salt flat: the Great and Little Rann", fill: "var(--map-salt)", edge: "var(--map-salt-hatch)", dashed: true };
 
-export function TrailKey({ view, land, className }: { view: TrailView; land: TrailLand; className?: string }) {
+export function landKey(seen: LandSeen) {
+  return {
+    steps: reliefSteps().filter((_, at) => seen.classes.includes(at)),
+    extras: [...(seen.salt ? [RANN_EXTRA] : []), ...(seen.foreign ? [FOREIGN_EXTRA] : []), ...(seen.sea ? [WATER_EXTRA] : [])]
+  };
+}
+
+export function TrailKey({ view, land, seen, className }: { view: TrailView; land: TrailLand; seen: LandSeen; className?: string }) {
   const { ground, still } = land;
-  const steps = ground ? groundSteps(ground) : reliefSteps().filter((_, at) => still.relief?.[at]);
+  const key = landKey(seen);
+  const steps = ground ? groundSteps(ground) : key.steps;
   const waters = ground && (still.waters || still.rivers?.length) ? [RIVER_EXTRA] : [];
-  const extras = [...waters, ...(land.salt ? [RANN_EXTRA] : []), ...(still.neighbours ? [FOREIGN_EXTRA] : []), ...(!ground || ground.sea ? [WATER_EXTRA] : [])];
+  const extras = [...waters, ...key.extras];
   return (
     <div className={cn("min-w-0 content-start gap-3 font-ui text-caption text-ink-3", className)} data-testid="trail-key">
       <p>

@@ -7,6 +7,11 @@ export const jaipurInTheSun: Trail = {
   cover: "Bagru-Hand-Block-Print",
   kind: "local",
   cities: [],
+  made: ["Cloth", "Pottery"],
+  choose: [
+    { text: "Choose it to see one sun do three jobs: drying a glaze, whitening cotton, and drying the mud that keeps a dye off.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "8461eb35-27a5-52c2-af23-c3b342ad5fbc"] },
+    { text: "Its pottery is not made of clay in the usual way, for the dough is mostly ground quartz.", claims: ["fd9035ea-bd0b-576a-8fb9-dd6885bba1ed"] }
+  ],
   why: [
     { text: "Each of these three crafts has a step that waits for the sun: glazed pottery is set in it to dry, Sanganer's cloth is bleached white in it, and Bagru's mud-printed cloth is left in it before the indigo.", claims: ["60036253-ab41-5260-84d6-6ebbe2e34e11", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "8461eb35-27a5-52c2-af23-c3b342ad5fbc"] },
     { text: "The two printing towns share a community as well, for the printers of both are Chhipas.", claims: ["5c9867b9-1574-585b-8ffe-51a1e17b34ff", "3616371d-dc7e-5baa-b480-ccb198578db0"] },
