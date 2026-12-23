@@ -1,14 +1,133 @@
-<section class="kv-ch" id="tools" data-stub data-label="A file's second life" data-rail="Tools" aria-labelledby="tools-h">
+<section class="kv-ch" id="tools" data-label="A file’s second life" data-rail="Tools" aria-labelledby="tools-h">
+<style>
+#tools .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#tools .kv-pick button { min-height: var(--target); }
+#tools .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#tools [hidden] { display: none; }
+#tools .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tools .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#tools .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#tools .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#tools .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#tools .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#tools .m-alloy { fill: var(--dye-bidri-white); } #tools .m-black { fill: var(--dye-bidri-black); } #tools .m-silver { fill: var(--dye-bidri-silver); } #tools .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #tools .m-brass { fill: var(--dye-bdr-brass); } #tools .m-copper { fill: var(--dye-bdr-copper); } #tools .m-cup { fill: var(--dye-bdr-cuprite); } #tools .m-earth { fill: var(--dye-bdr-earth); } #tools .m-bath { fill: var(--dye-bdr-bath); } #tools .m-lead { fill: var(--dye-bdr-lead); } #tools .m-card { fill: var(--dye-bdr-card); }
+#tools svg[data-fit] .on-card { fill: var(--dye-bdr-ink); }
+#tools svg[data-fit] .on-card2 { fill: var(--dye-bdr-ink-2); }
+#tools .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#tools .an a, #tools .chart-dek a, #tools .fig-cap a, #tools .t-lede a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#tools .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#tools .ak { font: 600 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#tools .cardp .s .kcite, #tools .cardp .kcite { color: var(--dye-bdr-ink); }
+#tools .cardp { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); border-radius: var(--radius-plate); }
+#tools .fig-body > * + * { margin-top: var(--space-5); }
+@media print { #tools .kv-pick, #tools input[type="range"] { display: none; } }
+#fig-kit .kt { display: grid; gap: var(--space-5); }
+#fig-kit .kt-l { padding: var(--space-3) var(--space-4); }
+#fig-kit .kt-l li + li { border-top: 1px solid var(--dye-bdr-lead); }
+#fig-kit .kt-b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-4); width: 100%; min-height: var(--target); padding: 6px 0; border: 0; background: none; color: var(--dye-bdr-ink); text-align: start; cursor: pointer; }
+#fig-kit .kt-b:disabled { cursor: default; }
+#fig-kit .kt-n { font: 480 calc(1rem * var(--p))/1.12 var(--font-headline); letter-spacing: -0.01em; }
+#fig-kit .kt-p { font: 600 var(--text-label)/1.3 var(--font-ui); font-variant-numeric: tabular-nums; }
+#fig-kit .kt-b[aria-pressed="false"] .kt-n { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--dye-bdr-ink-2); }
+#fig-kit .kt-s { display: grid; gap: var(--space-3); align-content: center; }
+#fig-kit .kt-t { font: 480 var(--text-title)/1.05 var(--font-headline); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#fig-kit .kt-bar { height: 22px; border: 2px solid var(--dye-bdr-line); }
+#fig-kit .kt-bar i { display: block; height: 100%; width: var(--w); background: var(--dye-bdr-line); }
+#fig-kit .wx { display: grid; gap: var(--space-4); }
+#fig-kit .wx-b { display: flex; margin-top: var(--space-2); border: 2px solid var(--dye-bdr-card); }
+#fig-kit .wx-b span { flex: var(--g) 0 0; min-width: 0; display: grid; gap: 2px; padding: 12px 6px; background: var(--dye-bidri-black); color: var(--photo-ink-1); font: 500 var(--text-caption)/1.2 var(--font-ui); }
+#fig-kit .wx-b span + span { border-inline-start: 2px solid var(--dye-bdr-card); }
+#fig-kit .wx-b b { font-weight: 600; }
+#fig-kit .wx-b .wx-d { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); }
+#fig-kit .wx-b .wx-o { background: var(--dye-bdr-brass); color: var(--dye-bdr-ink); }
+#fig-kalams .kl { display: grid; gap: var(--space-5); }
+#fig-kalams .tbk { fill: color-mix(in srgb, var(--dye-bidri-black) 86%, var(--dye-bidri-white)); stroke: var(--dye-bdr-card); stroke-width: 5; }
+#fig-kalams .kl-p .ah { margin-top: var(--space-3); }
+#fig-kalams .hairl, #fig-kalams [data-tool="draw"] .a { fill: none; stroke: var(--dye-bidri-white); stroke-width: 1.6; }
+#fig-kalams .grv, #fig-kalams [data-tool="cut"] .a { fill: none; stroke: var(--dye-bidri-white); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kalams .grs, #fig-kalams [data-tool="cut"] .b { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transform: translate(-2px, 3px); }
+#fig-kalams .wir, #fig-kalams [data-tool="flat"] .a { fill: none; stroke: color-mix(in srgb, var(--dye-bidri-silver) 50%, var(--photo-ink-1)); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kalams .den, #fig-kalams [data-tool="flat"] .b { fill: none; stroke: var(--dye-bdr-lead); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0.1 14; }
+#fig-kalams [data-tool="draw"] .b { fill: none; }
+#fig-kalams.mine .kl-m { opacity: 0; }
+#fig-kalams.mine .kl-p svg { touch-action: none; cursor: crosshair; }
+#fig-file-life .stl { fill: var(--dye-bdr-lead); stroke: var(--dye-bdr-line); stroke-width: 2; stroke-linejoin: round; }
+#fig-file-life .tth { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.6; }
+#fig-file-life .faint { stroke: var(--dye-bdr-card); stroke-width: 2; }
+#fig-file-life .brt { fill: var(--dye-bdr-card); stroke: var(--dye-bdr-line); stroke-width: 1.4; }
+#fig-file-life .v-w { display: none; }
+@media (min-width: 768px) {
+#fig-kit .kt { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); }
+#fig-kit .wx { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+#fig-kalams .kl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+#fig-file-life .v-w { display: block; }
+#fig-file-life .v-n { display: none; }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="tools-h">A file's second life</h2>
+<h2 class="t-h2" id="tools-h">The cheapest tool draws the flower</h2>
+<p class="t-lede">Bidri is made with a vice, a drill, a grinder and a handful of steel points. The points were cheap, wore out, and were made again from other tools.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-kit" aria-labelledby="fig-kit-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-kit-t">A workshop’s tools, priced in 1962</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-kalams" aria-labelledby="fig-kalams-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-kalams-t">Three pens of steel</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-file-life" aria-labelledby="fig-file-life-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-file-life-t">One month a file, then a chisel</h3></figcaption></figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-kit" data-script="/monographs/bidriware/figures/fig-kit.js" data-facts="186c9cd5 8fcdebf6 0b4acd13 1c815745 07ae95c5 3183d43c" aria-labelledby="fig-kit-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kit-t">A workshop’s tools, priced in 1962</h3>
+<p class="chart-dek">Each name is set at a size that follows its price. The twelve chisels that draw every flower are among the cheapest things on the list.</p>
+</figcaption>
+<div class="fig-body"><div class="kt"><ul class="kt-l cardp"><li style="--p:3.50"><button type="button" class="kt-b" data-lo="12" data-hi="60" aria-pressed="true" disabled><span class="kt-n">Vice</span><span class="kt-p">Rs 12 to 60</span></button></li><li style="--p:2.61"><button type="button" class="kt-b" data-lo="25" data-hi="25" aria-pressed="true" disabled><span class="kt-n">Grinder</span><span class="kt-p">Rs 25</span></button></li><li style="--p:2.37"><button type="button" class="kt-b" data-lo="1.5" data-hi="18" aria-pressed="true" disabled><span class="kt-n">File</span><span class="kt-p">Rs 1.50 to 18</span></button></li><li style="--p:2.21"><button type="button" class="kt-b" data-lo="14" data-hi="14" aria-pressed="true" disabled><span class="kt-n">Hand drill</span><span class="kt-p">Rs 14</span></button></li><li style="--p:1.72"><button type="button" class="kt-b" data-lo="5" data-hi="5" aria-pressed="true" disabled><span class="kt-n">Wire-drawing scale</span><span class="kt-p">Rs 5</span></button></li><li style="--p:1.65"><button type="button" class="kt-b" data-lo="4" data-hi="4" aria-pressed="true" disabled><span class="kt-n">Scraper</span><span class="kt-p">Rs 4</span></button></li><li style="--p:1.65"><button type="button" class="kt-b" data-lo="4" data-hi="4" aria-pressed="true" disabled><span class="kt-n">A dozen chisels</span><span class="kt-p">Rs 4</span></button></li></ul>
+<div class="kt-s"><p class="ah">All seven lines</p><p class="kt-t" data-total>Rs 65.50 to 130</p><div class="kt-bar" role="img" aria-label="Seven lines come to 65.50 to 130 rupees of a whole kit of about 1,000 rupees."><i data-bar style="--w:13.0%"></i></div><p class="ak">of about Rs 1,000</p>
+<p class="an"><span class="s" data-src="1c815745">The tools of each of Hyderabad’s two co-operative societies were put at about Rs 1,000 in all.</span></p>
+<p class="an"><span class="s" data-src="186c9cd5">A stock report of January 1962 gives the drill, the scraper, the wire-drawing scale and the dozen chisels their prices.</span> <span class="s" data-src="8fcdebf6">The vice and the grinder stand in the same report.</span></p></div></div>
+<div class="wx"><div><p class="ah">The wax that holds the work</p><div class="wx-b" role="img" aria-label="Wax 250 grams, resin 250 grams, wood ash 100 grams, oil 100 grams."><span style="--g:250">wax<b>250 g</b></span><span style="--g:250">resin<b>250 g</b></span><span class="wx-d" style="--g:100">ash<b>100 g</b></span><span class="wx-o" style="--g:100">oil<b>100 g</b></span></div></div>
+<p class="an"><span class="s" data-src="07ae95c5">Boiled together, these make the setting wax that keeps a piece from breaking while it is engraved and the silver is set.</span></p></div>
+<div class="fig-notes"><div class="keep"><h4>From another town</h4><p><span class="s" data-src="3183d43c">The crucibles came to Hyderabad from Rajahmundry.</span></p></div><div class="keep"><h4>Seen at work</h4><p>Chisel, hammer, wire and wax lie on the bench in <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a>; no open photograph of a whole kit was found.</p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Totals are computed. The report lists more tools than the lines quoted here, and the file’s price comes from the monograph’s own text, not from the report.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-kalams" data-script="/monographs/bidriware/figures/fig-kalams.js" data-facts="ba123671 123302a4 de0f4532 1bbc056a" aria-labelledby="fig-kalams-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kalams-t">Three pens of steel</h3>
+<p class="chart-dek">A tool is known by its mark. The same stroke, made three times on the passing black.</p>
+</figcaption>
+<div class="fig-body"><div class="kl"><div class="kl-p" data-tool="draw"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-draw-st fig-kalams-draw-sd"><title id="fig-kalams-draw-st">The drawing kalam’s mark</title><desc id="fig-kalams-draw-sd">One hair-thin pale line on black.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="hairl" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The drawing kalam</p><p class="an"><span class="s" data-src="ba123671">Its end is as sharp as a needle, to sketch the design; a second pen, the chilne-ki-kalam, is a chisel for chasing.</span></p></div>
+<div class="kl-p" data-tool="cut"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-cut-st fig-kalams-cut-sd"><title id="fig-kalams-cut-st">The cutting kalam’s mark</title><desc id="fig-kalams-cut-sd">A broad pale groove with one shaded inner wall.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="grv" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="grs" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The cutting kalam</p><p class="an"><span class="s" data-src="123302a4">Workers rub its tip on a whetstone into the shape of a lion’s face, and it cuts a little more on the inside of the line.</span></p></div>
+<div class="kl-p" data-tool="flat"><svg viewBox="0 0 240 170" data-fit role="img" aria-labelledby="fig-kalams-flat-st fig-kalams-flat-sd"><title id="fig-kalams-flat-st">The flat chisel’s work</title><desc id="fig-kalams-flat-sd">The groove is filled with a bright wire that carries small round dents.</desc><rect class="tbk" width="240" height="170"/><g class="kl-m"><path class="grv" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="wir" d="M22 118C52 30 92 40 112 86S172 150 216 52"/><path class="den" d="M22 118C52 30 92 40 112 86S172 150 216 52"/></g><path class="kl-y a" d=""/><path class="kl-y b" d=""/></svg><p class="ah">The flat chisel</p><p class="an">It cuts nothing: it holds the wire while the hammer drives it home, as in <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a>.</p></div></div>
+<div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="clear">Clear the pads and draw</button><button class="kv-btn sm" type="button" data-a="back">Show the three marks</button></div>
+<p class="an"><span class="s" data-src="de0f4532">For munauwatkari, chased work, there are two more: a U-shaped chisel and a flat-headed one, unlike the everyday kind.</span></p></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The marks are drawn at large scale from the words; none is measured. The flat chisel stands on a real tile in the bench chapter.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-file-life" data-facts="0b4acd13" aria-labelledby="fig-file-life-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-file-life-t">One month a file, then a chisel</h3>
+<p class="chart-dek"><span class="s" data-src="0b4acd13">A file lasted about a month and cost Rs 1.50 to 18; once used up, it was made into scrapers and chisels.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 292" data-fit class="v-n" role="img" aria-labelledby="fig-file-life-n-st fig-file-life-n-sd"><title id="fig-file-life-n-st">One bar of steel through its two lives</title><desc id="fig-file-life-n-sd">A new file with deep teeth; the same file with its teeth worn flat after about a month; then two short tools ground from it, a scraper with a broad edge and a chisel with a narrow one.</desc><g transform="translate(8 -20)"><path class="stl" d="M0 44H260L300 50V54L260 60H0Z"/><path class="tth" d="M6 58L11 46M11 58L6 46M12 58L17 46M17 58L12 46M18 58L23 46M23 58L18 46M24 58L29 46M29 58L24 46M30 58L35 46M35 58L30 46M36 58L41 46M41 58L36 46M42 58L47 46M47 58L42 46M48 58L53 46M53 58L48 46M54 58L59 46M59 58L54 46M60 58L65 46M65 58L60 46M66 58L71 46M71 58L66 46M72 58L77 46M77 58L72 46M78 58L83 46M83 58L78 46M84 58L89 46M89 58L84 46M90 58L95 46M95 58L90 46M96 58L101 46M101 58L96 46M102 58L107 46M107 58L102 46M108 58L113 46M113 58L108 46M114 58L119 46M119 58L114 46M120 58L125 46M125 58L120 46M126 58L131 46M131 58L126 46M132 58L137 46M137 58L132 46M138 58L143 46M143 58L138 46M144 58L149 46M149 58L144 46M150 58L155 46M155 58L150 46M156 58L161 46M161 58L156 46M162 58L167 46M167 58L162 46M168 58L173 46M173 58L168 46M174 58L179 46M179 58L174 46M180 58L185 46M185 58L180 46M186 58L191 46M191 58L186 46M192 58L197 46M197 58L192 46M198 58L203 46M203 58L198 46M204 58L209 46M209 58L204 46M210 58L215 46M215 58L210 46M216 58L221 46M221 58L216 46M222 58L227 46M227 58L222 46M228 58L233 46M233 58L228 46M234 58L239 46M239 58L234 46M240 58L245 46M245 58L240 46M246 58L251 46M251 58L246 46"/></g><text class="lab strong" x="8" y="62">A new file</text><path class="ln" d="M160 72V102M152 94L160 102L168 94"/><text class="lab" x="176" y="92">about a month of filing</text><g transform="translate(8 72)"><path class="stl" d="M0 44H260L300 50V54L260 60H0Z"/><path class="tth faint" d="M6 57L11 47M28 57L33 47M50 57L55 47M72 57L77 47M94 57L99 47M116 57L121 47M138 57L143 47M160 57L165 47M182 57L187 47M204 57L209 47M226 57L231 47"/></g><text class="lab strong" x="8" y="154">Its teeth are gone</text><path class="ln" d="M160 164V194M152 186L160 194L168 186"/><text class="lab" x="176" y="184">to the grindstone</text><g transform="translate(14 196)"><path class="stl" d="M0 20H96L112 14V46L96 40H0Z"/><path class="brt" d="M104 17L112 14V46L104 43Z"/><path class="stl" d="M0 66H92L118 73V77L92 84H0Z"/><path class="brt" d="M104 69L118 73V77L104 81Z"/></g><text class="lab strong" x="150" y="230">a scraper</text><text class="lab strong" x="150" y="276">a chisel</text></svg>
+<svg viewBox="0 0 990 150" data-fit class="v-w" role="img" aria-labelledby="fig-file-life-w-st fig-file-life-w-sd"><title id="fig-file-life-w-st">One bar of steel through its two lives</title><desc id="fig-file-life-w-sd">A new file with deep teeth; the same file with its teeth worn flat after about a month; then two short tools ground from it, a scraper with a broad edge and a chisel with a narrow one.</desc><g transform="translate(8 14)"><path class="stl" d="M0 44H260L300 50V54L260 60H0Z"/><path class="tth" d="M6 58L11 46M11 58L6 46M12 58L17 46M17 58L12 46M18 58L23 46M23 58L18 46M24 58L29 46M29 58L24 46M30 58L35 46M35 58L30 46M36 58L41 46M41 58L36 46M42 58L47 46M47 58L42 46M48 58L53 46M53 58L48 46M54 58L59 46M59 58L54 46M60 58L65 46M65 58L60 46M66 58L71 46M71 58L66 46M72 58L77 46M77 58L72 46M78 58L83 46M83 58L78 46M84 58L89 46M89 58L84 46M90 58L95 46M95 58L90 46M96 58L101 46M101 58L96 46M102 58L107 46M107 58L102 46M108 58L113 46M113 58L108 46M114 58L119 46M119 58L114 46M120 58L125 46M125 58L120 46M126 58L131 46M131 58L126 46M132 58L137 46M137 58L132 46M138 58L143 46M143 58L138 46M144 58L149 46M149 58L144 46M150 58L155 46M155 58L150 46M156 58L161 46M161 58L156 46M162 58L167 46M167 58L162 46M168 58L173 46M173 58L168 46M174 58L179 46M179 58L174 46M180 58L185 46M185 58L180 46M186 58L191 46M191 58L186 46M192 58L197 46M197 58L192 46M198 58L203 46M203 58L198 46M204 58L209 46M209 58L204 46M210 58L215 46M215 58L210 46M216 58L221 46M221 58L216 46M222 58L227 46M227 58L222 46M228 58L233 46M233 58L228 46M234 58L239 46M239 58L234 46M240 58L245 46M245 58L240 46M246 58L251 46M251 58L246 46"/></g><text class="lab strong" x="8" y="108">A new file</text><path class="ln" d="M322 66H384M374 58L384 66L374 74"/><text class="lab" x="353" y="44" text-anchor="middle">about a month</text><g transform="translate(400 14)"><path class="stl" d="M0 44H260L300 50V54L260 60H0Z"/><path class="tth faint" d="M6 57L11 47M28 57L33 47M50 57L55 47M72 57L77 47M94 57L99 47M116 57L121 47M138 57L143 47M160 57L165 47M182 57L187 47M204 57L209 47M226 57L231 47"/></g><text class="lab strong" x="400" y="108">Its teeth are gone</text><path class="ln" d="M712 66H774M764 58L774 66L764 74"/><text class="lab" x="743" y="44" text-anchor="middle">to the stone</text><g transform="translate(790 16)"><path class="stl" d="M0 20H96L112 14V46L96 40H0Z"/><path class="brt" d="M104 17L112 14V46L104 43Z"/><path class="stl" d="M0 66H92L118 73V77L92 84H0Z"/><path class="brt" d="M104 69L118 73V77L104 81Z"/></g><text class="lab strong" x="918" y="50">a scraper</text><text class="lab strong" x="918" y="95">a chisel</text></svg></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The tools are drawn; the source gives the month, the prices and the second life, but not their shapes.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
 </div>
 </section>

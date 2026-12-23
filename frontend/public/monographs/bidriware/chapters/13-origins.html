@@ -1,15 +1,190 @@
-<section class="kv-ch" id="origins" data-stub data-label="Legends and evidence" data-rail="Origins" aria-labelledby="origins-h">
+<section class="kv-ch" id="origins" data-label="Legends and evidence" data-rail="Origins" aria-labelledby="origins-h">
+<style>
+#origins .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#origins .kv-pick button { min-height: var(--target); }
+#origins .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#origins [hidden] { display: none; }
+#origins .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#origins .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#origins .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#origins .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#origins .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#origins .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#origins .m-alloy { fill: var(--dye-bidri-white); } #origins .m-black { fill: var(--dye-bidri-black); } #origins .m-silver { fill: var(--dye-bidri-silver); } #origins .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #origins .m-brass { fill: var(--dye-bdr-brass); } #origins .m-copper { fill: var(--dye-bdr-copper); } #origins .m-cup { fill: var(--dye-bdr-cuprite); } #origins .m-earth { fill: var(--dye-bdr-earth); } #origins .m-bath { fill: var(--dye-bdr-bath); } #origins .m-lead { fill: var(--dye-bdr-lead); } #origins .m-card { fill: var(--dye-bdr-card); }
+#origins svg[data-fit] .on-card { fill: var(--dye-bdr-ink); }
+#origins svg[data-fit] .on-card2 { fill: var(--dye-bdr-ink-2); }
+#origins .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#origins .an a, #origins .chart-dek a, #origins .fig-cap a, #origins .t-lede a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#origins .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#origins .ak { font: 600 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#origins .cardp .s .kcite, #origins .cardp .kcite { color: var(--dye-bdr-ink); }
+#origins .cardp { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); border-radius: var(--radius-plate); }
+#origins .fig-body > * + * { margin-top: var(--space-5); }
+@media print { #origins .kv-pick, #origins input[type="range"] { display: none; } }
+#origins .op2 { display: grid; gap: var(--space-5) var(--space-4); align-items: start; }
+#fig-two-clocks .ax-l { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; }
+#fig-two-clocks .opn { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2.2; }
+#fig-two-clocks .sol { fill: var(--dye-bdr-line); stroke: var(--dye-bdr-line); stroke-width: 2; }
+#fig-two-clocks .gapb { fill: none; stroke: var(--dye-bdr-cuprite); stroke-width: 2.2; stroke-dasharray: 5 4; }
+#fig-two-clocks .v-w { display: none; }
+#fig-two-clocks.bare .told { opacity: 0.12; }
+#fig-two-clocks .tf { display: grid; gap: var(--space-5) var(--space-6); }
+#fig-two-clocks .tf-h { padding-bottom: 6px; border-bottom: 1px solid var(--ink-1); font: 480 var(--text-h4)/1.25 var(--font-headline); color: var(--ink-1); }
+#fig-two-clocks dl > div { padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+#fig-two-clocks dt { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-two-clocks dd { margin: 2px 0 0; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-road .rl { display: grid; gap: var(--space-5) var(--space-6); }
+#fig-road .rl svg { margin-block: var(--space-2) 4px; }
+#fig-road .rl > li.off { opacity: 0.25; }
+#fig-road .rr { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
+#fig-road .rn { fill: var(--dye-bdr-line); }
+#fig-road .rd { fill: none; stroke: var(--dye-bdr-copper); stroke-width: 7; stroke-linecap: round; }
+#fig-road .rs { fill: var(--dye-bdr-card); stroke: var(--dye-bdr-copper); stroke-width: 4; }
+#fig-exhibitions .xc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+#fig-exhibitions .xc li { padding: var(--space-3); }
+#fig-exhibitions .xc-y { font: 480 var(--text-h3)/1.1 var(--font-headline); font-variant-numeric: lining-nums; }
+#fig-exhibitions .cardp .ah, #fig-exhibitions .cardp .an, #fig-schools .cardp .an { color: var(--dye-bdr-ink); }
+#fig-exhibitions .cardp a, #fig-schools .cardp a { color: var(--dye-bdr-ink); }
+#fig-exhibitions .xp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+#fig-exhibitions .xn { grid-column: 1 / -1; display: grid; gap: var(--space-4); align-content: space-between; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-exhibitions .xn h4 { padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--ink-1); font: 600 var(--text-label)/1.3 var(--font-ui); }
+#fig-schools .sc { display: grid; gap: var(--space-4); }
+#fig-schools .sc li { padding: var(--space-4); }
+#fig-schools .sc-y { font: 480 var(--text-h3)/1.15 var(--font-headline); font-variant-numeric: lining-nums; }
+#fig-schools .yb { position: relative; height: 14px; margin-block: var(--space-3); border-bottom: 2px solid var(--dye-bdr-ink); }
+#fig-schools .yb i { position: absolute; bottom: 0; inset-inline-start: var(--a); width: var(--w); height: 12px; background: var(--dye-bdr-ink); }
+#fig-schools .yb .op { background: linear-gradient(to right, var(--dye-bdr-ink) 40%, transparent); }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) :is(#fig-two-clocks .told, #fig-road .rl > li) { transition: opacity var(--dur-state) var(--ease-out); } }
+@media (min-width: 768px) {
+#origins .op2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+#fig-two-clocks .v-w { display: block; } #fig-two-clocks .v-n { display: none; }
+#fig-two-clocks .tf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-road .rl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-exhibitions .xc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+#fig-exhibitions .xp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#fig-exhibitions .xn { grid-column: auto; }
+#fig-schools .sc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="origins-h">Legends and evidence</h2>
+<h2 class="t-h2" id="origins-h">Older in the telling than in the hand</h2>
+<p class="t-lede">The stories go back to the sultans of Bidar and beyond. The oldest pieces anyone can hold are well over a century younger than the sultans they tell of.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-two-clocks" aria-labelledby="fig-two-clocks-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-two-clocks-t">The told and the found</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-road" aria-labelledby="fig-road-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-road-t">The road in the story</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-exhibitions" aria-labelledby="fig-exhibitions-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-exhibitions-t">London, Paris, Delhi</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-schools" aria-labelledby="fig-schools-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-schools-t">Learning after the courts</h3></figcaption></figure></div>
+<div class="spread"><div class="wide op2"><figure class="plate " id="pic-pan-box-domed-met">
+<div class="ph"><img src="/monographs/bidriware/img/pan-box-domed-met-960.jpg" srcset="/monographs/bidriware/img/pan-box-domed-met-500.jpg 500w, /monographs/bidriware/img/pan-box-domed-met-960.jpg 960w" sizes="(min-width: 768px) 460px, 100vw" width="960" height="828" alt="An eight-sided box with a domed lid, dark, covered in brass vines and small silver flowers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Among the oldest that survive: a box for pan, early to mid 1600s.</p><p class="credit" data-credit="pan-box-domed-met"></p></figcaption>
+</figure><figure class="plate " id="pic-bowl-early-17th-century-vam">
+<div class="ph"><img src="/monographs/bidriware/img/bowl-early-17th-century-vam-768.jpg" srcset="/monographs/bidriware/img/bowl-early-17th-century-vam-500.jpg 500w, /monographs/bidriware/img/bowl-early-17th-century-vam-768.jpg 768w" sizes="(min-width: 768px) 540px, 100vw" width="768" height="576" alt="A small footed bowl of worn grey-black metal with white flowers round its side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A bowl of the early 1600s.</p><p class="credit" data-credit="bowl-early-17th-century-vam"></p></figcaption>
+</figure></div></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-two-clocks" data-script="/monographs/bidriware/figures/fig-two-clocks.js" data-facts="368f6cb3 ad7f6717 6922b472 5774404a 961ef7be 45a00d5c 60eb8e0e 2547a511 f8eff1d0 55c07e3e 774f1e47 c0b805ca 04dbc628 e5f363ac 17aa2d2c 441f0dc8" aria-labelledby="fig-two-clocks-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-two-clocks-t">The told and the found</h3>
+<p class="chart-dek">Open shapes are stories. Solid ones are things that can be looked at. Take the stories away and see where the line begins.</p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 560" data-fit class="v-n" role="img" aria-labelledby="fig-two-clocks-n-st fig-two-clocks-n-sd"><title id="fig-two-clocks-n-st">Told on the left, found on the right, on one line of years</title><desc id="fig-two-clocks-n-sd">From 1050 at the top to 1800 at the foot. On the left, in open outline, five stories of a beginning. On the right an empty stretch through the 1400s and 1500s, then solid marks for the oldest pieces, a painting, documents and a book.</desc><path class="ax-l" d="M164 34V544"/><path class="ax-l" d="M159 68H169"/><path class="ax-l" d="M159 136H169"/><path class="ax-l" d="M159 204H169"/><path class="ax-l" d="M159 272H169"/><path class="ax-l" d="M159 340H169"/><path class="ax-l" d="M159 408H169"/><path class="ax-l" d="M159 476H169"/><path class="ax-l" d="M159 544H169"/><text class="ax" x="174" y="140">1200</text><text class="ax" x="174" y="548">1800</text>
+<text class="lab strong" x="322" y="18" text-anchor="end">Found</text>
+<g class="told"><text class="lab strong" x="6" y="18">Told</text><circle class="opn" cx="148" cy="44.9" r="7"/><text class="lab" x="135" y="48.9" text-anchor="end">“about 900 years ago”</text>
+<rect class="opn" x="140" y="204" width="13" height="136"/><text class="lab" x="132" y="214" text-anchor="end">the sultans of Bidar</text>
+<rect class="opn" x="122" y="287" width="13" height="9.5"/><text class="lab" x="116" y="293" text-anchor="end">Ahmed Shah</text>
+<rect class="opn" x="122" y="297.2" width="13" height="14"/><text class="lab" x="116" y="313.2" text-anchor="end">Alauddin Ahmad II</text>
+<circle class="opn" cx="148" cy="408" r="7"/><text class="lab" x="135" y="412" text-anchor="end">“about 400 years ago”</text></g>
+<rect class="gapb" x="174" y="272" width="14" height="136"/><text class="lab" x="196" y="326.4">nothing found</text>
+<rect class="sol" x="194" y="394.4" width="13" height="34"/><text class="lab" x="214" y="405.2">the oldest pieces</text>
+<circle class="sol" cx="180" cy="427" r="6"/><text class="lab" x="194" y="443">a painting, c. 1625</text>
+<circle class="sol" cx="180" cy="454" r="6"/><text class="lab" x="194" y="466">documents, c. 1650</text>
+<circle class="sol" cx="180" cy="516.1" r="6"/><text class="lab" x="194" y="520.1">a book, 1759</text></svg><svg viewBox="0 0 988 344" data-fit class="v-w" role="img" aria-labelledby="fig-two-clocks-w-st fig-two-clocks-w-sd"><title id="fig-two-clocks-w-st">Told above, found below, on one line of years</title><desc id="fig-two-clocks-w-sd">From 1050 to 1800. Above the line, in open outline: a start about 900 years ago, one under the sultans of Bidar, one under Ahmed Shah, one under Alauddin Ahmad the Second, and one about 400 years ago. Below the line: an empty stretch through the 1400s and 1500s, then solid marks for the oldest pieces, a painting of about 1625, documents from about 1650 and a book of 1759.</desc><path class="ax-l" d="M30 172H960"/><path class="ax-l" d="M92 166V178"/><path class="ax-l" d="M216 166V178"/><path class="ax-l" d="M340 166V178"/><path class="ax-l" d="M464 166V178"/><path class="ax-l" d="M588 166V178"/><path class="ax-l" d="M712 166V178"/><path class="ax-l" d="M836 166V178"/><path class="ax-l" d="M960 166V178"/><text class="ax hal" x="92" y="162" text-anchor="middle">1100</text><text class="ax hal" x="340" y="162" text-anchor="middle">1300</text><text class="ax hal" x="588" y="162" text-anchor="middle">1500</text><text class="ax hal" x="836" y="162" text-anchor="middle">1700</text>
+<g class="told"><text class="lab strong" x="6" y="22">Told</text><circle class="opn" cx="49.8" cy="120" r="8"/><text class="lab" x="63.8" y="124">“about 900 years ago”</text>
+<rect class="opn" x="340" y="36" width="248" height="16"/><text class="lab" x="332" y="48" text-anchor="end">the sultans of Bidar</text>
+<rect class="opn" x="491.3" y="70" width="17.30000000000001" height="16"/><text class="lab" x="483.3" y="82" text-anchor="end">Ahmed Shah, 1422 to 1436</text>
+<rect class="opn" x="508.6" y="104" width="27.299999999999955" height="16"/><text class="lab" x="500.6" y="116" text-anchor="end">Alauddin Ahmad II, 1436 to 1458</text>
+<circle class="opn" cx="712" cy="112" r="8"/><text class="lab" x="726" y="116">“about 400 years ago”</text></g>
+<text class="lab strong" x="6" y="336">Found</text>
+<rect class="gapb" x="464" y="196" width="248" height="22"/><text class="lab" x="588" y="211" text-anchor="middle">nothing found</text>
+<rect class="sol" x="687.2" y="230" width="62" height="16"/><text class="lab" x="757.2" y="242">the oldest pieces</text>
+<circle class="sol" cx="743" cy="268" r="7"/><text class="lab" x="757" y="272">a painting, about 1625</text>
+<circle class="sol" cx="774" cy="298" r="7"/><text class="lab" x="788" y="302">documents, from about 1650</text>
+<circle class="sol" cx="909.2" cy="326" r="7"/><text class="lab" x="895.2" y="330" text-anchor="end">a book, 1759</text></svg><div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="t">Only what survives</button></div>
+<div class="tf"><div class="told"><p class="tf-h">Told</p><dl>
+<div><dt>About 900 years ago</dt><dd><span class="s" data-src="368f6cb3">A craftsman in the census monograph has migrants from Iraq bring the craft, whose first home seems to be Iran.</span></dd></div>
+<div><dt>The sultans of Bidar</dt><dd><span class="s" data-src="55c07e3e">This is the usual answer, and puts the craft in the fifteenth century.</span></dd></div>
+<div><dt>1422 to 1436</dt><dd><span class="s" data-src="ad7f6717">Some name one reign, that of Ahmed Shah Bahamani.</span></dd></div>
+<div><dt>1436 to 1458</dt><dd><span class="s" data-src="6922b472">Others name the next, that of Alauddin Ahmad Bahmani II.</span></dd></div>
+<div><dt>About 400 years ago</dt><dd><span class="s" data-src="5774404a">The makers’ application says so, and names King Ahmed Shah Wali.</span> The two do not fit: his reign is nearer 600 years back.</dd></div></dl></div>
+<div><p class="tf-h">Found</p><dl>
+<div><dt>1400s and 1500s</dt><dd><span class="s" data-src="961ef7be">No example from either century has been found in paintings or in writing.</span></dd></div>
+<div><dt>About 1600</dt><dd><span class="s" data-src="2547a511">The V&amp;A calls the origin unknown, and dates the oldest surviving pieces to the late 1500s or early 1600s.</span> <span class="s" data-src="f8eff1d0">Another of its records says the early 1600s.</span></dd></div>
+<div><dt>1625</dt><dd><span class="s" data-src="45a00d5c">Jagdish Mittal took a miniature of that date, in Hyderabad, for the first painting to show bidri.</span> <span class="s" data-src="774f1e47">From that century on, bidri turns up regularly in Deccan paintings.</span> <span class="s" data-src="c0b805ca">A painted vessel is weak proof, though: some may show brass inlaid with black lac.</span></dd></div>
+<div><dt>About 1650</dt><dd><span class="s" data-src="04dbc628">No document has been found that is older than the middle of the seventeenth century.</span></dd></div>
+<div><dt>1759</dt><dd><span class="s" data-src="60eb8e0e">Mittal’s earliest written mention is in the Chahar Gulshan, a Persian history drawn from a work of 1720.</span></dd></div></dl></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">“900 years ago” is counted back from the 1960s and “400 years ago” from about 2000. The sultans’ span covers the fourteenth and fifteenth centuries, as its source has it. The museums’ dates are their own judgements.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-road" data-script="/monographs/bidriware/figures/fig-road.js" data-facts="352e8842 a67d5ca3 0c8794ac 3d456f01 e9fd2514 17aa2d2c 441f0dc8 e5222d44 04fbf245 3eada54a 2055ceac 58bdba9e" aria-labelledby="fig-road-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-road-t">The road in the story</h3>
+<p class="chart-dek">Ten tellings of how bidri reached Bidar, each drawn as a line on the same four stops. All are as told; none is proven.</p>
+</figcaption>
+<div class="fig-body"><div class="kv-pick" role="toolbar" aria-label="Which tellings to show" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All ten</button><button class="kv-btn sm" type="button" data-c="w" aria-pressed="false">From the West</button><button class="kv-btn sm" type="button" data-c="b" aria-pressed="false">By way of Bijapur</button><button class="kv-btn sm" type="button" data-c="h" aria-pressed="false">Born in India</button></div>
+<ol class="rl"><li data-k="wb"><p class="ah">A craftsman, in the census monograph</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-1-st fig-road-1-sd"><title id="fig-road-1-st">A road as told</title><desc id="fig-road-1-sd">Iraq, then Bijapur, then Bidar.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="118" cy="18" r="3.4"/><path class="rd" d="M26 18H296"/><circle class="rs" cx="26" cy="18" r="8"/><circle class="rs" cx="206" cy="18" r="8"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="2" y="44">Iraq</text><text class="lab strong" x="206" y="44" text-anchor="middle">Bijapur</text><text class="lab strong" x="320" y="44" text-anchor="end">Bidar</text></svg><p class="an"><span class="s" data-src="58bdba9e">Abdullah-bin-Khaiser settles at Bijapur and teaches the carpenter Sivanna, said to be the first in India to learn the art.</span> <span class="s" data-src="352e8842">Then Allauddin II, struck by the pieces given at his coronation, invites Bijapur’s craftsmen to Bidar.</span></p></li><li data-k="wb"><p class="ah">The Salar Jung Museum</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-2-st fig-road-2-sd"><title id="fig-road-2-st">A road as told</title><desc id="fig-road-2-sd">Iran, then Ajmer, then Bijapur.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="296" cy="18" r="3.4"/><path class="rd" d="M26 18H206"/><circle class="rs" cx="26" cy="18" r="8"/><circle class="rs" cx="118" cy="18" r="8"/><circle class="rs" cx="206" cy="18" r="8"/><text class="lab strong" x="2" y="44">Iran</text><text class="lab strong" x="118" y="44" text-anchor="middle">Ajmer</text><text class="lab strong" x="206" y="44" text-anchor="middle">Bijapur</text></svg><p class="an"><span class="s" data-src="04fbf245">The craft comes to Ajmer from Iran in the 1100s, and in the 1400s Abdullah-bin-Kaiser moves on to Bijapur.</span></p></li><li data-k="w"><p class="ah">A thesis from IIT Madras</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-3-st fig-road-3-sd"><title id="fig-road-3-st">A road as told</title><desc id="fig-road-3-sd">Iran, then straight to the sultan’s court.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><path class="rd" d="M26 18H296"/><circle class="rs" cx="26" cy="18" r="8"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="2" y="44">Iran</text><text class="lab strong" x="320" y="44" text-anchor="end">the court</text></svg><p class="an"><span class="s" data-src="a67d5ca3">Abdullah bin Kaiser comes from Iran at Sultan Ahmed Shah’s call, to decorate palaces and courts.</span></p></li><li data-k="w"><p class="ah">Khwaja, a maker</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-4-st fig-road-4-sd"><title id="fig-road-4-st">A road as told</title><desc id="fig-road-4-sd">Iran, then Bidar.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><path class="rd" d="M26 18H296"/><circle class="rs" cx="26" cy="18" r="8"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="2" y="44">Iran</text><text class="lab strong" x="320" y="44" text-anchor="end">Bidar</text></svg><p class="an"><span class="s" data-src="e5222d44">Elders say people from Iran came to Bidar 500 to 600 years ago to build tombs, and trained local artisans.</span></p></li><li data-k="x"><p class="ah">Rasheed Qadri, a maker of Bidar</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-5-st fig-road-5-sd"><title id="fig-road-5-st">A road as told</title><desc id="fig-road-5-sd">Arrival at Bidar; the way there is not told.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="26" cy="18" r="3.4"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="320" y="44" text-anchor="end">Bidar</text></svg><p class="an"><span class="s" data-src="3eada54a">Kaiser brings the craft but guards its secrets, until some Shetty families learn them and turn to zinc.</span></p></li><li data-k="w"><p class="ah">An encyclopedia of Indian art</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-6-st fig-road-6-sd"><title id="fig-road-6-st">A road as told</title><desc id="fig-road-6-sd">Persia and Syria, then the Deccan.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><circle class="rn" cx="296" cy="18" r="3.4"/><rect class="rs" x="196" y="8" width="110" height="20" rx="10"/><path class="rd" d="M26 18H196"/><circle class="rs" cx="26" cy="18" r="8"/><text class="lab strong" x="2" y="44">Persia, Syria</text><text class="lab strong" x="251" y="44" text-anchor="middle">the Deccan</text></svg><p class="an"><span class="s" data-src="0c8794ac">Persian and Syrian artisans are believed to have brought the technique, under the Bahmani sultans.</span></p></li><li data-k="w"><p class="ah">A belief</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-7-st fig-road-7-sd"><title id="fig-road-7-st">A road as told</title><desc id="fig-road-7-sd">Persia, then the Deccan.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><circle class="rn" cx="296" cy="18" r="3.4"/><rect class="rs" x="196" y="8" width="110" height="20" rx="10"/><path class="rd" d="M26 18H196"/><circle class="rs" cx="26" cy="18" r="8"/><text class="lab strong" x="2" y="44">Persia</text><text class="lab strong" x="251" y="44" text-anchor="middle">the Deccan</text></svg><p class="an"><span class="s" data-src="2055ceac">Followers of Khwaja Moinuddin Chisti preach by day, and by night work at bidri to earn their bread.</span></p></li><li data-k="b"><p class="ah">A paper of 2025</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-8-st fig-road-8-sd"><title id="fig-road-8-st">A road as told</title><desc id="fig-road-8-sd">Bijapur, then the sultan’s patronage.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="26" cy="18" r="3.4"/><circle class="rn" cx="118" cy="18" r="3.4"/><path class="rd" d="M206 18H296"/><circle class="rs" cx="206" cy="18" r="8"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="206" y="44" text-anchor="middle">Bijapur</text><text class="lab strong" x="320" y="44" text-anchor="end">the sultan</text></svg><p class="an"><span class="s" data-src="3d456f01">Sultan Allauddin-II supports workers from Bijapur, the first Indian artisan, Shivanna, among them.</span></p></li><li data-k="bh"><p class="ah">A catalogue in Los Angeles</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-9-st fig-road-9-sd"><title id="fig-road-9-st">A road as told</title><desc id="fig-road-9-sd">Bijapur only.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="26" cy="18" r="3.4"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="296" cy="18" r="3.4"/><circle class="rs" cx="206" cy="18" r="8"/><text class="lab strong" x="206" y="44" text-anchor="middle">Bijapur</text></svg><p class="an"><span class="s" data-src="441f0dc8">Bidri is first made at Bijapur, for temples, early in the fifteenth century.</span></p></li><li data-k="h"><p class="ah">A book on India’s arts</p><svg viewBox="0 0 322 52" data-fit role="img" aria-labelledby="fig-road-10-st fig-road-10-sd"><title id="fig-road-10-st">A road as told</title><desc id="fig-road-10-sd">Bidar only.</desc><path class="rr" d="M26 18H296"/><circle class="rn" cx="26" cy="18" r="3.4"/><circle class="rn" cx="118" cy="18" r="3.4"/><circle class="rn" cx="206" cy="18" r="3.4"/><circle class="rs" cx="296" cy="18" r="8"/><text class="lab strong" x="320" y="44" text-anchor="end">Bidar</text></svg><p class="an"><span class="s" data-src="17aa2d2c">A Hindu king of Bidar invents the ware, to hold the flowers he offers each day to his household gods.</span></p></li></ol>
+<p class="an">Seen from Purnea, far to the east, it was simpler. <span class="s" data-src="e9fd2514">There the art seemed to have been brought by the Moguls from the west of India.</span></p></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The stops stand in order, not to scale. Bijapur is today’s Vijayapura. “The West” is this page’s word for Iran, Iraq, Persia and Syria, as each telling has it.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-exhibitions" data-facts="6fa0781e f995b966 44ddabfc 3753ad94 7a36d6d5 c3eda081 93429d93 999d5ec8" aria-labelledby="fig-exhibitions-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-exhibitions-t">London, Paris, Delhi</h3>
+<p class="chart-dek"><span class="s" data-src="6fa0781e">Bidriware went to the Great Exhibition of 1851, to Paris in 1855 and to the Delhi Durbar of 1903.</span> Fame was good for sales and hard on the work.</p>
+</figcaption>
+<div class="fig-body"><ol class="xc"><li class="cardp"><p class="xc-y">1851</p><p class="ah">London</p><p class="an">The Great Exhibition.</p></li><li class="cardp"><p class="xc-y">1855</p><p class="ah">Paris</p><p class="an">The Exposition Universelle.</p></li><li class="cardp"><p class="xc-y">1867</p><p class="ah">Paris</p><p class="an"><span class="s" data-src="c3eda081">A huqqa lettered C. B. with this year, the Paris Exhibition’s, was probably ordered by the Committee of Bengal as a showpiece.</span></p></li><li class="cardp"><p class="xc-y">1875</p><p class="ah">A royal gift</p><p class="an"><span class="s" data-src="7a36d6d5">Fine pieces, some with a little gold, were made for the Prince of Wales.</span></p></li><li class="cardp"><p class="xc-y">1880</p><p class="ah">Melbourne</p><p class="an"><span class="s" data-src="999d5ec8">Ottokar Feistmentel bought a piece from the Committee of Bengal’s display; it is now in a Czech collection.</span></p></li><li class="cardp"><p class="xc-y">1903</p><p class="ah">Delhi</p><p class="an"><span class="s" data-src="93429d93">Trailokya Nath Dass of Murshidabad won a silver medal for a hukka bowl inlaid with gold.</span></p></li></ol>
+<div class="xp"><figure class="plate " id="pic-huqqa-base-1852-vam">
+<div class="ph"><img src="/monographs/bidriware/img/huqqa-base-1852-vam-563.jpg" srcset="/monographs/bidriware/img/huqqa-base-1852-vam-500.jpg 500w, /monographs/bidriware/img/huqqa-base-1852-vam-563.jpg 563w" sizes="(min-width: 768px) 320px, 46vw" width="563" height="768" alt="A bell-shaped huqqa base almost wholly covered in silver poppies, standing against an orange ground." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A huqqa base from Bidar, about 1850.</p><p class="credit" data-credit="huqqa-base-1852-vam"></p></figcaption>
+</figure><figure class="plate " id="pic-vessel-lid-1851-vam">
+<div class="ph"><img src="/monographs/bidriware/img/vessel-lid-1851-vam-607.jpg" srcset="/monographs/bidriware/img/vessel-lid-1851-vam-500.jpg 500w, /monographs/bidriware/img/vessel-lid-1851-vam-607.jpg 607w" sizes="(min-width: 768px) 320px, 46vw" width="607" height="768" alt="A pear-shaped black vessel with a domed lid, banded with silver flowers round the neck and foot." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A lidded vessel, probably from Bidar, about 1850.</p><p class="credit" data-credit="vessel-lid-1851-vam"></p></figcaption>
+</figure>
+<div class="xn"><div><h4>Into the pattern books</h4><p><span class="s" data-src="f995b966">Owen Jones drew on the bidri shown in London and Paris for his Grammar of Ornament.</span></p></div><div><h4>More, and worse</h4><p><span class="s" data-src="44ddabfc">The shows raised demand and new centres sprang up, but designs grew repetitive and the quality fell as makers struggled to keep up.</span></p></div><div><h4>Then the fall</h4><p><span class="s" data-src="3753ad94">The craft is recorded as declining in the later nineteenth century.</span></p></div></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Both pieces carry museum numbers of 1852. That they stood in the exhibition itself is not said in the facts held here.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-schools" data-facts="68a733d8 b4646efe 93421477 c1b7107f 51b4f830 1bdabda0" aria-labelledby="fig-schools-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-schools-t">Learning after the courts</h3>
+<p class="chart-dek">Three times in the twentieth century teaching bidri was taken out of the family workshop and given a room of its own.</p>
+</figcaption>
+<div class="fig-body"><ol class="sc"><li class="cardp"><p class="sc-y">About 1900</p><div class="yb" aria-hidden="true"><i style="--a:10.0%;--w:12.5%" class="op"></i></div><p class="an"><span class="s" data-src="68a733d8">A school at Bidar taught boys the craft, with the bidri masters Ramanna and Irsangu as instructors.</span></p></li>
+<li class="cardp"><p class="sc-y">1931 to 1938</p><div class="yb" aria-hidden="true"><i style="--a:51.3%;--w:8.8%"></i></div><p class="an"><span class="s" data-src="b4646efe">The Nizam’s government opened a bidri school at Bidar, which was later merged into the local high school.</span></p></li>
+<li class="cardp"><p class="sc-y">From 1950</p><div class="yb" aria-hidden="true"><i style="--a:75.0%;--w:25.0%" class="op"></i></div><p class="an"><span class="s" data-src="93421477">The government’s Artisans Training Institute gave hereditary workers two years’ training and a monthly allowance.</span></p></li></ol>
+<div class="fig-notes"><div class="keep"><h4>The first school of all?</h4><p><span class="s" data-src="c1b7107f">The makers’ application, citing the Karnataka Gazetteer, gives Ahmed Shah Bahamani a training centre at Bidar.</span> That is five centuries earlier, and belongs with the stories of <a class="kv-figref inline" href="#fig-two-clocks" data-fig-ref></a>.</p></div><div class="keep"><h4>What schools were up against</h4><p><span class="s" data-src="51b4f830">Without a railway Bidar’s industries fell into decay, bidri the most notable of them.</span> <span class="s" data-src="1bdabda0">Large sums were later advanced for its revival.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Each bar lies on the same line, 1890 to 1970. An open end means that the source gives no exact year.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
 </div>
 </section>
