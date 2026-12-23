@@ -1,12 +1,127 @@
-<section class="kv-ch" id="answer" data-stub data-label="The answer" data-rail="Answer" aria-labelledby="answer-h">
+<section class="kv-ch" id="answer" data-label="The answer" data-rail="Answer" aria-labelledby="answer-h">
+<style>
+#answer .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#answer .kv-pick button { min-height: var(--target); }
+#answer .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#answer [hidden] { display: none; }
+#answer .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#answer .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#answer .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#answer .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#answer .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#answer .edge { stroke: var(--dye-bdr-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#answer .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#answer .m-alloy { fill: var(--dye-bidri-white); } #answer .m-black { fill: var(--dye-bidri-black); } #answer .m-silver { fill: var(--dye-bidri-silver); } #answer .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #answer .m-brass { fill: var(--dye-bdr-brass); } #answer .m-gold { fill: var(--dye-bdr-gold); } #answer .m-copper { fill: var(--dye-bdr-copper); } #answer .m-cup { fill: var(--dye-bdr-cuprite); } #answer .m-earth { fill: var(--dye-bdr-earth); } #answer .m-bath { fill: var(--dye-bdr-bath); } #answer .m-lead { fill: var(--dye-bdr-lead); } #answer .m-card { fill: var(--dye-bdr-card); }
+#answer .on-card { fill: var(--dye-bdr-ink); }
+#answer svg[data-fit] .lab.on-card { fill: var(--dye-bdr-ink); }
+#answer .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#answer .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+.kv-mast:has(+ #answer) .plate .ph img { width: 100%; height: auto; }
+.kv-mast:has(+ #answer) .mast-tint { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; clip-path: inset(0 0 100% 0); pointer-events: none; }
+.kv-mast:has(+ #answer) .mg1 { stop-color: color-mix(in srgb, var(--dye-bidri-white) 64%, var(--dye-bidri-black)); }
+.kv-mast:has(+ #answer) .mg2 { stop-color: color-mix(in srgb, var(--dye-bidri-white) 54%, var(--dye-bidri-black)); }
+.kv-mast:has(+ #answer) .mg3 { stop-color: color-mix(in srgb, var(--dye-bidri-white) 37%, var(--dye-bidri-black)); }
+.kv-mast:has(+ #answer) .mg4 { stop-color: color-mix(in srgb, var(--dye-bidri-white) 21%, var(--dye-bidri-black)); }
+.kv-mast:has(+ #answer) .mast-line { position: absolute; inset-inline: 0; inset-block-start: 5%; height: 1px; background: var(--photo-ink-1); opacity: 0; pointer-events: none; }
+.kv-mast:has(+ #answer) .mast-dip { margin-top: 12px; }
+.kv-mast:has(+ #answer) .mast-dip[hidden] { display: none; }
+.kv-mast:has(+ #answer) .mast-dip label { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+.kv-mast:has(+ #answer) .mast-dip input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--indigo); }
+.kv-mast:has(+ #answer) .mast-ends { display: flex; justify-content: space-between; font: 500 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); }
+.kv-mast:has(+ #answer) .mast-parts { margin-top: var(--space-6); }
+.kv-mast:has(+ #answer) .mast-parts ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-2); }
+.kv-mast:has(+ #answer) .mast-parts li { min-width: 0; border-top: 1px solid var(--rule); }
+.kv-mast:has(+ #answer) .mast-parts li:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+.kv-mast:has(+ #answer) .mast-parts a { display: grid; gap: 2px; min-height: 44px; padding-block: 9px; color: var(--ink-1); text-decoration: none; }
+.kv-mast:has(+ #answer) .mast-parts a:hover .mp-t { text-decoration: underline; text-underline-offset: 3px; }
+.kv-mast:has(+ #answer) .mp-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.kv-mast:has(+ #answer) .mp-t { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+@media print {
+.kv-mast:has(+ #answer) .mast-dip { display: none; }
+}
+#fig-bath .bt { display: grid; gap: var(--space-6); }
+#fig-bath .bt > * { min-width: 0; }
+#fig-bath .bt-stage svg { display: block; }
+#fig-bath .bt-real { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-content: start; }
+#fig-bath .bt-play { display: grid; gap: var(--space-3); margin-top: var(--space-4); min-height: 196px; align-content: start; }
+#fig-bath .bt-play[hidden], #fig-bath .bt-guess[hidden] { display: none; }
+#fig-bath .bt-guess { display: grid; gap: var(--space-3); }
+#fig-bath .fig-notes { margin-top: var(--space-6); }
+#fig-bath .thread { fill: none; stroke: var(--dye-bdr-line); stroke-width: 1.2; }
+#fig-bath .hole { fill: var(--dye-bdr-ink); }
+#fig-bath .rim { fill: none; stroke: var(--dye-bdr-card); stroke-width: 2.2; }
+#fig-bath .sheen { fill: none; stroke: var(--dye-bdr-card); stroke-width: 3; opacity: 0.35; }
+#fig-bath .after { clip-path: inset(50% 0 0 0); }
+#fig-bath .fl { fill: var(--dye-bidri-silver); }
+#fig-bath .stem { fill: none; stroke: var(--dye-bidri-silver); stroke-width: 2.6; stroke-linecap: round; }
+#fig-bath .bub { fill: var(--dye-bdr-earth); }
+#fig-bath .steam { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; stroke-linecap: round; opacity: 0.55; }
+#fig-bath .lip { fill: none; stroke: var(--dye-bdr-line); stroke-width: 3; stroke-linecap: round; }
+#fig-bath .men { fill: none; stroke: var(--dye-bdr-card); stroke-width: 1.4; opacity: 0.8; }
+#fig-bath .hat { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+#fig-bath [data-state="bare"] { transform: translateY(-88px); }
+#fig-bath [data-state="bare"] .after { clip-path: inset(100% 0 0 0); }
+#fig-bath [data-state="under"] { transform: translateY(24px); }
+#fig-bath [data-state="under"] .after { clip-path: inset(0 0 0 0); }
+#fig-bath [data-state="done"] { transform: translateY(-88px); }
+#fig-bath [data-state="done"] .after { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+:root:not([data-reduced-motion="true"]) #fig-bath .st { transition: transform 600ms var(--ease-inout); }
+:root:not([data-reduced-motion="true"]) #fig-bath .after { transition: clip-path 600ms var(--ease-inout); }
+}
+@media (min-width: 768px) {
+#fig-bath .bt { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+#fig-bath .bt-real { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1200px) {
+#fig-bath .bt-real .plate { max-width: 316px; justify-self: center; }
+}
+@media print {
+#fig-bath .bt-play { display: none; }
+}
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="answer-h">One bath, and one metal in four turns black</h2>
+<p class="t-lede"><span class="s" data-src="50559522">The black forms on zinc that holds 2 to 10 per cent copper, but not on pure zinc, and not on brass.</span> That narrow window is the craft: <a class="kv-figref inline" href="#fig-ruler" data-fig-ref></a> sets every recipe beside it, and <a class="kv-figref inline" href="#fig-three-answers" data-fig-ref></a> the three accounts of what the black is.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-bath" aria-labelledby="fig-bath-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-bath-t">One bath, four metals</h3></figcaption></figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-bath" data-script="/monographs/bidriware/figures/fig-bath.js" data-facts="50559522 5daf44e5 baf02ca0 d673b769" aria-labelledby="fig-bath-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-bath-t">Dipped together, only the bidri alloy goes black</h3>
+<p class="chart-dek"><span class="s" data-src="5daf44e5">In the workshop’s boiling bath the zinc alloy turns black and the silver keeps its colour.</span></p>
+</figcaption>
+<div class="fig-body"><div class="bt">
+<div class="bt-stage"><svg viewBox="0 0 328 392" data-fit role="img" aria-labelledby="fig-bath-st fig-bath-sd"><title id="fig-bath-st">Four strips of metal hang half dipped in one bath</title><desc id="fig-bath-sd">Four strips hang on threads, their lower halves in a brown bath of fort earth and ammonium chloride. Pure zinc is pale grey above the bath and a whitish grey below it. Zinc with 2 to 10 per cent copper is pale grey above and black below, and a silver flower set in it is hard to see above and bright below. Brass is yellow above and below. Silver is silver above and below. Under the strips a line of copper content runs from none, through 2 to 10 per cent, across a hatched stretch marked not tested here, to brass, which holds more copper than zinc.</desc><defs><pattern id="fig-bath-h" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hat" d="M0 6L6 0M0 0L6 6"/></pattern></defs>
+<path class="steam" d="M60 74C52 60 68 50 60 34S66 14 60 4M148 70C140 56 156 46 148 30S154 12 148 2M232 74C224 60 240 50 232 34S238 14 232 4"/>
+<path class="m-bath" d="M6 174C60 169 100 178 164 174S270 170 322 174V276Q322 292 306 292H22Q6 292 6 276Z"/><circle class="bub" cx="16" cy="214" r="3"/><circle class="bub" cx="80" cy="262" r="4"/><circle class="bub" cx="150" cy="272" r="3"/><circle class="bub" cx="158" cy="226" r="2.4"/><circle class="bub" cx="236" cy="268" r="4"/><circle class="bub" cx="312" cy="240" r="3"/><circle class="bub" cx="84" cy="206" r="2.4"/><circle class="bub" cx="20" cy="262" r="2.6"/><circle class="bub" cx="240" cy="214" r="2.6"/><circle class="bub" cx="310" cy="276" r="3.4"/>
+<g class="st" data-m="zinc"><path class="thread" d="M47 -190V92"/><rect class="m-alloy edge" x="18" y="92" width="58" height="164" rx="5"/><g class="after"><rect class="m-zinc" x="18" y="92" width="58" height="164" rx="5"/></g><path class="sheen" d="M27 98V250"/><circle class="hole" cx="47" cy="101" r="3.4"/><rect class="rim" x="18" y="92" width="58" height="164" rx="5"/></g><g class="st" data-m="alloy"><path class="thread" d="M119 -190V92"/><rect class="m-alloy edge" x="90" y="92" width="58" height="164" rx="5"/><g class="after"><rect class="m-black" x="90" y="92" width="58" height="164" rx="5"/></g><path class="sheen" d="M99 98V250"/><circle class="hole" cx="119" cy="101" r="3.4"/><g class="fl"><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(0 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(36 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(72 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(108 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(144 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(180 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(216 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(252 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(288 119 150)"/><ellipse cx="119" cy="139.5" rx="4.2" ry="6.8" transform="rotate(324 119 150)"/><circle class="m-brass" cx="119" cy="150" r="4"/><path class="stem" d="M119 168C117 190 121 214 119 246M119 204C108 200 104 192 102 184M119 214C130 209 134 201 136 193M119 232C109 229 104 223 101 215M119 238C129 235 134 229 137 222"/></g><rect class="rim" x="90" y="92" width="58" height="164" rx="5"/></g><g class="st" data-m="brass"><path class="thread" d="M195 -190V92"/><rect class="m-brass edge" x="166" y="92" width="58" height="164" rx="5"/><g class="after"><rect class="m-brass" x="166" y="92" width="58" height="164" rx="5"/></g><path class="sheen" d="M175 98V250"/><circle class="hole" cx="195" cy="101" r="3.4"/><rect class="rim" x="166" y="92" width="58" height="164" rx="5"/></g><g class="st" data-m="silver"><path class="thread" d="M273 -190V92"/><rect class="m-silver edge" x="244" y="92" width="58" height="164" rx="5"/><g class="after"><rect class="m-silver" x="244" y="92" width="58" height="164" rx="5"/></g><path class="sheen" d="M253 98V250"/><circle class="hole" cx="273" cy="101" r="3.4"/><rect class="rim" x="244" y="92" width="58" height="164" rx="5"/></g>
+<path class="lip" d="M2 150V276Q2 296 22 296H306Q326 296 326 276V150"/>
+<path class="men" d="M6 174C60 169 100 178 164 174S270 170 322 174"/>
+<g text-anchor="middle"><text class="lab strong" x="47" y="316">Pure zinc</text><text class="lab" x="47" y="331">whitish grey</text><text class="lab strong" x="119" y="316">Bidri alloy</text><text class="lab" x="119" y="331">black</text><text class="lab strong" x="195" y="316">Brass</text><text class="lab" x="195" y="331">no change</text><text class="lab strong" x="273" y="316">Silver</text><text class="lab" x="273" y="331">no change</text></g>
+<path class="ln" d="M18 356H224M47 350V362M92 350V362M146 350V362M195 350V362"/><rect fill="url(#fig-bath-h)" x="146" y="350" width="48" height="12"/>
+<g text-anchor="middle"><text class="ax" x="47" y="377">no copper</text><text class="ax" x="119" y="377">2–10%</text><text class="ax" x="170" y="390">not tested here</text><text class="ax" x="203" y="377">mostly copper</text></g></svg>
+<div class="bt-play" hidden><p class="ah" id="fig-bath-q1">Lift one strip out clean</p><div class="kv-pick" data-bar="metal" role="toolbar" aria-label="Which metal"><button class="kv-btn sm" type="button" data-c="zinc" aria-pressed="false">Pure zinc</button><button class="kv-btn sm" type="button" data-c="alloy" aria-pressed="false">Bidri alloy</button><button class="kv-btn sm" type="button" data-c="brass" aria-pressed="false">Brass</button><button class="kv-btn sm" type="button" data-c="silver" aria-pressed="false">Silver</button></div>
+<div class="bt-guess" hidden><p class="ah">What will the bath do to it?</p><div class="kv-pick" data-bar="guess" role="toolbar" aria-label="Your guess"><button class="kv-btn sm" type="button" data-c="black" aria-pressed="false">Turn it black</button><button class="kv-btn sm" type="button" data-c="pale" aria-pressed="false">Turn it whitish grey</button><button class="kv-btn sm" type="button" data-c="same" aria-pressed="false">Nothing</button></div></div></div></div>
+<div class="bt-real"><figure class="plate " id="pic-piece-before-bath-rolla">
+<div class="ph"><img src="/monographs/bidriware/img/piece-before-bath-rolla-310.jpg" width="310" height="372" alt="A hand holds the curved neck of a cast bidri piece. Its metal is bright and pale grey, and no pattern can be made out on it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A real piece, before.</p><p class="credit" data-credit="piece-before-bath-rolla"></p></figcaption>
+</figure>
+<figure class="plate " id="pic-piece-after-bath-rolla">
+<div class="ph"><img src="/monographs/bidriware/img/piece-after-bath-rolla-316.jpg" width="316" height="372" alt="A hand holds a curved bidri piece that is black all over, with a flower spray and a wavy line in bright silver standing out on it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A real piece, after.</p><p class="credit" data-credit="piece-after-bath-rolla"></p></figcaption>
+</figure></div></div>
+<div class="fig-notes"><div><h4>Cast skin off first</h4><p><span class="s" data-src="f4adfe25">The surface as cast does not take the black unless its casting skin has been removed.</span></p></div><div><h4>Zinc alone</h4><p><span class="s" data-src="d673b769">A clean sheet of pure zinc, put into a chemical stand-in for the soil bath, came out with a pale grey skin of zinc oxide and chloride.</span></p></div><div><h4>Brass too is zinc and copper</h4><p><span class="s" data-src="baf02ca0">Yet it comes through the bath as unmarked as the silver: it holds more copper than zinc.</span></p></div><div class="keep"><h4>Two kinds of evidence</h4><p>The silver’s result is the workshop’s own bath. The zinc, the alloy and the brass were compared in laboratory replication tests.</p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The strips are drawn, half in and half out of the bath, so that before and after stand in one picture. The sources give no result for the hatched stretch. The photographs are Rolla and colleagues’.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
 </div>
 </section>
