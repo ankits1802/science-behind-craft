@@ -21,7 +21,7 @@ export const HEAT_DEPTH: IdeaDepth = {
       panels: [
         panel("heat-iron-dries", "Agate: water leaves the iron", "Heat more or less drives the water out of iron compounds in the stone, and what is left is the red ferric oxide.", "3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"),
         panel("heat-iron-loses-oxygen", "Black pottery: iron, and soot", "With oxygen the iron in the slip and clay is Fe2O3 and the ware is red. In a reducing fire it becomes Fe3O4. Carbon that settles on the pot is credited too.", "bdb177bb-062b-4d61-93b1-32d5ea2c18df", "9a542636-b646-410d-80a1-fb20cb07ea1c"),
-        panel("heat-cobalt-in-glass", "Blue pottery: glass holds the colour", "Cobalt silicate in a glaze absorbs yellow light. The light we see is what is left over, and that is blue.", "cc232bcf-1dbb-4013-9b63-1119534ae9f8")
+        panel("heat-cobalt-in-glass", "A blue glaze: glass holds the colour", "Cobalt silicate in a glaze absorbs yellow light. The light we see is what is left over, and that is blue.", "cc232bcf-1dbb-4013-9b63-1119534ae9f8")
       ]
     },
     paragraphs: [
