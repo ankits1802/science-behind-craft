@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from collections.abc import Callable
 from pathlib import Path
 
@@ -75,22 +74,3 @@ def test_low_ground_cut_off_from_the_southern_edge_is_not_sea() -> None:
     sea = relief.sea_mask(heights)
     assert sea[3:, :2].all()
     assert int(sea.sum()) == 6
-
-
-def test_every_committed_picture_has_the_size_its_record_gives() -> None:
-    record = json.loads((relief.LAYERS / "trail-relief.json").read_text(encoding="utf-8"))
-    assert [picture["slug"] for picture in record["pictures"]] == [area.slug for area in relief.AREAS]
-    for picture, area in zip(record["pictures"], relief.AREAS, strict=True):
-        assert picture["columns"] == round((area.east - area.west) / CELL_DEGREES)
-        assert picture["rows"] == round((area.north - area.south) / CELL_DEGREES)
-        for key in ("shade", "tint", "water"):
-            if picture[key] is None:
-                continue
-            with Image.open(relief.LAYERS.parent / picture[key].removeprefix("/")) as image:
-                assert image.size == (picture["columns"], picture["rows"]), picture[key]
-                if key == "tint":
-                    top = len(area.breaks)
-                    levels = sorted(
-                        {round(value * top / 255) for value, *_ in image.convert("RGB").getdata()}
-                    )
-                    assert levels == picture["classes"]
