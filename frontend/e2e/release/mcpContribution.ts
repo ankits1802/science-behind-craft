@@ -8,12 +8,17 @@ export const TITLE_WORDS_MIN = 3;
 export const KEY_PREFIX = "release-check:";
 export const SOURCES_TRIED_MAX = 6;
 export const SOURCE_CRAFTS_MAX = 3;
+export const PROPOSAL_WAIT_MS = 4 * 60_000;
+export const LATE_WAIT_MS = 10 * 60_000;
 export const PAGE_KINDS = ["document", "record", "authored"] as const;
 
 export type SourceChoice = { url: string; title: string; licence: string | null };
 export type ProposalState = { state: string; reply: Json | null };
 export type ContributionSlot = { slug: string; field: string };
 export type PageKind = (typeof PAGE_KINDS)[number];
+export type CheckFact = ContributionSlot & { claimId: string };
+export type CheckFacts = { proposals: number; own: number; published: CheckFact[] };
+export type AwaitedReply = { reply: Json | null; late: boolean };
 
 function record(value: unknown): Json | null {
   return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Json) : null;
@@ -159,4 +164,32 @@ export function recordHolds(page: Json, claimId: string): boolean {
 export function fieldClaims(coverage: Json, field: string): number | null {
   const count = records(coverage.fields).find((found) => found.field === field);
   return typeof count?.claims === "number" ? count.claims : null;
+}
+
+export async function awaitedReply(wait: (waitMs: number) => Promise<Json | null>): Promise<AwaitedReply> {
+  const reply = await wait(PROPOSAL_WAIT_MS);
+  return reply ? { reply, late: false } : { reply: await wait(LATE_WAIT_MS), late: true };
+}
+
+export function slowQueueProblem(reply: Json | null, retraction: number | null): string {
+  const waited = `the queue was slow: the fact was not checked within ${PROPOSAL_WAIT_MS / 60_000} minutes`;
+  if (!reply) {
+    const whole = (PROPOSAL_WAIT_MS + LATE_WAIT_MS) / 60_000;
+    return `${waited}, nor within ${whole}; the next run retracts it if it is published`;
+  }
+  if (retraction === null) return `${waited}; it finished later and published nothing`;
+  return `${waited}; it finished later, and its retraction answered ${retraction}`;
+}
+
+function publishedFact(ticket: Json): CheckFact[] {
+  const reply = record(ticket.reply);
+  const slug = record(ticket.subject)?.slug;
+  if (reply?.outcome !== "PUBLISHED" || typeof reply.claimId !== "string" || typeof slug !== "string") return [];
+  return [{ claimId: reply.claimId, slug, field: String(ticket.field) }];
+}
+
+export function checkFacts(tickets: Json): CheckFacts {
+  const proposals = records(tickets.proposals);
+  const own = proposals.filter((ticket) => String(ticket.idempotencyKey ?? "").startsWith(KEY_PREFIX));
+  return { proposals: proposals.length, own: own.length, published: own.flatMap(publishedFact) };
 }
