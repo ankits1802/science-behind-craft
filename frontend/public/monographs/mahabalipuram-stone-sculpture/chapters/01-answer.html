@@ -1,0 +1,80 @@
+<section class="kv-ch" id="answer" data-label="One stone, two colours" data-rail="Answer" aria-labelledby="answer-h">
+<style>
+#answer .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4) 0; }
+#answer .kv-pick button { min-height: var(--target); }
+#answer .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#answer [hidden] { display: none; }
+#answer .ph { position: relative; }
+#answer .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#answer .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-mss-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#answer .pd { fill: none; stroke: var(--dye-mss-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#answer .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#answer .pc { fill: var(--photo-ink-1); stroke: var(--dye-mss-ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#answer .ln { fill: none; stroke: var(--dye-mss-line); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+#answer .ink { fill: none; stroke: var(--dye-mss-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#answer .card { fill: var(--dye-mss-card); stroke: var(--rule-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#answer .onc { font-family: var(--font-ui); font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--dye-mss-ink); }
+#answer .onc.b { font-weight: 600; }
+#answer .m-pol { fill: var(--dye-mss-polished); } #answer .m-wrk { fill: var(--dye-mss-worked); } #answer .m-rgh { fill: var(--dye-mss-rough); } #answer .m-hil { fill: var(--dye-mss-hill); } #answer .m-sea { fill: var(--dye-mss-sea); } #answer .m-slt { fill: var(--dye-mss-salt); } #answer .m-stl { fill: var(--dye-mss-steel); } #answer .m-ink { fill: var(--dye-mss-ink); }
+#answer .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+#answer .pair > * { min-width: 0; margin: 0; }
+#answer .trio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+#answer .trio > * { min-width: 0; margin: 0; }
+@media (min-width: 768px) { #answer .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } #answer .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media print { #answer .kv-pick { display: none; } }
+#answer .edge { stroke: var(--dye-mss-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#fig-two-colours .tc-close { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-block: var(--space-4); }
+#fig-two-colours .tc-close > * { min-width: 0; padding-top: 6px; border-top: 3px solid var(--rule); }
+#fig-two-colours .tc-close > .on { border-top-color: var(--indigo); }
+#fig-two-colours .tc-say { margin-top: var(--space-3); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+#fig-two-colours .tc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+#fig-two-colours .tc > *, #fig-two-colours .tc-r > * { min-width: 0; }
+#fig-two-colours [data-lit] [data-k] { visibility: hidden; }
+#fig-two-colours [data-lit="polish"] [data-k="polish"], #fig-two-colours [data-lit="strike"] [data-k="strike"] { visibility: visible; }
+@media (min-width: 768px) { #fig-two-colours .tc { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
+.kv-mast:has(+ #answer) .plate .ph img { width: 100%; height: auto; }
+.kv-mast:has(+ #answer) .mast-tint { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; visibility: hidden; clip-path: inset(100% 0 0 0); pointer-events: none; }
+.kv-mast:has(+ #answer) .mast-tint path { fill: var(--dye-mss-polished); stroke: var(--dye-mss-polished); stroke-width: 4; stroke-linejoin: round; opacity: 0.72; }
+.kv-mast:has(+ #answer) .mast-dip { margin-top: 12px; }
+.kv-mast:has(+ #answer) .mast-dip[hidden] { display: none; }
+.kv-mast:has(+ #answer) .mast-dip label { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+.kv-mast:has(+ #answer) .mast-dip input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--indigo); }
+.kv-mast:has(+ #answer) .mast-ends { display: flex; justify-content: space-between; font: 500 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); }
+.kv-mast:has(+ #answer) .mast-parts { margin-top: var(--space-6); }
+.kv-mast:has(+ #answer) .mast-parts ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-2); }
+.kv-mast:has(+ #answer) .mast-parts li { min-width: 0; border-top: 1px solid var(--rule); }
+.kv-mast:has(+ #answer) .mast-parts li:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+.kv-mast:has(+ #answer) .mast-parts a { display: grid; gap: 2px; min-height: 44px; padding-block: 9px; color: var(--ink-1); text-decoration: none; }
+.kv-mast:has(+ #answer) .mast-parts a:hover .mp-t { text-decoration: underline; text-underline-offset: 3px; }
+.kv-mast:has(+ #answer) .mp-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.kv-mast:has(+ #answer) .mp-t { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+@media print { .kv-mast:has(+ #answer) .mast-dip { display: none; } }
+</style>
+<div class="kv-wrap kv-chapter">
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="answer-h">One stone, two colours</h2>
+<p class="t-lede">Look at the statue above again: dark where the stone is smooth, pale where a tool has been. We read him by eye. What the makers say, and what has been measured on another stone, stand beside him here.</p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+<div class="spread"><figure class="kv-fig wide" id="fig-two-colours" data-script="/monographs/mahabalipuram-stone-sculpture/figures/fig-two-colours.js" data-facts="6e3c8cda 212fb658 be40f88d b7cb8105" aria-labelledby="fig-two-colours-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-two-colours-t">Dark where it is smooth, pale where it is tooled</h3>
+<p class="chart-dek">Nobody recorded the stone of this statue, or the order of the work. Who puts the chisel last, and who the sandpaper, is in <a class="kv-figref inline" href="#fig-polish-then-carve" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-differ-board" data-fig-ref></a>.</p>
+</figcaption>
+<div class="fig-body"><div class="fig-dn">
+<div class="fig-drawing"><div class="tc"><div><figure class="plate"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-face-shoulder-960.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-face-shoulder-500.jpg 500w, /monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-face-shoulder-960.jpg 960w, /monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-face-shoulder-1600.jpg 1600w" sizes="(min-width: 1024px) 540px, 100vw" width="960" height="1105" alt="The same statue close: a smooth dark face with carved eyes, framed by pale hair, a moustache and a long beard cut into fine waves; a dark bare shoulder on one side and a pale robe over the other." loading="lazy" decoding="async"><svg viewBox="0 0 960 1105" data-fit aria-hidden="true" focusable="false"><g data-k="strike"><path class="pd" d="M384.0 110.5L583.7 77.4"/><path class="pw" d="M384.0 110.5L583.7 77.4"/><circle class="pc" cx="384.0" cy="110.5" r="6.7"/><text class="pl" x="595.2" y="77.4" dy="0.35em" text-anchor="start">Hair, tooled</text></g><g data-k="polish"><path class="pd" d="M316.8 221.0L583.7 221.0"/><path class="pw" d="M316.8 221.0L583.7 221.0"/><circle class="pc" cx="316.8" cy="221.0" r="6.7"/><text class="pl" x="595.2" y="221.0" dy="0.35em" text-anchor="start">Face, smooth</text></g><g data-k="strike"><path class="pd" d="M480.0 773.5L602.9 663.0"/><path class="pw" d="M480.0 773.5L602.9 663.0"/><circle class="pc" cx="480.0" cy="773.5" r="6.7"/><text class="pl" x="614.4" y="663.0" dy="0.35em" text-anchor="start">Beard, tooled</text></g><g data-k="polish"><path class="pd" d="M211.2 950.3L230.4 1016.6"/><path class="pw" d="M211.2 950.3L230.4 1016.6"/><circle class="pc" cx="211.2" cy="950.3" r="6.7"/><text class="pl" x="230.4" y="1016.6" dy="1.1em" text-anchor="middle">Chest, smooth</text></g><g data-k="strike"><path class="pd" d="M672.0 917.1L691.2 1016.6"/><path class="pw" d="M672.0 917.1L691.2 1016.6"/><circle class="pc" cx="672.0" cy="917.1" r="6.7"/><text class="pl" x="691.2" y="1016.6" dy="1.1em" text-anchor="middle">Robe, tooled</text></g></svg></div><figcaption><p class="cap">The page of this photograph names neither the stone nor the order of the work.</p><p class="credit" data-credit="thiruvalluvar-face-shoulder"></p></figcaption></figure></div><div class="tc-r"><div class="kv-pick" role="toolbar" aria-label="Which skin to find on the statue"><button type="button" class="kv-btn sm" data-v="polish" aria-pressed="false">Find the smooth parts</button><button type="button" class="kv-btn sm" data-v="strike" aria-pressed="false" tabindex="-1">Find the tooled parts</button></div><div class="tc-close"><div data-k="polish"><figure class="plate"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-brow-480.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-brow-480.jpg 480w" sizes="(min-width: 768px) 240px, 45vw" width="480" height="360" alt="Smooth dark stone with small pale flecks: a forehead, and a brow cut as one raised line." loading="lazy" decoding="async"></div><figcaption><p class="cap">Smooth: forehead and brow.</p><p class="credit" data-credit="thiruvalluvar-brow"></p></figcaption></figure></div><div data-k="strike"><figure class="plate"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-beard-480.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/thiruvalluvar-beard-480.jpg 480w" sizes="(min-width: 768px) 240px, 45vw" width="480" height="360" alt="Pale stone cut into fine wavy grooves, with dark specks between them." loading="lazy" decoding="async"></div><figcaption><p class="cap">Tooled: the beard.</p><p class="credit" data-credit="thiruvalluvar-beard"></p></figcaption></figure></div></div><svg viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-two-colours-st fig-two-colours-sd"><title id="fig-two-colours-st">One dark stone, three finishes: its lightness</title><desc id="fig-two-colours-sd">Bars on a scale from 0, black, to 100, white. Labrador Claro measures 34.2 when polished, 50.0 when honed and 61.0 when sawn.</desc><rect class="card" x="0.5" y="0.5" width="327" height="149" rx="6"/><text class="onc b" x="12" y="20">Labrador Claro, measured</text><text class="onc" x="12" y="47">Polished</text><rect class="m-pol edge" x="76" y="34" width="75.2" height="18"/><text class="onc b" x="157.2" y="47">34.2</text><text class="onc" x="12" y="75">Honed</text><rect class="m-pol edge" x="76" y="62" width="110.0" height="18"/><text class="onc b" x="192.0" y="75">50.0</text><text class="onc" x="12" y="103">Sawn</text><rect class="m-pol edge" x="76" y="90" width="134.2" height="18"/><text class="onc b" x="216.2" y="103">61.0</text><path class="ink" d="M76 120H296M76 116V124M186 116V124M296 116V124"/><text class="onc" x="76" y="139">0, black</text><text class="onc" x="186" y="139" text-anchor="middle">50</text><text class="onc" x="296" y="139" text-anchor="end">100, white</text></svg><p class="tc-say"><span class="s" data-src="6e3c8cda">Another dark stone has been measured: polished, its lightness was 34.2; honed, 50.0; sawn, 61.0.</span> <span class="s" data-src="212fb658">It is Labrador Claro, a bluish-black rock sold as granite.</span></p></div></div></div>
+<div class="fig-notes"><div><h4>Oil, for a darker black</h4><p><span class="s" data-src="be40f88d">Some pieces are oiled for the typical dark colour, a smoother surface and a glossy look.</span> <span class="s" data-src="d6218a84">For deities carved in Tamil Nadu it is sesame oil, with burnt coconut shell mixed in when a darker shade is wanted.</span></p></div><div><h4>Boiling water, for a paler skin</h4><p><span class="s" data-src="b7cb8105">Boiling water and a chemical, which the source does not name, smooth the carved granite and whiten its outer texture.</span></p></div><div><h4>What a polish does</h4><p><span class="s" data-src="aba66957">Polishing leaves an ornamental granite flat, glossy and, to the eye, darker than other treatments do.</span></p></div><div class="keep"><h4>What nobody has told us</h4><p>No source we read says why this town’s struck stone looks pale. Labrador Claro is not the carvers’ block, and its palest face was sawn, not struck. The bars show how far a finish alone can move one dark stone, and no more.</p></div></div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>The three finishes</summary><div class="fig-scroll" role="region" aria-label="Lightness of Labrador Claro by finish" tabindex="0"><table><caption>Lightness of Labrador Claro, from 0 (black) to 100 (white)</caption><thead><tr><th scope="col">Finish</th><th scope="col">Lightness</th></tr></thead><tbody><tr><th scope="row">Polished</th><td>34.2</td></tr><tr><th scope="row">Honed</th><td>50.0</td></tr><tr><th scope="row">Sawn</th><td>61.0</td></tr></tbody></table></div></details>
+</div>
+</figure></div>
+</div>
+</section>
