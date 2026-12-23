@@ -86,8 +86,7 @@ export const EXPLORE_DOORS: readonly ExploreDoor[] = [
       name: "A parchinkari coaster set from Agra",
       credit: "Photo: William Tunstall-Pedoe, CC BY-SA 4.0, via Wikimedia Commons",
       creditHref: "https://commons.wikimedia.org/wiki/File:Parchinkari_white_marble_coaster_set_from_Agra_India.jpg"
-    },
-    crafts: ["Kutch-Bandhani", "Blue-Pottery-Of-Jaipur", "Bidriware", "Agra-Marble-Inlay"]
+    }
   },
   {
     key: "exhibit",
