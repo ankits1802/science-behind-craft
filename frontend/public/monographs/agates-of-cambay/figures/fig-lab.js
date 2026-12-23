@@ -5,7 +5,7 @@ BP.figure('fig-lab', function (fig, kit) {
   var reset = fig.querySelector('[data-reset]');
   var buttons = Array.prototype.slice.call(fig.querySelectorAll('.sw .kv-btn'));
   if (!stage || !verdict || !reset || !buttons.length) return;
-  var words = {sun: 'cracked', low: 'salmon, not red', high: 'without its colour', raw: 'rough, because raw stone is harder to chip', one: 'holed only half way, so the cord stops inside', dry: 'well cut, in a cloud of dust'};
+  var words = {sun: 'cracked', low: 'salmon, not red', high: 'without its colour', raw: 'rough, because raw stone is harder to chip', one: 'holed only half way, so the cord stops inside', dry: 'ground in a cloud of dust'};
   var against = { low: 'high', high: 'low' };
   var sound = verdict.textContent;
   function draw() {
@@ -15,7 +15,6 @@ BP.figure('fig-lab', function (fig, kit) {
     verdict.textContent = told;
     stage.setAttribute('aria-label', told);
     reset.disabled = !on.length;
-    kit.say(told);
   }
   buttons.forEach(function (button) {
     button.hidden = false;

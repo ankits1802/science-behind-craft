@@ -31,6 +31,6 @@ BP.figure('fig-kin', function (fig, kit) {
       one.classList.toggle('off', !on);
       if (on) one.querySelectorAll('h5').forEach(function (name) { names.push(name.textContent); });
     });
-    kit.say(key === 'all' ? 'All five acts.' : names.join(' and ') + '.');
+    kit.say(key === 'all' ? 'All five acts.' : names.join('; ') + '.');
   });
 });
