@@ -36,4 +36,6 @@ piece would fail, such as pale wood under the colour of a toy that may be made o
 
 - Fifteen crafts have a page. A further one needs a sharper photograph or a missing fact.
 - When withdrawn facts leave a craft with fewer than three, its page is gone and the link on the
-  craft's own page leads nowhere, so the craft is taken out of `lib/real.ts` in the same change.
+  craft's own page leads nowhere. Facts are withdrawn in the database, with no change to the code and
+  no warning, so whoever withdraws one looks at the craft's page here and takes the craft out of
+  `lib/real.ts` if it is gone.
