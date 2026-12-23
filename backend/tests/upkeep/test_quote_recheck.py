@@ -306,11 +306,10 @@ RESPACED = [
     ("the alteration of pre- existing rocks", "the alteration of pre-existing rocks under heat"),
     ("retained the original colour , like stars", "had retained the original colour, like stars"),
     ("to attain a uniform grey - blue tone", "to attain a uniform greyblue tone,"),
-    ("a kind of lime stones found here", "a ki nd of lime stones found here"),
-    (
-        "historically been involved in producing kalachatty",
-        "historically been involved in producing kalachatty-handcrafted utensils made from soapstone.",
-    ),
+    ("the ki nds of lime stones found here", "the kinds of lime stones found here"),
+    ("nearly two a nd a half kg of wax", "nearly two and a half kg of wax was heated"),
+    ("scratched wi th a fingernail", "can be scratched with a fingernail"),
+    ("they are given desire d shapes", "where they are given desired shapes"),
 ]
 
 
@@ -328,7 +327,46 @@ def test_a_reading_that_spaces_the_same_words_otherwise_still_holds_the_quote(
         ("kept for 80-110 days after felling", "kept for 80110 days after felling"),
         ("the dye vat holds indigo", "the dye vat holds indigotin"),
         ("lime thickens the paste", "slime thickens the paste"),
+        ("2.5 kg of alum is dissolved in water", "Step 2. 5 kg of alum is dissolved in water."),
+        ("fired at 1250 degrees in the kiln", "the pots are fired at 12 50 degrees in the kiln"),
+        ("kept for 80 110 days after felling", "kept for 80110 days after felling"),
+        ("GI Journal No. 6410 November 28, 2014", "GI Journal No. 64 10 November 28, 2014"),
+        ("costs 1,500 rupees per metre", "costs 1, 500 rupees per metre"),
+        ("the yield was 0.5 per cent", "the yield was 0. 5 per cent"),
+        ("toxic to fish and to the river", "the effluent is non-toxic to fish and to the river"),
+        ("the dye is toxic", "the dye is toxic-free by test"),
+        ("producing kalachatty", "producing kalachatty-handcrafted utensils"),
+        ("the border is a symmetric design", "the border is asymmetric design"),
+        ("the dye is in soluble form in water", "the dye is insoluble form in water"),
+        ("there are no tables of results", "there are notables of results"),
+        ("madder red not indigo blue", "madder red - not indigo blue"),
     ],
 )
 def test_another_word_or_figure_is_still_not_found(stored: str, reread: str) -> None:
     assert quote_verdicts(reread, truncated=False, quotes=[CitedQuote(LOST, stored)]) == {LOST: "FAIL"}
+
+
+async def test_a_dead_host_s_quote_is_read_from_the_recorded_snapshot() -> None:
+    pages = {PAGE_URL: fetcher_away(), SNAPSHOT_URL: fetched_page(SNAPSHOT_URL, PAGE)}
+    due = DueSource(uuid.UUID(int=23), PAGE_URL, (OUTSIDE,), snapshot=SNAPSHOT_URL)
+    fetcher = ScriptedFetcher(pages)
+    check = await check_source(fetcher, due)
+    assert fetcher.asked == [PAGE_URL, SNAPSHOT_URL]
+    assert (check.outcome, check.verdicts, check.unreachable) == ("FAILED", {LOST: "PASS"}, True)
+
+
+async def test_a_page_with_no_text_of_its_own_asks_the_recorded_snapshot() -> None:
+    pages = {PAGE_URL: fetched_page(PAGE_URL, SHELL_PAGE), SNAPSHOT_URL: fetched_page(SNAPSHOT_URL, PAGE)}
+    due = DueSource(uuid.UUID(int=24), PAGE_URL, (OUTSIDE, ABSENT), snapshot=SNAPSHOT_URL)
+    fetcher = ScriptedFetcher(pages)
+    check = await check_source(fetcher, due)
+    assert fetcher.asked == [PAGE_URL, SNAPSHOT_URL]
+    assert (check.outcome, check.verdicts, check.undecided) == ("FETCHED", {LOST: "PASS"}, 1)
+
+
+async def test_a_page_read_whole_that_lacks_one_quote_of_several_asks_no_snapshot() -> None:
+    due = DueSource(uuid.UUID(int=25), PAGE_URL, (OUTSIDE, ABSENT), snapshot=SNAPSHOT_URL)
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE)})
+    check = await check_source(fetcher, due)
+    assert fetcher.asked == [PAGE_URL]
+    assert check.verdicts == {LOST: "PASS", ABSENT.claim_source_id: "FAIL"}

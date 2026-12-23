@@ -11,7 +11,7 @@ Date: 2026-12-24. Status: accepted.
 |---|---|
 | The one reader and matcher it amends | [decision 0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | Supplied text and archived copies at the gate | [decision 0283](0283-a-page-the-fetcher-cannot-read-is-read-from-text-held-for-its-source-or-its-archived-copy-and-a-page-held-twice-takes-its-lowest-grade.md) |
-| The field quotes the sync judges, unchanged here | [decision 0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) |
+| A related record: field quotes, unchanged here | [decision 0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) |
 | The step as it runs | [contracts/nightly-upkeep.md](../contracts/nightly-upkeep.md) |
 | Every decision, by group | [README.md](README.md) |
 
@@ -26,6 +26,8 @@ Date: 2026-12-24. Status: accepted.
   2.3.1 to 2.4.0 (12 and 21 December). A stored quote reads `re d`, `pre- existing`, `grey - blue` or
   `colour ,` where today's reading has `red`, `pre-existing`, `greyblue` and `colour,`. The words are
   the same; the matcher compared their spacing.
+- **Causes not established.** Which of the Sanganeri statement of case's 30 failed quotes failed, and
+  why (every one sampled passes today), and the source `bb1911a9`.
 - **A page the fetcher cannot read** (the manual's server sends no issuer certificate) has its full text
   in the Wayback snapshot its dossier recorded.
 
@@ -34,17 +36,29 @@ Date: 2026-12-24. Status: accepted.
 1. **Supplied text only passes.** A source whose supplied text holds all its quotes is not fetched and
    records `SUPPLIED`, as before. Otherwise its page is read and judged as any other, and a quote the
    supplied text holds passes whatever the page says. No supplied text is treated as the whole work.
-2. **An archived copy only passes.** When a page cannot be read and the source records a snapshot
+2. **An archived copy only passes.** When a page cannot be read, or reads with none of its source's
+   several quotes, and the source records a snapshot
    (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`), the snapshot is read and a quote found
    in it passes. A quote not found there keeps its verdict.
-3. **A re-read ignores spacing.** The re-check also finds a quote whose characters stand in the text in
-   order with other spacing, and with a hyphen between two letters added or dropped
-   (`research/quotes.reread_found`), and one that ends where the reading now joins a hyphen or dash to
-   the next word (`producing kalachatty-handcrafted`). Letters and figures at each end stay whole, and
-   a hyphen between figures still counts. The QUOTES gate and `read_source` still require the quote as read today.
+3. **A re-read closes up what an earlier reading split, and nothing more.** The re-check also finds a
+   quote whose text differs from the reading only in these ways (`research/quotes.reread_found`), each
+   seen in failed quotes:
+   - a space inside a word, where one side has no vowel or is a lone letter other than a, i or o
+     (`re d`, `a nd`, `wi th`, `ki nds`, `Th e`);
+   - a space before punctuation (`colour ,`);
+   - a spaced or line-end hyphen between two letters (`pre- existing`, `jewellery -making`,
+     `grey - blue` now read `greyblue`).
+   No space is added, none beside a figure or a decimal point is dropped, and the quote's first and
+   last words stay whole, hyphenated compounds included. A case that cannot be told apart from
+   another meaning stays failed: `sta tes` and `hamm er` (both halves could be words), and
+   `producing kalachatty` where the reading says `kalachatty-handcrafted` (as `toxic` would pass
+   `toxic-free`). The QUOTES gate and `read_source` still require the quote as read today.
 4. **What the old rules judged is read again.** A source holding a `FAIL` quote and last checked before
    `QUOTE_RULES_SINCE` (3 January 2027) is due at once and ahead of every other, within the night's 50.
-   The date stands past the release, so until it passes such a source is read again every night.
+   The date stands past the release, so until it passes such a source is read again every night, and a
+   dead link there counts three failures in three nights. A release after 2 January leaves those
+   sources to the 7-day wait. After 3 January 2027 the clause does nothing: the first change to
+   `services/upkeep_quotes.py` after that day removes it, its ordering and `QUOTE_RULES_SINCE`.
    No verdict is set by hand.
 
 Rejected: pinning the old library versions (quotes cut since 12 December follow the new ones);

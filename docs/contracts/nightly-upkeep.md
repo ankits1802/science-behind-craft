@@ -58,7 +58,7 @@ The workflow runs `python -m app.scripts.nightly_upkeep` as the `kalavigyan` use
 
 | Step | Module | Bound (constant) | Records |
 |---|---|---|---|
-| 1. Re-verify quotes | `services/upkeep_quotes.py` | `QUOTE_SOURCES_PER_NIGHT` = 50 sources; a source is due again after `QUOTE_RECHECK_AFTER` = 30 days, or after `FAILING_RECHECK_AFTER` = 7 days when its last fetch failed or one of its quotes failed; a source with a failed quote last checked before `QUOTE_RULES_SINCE` is due at once | `ClaimSource.quoteCheck` (`PASS`/`FAIL`) and `checkedAt`; `SourceUpkeep` (outcome, failures, problem); `Source.title` when it is misread, with `AuditLog` action `source.retitled` (decision 0264) |
+| 1. Re-verify quotes | `services/upkeep_quotes.py` | `QUOTE_SOURCES_PER_NIGHT` = 50 sources and, with their snapshots, at most 100 fetches; a source is due again after `QUOTE_RECHECK_AFTER` = 30 days, or after `FAILING_RECHECK_AFTER` = 7 days when its last fetch failed or one of its quotes failed; a source with a failed quote last checked before `QUOTE_RULES_SINCE` is due at once | `ClaimSource.quoteCheck` (`PASS`/`FAIL`) and `checkedAt`; `SourceUpkeep` (outcome, failures, problem); `Source.title` when it is misread, with `AuditLog` action `source.retitled` (decision 0264) |
 | 1a. Hold and heal | `services/upkeep_healing.py`, `services/claim_holds.py`, `services/upkeep_links.py` | every claim, once; `ARCHIVES_ATTACHED_PER_NIGHT` = 200 | `AuditLog` actions `upkeep.claims_held` and `upkeep.claims_lifted` with the ids; `Source.externalIds.archivedUrl` for a rotten source with a saved snapshot |
 | 2. Archive sources at risk | `services/upkeep_archive.py`, adapter `sources/wayback_save.py` | `ARCHIVES_PER_NIGHT` = 10; a failed save is retried after `ARCHIVE_RETRY_AFTER` = 30 days | `SourceUpkeep.archiveUrl`, `archivedAt`, `archiveTriedAt` |
 | 3. Sweep orphaned concepts | `services/orphan_concepts.py` | `ORPHANS_PER_NIGHT` = 500; a concept stands at least `ORPHAN_MIN_AGE` = 7 days | `AuditLog` action `upkeep.orphans_reported` with the ids reported |
@@ -93,11 +93,12 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   `fetcher/table_rows`, as the curated dossiers were checked, decision 0273) and each stored quote
   is looked for in its text with the case-folded matcher (`research/quotes.match_key` and
   `quote_found`): case, typographic dashes and quotes, soft hyphens, line breaks and a pipe the
-  extraction escaped inside a cell (`\|`) are folded. A quote not found that way is still found when
-  its characters stand in the text in order with other spacing, or with a hyphen between two letters
-  added or dropped, and a quote that ends where a hyphen or dash now joins the next word
-  (`research/quotes.reread_found`, decision 0304), since a library upgrade changes
-  where a reading puts spaces. The words at each end stay whole. The QUOTES gate does not allow this.
+  extraction escaped inside a cell (`\|`) are folded. A quote not found that way is found again when
+  the reading only closes up what an earlier one split: a space inside a word where one side has no
+  vowel or is a lone letter other than a, i or o, a space before punctuation, and a spaced or line-end
+  hyphen between two letters (`research/quotes.reread_found`, decision 0304). No space beside a figure
+  is added or dropped, and the quote's first and last words stay whole, hyphenated compounds
+  included. The QUOTES gate does not allow this.
 - **Verdicts:** found is `PASS`; not found in a complete text is `FAIL`; not found in a text the
   fetcher cut short (`truncated`) is left as it was. Both set `checkedAt`.
 - **One reading fails no source whole** (decision 0273): when a complete page holds none of the
@@ -115,10 +116,11 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   extract's passes standing; when the page cannot be read the source records `SUPPLIED` with the
   reason as its problem, `failures` returns to 0, and each quote the extract does not hold keeps its
   verdict.
-- **An archived copy.** When a page cannot be read and the source records a snapshot
+- **An archived copy.** When a page cannot be read, or reads with none of its source's several quotes,
+  and the source records a snapshot
   (`externalIds.archivedUrl`, else `SourceUpkeep.archiveUrl`), the snapshot is read and a quote found
-  in it is `PASS`. It fails none. No snapshot is read when the fetcher could not be reached.
-- **A fetch that fails** changes no quote. A refusal (robots, content type, size, an address the
+  in it is `PASS`. It fails none. So a night makes at most two fetches a source, 100 in all.
+- **A fetch that fails** fails no quote; only an extract or a snapshot can pass one then. A refusal (robots, content type, size, an address the
   fetcher will not read) records `REFUSED` and its reason; a failure (gone, unreachable, rate
   limited) records `FAILED` with its kind and status and adds one to `failures`, which returns to
   0 at the next good fetch. `failures` is the link-rot signal.

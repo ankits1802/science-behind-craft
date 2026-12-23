@@ -1005,14 +1005,13 @@ fixture or the category page (`docs/contracts/category-page.md`).
   and refreshes the pages citing it; an address `sharedAddresses` names as another record's stays
   signed on the record that would have taken it (decisions 0271 and 0284);
   `python -m app.scripts.recheck_failed_quotes` re-reads every source holding a `ClaimSource` with
-  `quoteCheck = FAIL` and a quote, through the fetcher (its supplied text for a supplied source),
-  with the matcher and table rows of decision 0273, and prints `{write, sources, failing, found,
+  `quoteCheck = FAIL` and a quote, as the nightly re-check reads it (decision 0304), and prints `{write, sources, failing, found,
   written, claimsLifted, pagesRefreshed, bySource [{url, failing, found, outcome, problem}]}`;
   `--write` sets `PASS` and `checkedAt` on each failing quote now found, leaves every other row as
   it was, and refreshes the pages of the claims whose hold that lifts (`claimsLifted`, their ids).
-  Run it once after the release that carries decision 0273:
+  Run it once after the release that carries decision 0304, without `--write`, to count what returns:
   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_failed_quotes"`,
-  then again with `--write` added after the `bySource` list is read.
+  the next night judges them; `--write` is needed only to pass them sooner.
   On 5 December 2026 a one-off step after that release, not done by the script, reset about 110
   `FAIL` quotes on sources the matcher could not judge to `NA`, and since decision 0288 the SUPPORT
   re-check judges facts with `NA` quotes.

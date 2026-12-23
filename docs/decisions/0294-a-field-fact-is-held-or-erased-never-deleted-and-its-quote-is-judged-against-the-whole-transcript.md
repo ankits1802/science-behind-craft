@@ -12,7 +12,7 @@ The contract is `docs/contracts/field-voices.md` (How KalaVigyan withdraws).
 
 | For | Read |
 |---|---|
-| What later amended it | [decision 0304](0304-a-quote-is-failed-only-by-a-reading-that-can-judge-it.md) |
+| A related record, which leaves it unchanged | [decision 0304](0304-a-quote-is-failed-only-by-a-reading-that-can-judge-it.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

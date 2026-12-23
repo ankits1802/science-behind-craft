@@ -3,8 +3,6 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
-from dataclasses import dataclass
-from itertools import pairwise
 
 from .stated_figures import (
     StatedQuantity,
@@ -19,7 +17,6 @@ __all__ = [
     "FORMULA",
     "QUOTE_MIN_CHARS",
     "QUOTE_OVERLAP_MIN",
-    "Reread",
     "content_stem",
     "content_stems",
     "content_words",
@@ -35,7 +32,6 @@ __all__ = [
     "quote_key",
     "quote_occurs",
     "quote_overlap",
-    "reread",
     "reread_found",
     "rounded_figures",
     "spans_in_key",
@@ -71,8 +67,11 @@ WORD_HYPHEN = re.compile(r"(?<=[^\W\d_])-(?=[^\W\d_])")
 CONTENT_WORD = re.compile(r"[^\W\d_]{4,}")
 OPEN_BOUNDARY = r"(?<!\w)(?<!\d[.,])"
 CLOSE_BOUNDARY = r"(?!\w)(?![.,]\d)"
-ANY_GAP = " ?"
-LETTER_GAP = "(?: ?-)? ?"
+SPLIT_HYPHEN = re.compile(r"(?<=[^\W\d_])(?: - |- | -)(?=[^\W\d_])")
+SPACE_BEFORE_PUNCTUATION = re.compile(r"(?<=[^\W\d_]) (?=[,;:.!?](?!\d))")
+SPLIT_WORD = re.compile(r"(?<![^\W_'])([a-z]+) (?=([a-z]+)(?![^\W_]))")
+VOWEL = re.compile("[aeiouy]")
+ONE_LETTER_WORDS = frozenset("aio")
 STOP_WORDS = frozenset(
     {
         "about",
@@ -156,32 +155,36 @@ def quote_occurs(quote: str, text: str) -> bool:
     return occurs_in_key(quote, quote_key(text))
 
 
-@dataclass(frozen=True)
-class Reread:
-    key: str
-    spaced: str
-    unspaced: str
-
-
-def reread(text: str) -> Reread:
-    folded = text.casefold()
-    spaced = normalise_quote_text(folded).replace(ESCAPED_PIPE, PIPE)
-    return Reread(quote_key(folded), spaced, _spacing_free(spaced))
-
-
-def reread_found(quote: str, read: Reread) -> bool:
-    if quote_found(quote, read.key):
+def reread_found(quote: str, key: str) -> bool:
+    if quote_found(quote, key):
         return True
-    needle = _spacing_free(match_key(quote))
-    if not needle or needle not in read.unspaced:
+    needle = match_key(quote)
+    gaps = _earlier_spacings(needle)
+    if not gaps:
         return False
-    gaps = (LETTER_GAP if a.isalpha() and b.isalpha() else ANY_GAP for a, b in pairwise(needle))
-    body = "".join(re.escape(char) + gap for char, gap in zip(needle, gaps, strict=False))
-    return _within_words(needle, body + re.escape(needle[-1])).search(read.spaced) is not None
+    pieces, done = [], 0
+    for start, end, pattern in sorted(gaps):
+        pieces += [re.escape(needle[done:start]), pattern]
+        done = end
+    pieces.append(re.escape(needle[done:]))
+    return _within_words(needle, "".join(pieces)).search(key) is not None
 
 
-def _spacing_free(text: str) -> str:
-    return WORD_HYPHEN.sub("", WHITESPACE.sub("", text))
+def _earlier_spacings(needle: str) -> list[tuple[int, int, str]]:
+    hyphens = [(*found.span(), "(?: ?- ?)?") for found in SPLIT_HYPHEN.finditer(needle)]
+    punctuation = [(*found.span(), " ?") for found in SPACE_BEFORE_PUNCTUATION.finditer(needle)]
+    words = [
+        (found.end(1), found.end(1) + 1, " ?")
+        for found in SPLIT_WORD.finditer(needle)
+        if _fragment(found[1]) or _fragment(found[2])
+    ]
+    return [*hyphens, *punctuation, *words]
+
+
+def _fragment(letters: str) -> bool:
+    if len(letters) == 1:
+        return letters not in ONE_LETTER_WORDS
+    return VOWEL.search(letters) is None
 
 
 def occurs_in_key(quote: str, key: str) -> bool:

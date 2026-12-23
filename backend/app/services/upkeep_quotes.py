@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import ExternalFailure
 from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
-from app.research.quotes import reread, reread_found
+from app.research.quotes import match_key, reread_found
 from app.retrieval.field_scope import portal_field_sources
 
 from .candidate_sources import read_title
@@ -108,10 +108,10 @@ class QuotesReport:
 
 
 def quote_verdicts(text: str, *, truncated: bool, quotes: Sequence[CitedQuote]) -> dict[uuid.UUID, str]:
-    read = reread(text)
+    key = match_key(text)
     verdicts: dict[uuid.UUID, str] = {}
     for cited in quotes:
-        if reread_found(cited.quote, read):
+        if reread_found(cited.quote, key):
             verdicts[cited.claim_source_id] = PASS
         elif not truncated:
             verdicts[cited.claim_source_id] = FAIL
@@ -128,11 +128,11 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
     if due.supplied is not None and len(held) == len(due.quotes):
         return SourceCheck(due.source_id, SUPPLIED, verdicts=held)
     check = await _read_page(fetcher, due)
-    if check.outcome != "FETCHED":
-        if due.snapshot and not check.unreachable:
-            held |= await _archived_passes(fetcher, due.snapshot, due.quotes)
-        if due.supplied is not None:
-            check = replace(check, outcome=SUPPLIED)
+    unread = check.outcome != "FETCHED"
+    if due.snapshot and (unread or check.problem == NO_QUOTE_FOUND):
+        held |= await _archived_passes(fetcher, due.snapshot, due.quotes)
+    if unread and due.supplied is not None:
+        check = replace(check, outcome=SUPPLIED)
     verdicts = {**check.verdicts, **held}
     undecided = len(due.quotes) - len(verdicts) if check.outcome in ("FETCHED", SUPPLIED) else 0
     return replace(check, verdicts=verdicts, undecided=undecided)
