@@ -244,6 +244,34 @@
       "retrieved": "2026-12-23",
       "changes": "resized"
     },
+    "poppy-spray-lacma": {
+      "files": [
+        "poppy-spray-lacma-500.jpg",
+        "poppy-spray-lacma-566.jpg"
+      ],
+      "shows": "Detail of the flat-bottomed base: one poppy plant in sheet silver, M.89.131.4",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Base_for_a_Water_Pipe_(huqqa)_LACMA_M.89.131.4.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "star-net-detail": {
+      "files": [
+        "star-net-detail-500.jpg",
+        "star-net-detail-960.jpg"
+      ],
+      "shows": "Detail of a long-necked vase: a diagonal net of small silver stars",
+      "author": "Sankoswal",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidriware.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
     "hookah-base-ribbed-louvre": {
       "files": [
         "hookah-base-ribbed-louvre-500.jpg",

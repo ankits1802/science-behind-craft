@@ -28,6 +28,8 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | S7 | `tray-fish-boxes-mumbai` | fig-motifs | 1 | 500 × 312, 960 × 598, 1600 × 998 | Sailko, CC BY 3.0 |
 | W2 | `vase-silver-net` | fig-motifs | 1 | 500 × 890, 960 × 1708 | Sankoswal, CC BY-SA 4.0 |
 | S3 | `bidri-huqqa-base-met` | fig-motifs | 1 | 500 × 530, 960 × 1017 | The Metropolitan Museum of Art, CC0 |
+| P04 | `poppy-spray-lacma` | fig-motifs, detail | 1 | 500 × 723, 566 × 818 | Los Angeles County Museum of Art, Public domain |
+| W2 | `star-net-detail` | fig-motifs, detail | 1 | 500 × 334, 960 × 641 | Sankoswal, CC BY-SA 4.0 |
 | P05 | `vase-one-line-vam` | fig-now | 1 | 500 × 667, 576 × 768 | © Victoria and Albert Museum, London, V&A non-commercial terms |
 | P06 | `vase-trickling-lines-vam` | fig-now | 1 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London, V&A non-commercial terms |
 | P07 | `vase-dots-vam` | fig-now | 1 | 500 × 667, 576 × 768 | © Victoria and Albert Museum, London, V&A non-commercial terms |
