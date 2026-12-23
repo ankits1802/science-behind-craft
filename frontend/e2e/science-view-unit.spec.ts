@@ -10,20 +10,25 @@ import {
   choiceStatus,
   chosenCrafts,
   comparedCells,
+  ideaCard,
   ideaFactIds,
   ideaRows,
   ideaView,
+  ideasByCraft,
   phoneCrafts,
   scienceFactsShape,
   settledIdeas,
   shownCrafts,
   stripView,
   toggledChoice,
+  wholeIdeaFactIds,
   type ScienceCraft,
   type ScienceFacts
 } from "@/lib/scienceView";
 import { HERO_PICTURE } from "@/components/landing/heroPicture";
 import { changeStatus, changeViews, coverCitations, coverSummary, laneCaption, restingStep, shownState, stateClaims } from "@/lib/scienceChange";
+import { depthLines, depthView, factBatches, named, ofCraft, panel, said, type IdeaDepth } from "@/lib/scienceDepth";
+import { IDEA_GROUPS } from "@/lib/scienceGroups";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
 
@@ -35,6 +40,7 @@ const SCIENCE_FACTS_QUERY_MAX = 60;
 const IDEA: ScienceIdea = {
   slug: "heat",
   title: "Heat",
+  question: "Why heat?",
   lede: "a2",
   changes: [
     {
@@ -177,7 +183,8 @@ test("every state of an opening is stated by its fact's own words", () => {
 
 test("every photograph of an opening is on the site with its maker named", () => {
   const states = SCIENCE_IDEAS.flatMap((idea) => idea.changes.flatMap((change) => change.lanes.flatMap((lane) => lane.states)));
-  for (const picture of states.flatMap((state) => state.picture ?? [])) {
+  const plates = SCIENCE_IDEAS.flatMap((idea) => idea.depth?.steps.plates ?? []);
+  for (const picture of [...states.flatMap((state) => state.picture ?? []), ...plates.map((plate) => plate.picture)]) {
     const file = join(__dirname, "..", "public", picture.src);
     expect(existsSync(file), picture.src).toBe(true);
     if (picture.src === HERO_PICTURE.src) {
@@ -230,6 +237,66 @@ test("a worded opening sentence keeps to its quotes, cites each fact and gives w
   expect(lede.text).toBe("Both.");
   expect(lede.citations.map((citation) => citation.sourceId)).toEqual(["source-a2", "source-c2"]);
   expect(ideaView(worded, without("c2"), KNOWN)?.lede.text).toBe("Text a2");
+});
+
+const DEPTH: IdeaDepth = {
+  happening: { title: "Inside", figure: { title: "Drawn", note: "Not to scale.", keys: [], panels: [panel("heat-iron-dries", "One", "Panel.", "a1"), panel("heat-cobalt-in-glass", "Two", "Lost.", "gone")] }, paragraphs: [[said("Two facts.", "a1", "b1"), said("Half held.", "a1", "gone")], [said("All gone.", "gone")]] },
+  steps: { title: "Steps", crafts: [{ craft: "A", steps: [named("First", "Do it.", "a1")] }, { craft: "Unknown", steps: [named("First", "Do it.", "a1")] }, { craft: "B", steps: [named("First", "Gone.", "gone")] }] },
+  controls: { title: "Controls", rows: [ofCraft("A", "Time", "Longer.", "a2"), ofCraft("Unknown", "Time", "Longer.", "a2")] },
+  faults: { title: "Faults", rows: [] },
+  found: { title: "Found", lines: [{ claims: ["b2"] }] },
+  differ: { title: "Differ", questions: [{ question: "Kept?", readings: [said("Yes.", "a1"), said("No.", "a2")] }, { question: "One side?", readings: [said("Yes.", "a1"), said("No.", "gone")] }] },
+  related: [{ slug: "other", why: "it follows." }, { slug: "missing", why: "it does not." }]
+};
+
+test("a deeper line is shown only while every fact it rests on is held", () => {
+  const sentences = new Map(read(ALL).facts.map((fact) => [fact.claimId, fact.sentence]));
+  const view = depthView(DEPTH, { sentences, crafts: [...KNOWN.values()], titles: new Map([["other", "Other idea"]]) });
+  expect(view.happening.paragraphs.map((lines) => lines.map((line) => line.text))).toEqual([["Two facts."]]);
+  expect(view.happening.paragraphs[0][0].citations.map((citation) => citation.sourceId)).toEqual(["source-a1", "source-b1"]);
+  expect(view.happening.figure.panels.map((one) => one.name)).toEqual(["One"]);
+  expect(view.steps.crafts.map((craft) => craft.slug)).toEqual(["A"]);
+  expect(view.controls.rows.map((row) => row.craftName)).toEqual(["Craft A"]);
+  expect(view.found.lines.map((line) => line.text)).toEqual(["Text b2"]);
+  expect(view.differ.questions.map((one) => one.question)).toEqual(["Kept?"]);
+  expect(view.related.map((idea) => idea.title)).toEqual(["Other idea"]);
+});
+
+test("an idea of many facts is read in batches the server answers", () => {
+  expect(factBatches(["1", "2", "3", "4", "5"], 2)).toEqual([["1", "2"], ["3", "4"], ["5"]]);
+  expect(factBatches([], 2)).toEqual([]);
+  for (const idea of SCIENCE_IDEAS) for (const batch of factBatches(wholeIdeaFactIds(idea), SCIENCE_FACTS_QUERY_MAX)) expect(batch.length, idea.slug).toBeLessThanOrEqual(SCIENCE_FACTS_QUERY_MAX);
+});
+
+test("every deeper line rests on held facts, and its numbers and colours are theirs", () => {
+  const { facts } = scienceFixture();
+  const said = new Set<string>();
+  for (const { slug, depth } of SCIENCE_IDEAS) {
+    if (!depth) continue;
+    for (const line of depthLines(depth)) {
+      expect(line.claims.filter((claim) => !facts[claim]), `${slug}: ${line.text}`).toEqual([]);
+      const stated = line.claims.flatMap((claim) => [facts[claim].text, ...facts[claim].citations.map((citation) => citation.quote ?? "")]).join(" ").normalize("NFKC").toLowerCase();
+      for (const word of (line.text ?? "").normalize("NFKC").toLowerCase().match(LABELLED) ?? []) expect(stated, `${slug}: ${line.text}`).toContain(word);
+      if (line.text) expect(said.has(line.text), `said twice: ${line.text}`).toBe(false);
+      if (line.text) said.add(line.text);
+    }
+    expect(depth.steps.crafts.length, `${slug} goes step by step in three crafts`).toBeGreaterThanOrEqual(3);
+    expect(depth.happening.figure.panels.length, `${slug} draws what is happening`).toBeGreaterThanOrEqual(2);
+  }
+});
+
+test("every idea is in one group of the index, and every craft leads to its ideas", () => {
+  const grouped = IDEA_GROUPS.flatMap((group) => group.ideas);
+  expect(new Set(grouped).size).toBe(grouped.length);
+  expect(SCIENCE_IDEAS.map((idea) => idea.slug).filter((slug) => !grouped.includes(slug))).toEqual([]);
+  const card = ideaCard(ideaView(IDEA, read(ALL), KNOWN)!, IDEA.question);
+  expect(card.sources.map((source) => source.id)).toEqual(["source-a1", "source-a2"]);
+  expect(ideasByCraft([card, { ...card, slug: "cold", title: "Cold", crafts: [card.crafts[0]] }]).map((craft) => [craft.name, craft.ideas.map((idea) => idea.title)])).toEqual([
+    ["Craft A", ["Heat", "Cold"]],
+    ["Craft B", ["Heat"]],
+    ["Craft C", ["Heat"]],
+    ["Craft D", ["Heat"]]
+  ]);
 });
 
 test("the facts of an idea are asked for by id", () => {

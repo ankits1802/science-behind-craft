@@ -137,6 +137,56 @@
     aspect-ratio: var(--cover);
   }
 
+  .kv-part {
+    display: grid;
+    gap: 16px 32px;
+    min-width: 0;
+    scroll-margin-top: 24px;
+    border-top: 1px solid var(--ink-1);
+    padding-top: 16px;
+  }
+
+  .kv-scenes,
+  .kv-step-crafts {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kv-scene-panel {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .kv-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--ink-2);
+    border-radius: 2px;
+    background: var(--raised);
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .kv-part-row {
+    display: grid;
+    gap: 4px 24px;
+    min-width: 0;
+    border-top: 1px solid var(--rule);
+    padding-block: 12px;
+  }
+
+  .kv-part-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
   @media screen and (scripting: enabled) {
     .kv-change-panel[data-shown="false"] .kv-change-words {
       writing-mode: vertical-rl;
@@ -144,12 +194,30 @@
   }
 
   @media (min-width: 768px) {
+    .kv-scenes {
+      grid-template-columns: repeat(var(--scenes), minmax(0, 1fr));
+    }
+
+    .kv-step-crafts {
+      grid-template-columns: repeat(var(--crafts), minmax(0, 1fr));
+    }
+
+    .kv-part-row {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+
     .kv-change-lanes {
       grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
     }
 
     .kv-change-plate {
       height: 300px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .kv-part {
+      grid-template-columns: 200px minmax(0, 1fr);
     }
   }
 
@@ -195,7 +263,9 @@
     }
 
     .kv-change,
-    .kv-change-lane {
+    .kv-change-lane,
+    .kv-scene-panel,
+    .kv-part-row {
       break-inside: avoid;
     }
 

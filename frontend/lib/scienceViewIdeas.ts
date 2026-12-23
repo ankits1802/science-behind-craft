@@ -1,4 +1,6 @@
 import type { IdeaChange, QuotedWords } from "@/lib/scienceChange";
+import type { IdeaDepth } from "@/lib/scienceDepth";
+import { HEAT_DEPTH } from "@/lib/scienceDepths/heat";
 import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienceChangeStates";
 
 export type IdeaRow = "in" | "done" | "out" | "differs";
@@ -11,12 +13,13 @@ export type IdeaStripData =
   | { form: "range"; title: string; unit: string; max: number; lines: readonly SpanLine[] }
   | { form: "marks"; title: string; columns: readonly string[]; lines: readonly MarkLine[] };
 export type LedeWording = { text: string; quoted: readonly QuotedWords[] };
-export type ScienceIdea = { slug: string; title: string; lede: string; wording?: LedeWording; changes: readonly IdeaChange[]; strip?: IdeaStripData; crafts: readonly IdeaCraft[] };
+export type ScienceIdea = { slug: string; title: string; question: string; depth?: IdeaDepth; lede: string; wording?: LedeWording; changes: readonly IdeaChange[]; strip?: IdeaStripData; crafts: readonly IdeaCraft[] };
 
 export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "heat-changes-colour",
     title: "Heat changes a colour",
+    question: "Why does the same fire turn one thing red, another blue and a third black?",
     lede: "58c49cfa-ce54-5ba3-8331-b618ac7e586b",
     wording: {
       text: "Jaipur's pottery is baked in a kiln at 800 to 850 °C for six hours, and its oxide of cobalt becomes a deep blue.",
@@ -26,6 +29,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
       ]
     },
     changes: HEAT,
+    depth: HEAT_DEPTH,
     strip: {
       form: "range",
       title: "How hot",
@@ -45,6 +49,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "air-turns-the-dye-blue",
     title: "Air turns the dye blue",
+    question: "Why does cloth come out of an indigo vat green?",
     lede: "8b628467-f530-5780-a7f3-c1661ca25abc",
     changes: AIR,
     crafts: [
@@ -58,6 +63,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "the-mordant-decides-the-colour",
     title: "The mordant decides the colour",
+    question: "How can one dye bath give both red and black?",
     lede: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81",
     changes: MORDANT,
     crafts: [
@@ -70,6 +76,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "iron-and-tannin-make-black",
     title: "Iron and tannin make black",
+    question: "Why does iron print black on one cloth and not on another?",
     lede: "76c28e36-98a9-52a3-b09f-80250bab237c",
     changes: IRON,
     crafts: [
@@ -82,6 +89,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "keeping-colour-out",
     title: "Keeping colour out of the cloth",
+    question: "How do mud, lime and thread keep a pattern pale in a bath of dye?",
     lede: "0013afaa-c9e1-58c2-8380-5547f1c323e2",
     changes: RESIST,
     strip: {
@@ -103,6 +111,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "rubbing-makes-a-surface-smooth",
     title: "Rubbing makes a surface smooth and bright",
+    question: "Why does rubbing make a dull surface shine?",
     lede: "bf282a2a-0a5c-558b-9bbb-81833d7aec76",
     changes: RUBBING,
     strip: {
@@ -129,6 +138,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "melted-metal-takes-the-mould",
     title: "Melted metal is cast in a mould",
+    question: "How does poured metal come out in the shape of wax or clay?",
     lede: "ce27e50f-2373-58f5-9667-fa0ce474ef29",
     changes: CASTING,
     strip: {

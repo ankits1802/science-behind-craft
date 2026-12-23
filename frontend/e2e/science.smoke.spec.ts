@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 
 import { scienceHref } from "../lib/scienceView";
@@ -9,6 +11,7 @@ import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 15_000;
+const IDEA_WORDS_MIN = 2200;
 const AIR = "air-turns-the-dye-blue";
 const RESIST = "keeping-colour-out";
 const COMPARED = `${scienceHref(AIR)}?compare=Kutch-Ajrakh,Dabu-Hand-Block-Printing`;
@@ -109,8 +112,8 @@ test("two crafts are chosen with the keyboard", async ({ browser }) => {
 });
 
 for (const width of WIDTHS) {
-  test(`every opening starts in the first screen at ${width.key} and shows each step when it is pressed`, async ({ browser }) => {
-    for (const idea of SCIENCE_IDEAS) {
+  for (const idea of SCIENCE_IDEAS) {
+    test(`${idea.slug} opens in the first screen at ${width.key} and shows each step when it is pressed`, async ({ browser }) => {
       const { page, errors } = await visit(browser, contextOptions(width, "light"), scienceHref(idea.slug));
       const change = page.getByTestId("science-change").first();
       const plate = change.locator(".kv-change-plate").first();
@@ -135,7 +138,21 @@ for (const width of WIDTHS) {
       }
       expect.soft(errors, "errors the page threw").toEqual([]);
       await page.context().close();
-    }
+    });
+  }
+}
+
+for (const idea of SCIENCE_IDEAS) {
+  test(`${idea.slug} is explained at length, with every part its contents line names`, async ({ browser }) => {
+    const { page } = await visit(browser, contextOptions(DESKTOP, "light"), scienceHref(idea.slug));
+    const words = await page.locator("main").evaluate((main) => (main as HTMLElement).innerText.split(/\s+/).filter(Boolean).length);
+    writeFileSync(test.info().outputPath(`science-words-${idea.slug}.txt`), String(words));
+    expect.soft(words, `${idea.slug} runs to its length`).toBeGreaterThanOrEqual(IDEA_WORDS_MIN);
+    const links = page.getByTestId("science-contents").getByRole("link");
+    expect(await links.count()).toBeGreaterThanOrEqual(7);
+    for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")!))) await expect(page.locator(href)).toBeVisible();
+    await expect(page.getByTestId("science-mechanism").locator("svg")).toHaveCount(idea.depth!.happening.figure.panels.length);
+    await page.context().close();
   });
 }
 

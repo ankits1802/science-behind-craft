@@ -88,10 +88,10 @@ function Marks({ strip }: { strip: Extract<IdeaStripView, { form: "marks" }> }) 
 
 export function IdeaStrip({ strip }: { strip: IdeaStripView }) {
   return (
-    <section aria-labelledby="science-strip" className="grid min-w-0 content-start gap-3 border-t border-ink-1 pt-3" data-testid="science-strip">
-      <h2 id="science-strip" className="font-reading text-h3 text-ink-1">
+    <section aria-labelledby="science-strip" className="grid min-w-0 content-start gap-3" data-testid="science-strip">
+      <h3 id="science-strip" className="font-reading text-body font-semibold text-ink-1">
         {strip.title}
-      </h2>
+      </h3>
       {strip.form === "range" ? <Scale strip={strip} /> : <Marks strip={strip} />}
     </section>
   );
