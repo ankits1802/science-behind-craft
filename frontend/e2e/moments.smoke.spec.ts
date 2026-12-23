@@ -113,7 +113,7 @@ for (const [width, scheme] of VIEWS) {
       await stepsOf(page, width).first().click();
       await expect(stepsOf(page, width).first()).toHaveAttribute("aria-pressed", "true");
       await landed(page, steps[0].still);
-      if (width.viewport.height > 500) await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
+      if (width.viewport.height > 500) await expect(hero(page).getByRole("link", { name: "See all the crafts" })).toBeInViewport({ ratio: 1 });
       if (width.viewport.width >= 1024) await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
       await hero(page).screenshot({ path: testInfo.outputPath(`${name}-whole.png`) });
     }
@@ -233,7 +233,7 @@ test("Back shows the craft its address names: a moment at its own address, today
   const page = await opened(browser, DESKTOP, "light");
   const name = hero(page).getByTestId("specimen-label").getByRole("paragraph").nth(1);
   const away = async () => {
-    await hero(page).getByRole("link", { name: "Explore the crafts" }).click();
+    await hero(page).getByRole("link", { name: "See all the crafts" }).click();
     await expect(hero(page)).toHaveCount(0);
     await page.goBack();
   };

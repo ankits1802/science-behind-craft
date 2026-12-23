@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import type { NextConfig } from "next";
 
+import { doorsInBuild } from "./lib/server/exploreRoutes";
+
 const isProduction = process.env.NODE_ENV === "production";
 
 export const MONOGRAPHS_FOLDER = join(__dirname, "public", "monographs");
@@ -26,7 +28,7 @@ export function anyCase(name: string): string {
 }
 
 export function builtMonographRewrite(name: string): BuiltMonographRewrite {
-  return { source: `/crafts/:slug(${anyCase(name)})`, destination: `/monographs/${name}/${BUILT_PAGE_FILE}` };
+  return { source: `/crafts/:slug(${anyCase(name)})`, destination: `/monographs/${name}` };
 }
 
 const BUILT_MONOGRAPHS = builtMonographs();
@@ -105,7 +107,8 @@ const nextConfig: NextConfig = {
   },
   env: {
     NEXT_PUBLIC_BUILD_NUMBER: process.env.NEXT_PUBLIC_BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || "",
-    NEXT_PUBLIC_BUILT_MONOGRAPHS: BUILT_MONOGRAPHS.join(",")
+    NEXT_PUBLIC_BUILT_MONOGRAPHS: BUILT_MONOGRAPHS.join(","),
+    NEXT_PUBLIC_EXPLORE_DOORS: doorsInBuild(join(__dirname, "app")).join(",")
   },
   experimental: {
     proxyTimeout: 300_000
