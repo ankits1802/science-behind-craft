@@ -20,6 +20,10 @@ test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT, "one project takes the screens");
 });
 
+test.afterEach(async ({ browser }) => {
+  await Promise.all(browser.contexts().map((context) => context.close()));
+});
+
 async function visit(browser: Browser, options: BrowserContextOptions, path: string, before?: () => void) {
   const page = await (await browser.newContext(options)).newPage();
   const errors: string[] = [];
