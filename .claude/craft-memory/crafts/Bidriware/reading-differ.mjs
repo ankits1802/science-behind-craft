@@ -165,7 +165,7 @@ const DIFFER = [
   { group: "bench", q: "Is zarnishan the same as zarbuland?", say: ["81efeb0d 5fb19dde", "The GI papers join them as one kind; the census keeps them apart, low relief and high."], settle: "Pieces named by the people who made them.",
     reads: [["One kind", "81efeb0d", 1], ["Two kinds", "5fb19dde", 0]] },
   { group: "now", q: "How many makers are left?", say: ["e8903357 b95c4c9e 3af5f29f b45d0bdb a6519d3a", "Between 40 and 250, as five people and papers count."], settle: "A count that says who it counts.",
-    reads: [["Some 200, in 2011", "e8903357", 0], ["150 to 160, in 2021", "b95c4c9e", 0], ["About 150 registered, in 2022", "3af5f29f", 0], ["Only 250, in 2023", "b45d0bdb", 0], ["40 to 50 active, in 2026", "a6519d3a", 1]] },
+    reads: [["Some 200, in 2011", "e8903357", 0], ["150 to 160, in 2021", "b95c4c9e", 0], ["About 150 registered, in 2022", "3af5f29f", 0], ["Only 250, in 2023", "b45d0bdb", 0], ["40 to 50 active, in 2026", "a6519d3a", 2]] },
   { group: "now", q: "Do many women work at it?", say: ["20899dc7 328b9142", "Many, says a newspaper; about one in sixteen, says a survey."], settle: "A count that takes in work done at home.",
     reads: [["Many", "20899dc7", 0], ["6.25 per cent", "328b9142", 0, [["isengaging", "is engaging"]]]] },
   { group: "now", q: "When did the GI come?", say: ["b052bd5c c0cafbbf", "January 2006 on the registry’s certificate; the beginning of 2008 in an article."], settle: "The registry’s certificate settles it.",

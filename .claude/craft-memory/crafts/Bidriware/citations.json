@@ -1166,10 +1166,15 @@
       ]
     },
     "a6519d3a-f8e9-42f6-85a6-894dfa634a10": {
-      "text": "One Bidri artisan estimates that only around 40 to 50 active artisans remain, against 600 once recorded as registered with the Bidar Bidri Youth Mandal.",
+      "text": "One Bidri artisan estimates that only around 40 to 50 active artisans remain. An older government document recorded 600 registered with the Bidar Bidri Youth Mandal, but the figures are not directly comparable, because they come from different periods and define participation differently.",
       "field": "OVERVIEW",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "6c457d95-98d0-5861-9d0c-793e82a4ce21",
+          "quote": "are not directly comparable because they come from different periods and use different definitions of participation",
+          "locator": "paragraph 15"
+        },
         {
           "sourceId": "6c457d95-98d0-5861-9d0c-793e82a4ce21",
           "quote": "an older government craft document, which recorded 600 artisans registered with the Bidar Bidri Youth Mandal",
@@ -3395,7 +3400,7 @@
       ]
     },
     "ed275586-ec4f-4fc6-b688-8e4973d11a19": {
-      "text": "Bidri is coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal.",
+      "text": "The official catalogue of the Delhi Exhibition of 1902-1903 has bidri coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal.",
       "field": "CHEMISTRY",
       "page": "Bidriware",
       "citations": [
@@ -3408,6 +3413,11 @@
           "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
           "quote": "coloured to a dark green or black colour by means of a paste made by sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal",
           "locator": "p. 47"
+        },
+        {
+          "sourceId": "7b855405-b90f-5ab9-a3b1-de98700a197b",
+          "quote": "Being the Official Catalogue of the Delhi Exhibition, 1902-1903.",
+          "locator": "title page"
         }
       ]
     },
@@ -3772,9 +3782,9 @@
           "locator": "line 29"
         },
         {
-          "sourceId": "12e103cb-9182-54c6-8fbc-a16182b0c815",
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
           "quote": "The patina is easy to produce in the laboratory on alloys of zinc with 2-10% copper, falling within the ε + η phase field of the binary copper-zinc equilibrium diagram, but it does not form on pure zinc or on brass",
-          "locator": "line 1"
+          "locator": "p. 185, abstract"
         },
         {
           "sourceId": "91996145-8d80-51bf-bc07-04cca4359d08",
@@ -4179,9 +4189,9 @@
       "page": "Bidriware",
       "citations": [
         {
-          "sourceId": "12e103cb-9182-54c6-8fbc-a16182b0c815",
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
           "quote": "it is now proposed that it is the ability of the patina particles, by reason of their small size and acicular form, to absorb light which gives the appearance of a matt black surface, rather than the existence of additional components within the patina.",
-          "locator": "line 1"
+          "locator": "p. 190"
         }
       ]
     },
@@ -5436,10 +5446,15 @@
       ]
     },
     "2dcb2e84-687c-4df9-a4be-d34174939ed7": {
-      "text": "Sunlight breaks down nitrate, which would explain why the soil in the parts of the fort at Bidar sheltered from sunlight is rich in nitrates.",
+      "text": "Quadri explains that sunlight breaks down nitrate, which would be why the soil in the parts of the fort at Bidar sheltered from sunlight is rich in nitrates.",
       "field": "GEOGRAPHY",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
+          "quote": "Quadri explains the scientific reason behind it.",
+          "locator": "paragraph 19"
+        },
         {
           "sourceId": "851f80ef-9c0d-5fc8-86bb-12597ed428c2",
           "quote": "Bidri artisans use unique soil from a 15th–century fort in Bidar to blacken their wares",
@@ -6401,7 +6416,7 @@
       ]
     },
     "c5a838de-342a-54bc-a19e-119ffc5014af": {
-      "text": "In 1817 Benjamin Heyne noted that bidri work at Bidar, once the means of enriching the place, scarcely yielded food for the five families that remained.",
+      "text": "An 1813 account reports the makers of Biddery ware complaining that their work, which had once supported a numerous class, scarcely yielded food to the five families that remained.",
       "field": "HISTORY",
       "page": "Bidriware",
       "citations": [
@@ -6411,9 +6426,24 @@
           "locator": "line 42"
         },
         {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "complained of want, in an employment which in former times had been the means of subsisting a numerous class of their own cast, and of enriching the place",
+          "locator": "p. 261"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "1813.] An Account of the Biddery Ware in India",
+          "locator": "p. 261, page head"
+        },
+        {
           "sourceId": "7ae2a1c6-0e3b-5937-96a3-3086d519e0a3",
           "quote": "complained of want, in employment in which former times had been the means of substituting a numerous classis of their own cast [sic], and of enriching the place, but now scarcely yielded food for five families that remained",
           "locator": "line 42"
+        },
+        {
+          "sourceId": "664e212e-83ec-5ffc-a52c-e93cd029e5a0",
+          "quote": "scarcely yielded food to five families that remained",
+          "locator": "p. 261"
         }
       ]
     },
