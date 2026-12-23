@@ -124,7 +124,7 @@ let held: Promise<StillLayers> | null = null;
 const KEPT: Kept = new Map();
 const NO_STILL: StillOf = () => null;
 
-function heldLayers(): Promise<StillLayers> {
+export function heldLayers(): Promise<StillLayers> {
   held ??= import("@/lib/server/mapLayerFiles")
     .then((files) => stillLayers(files.STILL_FILES))
     .catch((cause: unknown) => {

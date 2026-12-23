@@ -19,6 +19,7 @@ from app.api.routes import (
     field_photo_reviews,
     field_voices,
     field_voices_held,
+    field_voices_held_facts,
     film,
     image_contributions,
     knowledge,
@@ -52,6 +53,7 @@ from app.api.routes import (
     review_queue,
     rivers,
     saved_explainers,
+    science,
     secrets,
     settings,
     shared,
@@ -92,6 +94,7 @@ api_router.include_router(explainers.router)
 api_router.include_router(explainer_exports.router)
 api_router.include_router(field_voices.router)
 api_router.include_router(field_voices_held.router)
+api_router.include_router(field_voices_held_facts.router)
 api_router.include_router(field_photo_reviews.router)
 api_router.include_router(film.router)
 api_router.include_router(design.router)
@@ -125,6 +128,7 @@ api_router.include_router(page_proposal_reviews.router)
 api_router.include_router(review_queue.router)
 api_router.include_router(rivers.router)
 api_router.include_router(saved_explainers.router)
+api_router.include_router(science.router)
 api_router.include_router(secrets.router)
 api_router.include_router(settings.router)
 api_router.include_router(shared.router)

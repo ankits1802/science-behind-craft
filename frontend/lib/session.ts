@@ -86,7 +86,7 @@ export function hasLegacyToken(): boolean {
   return Boolean(readLegacyToken());
 }
 
-const SIGNED_OUT_ROUTES = ["/", "/login", "/signup", "/privacy", "/forgot-password", "/set-password", "/session-ended", "/design"];
+const SIGNED_OUT_ROUTES = ["/", "/moment", "/login", "/signup", "/privacy", "/forgot-password", "/set-password", "/session-ended", "/design"];
 
 export function isSignedOutRoute(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";

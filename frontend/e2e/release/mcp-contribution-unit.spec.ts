@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 import {
+  LATE_WAIT_MS,
+  PROPOSAL_WAIT_MS,
   SOURCE_CRAFTS_MAX,
+  awaitedReply,
+  checkFacts,
   closedReading,
   documentHolds,
   fieldClaims,
@@ -15,6 +19,7 @@ import {
   readerProblems,
   readText,
   recordHolds,
+  slowQueueProblem,
   sourceChoices,
   sourceCrafts,
   unlistedSlugs
@@ -119,4 +124,48 @@ test("a signed-out reader sees the fact cited by the closed page with its short 
   expect(documentHolds({ content: { units: { "fact-policy-1": { claimIds: [CLAIM] } } } }, CLAIM)).toBe(true);
   expect(documentHolds({ content: { units: {} } }, CLAIM)).toBe(false);
   expect(fieldClaims({ fields: [{ field: "POLICY", claims: 3 }] }, "POLICY")).toBe(3);
+});
+
+test("a fact a page draws in its comparison table counts as shown, and one held by a quiz or by no drawn component does not", () => {
+  const label = "agates-of-cambay/blocks/kin-compare";
+  const cited = (claimId: string) => ({ block: { kind: "compare", rows: [{ facet: "BOTANY", cells: [{ sentence: { citations: [{ claimId }] } }] }] } });
+  const page = (components: { label: string }[], claimId: string) => ({ content: { units: {}, components }, specs: { [label]: cited(claimId) } });
+  expect(documentHolds(page([{ label }], CLAIM), CLAIM)).toBe(true);
+  expect(documentHolds(page([{ label }], "another-claim"), CLAIM)).toBe(false);
+  expect(documentHolds(page([], CLAIM), CLAIM)).toBe(false);
+  const quiz = { block: { kind: "quiz", questions: [{ answer: { citations: [{ claimId: CLAIM }] } }] } };
+  expect(documentHolds({ content: { units: {}, components: [{ label }] }, specs: { [label]: quiz } }, CLAIM)).toBe(false);
+});
+
+test("a fact checked late is waited for once more, and only a late one is called late", async () => {
+  const waits: number[] = [];
+  const answering = (on: number) => async (waitMs: number) => (waits.push(waitMs) === on ? SHOWN_REPLY : null);
+  expect(await awaitedReply(answering(1))).toEqual({ reply: SHOWN_REPLY, late: false });
+  expect(waits).toEqual([PROPOSAL_WAIT_MS]);
+  waits.length = 0;
+  expect(await awaitedReply(answering(2))).toEqual({ reply: SHOWN_REPLY, late: true });
+  expect(waits).toEqual([PROPOSAL_WAIT_MS, LATE_WAIT_MS]);
+  expect(await awaitedReply(answering(9))).toEqual({ reply: null, late: true });
+});
+
+test("a slow queue is said plainly, with what became of the fact", () => {
+  const waited = "the queue was slow: the fact was not checked within 4 minutes";
+  expect(slowQueueProblem(SHOWN_REPLY, 200)).toBe(`${waited}; it finished later, and its retraction answered 200`);
+  expect(slowQueueProblem({ outcome: "REFUSED" }, null)).toBe(`${waited}; it finished later and published nothing`);
+  expect(slowQueueProblem(null, null)).toBe(`${waited}, nor within 14; the next run retracts it if it is published`);
+});
+
+test("only the check's own published facts are swept, never another's or a refusal's", () => {
+  const ticket = (idempotencyKey: string, claimId: string, outcome: string) => ({
+    idempotencyKey,
+    subject: { kind: "craft", slug: SLOT.slug },
+    field: SLOT.field,
+    reply: { claimId, outcome }
+  });
+  const tickets = [
+    ticket("release-check:1", CLAIM, "PUBLISHED"),
+    ticket("agent-run:1", "another", "PUBLISHED"),
+    ticket("release-check:2", "a-twin-of-another", "REFUSED")
+  ];
+  expect(checkFacts({ proposals: tickets })).toEqual({ proposals: 3, own: 2, published: [{ ...SLOT, claimId: CLAIM }] });
 });

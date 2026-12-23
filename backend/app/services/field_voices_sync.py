@@ -12,6 +12,7 @@ from app.core.errors import AppError, ExternalFailure, InvalidInput, Refused
 from app.services.field_voices_feed import (
     IMAGES,
     STREAMS,
+    TRANSCRIPTS,
     VIEW_ALL,
     VIEW_GONE,
     FieldVoicesPage,
@@ -21,6 +22,7 @@ from app.services.field_voices_feed import (
 )
 from app.services.field_voices_images import StoredCopy
 from app.services.field_voices_items import ImageItem
+from app.services.field_voices_report import FactChange, FactTally, PageRefresh
 from app.services.field_voices_screen import PortalScreen
 from app.services.malware_scan import ScannerDown
 
@@ -83,6 +85,8 @@ class AppliedPage:
     live: int = 0
     gone: int = 0
     images: int = 0
+    facts: tuple[FactChange, ...] = ()
+    pages: PageRefresh = field(default_factory=PageRefresh)
 
 
 class FieldVoicesLedger(Protocol):
@@ -98,7 +102,9 @@ class FieldVoicesLedger(Protocol):
 
     async def restart(self, portal: str, stream: str) -> None: ...
 
-    async def finish_reread(self, portal: str, stream: str) -> int: ...
+    async def finish_reread(self, portal: str, stream: str) -> AppliedPage: ...
+
+    async def recheck_failed(self, portal: str) -> AppliedPage: ...
 
     async def hide(self, portal: str, stream: str) -> None: ...
 
@@ -126,9 +132,19 @@ class StreamReport:
     caught_up: bool = False
     reconciled: bool | None = None
     error: str | None = None
+    facts: FactTally = field(default_factory=FactTally)
+    page_refresh: PageRefresh = field(default_factory=PageRefresh)
+
+    def note(self, applied: AppliedPage) -> None:
+        self.facts.add(applied.facts)
+        self.page_refresh = self.page_refresh.plus(applied.pages)
+        if applied.pages.unrefreshed:
+            self.ok = False
 
     def as_dict(self) -> dict[str, Any]:
         return {
+            "facts": self.facts.as_dict(),
+            "pageRefresh": self.page_refresh.as_dict(),
             "stream": self.stream,
             "ok": self.ok,
             "skipped": self.skipped,
@@ -247,13 +263,17 @@ class _Run:
         gone = _Position(cursors.gone_cursor, cursors.gone_last)
         await self._read(stream, VIEW_GONE, gone, report, screen, deadline=None)
         await self._ledger.contact(self.portal, stream)
+        if stream == TRANSCRIPTS:
+            report.note(await self._ledger.recheck_failed(self.portal))
         deadline = self._clock.monotonic() + STREAM_BUDGET_SECONDS
         everything = _Position(cursors.cursor, cursors.last)
         report.caught_up = await self._read(stream, VIEW_ALL, everything, report, screen, deadline=deadline)
         if not report.caught_up:
             return
         if cursors.rereading:
-            report.withdrawn_unlisted = await self._ledger.finish_reread(self.portal, stream)
+            finished = await self._ledger.finish_reread(self.portal, stream)
+            report.note(finished)
+            report.withdrawn_unlisted = finished.gone
         await self._reconcile(stream, report)
 
     async def _read(
@@ -275,6 +295,7 @@ class _Run:
             report.live += applied.live
             report.gone += applied.gone
             report.images += applied.images
+            report.note(applied)
             if not page.has_more:
                 return True
             if page.next_cursor is None or page.next_cursor == cursor:

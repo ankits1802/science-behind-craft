@@ -1,0 +1,221 @@
+@layer components {
+  .kv-changes {
+    display: grid;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .kv-change {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    border-top: 1px solid var(--ink-1);
+    padding-top: 12px;
+  }
+
+  .kv-change-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .kv-change-lanes {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .kv-change-lane {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .kv-change-panels {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .kv-change-panel {
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    transition: flex-grow var(--dur-panel) var(--ease-out);
+  }
+
+  .kv-change-panel[data-shown="true"] {
+    flex-grow: 4;
+  }
+
+  .kv-change-panels[data-section] .kv-change-panel[data-shown="true"] {
+    flex-grow: 1.8;
+  }
+
+  .kv-change-plate {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    border: 1px solid var(--ink-2);
+    border-radius: 2px;
+    background: var(--raised);
+    padding: 2px;
+    isolation: isolate;
+    print-color-adjust: exact;
+  }
+
+  .kv-change-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kv-change-photo,
+  .kv-change-photo img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+  }
+
+  .kv-change-layers {
+    position: relative;
+    height: 100%;
+  }
+
+  .kv-change-layers[data-tinted] {
+    height: 108%;
+  }
+
+  .kv-change-words {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .kv-change-tint {
+    position: absolute;
+    inset: 0;
+    background: var(--dye-leuco);
+    mix-blend-mode: color;
+    opacity: 0.94;
+    mask: url("/landing/hero-dyed-mask.webp") center / cover no-repeat;
+  }
+
+  .kv-change-label {
+    min-height: 2lh;
+  }
+
+  .kv-change-panel[data-shown="false"] .kv-change-label {
+    position: absolute;
+    visibility: hidden;
+    inset-inline: 0;
+    top: 100%;
+  }
+
+  .kv-change-cover .kv-change-panel {
+    flex-grow: 1;
+  }
+
+  .kv-change-cover .kv-change-plate {
+    height: auto;
+    aspect-ratio: var(--cover);
+  }
+
+  @media screen and (scripting: enabled) {
+    .kv-change-panel[data-shown="false"] .kv-change-words {
+      writing-mode: vertical-rl;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .kv-change-lanes {
+      grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+    }
+
+    .kv-change-plate {
+      height: 300px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .kv-changes {
+      display: flex;
+    }
+
+    .kv-change {
+      flex: var(--lanes) 1 0;
+    }
+
+    .kv-change:not(:only-child) .kv-change-head {
+      display: grid;
+      justify-content: start;
+    }
+  }
+
+  @media (scripting: none) {
+    .kv-change-choice {
+      display: none;
+    }
+
+    .kv-change-panel,
+    .kv-change-panel[data-shown="true"],
+    .kv-change-panels[data-section] .kv-change-panel[data-shown="true"] {
+      flex-grow: 1;
+    }
+
+    .kv-change-panel[data-shown="false"] .kv-change-label {
+      position: static;
+      visibility: visible;
+    }
+  }
+
+  @media print {
+    .kv-change-photo img {
+      filter: none;
+    }
+
+    .kv-changes {
+      display: grid;
+    }
+
+    .kv-change,
+    .kv-change-lane {
+      break-inside: avoid;
+    }
+
+    .kv-change-choice {
+      display: none;
+    }
+
+    .kv-change-plate {
+      height: 200px;
+    }
+
+    .kv-change-panel,
+    .kv-change-panel[data-shown="true"],
+    .kv-change-panels[data-section] .kv-change-panel[data-shown="true"] {
+      flex-grow: 1;
+    }
+
+    .kv-change-panel[data-shown="false"] .kv-change-label {
+      position: static;
+      visibility: visible;
+    }
+  }
+}

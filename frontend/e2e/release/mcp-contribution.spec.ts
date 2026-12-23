@@ -5,6 +5,8 @@ import { roleCredentials } from "../production/run";
 import {
   CONTRIBUTION_SCOPE,
   RETRACTION_REASON,
+  awaitedReply,
+  checkFacts,
   closedReading,
   documentHolds,
   fieldClaims,
@@ -20,6 +22,7 @@ import {
   readerProblems,
   readText,
   recordHolds,
+  slowQueueProblem,
   sourceChoices,
   sourceCrafts,
   unlistedSlugs,
@@ -39,9 +42,8 @@ type Choice = { slot: Slot; listing: Json };
 type Proposal = { claimId: string; source: SourceChoice; reply: Json | null };
 
 const CHECK = "mcp-contribution";
-const RUN_TIMEOUT_MS = 15 * 60_000;
+const RUN_TIMEOUT_MS = 30 * 60_000;
 const POLL_MS = 5_000;
-const PROPOSAL_WAIT_MS = 4 * 60_000;
 const PAGE_WAIT_MS = 6 * 60_000;
 const FINISHED = new Set(["DONE", "FAILED"]);
 const PROFESSOR_SECRETS = "Set E2E_PROFESSOR_EMAIL, E2E_PROFESSOR_PASSWORD and E2E_PROFESSOR_TOTP_SECRET: only a Professor's fact is published at once";
@@ -124,20 +126,27 @@ async function coverageClaims(run: Run, slot: ContributionSlot): Promise<number 
   return answer.status === 200 && typeof answer.body === "object" && answer.body ? fieldClaims(answer.body as Json, slot.field) : null;
 }
 
-async function finishedReply(run: Run, proposalId: string): Promise<Json | null> {
+async function finishedReply(run: Run, proposalId: string, waitMs: number): Promise<Json | null> {
   const done = await polled(async () => {
     const found = proposalState(await tool(run, "get_proposal", { proposal_id: proposalId }, true));
     return FINISHED.has(found.state) ? found : null;
-  }, PROPOSAL_WAIT_MS);
+  }, waitMs);
   return done?.reply ?? null;
 }
 
-async function proposed(run: Run, { slot, listing }: Choice): Promise<Proposal> {
+async function slowQueue(page: Page, reply: Json | null): Promise<void> {
+  const claimId = reply?.outcome === "PUBLISHED" ? String(reply.claimId) : null;
+  const status = claimId ? await retract(page, claimId) : null;
+  settled("the queue checks the test fact in time", [slowQueueProblem(reply, status)]);
+}
+
+async function proposed(page: Page, run: Run, { slot, listing }: Choice): Promise<Proposal> {
   const { source, quote } = await closedSource(run, sourceCrafts(slot.slug, listing));
   const batch = await tool(run, "propose_facts", proposalArguments(slot, source, quote, `${Date.now()}`), true);
   const queued = queuedProposal(batch);
   settled("propose_facts queues a fact quoting a page with no open licence", queued.problems);
-  const reply = await finishedReply(run, queued.id ?? "");
+  const { reply, late } = await awaitedReply((waitMs) => finishedReply(run, queued.id ?? "", waitMs));
+  if (late) await slowQueue(page, reply);
   return { claimId: typeof reply?.claimId === "string" ? reply.claimId : "", source, reply };
 }
 
@@ -168,6 +177,28 @@ async function retract(page: Page, claimId: string): Promise<number> {
   );
 }
 
+async function ownProposals(page: Page): Promise<Json> {
+  await page.goto(siteOrigin(), { waitUntil: "domcontentloaded" });
+  const answer = await page.evaluate(async (path) => {
+    const found = await fetch(path);
+    return { status: found.status, body: found.ok ? await found.json() : null };
+  }, "/api/knowledge/proposals?limit=50");
+  if (answer.status !== 200) throw new Error(`the account's proposals answered HTTP ${answer.status}`);
+  return answer.body as Json;
+}
+
+async function sweptEarlier(page: Page): Promise<void> {
+  const found = checkFacts(await ownProposals(page));
+  const notes = [`${found.proposals} proposals listed, ${found.own} of them the check's own, ${found.published.length} published`];
+  const problems: string[] = [];
+  for (const fact of found.published) {
+    const status = await retract(page, fact.claimId);
+    if (status === 200) notes.push(`retracted ${fact.claimId} on ${fact.slug}, ${fact.field}`);
+    else if (status !== 409) problems.push(`the retraction of ${fact.claimId} answered ${status}`);
+  }
+  settled("the check's test facts still live from earlier runs are retracted", problems, { notes });
+}
+
 async function goneFromReaders(run: Run, slot: Slot, claimId: string, before: number | null): Promise<void> {
   const facts = await readerFacts(run, slot);
   const counted = await coverageClaims(run, slot);
@@ -181,11 +212,12 @@ test("a Professor's fact proposed through MCP from a closed page is seen by a si
   const account = roleCredentials("PROFESSOR");
   if (!account) throw new Error(PROFESSOR_SECRETS);
   const run = await test.step("the Professor signs an MCP client in with the contribute scope", () => signIn(page, account, CONTRIBUTION_SCOPE));
+  await test.step("test facts an earlier run left live are retracted", () => sweptEarlier(page));
   const choice = await test.step("the test fact goes to the first craft page with a field that holds no fact", () => chosen(run));
   const { slot } = choice;
   settled("a craft and a field that hold no fact are chosen from coverage", [], { subject: slot.slug, notes: [`${slot.field} of ${slot.slug}, read on its ${slot.page} page`] });
   const before = await coverageClaims(run, slot);
-  const made = await test.step("propose_facts queues a test fact quoting a closed page", () => proposed(run, choice));
+  const made = await test.step("propose_facts queues a test fact quoting a closed page", () => proposed(page, run, choice));
   try {
     settled("the reply says the fact is published and where a signed-out reader sees it", readerProblems(made.reply));
     await test.step("get_facts, the coverage count and the craft page show it to a signed-out reader", () => readersSee(run, slot, made, before));

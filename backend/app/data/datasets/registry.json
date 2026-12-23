@@ -323,6 +323,25 @@
       "landingUrl": "https://www.openstreetmap.org/copyright",
       "url": "https://download.geofabrik.de/asia/india-latest.osm.pbf",
       "build": "maplayers"
+    },
+    {
+      "code": "AWS_TERRAIN_TILES",
+      "title": "Terrain Tiles, Terrarium elevation tiles (SRTM on land, ETOPO1 in the sea at the zoom read)",
+      "publisher": "Mapzen, hosted in the Registry of Open Data on AWS",
+      "edition": "zoom 10 tiles, set per build: the date the tiles were read",
+      "version": "live",
+      "period": "set per build: the date the tiles were read",
+      "nativeResolution": "about 153 m a pixel at the equator (zoom 10)",
+      "crs": "EPSG:3857",
+      "licence": "Public domain (SRTM and ETOPO1), with attribution",
+      "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "attribution": "Terrain Tiles; SRTM courtesy of the U.S. Geological Survey; ETOPO1, NOAA",
+      "redistributable": true,
+      "citation": "Terrain Tiles, Registry of Open Data on AWS. SRTM data courtesy of the U.S. Geological Survey; ETOPO1 Global Relief Model, NOAA.",
+      "doi": null,
+      "landingUrl": "https://registry.opendata.aws/terrain-tiles/",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/",
+      "build": "maplayers"
     }
   ]
 }

@@ -45,7 +45,7 @@ export function giSentence(gi: MastheadGi | null): LandingSentence | null {
   return { id: "gi", text, citations: gi.citations };
 }
 
-function sentenceOf(claim: PageClaim | undefined): LandingSentence | null {
+export function sentenceOf(claim: PageClaim | undefined): LandingSentence | null {
   if (!claim || claim.citations.length === 0) return null;
   return { id: claim.id, text: claim.text, citations: claim.citations };
 }
@@ -84,7 +84,7 @@ export function sourcesInOrder(sentences: readonly (LandingSentence | null)[], s
   return ordered;
 }
 
-function plainSource(source: SourceRef): SourceRef {
+export function plainSource(source: SourceRef): SourceRef {
   return { id: source.id, kind: source.kind, title: source.title, authors: source.authors, year: source.year, doi: source.doi, url: source.url, publisher: source.publisher, licence: source.licence, attribution: source.attribution, reliability: source.reliability };
 }
 
@@ -92,15 +92,18 @@ export function emptyLanding(): LandingContent {
   return { craftPath: null, name: LANDING_CRAFT_NAME, family: null, place: null, gi: null, vat: null, demo: null, sources: [] };
 }
 
+export function kickerLine(masthead: CraftPage["masthead"]): string | null {
+  return [masthead.kicker.family, masthead.kicker.kind].filter(Boolean).join(" · ") || null;
+}
+
 export function landingContent(page: CraftPage | null, claimIdOf: ClaimIdOf): LandingContent {
   if (!page) return emptyLanding();
   const claims = new Map(page.claims.map((claim) => [claim.id, claim]));
   const pick = (key: string) => sentenceOf(claims.get(claimIdOf(key)));
-  const kicker = [page.masthead.kicker.family, page.masthead.kicker.kind].filter(Boolean).join(" · ");
   const content: LandingContent = {
     craftPath: page.craft.path,
     name: page.masthead.name,
-    family: kicker || null,
+    family: kickerLine(page.masthead),
     place: page.masthead.place,
     gi: giSentence(page.masthead.gi),
     vat: pick(LANDING_CLAIMS.vat),

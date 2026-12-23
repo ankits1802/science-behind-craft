@@ -252,6 +252,49 @@
       "shows": "Four dips, the darkest blue."
     },
     {
+      "token": "dye-cotton-bare",
+      "craft": "Kutch-Ajrakh",
+      "material": "M01",
+      "claims": [
+        "C108"
+      ],
+      "oklch": [
+        0.84,
+        0.028,
+        82
+      ],
+      "shows": "Cotton before saaj. No source states its shade.",
+      "stated": false
+    },
+    {
+      "token": "dye-indigo-second",
+      "craft": "Kutch-Ajrakh",
+      "material": "M16",
+      "claims": [
+        "C091"
+      ],
+      "oklch": [
+        0.3,
+        0.078,
+        259
+      ],
+      "shows": "Indigo after the second round, drawn large: no lighter than the first dip and richer, since one source says deeper and one brighter. No source states an exact shade. dye-indigo-deep, the approved page's record of the same cloth, reads as black at this size."
+    },
+    {
+      "token": "dye-madder-second",
+      "craft": "Kutch-Ajrakh",
+      "material": "M19",
+      "claims": [
+        "C091"
+      ],
+      "oklch": [
+        0.42,
+        0.166,
+        18
+      ],
+      "shows": "Madder after the second round, drawn large: richer than the first dyeing and a little lighter, since a screen has no richer red at the first one's depth. One source says deeper and one brighter. No source states an exact shade. dye-madder-bright, the approved page's record of the same cloth, reads as pink at this size."
+    },
+    {
       "token": "dye-bidri-white",
       "craft": "Bidriware",
       "material": "M01",

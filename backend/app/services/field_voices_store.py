@@ -13,8 +13,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.data.craft_master_loader import ID_NAMESPACE
 from app.models import (
     Chunk,
-    Claim,
-    ClaimSource,
     Craft,
     FieldRecording,
     FieldRecordingCraft,
@@ -22,16 +20,17 @@ from app.models import (
     FieldVoiceStream,
     Source,
 )
-from app.research.quotes import quote_occurs
-from app.research.retrieval import PASSAGE_CHUNK_KIND
 from app.retrieval.indexing import replace_planned_chunks
 from app.services.field_voices_feed import TRANSCRIPTS, Live, stream_digest
 from app.services.field_voices_items import FeedCraft, TranscriptItem
+from app.services.field_voices_recheck import recheck_quoted_claims
 from app.services.field_voices_records import RecordingPlan, recording_plan, source_values
+from app.services.field_voices_report import FactChange
 
 __all__ = [
     "CRAFT_CHAIN_MAX",
     "STREAM_ROWS",
+    "AppliedRecording",
     "ApplyContext",
     "ResolvedCrafts",
     "apply_transcript",
@@ -39,12 +38,9 @@ __all__ = [
     "field_source_id",
     "hide_stored",
     "reading_url",
-    "recheck_quoted_claims",
     "resolve_crafts",
     "stored_digest",
     "stream_row",
-    "withdraw_recording",
-    "withdraw_source_claims",
 ]
 
 CRAFT_CHAIN_MAX = 10
@@ -58,6 +54,12 @@ class ApplyContext:
     now: datetime
     web_base: str | None
     api_base: str | None
+
+
+@dataclass(frozen=True)
+class AppliedRecording:
+    source_id: uuid.UUID
+    facts: tuple[FactChange, ...]
 
 
 @dataclass(frozen=True)
@@ -115,13 +117,14 @@ async def resolve_crafts(session: AsyncSession, portal: str, crafts: Sequence[Fe
 
 async def apply_transcript(
     session: AsyncSession, change: Live, *, portal: str, context: ApplyContext
-) -> uuid.UUID | None:
+) -> AppliedRecording | None:
     item = change.item
     if not isinstance(item, TranscriptItem):
         raise TypeError(f"transcript change {change.id} carries an image")
     recording_id = field_recording_id(portal, item.id)
     existing = await session.get(FieldRecording, recording_id)
-    if existing is not None and existing.revision == change.revision:
+    revision = await session.scalar(select(FieldRecording.revision).where(FieldRecording.id == recording_id))
+    if existing is not None and revision == change.revision:
         existing.seenAt = context.now
         existing.hiddenAt = None
         return None
@@ -133,62 +136,9 @@ async def apply_transcript(
     if existing is not None:
         await session.execute(delete(Chunk).where(Chunk.sourceId == source_id))
     await replace_planned_chunks(session, source_id, plan.chunks)
-    if existing is not None:
-        await recheck_quoted_claims(session, source_id)
+    facts = await recheck_quoted_claims(session, source_id, media_id=item.id, now=context.now)
     await _relink(session, recording_id, crafts.craft_ids)
-    return source_id
-
-
-async def withdraw_recording(session: AsyncSession, portal: str, media_id: str) -> bool:
-    source_id = await session.scalar(
-        select(FieldRecording.sourceId).where(
-            FieldRecording.portal == portal, FieldRecording.portalMediaId == media_id
-        )
-    )
-    if source_id is None:
-        return False
-    await withdraw_source_claims(session, source_id)
-    await session.execute(delete(Source).where(Source.id == source_id))
-    return True
-
-
-async def withdraw_source_claims(session: AsyncSession, source_id: uuid.UUID) -> None:
-    cited = select(ClaimSource.claimId).where(ClaimSource.sourceId == source_id)
-    elsewhere = select(ClaimSource.claimId).where(
-        ClaimSource.claimId.in_(cited), ClaimSource.sourceId != source_id
-    )
-    await session.execute(delete(Claim).where(Claim.id.in_(cited), Claim.id.not_in(elsewhere)))
-    await session.execute(delete(ClaimSource).where(ClaimSource.sourceId == source_id))
-
-
-async def recheck_quoted_claims(session: AsyncSession, source_id: uuid.UUID) -> None:
-    quotes = (
-        await session.execute(
-            select(Chunk.id, Chunk.locator, Chunk.text)
-            .where(Chunk.sourceId == source_id, Chunk.kind == PASSAGE_CHUNK_KIND)
-            .order_by(Chunk.ordinal)
-        )
-    ).all()
-    cites = list(
-        await session.scalars(
-            select(ClaimSource)
-            .where(ClaimSource.sourceId == source_id)
-            .execution_options(populate_existing=True)
-        )
-    )
-    dropped: set[uuid.UUID] = set()
-    for cite in cites:
-        chunk = next((row for row in quotes if cite.quote and quote_occurs(cite.quote, row.text)), None)
-        if chunk is None:
-            dropped.add(cite.claimId)
-            await session.delete(cite)
-            continue
-        cite.chunkId, cite.locator = chunk.id, chunk.locator
-    await session.flush()
-    if dropped:
-        claims = sorted(dropped)
-        cited = select(ClaimSource.claimId).where(ClaimSource.claimId.in_(claims))
-        await session.execute(delete(Claim).where(Claim.id.in_(claims), Claim.id.not_in(cited)))
+    return AppliedRecording(source_id, facts)
 
 
 async def stored_digest(session: AsyncSession, model: Any, portal: str) -> tuple[int, str]:
@@ -236,6 +186,7 @@ async def _upsert_source(
     )
     statement = insert(Source).values(id=source_id, **values)
     await session.execute(statement.on_conflict_do_update(index_elements=[Source.id], set_=values))
+    await session.get(Source, source_id, populate_existing=True)
     return source_id
 
 
