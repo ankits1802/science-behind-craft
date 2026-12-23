@@ -116,6 +116,19 @@
       "retrieved": "2026-12-23",
       "changes": "resized"
     },
+    "black-flowers-on-silver-lacma": {
+      "files": [
+        "black-flowers-on-silver-lacma-468.jpg"
+      ],
+      "shows": "Detail of the pointed water-pipe base: black flowers left standing on silver, M.81.181",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Water-Pipe_Base_LACMA_M.81.181.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
     "fish-plate-lucknow-lacma": {
       "files": [
         "fish-plate-lucknow-lacma-500.jpg",
@@ -792,7 +805,7 @@
         "fort-gate-rolla-539.jpg"
       ],
       "shows": "Inside Bidar fort, from the paper’s Fig. 1",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -805,7 +818,7 @@
         "fort-core-clay-rolla-438.jpg"
       ],
       "shows": "The core premises of Bidar fort, where the paper’s Fig. 1 says clay is quarried",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -818,7 +831,7 @@
         "piece-before-bath-rolla-310.jpg"
       ],
       "shows": "A bidri piece bright and pale before its bath, the paper’s Fig. 2a",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -831,7 +844,7 @@
         "piece-after-bath-rolla-316.jpg"
       ],
       "shows": "The same piece black after its bath, its silver flower bright, the paper’s Fig. 2b",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -844,7 +857,7 @@
         "water-on-clay-rolla-239.jpg"
       ],
       "shows": "Water poured on fort clay and sal ammoniac, the paper’s Fig. 3a",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -857,7 +870,7 @@
         "slurry-boiling-rolla-314.jpg"
       ],
       "shows": "The slurry steaming in its vessel, the paper’s Fig. 3b",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -870,7 +883,7 @@
         "piece-in-slurry-rolla-302.jpg"
       ],
       "shows": "A piece rolled in the slurry, the paper’s Fig. 3c",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -883,7 +896,7 @@
         "test-disc-silver-wave-rolla-466.jpg"
       ],
       "shows": "A black bidri test disc with one wave of silver, the paper’s Fig. 4",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -896,7 +909,7 @@
         "skin-micrograph-rolla-482.jpg"
       ],
       "shows": "Electron micrograph of a bidri surface, scale bar 100 micrometres, the paper’s Fig. 5a",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
@@ -909,7 +922,7 @@
         "fort-clay-micrograph-rolla-684.jpg"
       ],
       "shows": "Electron micrograph of unused fort clay, scale bar 20 micrometres, the paper’s Fig. 7",
-      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "author": "Krishna Priya Rolla and others",
       "licence": "CC BY-NC 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",

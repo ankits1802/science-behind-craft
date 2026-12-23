@@ -10,6 +10,8 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 
 | Slot | Name | Home | Lane | Saved sizes | Author, licence |
 |---|---|---|---|---|---|
+| P08 | `huqqa-base-black-on-silver-lacma` | fig-aftabi | 1 | 500 × 1065, 960 × 2045 | Los Angeles County Museum of Art, Public domain |
+| P08 | `black-flowers-on-silver-lacma` | fig-aftabi, beside the whole piece | 1 | 468 × 616 | Los Angeles County Museum of Art, Public domain |
 | P10 | `piece-before-bath-rolla` | fig-bath | 1 | 310 × 372 | Rolla and others, CC BY-NC 4.0 |
 | P10 | `piece-after-bath-rolla` | fig-bath | 1 | 316 × 372 | Rolla and others, CC BY-NC 4.0 |
 | SH1 | `salver-chevrons-lacma` | fig-brass | 1 | 500 × 511, 960 × 982 | Los Angeles County Museum of Art, Public domain |
@@ -17,6 +19,7 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | S5 | `huqqa-base-brass-plants-honolulu` | fig-brass | 1 | 500 × 542, 960 × 1040 | Haa900, CC0 |
 | R3 | `fort-clay-micrograph-rolla` | fig-clay-inside | 1 | 684 × 529 | Rolla and others, CC BY-NC 4.0 |
 | P09 | `fish-plate-lucknow-lacma` | fig-five | 1 | 500 × 504, 960 × 969, 1600 × 1614 | Los Angeles County Museum of Art, Public domain |
+| W3 | `vases-on-shelf` | fig-five | 1 | 500 × 375, 960 × 720 | Randhirreddy, CC BY-SA 3.0 |
 | P04 | `huqqa-base-poppies-lacma` | fig-huqqa | 1 | 500 × 575, 960 × 1104, 1600 × 1840 | Los Angeles County Museum of Art, Public domain |
 | S4 | `hookah-base-ribbed-louvre` | fig-huqqa | 1 | 500 × 527, 960 × 1012 | Marie-Lan Nguyen, Public domain |
 | R2 | `skin-micrograph-rolla` | fig-instruments | 1 | 482 × 375 | Rolla and others, CC BY-NC 4.0 |
@@ -43,9 +46,7 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | B1 | `bidar-fort-ditch` | fig-where-soil, spare | 1 | 500 × 375, 960 × 720 | Tarunsamanta, CC BY-SA 4.0 |
 | P12 | `hookah-bowl-roses-cleveland` | masthead | 1 | 500 × 517, 960 × 993, 1600 × 1656 | Cleveland Museum of Art, CC0 |
 | P14 | `bidar-fort-wall` | opener of Earth that has a taste | 1 | 500 × 375, 960 × 720, 1600 × 1200 | Y Sai Kumar, CC BY 4.0 |
-| P08 | `huqqa-base-black-on-silver-lacma` | opener of Five ways to set silver, and fig-aftabi | 1 | 500 × 1065, 960 × 2045 | Los Angeles County Museum of Art, Public domain |
 | P13 | `water-on-clay-rolla` | opener of Into the bath, or fig-lifted | 1 | 239 × 243 | Rolla and others, CC BY-NC 4.0 |
-| W3 | `vases-on-shelf` | spare | 1 | 500 × 375, 960 × 720 | Randhirreddy, CC BY-SA 3.0 |
 | P26b | `bowl-early-17th-century-vam` | chapter 13 | 2 | 500 × 375, 768 × 576 | © Victoria and Albert Museum, London, V&A non-commercial terms |
 | P21b | `hookah-base-lost-inlay-british-museum` | fig-ageing | 2 | 500 × 556, 960 × 1067, 1600 × 1778 | Marie-Lan Nguyen, CC BY 2.5 |
 | P30a | `salver-worn-lacma` | fig-ageing or fig-towns | 2 | 500 × 500, 960 × 960, 1600 × 1601 | Los Angeles County Museum of Art, Public domain |

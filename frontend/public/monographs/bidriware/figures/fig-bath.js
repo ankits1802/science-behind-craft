@@ -47,12 +47,12 @@ BP.figure('fig-bath', function (fig, kit) {
     clearTimeout(timer);
     current = key;
     set('bare');
-    guess.hidden = false;
     clearGuess('');
     kit.say('The strip is out of the bath and clean. What will the bath do to it?');
   });
   var clearGuess = pick(guesses, function (key) {
     clearTimeout(timer);
+    if (!current) { clearGuess(''); kit.say('Lift a strip out first.'); return; }
     var lead = key === TRUTH[current] ? 'Yes: ' : 'No: ';
     function finish() { set('done'); kit.say(lead + SAID[current]); }
     if (kit.reduced()) { finish(); return; }
