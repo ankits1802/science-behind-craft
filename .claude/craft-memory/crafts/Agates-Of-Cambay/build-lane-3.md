@@ -16,7 +16,7 @@ Chapters 11, 12, 13 and 16 to 19, built 2026-12-23 on `craft-aoc-lane-3`. Figure
 - **Fig. 66 and 67** are one figure, twelve sentences in English and Hindi. The Hindi is a machine translation that nobody has read. There is no Gujarati.
 - **Fig. 69** is left out: only briefs exist, and an empty panel would read as "coming soon".
 - **Figs. 63 and 68** are the frame's own Listen player and citation box, so no second copy is built.
-- **Fig. 70** has 22 questions and 60 readings. Dropped because one side is not published: *samado*, the origin of the word *agate*, Ptolemy's hills, and polishing before drilling.
+- **Fig. 70** has 22 questions and 59 readings. Dropped because one side is not published: *samado*, the origin of the word *agate*, Ptolemy's hills, and polishing before drilling.
 
 ## Short, and why
 
@@ -26,17 +26,27 @@ Chapters 11, 12, 13 and 16 to 19, built 2026-12-23 on `craft-aoc-lane-3`. Figure
 | 12 | 34 | 44 | No sale, price or ship's list by shore was found |
 | 13 | 17 | 50 | 18 facts are published. No wage by the day, no merchant's gain, no price after 2000, no total of exports after 1807 |
 | 16 | 6 | 14 | Six switches by design |
-| 17 | 6 | 34 | Links by design. The lapidaries of Kapadvanj and Jaipur were not found |
+| 17 | 7 | 34 | Links by design, with one cited sentence beside each so that the shared act has a source. The lapidaries of Kapadvanj and Jaipur were not found |
 | 18 | 93, of them 12 in Hindi | 90 | Met |
-| 19 | 60 | 44 | Met |
+| 19 | 59 | 44 | Met |
 
 The Gazetteer of 1880, the Census monograph, the GI journal and Law where he cites Campbell are one line of descent. Their agreement is never counted as more than one witness.
 
 ## Checks
 
-RUNS
+| Run | What it covered | Result |
+|---|---|---|
+| 51304932926, 51305415055, 51305885974 | Chapters 11 and 12 | Findings fixed: panels, labels |
+| 51306614561, 51307209432 | Chapter 13 | Clean |
+| 51308353789 | Chapters 16 and 17 | Gates failed on `blankColumns` and `darkStrokes` in the lab; both fixed |
+| 51309484809, 51310274129 | Chapters 18 and 19 | Gates pass |
+| 51312116734 | Pressed-state colours, map and axis labels | Gates pass |
+| **51313055491** | The final page | Gates pass; `toldTwice` alone remains |
+| 51310372589, 51312161060, **51313123846** | Every control pressed, 1440 light and 360 dark, on a throwaway branch now deleted | First: a dimmed chart too faint, two like beads, one step pressed out of order; all fixed. Last: no error |
 
-- **Not cleared, on purpose:** `toldTwice`. The differ board and the lab repeat facts whose homes are elsewhere, in other words and with a link. The check spares the chapters `reading` and `sources`; this board's chapter is called `differ` on the scaffold and `sources` in the storyboard. Fig. 42 prints passages whose facts live in chapters 5 and 8.
+- **Pressed by machine, looked at in part:** every step ran and its status line was read at 1440. About 45 of the 190 pressed screens were looked at, at least one for each figure. Only click, one arrow key and the slider's value were tried; no screen reader and no print.
+
+- **Not cleared, on purpose:** `toldTwice`. The differ board and the lab repeat facts whose homes are elsewhere, in other words and with a link. The check spares the chapters `reading` and `sources`; this board's chapter is called `differ` on the scaffold and `sources` in the storyboard. The count will grow when the lanes merge, because this branch sees only pairs inside lane 3. Fig. 42 prints passages whose facts live in chapters 5 and 8.
 - **Not checked by a person:** the Hindi sentences.
 
 ## For other lanes
@@ -44,4 +54,4 @@ RUNS
 - **Lane 1, `data-credits.html`:** chapters 11 and 12 use the Survey of India outline (`backend/app/data/layers/india-outline.json`), Natural Earth land at 1:50m and 1:110m (release v5.1.2, public domain) and Wikidata coordinates (CC0) for Khambhat, Bharuch, Ratanpur, Lothal, Surat, Vallabhi, Old Goa, Suakin, Jeddah, Gao and Timbuktu. Limbodara has no open position and is not placed.
 - **Lane 2:** `nawab-of-cambay` was listed for this lane and is left to chapter 15.
 - **Stitch owner:** the test for a translated sentence has no Gujarati range (U+0A80 to U+0AFF). A Gujarati sentence would be counted as English.
-- **Lead:** decide whether the differ chapter keeps the id `differ`. After the merge, every figure link from chapters 13 and 16 to 19 lands in lanes 1 and 2; all ids exist on the scaffold and resolve.
+- **Lead:** decide whether the differ chapter keeps the id `differ`. After the merge, every figure link from chapters 13 and 16 to 19 lands in lanes 1 and 2; checked against the pushed heads ba3213d6 and 335048f5, every id resolves in both directions.
