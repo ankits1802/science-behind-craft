@@ -24,10 +24,13 @@ function GeneratedText({ sound }: { sound: GeneratedSound }) {
       </p>
       {sound.photo ? (
         <figure className="flex min-w-0 items-start gap-3">
-          <span className="block w-24 shrink-0 overflow-hidden rounded-plate border border-rule bg-raised">
-            <PlatePicture alt={sound.photo.alt} sources={{ src: sound.photo.src, largest: sound.photo.src }} size={{ width: sound.photo.width, height: sound.photo.height }} className="aspect-square w-full object-cover" />
+          <span className="block w-32 shrink-0 overflow-hidden rounded-plate border border-rule bg-raised">
+            <PlatePicture alt={sound.photo.alt} sources={{ src: sound.photo.src, largest: sound.photo.src }} size={{ width: sound.photo.width, height: sound.photo.height }} className="aspect-square w-full object-contain" />
           </span>
-          <figcaption className="min-w-0 break-words font-ui text-caption text-ink-3">{sound.photo.note}</figcaption>
+          <figcaption className="grid min-w-0 gap-1 break-words font-ui text-caption text-ink-3">
+            <span>{sound.photo.note}</span>
+            <span data-testid="sound-photo-credit">Picture: {sound.photo.credit}</span>
+          </figcaption>
         </figure>
       ) : null}
     </div>

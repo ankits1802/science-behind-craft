@@ -24,7 +24,7 @@ export const soundPageShape: Shape<SoundPage> = object<SoundPage>({
 });
 export const mapSpotsShape: Shape<MapSpot[]> = list(object<MapSpot>({ key: text, latitude: number, longitude: number }));
 
-export type SoundPhoto = { src: string; alt: string; note: string; width: number; height: number };
+export type SoundPhoto = { src: string; alt: string; note: string; credit: string; width: number; height: number };
 type Shared = { id: string; craft: { name: string; href: string }; title: string; tool: string; seconds: number; files: readonly { src: string; type: string }[]; peaks: readonly number[] };
 export type RecordedSound = Shared & { origin: "RECORDED"; caption: string; credit: string; creditHref: string };
 export type GeneratedSound = Shared & { origin: "GENERATED"; claim: SoundClaim; photo: SoundPhoto | null };
@@ -51,7 +51,7 @@ function recordedSound({ place: _place, craft, ...recording }: Recording): Recor
 }
 
 function photoOf(photo: PageFieldPhoto | undefined): SoundPhoto | null {
-  return photo ? { src: photo.imageUrl, alt: photo.alt, note: pictureNote(photo), width: photo.width, height: photo.height } : null;
+  return photo ? { src: photo.imageUrl, alt: photo.alt, note: pictureNote(photo), credit: photo.credit, width: photo.width, height: photo.height } : null;
 }
 
 function pictureNote(photo: PageFieldPhoto): string {

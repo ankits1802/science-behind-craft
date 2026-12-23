@@ -125,7 +125,9 @@ test("a generated sound's picture says what it shows and who holds it, and nothi
   expect(notes.get("konark-chisel-split")).toBe("Photograph from the workshop\u2019s tool table, labelled \u201cChisel\u201d. Held by Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur.");
   expect(notes.get("bamboo-chisel")).toContain("Line drawing from the workshop\u2019s tool table");
   expect(notes.size).toBe(5);
-  for (const { claim: _claim, ...card } of made) expect(JSON.stringify(card)).not.toMatch(/recorded as|Behera|Prajapati|Fahim/i);
+  for (const note of notes.values()) expect(note).not.toMatch(/recorded|Behera|Prajapati|Fahim/i);
+  expect(made.every((sound) => sound.photo === null || sound.photo.credit.length > 0)).toBe(true);
+  for (const { claim: _claim, photo: _photo, ...card } of made) expect(JSON.stringify(card)).not.toMatch(/recorded as|Behera|Prajapati|Fahim/i);
 });
 
 test("stepping walks every sound once, round to the start, in the places' order", () => {

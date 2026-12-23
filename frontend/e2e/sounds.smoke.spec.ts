@@ -82,6 +82,8 @@ test("a map pin plays in place by keyboard and stops on a second press, the reco
   await page.keyboard.press("Enter");
   await expect(playing(page)).toContainText("A fired black plate, flicked");
   await expect(page).not.toHaveURL(/#/);
+  await page.getByRole("link", { name: /^Stop Nizamabad/ }).press("Enter");
+  await expect(page.locator("[data-playing]")).toHaveCount(0);
 });
 
 test("a row in the index plays where it is pressed, with its label beside it", async ({ page }) => {

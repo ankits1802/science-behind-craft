@@ -122,7 +122,7 @@ export const GENERATED_CLIPS: readonly GeneratedClip[] = [
     title: "Printing with the block",
     tool: "Wooden hand block",
     photoId: "FIELD_REPOSITORY:cmqkgigvo005c124hjz27jx1u",
-    seconds: 8,
+    seconds: 7.6,
     prompt: "Close dry recording: a wooden printing block placed on cloth on a padded table and struck firmly with the fist on the back of its handle, steady repeated soft thumps, no music, no voices"
   }),
   generated("ajrakh-dye-boil", "ajrakhpur", { kind: "craft", slug: "Kutch-Ajrakh", name: "Kutch Ajrakh" }, {
