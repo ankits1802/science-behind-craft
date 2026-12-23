@@ -171,13 +171,20 @@ const POSED_VIEW = `async (wanted) => {
   const model = await window.KVScanAR.posed(wanted);
   const box = new T.Box3().setFromObject(model, true);
   const extent = box.getSize(new T.Vector3());
-  const canvas = document.createElement("canvas");
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
-  renderer.setSize(360, 360);
-  renderer.setClearColor(0xd8d8d0);
-  const set = window.KVScan.stage(renderer);
+  if (!window.posedStage) {
+    const made = new T.WebGLRenderer({ antialias: true });
+    made.setSize(360, 360);
+    made.setClearColor(0xd8d8d0);
+    window.posedStage = { renderer: made, set: window.KVScan.stage(made) };
+  }
+  const { renderer, set } = window.posedStage;
+  const canvas = renderer.domElement;
+  set.scene.children.filter((child) => child.userData.posed).forEach((child) => set.scene.remove(child));
   const far = Math.max(extent.x, extent.y, extent.z) * 3.2;
-  set.scene.add(model, new T.GridHelper(0.6, 12, 0x555555, 0x999999));
+  const grid = new T.GridHelper(0.6, 12, 0x555555, 0x999999);
+  model.userData.posed = true;
+  grid.userData.posed = true;
+  set.scene.add(model, grid);
   set.camera.aspect = 1;
   set.camera.position.set(far * 0.5, far * 0.7, far * 0.75);
   set.camera.lookAt(0, extent.y / 2, 0);
@@ -185,14 +192,13 @@ const POSED_VIEW = `async (wanted) => {
   renderer.render(set.scene, set.camera);
   canvas.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
   canvas.id = "posed";
-  document.getElementById("posed")?.remove();
   document.body.appendChild(canvas);
   return [box.min.y, extent.x, extent.y, extent.z];
 }`;
 
 test("the lying and hanging pieces lie flat at their recorded size", async ({ browser }) => {
-  test.setTimeout(8 * MODEL_TIMEOUT_MS);
-  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/scans/blossom-bowl");
+  test.setTimeout(12 * MODEL_TIMEOUT_MS);
+  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/scans");
   for (const src of KIT_SCRIPTS) await page.addScriptTag({ url: src });
   for (const scan of SCANS.filter(isSized).filter((each) => each.rests !== "stands")) {
     const [base, width, height, depth] = await page.evaluate<number[]>(

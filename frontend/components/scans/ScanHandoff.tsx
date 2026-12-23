@@ -84,7 +84,7 @@ export function ScanHandoff({ scan }: { scan: SizedScan }) {
   const viewing = camera === "none" || camera === "checking" || failed;
   return (
     <div
-      className="grid min-h-28 content-start gap-2"
+      className="grid min-h-24 content-start gap-2"
       data-testid={viewing ? "handoff-viewer" : "handoff-camera"}
     >
       {viewing ? (
