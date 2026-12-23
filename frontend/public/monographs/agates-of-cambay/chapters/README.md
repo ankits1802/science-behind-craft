@@ -271,7 +271,7 @@ node .claude/craft-memory/crafts/Agates-Of-Cambay/stitch.mjs --strict  also fail
 
 **Dates.** No source saw the bench today. Roux and Kenoyer saw it about 1990, Possehl in 1981, the monograph in 1961; the Gazetteer, printed in 1880, is compiled from older reports. Every present tense carries its date.
 
-**The nodule cut open** is `.claude/craft-memory/crafts/Agates-Of-Cambay/nodule.mjs` (lane 1): one stone from one fixed seed, so every figure shows the same pebble. It prints inline SVG paths to paste into a chapter. Say on the drawing that the shape is ours. **The bead cut along its bore** is lane 2's.
+**The nodule cut open** is `.claude/craft-memory/crafts/Agates-Of-Cambay/nodule.mjs` (lane 1): one stone from one fixed seed, so every figure shows the same pebble. It prints inline SVG paths to paste into a chapter: `node nodule.mjs --width 300 --x 10 --y 10 --detail full --prefix fired`. Its height is 0.74 of its width. `full` is for 180 px and wider, `small` for 80 px, `tiny` for 50 px. The classes are `<prefix>-rind`, `-l` (pale line), `-d` (dark line), `-m` (middle tone), `-o` (the red ground) and `-h` (hairline: `fill: none` and a faint stroke of `--dye-akik-ink`); give each its colour in your own scoped style. Say on the drawing that the shape is ours. **The bead cut along its bore** is lane 2's.
 
 **Stone colours.** All fixed in both themes. Each has a `-line` partner for its outline, leader or key on the panel: a deeper shade in light, a paler one in dark. A colour marked "wears a pale rim" takes a stroke of 2 px or more in `--dye-akik-rim`, or sits on `--dye-akik-card`. Never pass a colour through `<use>`.
 
