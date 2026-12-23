@@ -104,9 +104,9 @@ for (const width of COLLECTION_WIDTHS) {
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    test(`pieces at ${width.key} in ${scheme}`, async ({ browser }) => {
-      test.setTimeout(4 * MODEL_TIMEOUT_MS);
-      for (const piece of PIECES) {
+    for (const piece of PIECES) {
+      test(`${piece} at ${width.key} in ${scheme}`, async ({ browser }) => {
+        test.setTimeout(4 * MODEL_TIMEOUT_MS);
         const { page, errors } = await visit(browser, contextOptions(width, scheme), `/scans/${piece}`);
         const said = piece === "bamboo-frame-on-table" ? "Size not known" : "our estimate";
         await expect(page.getByTestId("scan-size")).toContainText(said);
@@ -122,8 +122,8 @@ for (const width of WIDTHS) {
         await shots(page, `scan-${piece}-${width.key}-${scheme}`);
         expect.soft(errors, piece).toEqual([]);
         await page.context().close();
-      }
-    });
+      });
+    }
   }
 }
 
