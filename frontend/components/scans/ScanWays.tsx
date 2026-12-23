@@ -54,8 +54,8 @@ export function ScanWays({ cited }: { cited: CitedWays }) {
           Start from how things are made
         </h2>
         <p className="m-0 max-w-measure font-ui text-ui text-ink-2">
-          The cited lines are about each craft or material in general. Pieces whose craft the workshop has not named
-          are set beside their material only.
+          The cited lines are about each craft or material in general, not about these pieces. Pieces whose craft the
+          workshop has not named are set beside their material only.
         </p>
         <ol className="m-0 grid list-none gap-6 p-0">
           {cited.ways.map((way) => (

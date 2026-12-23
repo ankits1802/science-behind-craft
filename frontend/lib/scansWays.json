@@ -1,7 +1,7 @@
 [
   {
     "way": "wheel",
-    "title": "Shaped on a wheel, blackened in smoke",
+    "title": "Nizamabad’s way: the wheel, then smoke",
     "facts": [
       "Nizamabad-Black-Pottery#504fb464-a1eb-5e3c-aa7f-d8276ff24559",
       "Nizamabad-Black-Pottery#366c1697-ea97-5158-a028-46711b74a7c5"
@@ -14,7 +14,7 @@
   },
   {
     "way": "mould",
-    "title": "Pressed from a quartz dough",
+    "title": "Jaipur’s way: a quartz dough in a mould",
     "facts": [
       "Blue-Pottery-Of-Jaipur#fd9035ea-bd0b-576a-8fb9-dd6885bba1ed",
       "Blue-Pottery-Of-Jaipur#ae7df742-4a3f-5553-84a8-3bc1e146d159"
@@ -27,7 +27,7 @@
   },
   {
     "way": "frame",
-    "title": "Built up by hand, sometimes on a frame",
+    "title": "Krishnanagar’s way: clay built up by hand",
     "facts": [
       "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
       "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
@@ -44,7 +44,7 @@
   },
   {
     "way": "relief",
-    "title": "Laid on a flat ground in mud and mirror",
+    "title": "Kutch’s way: mud and mirror",
     "facts": [
       "Mud-Mirror-Work-Lippon-Painting#8f41df24-01d2-5d29-ab8a-b513fda59874",
       "Mud-Mirror-Work-Lippon-Painting#51e1a9ee-e77c-5a2e-933f-5fbc486c50df"
@@ -56,7 +56,7 @@
   },
   {
     "way": "stone",
-    "title": "Stone and clay, without a wheel",
+    "title": "Longpi’s way: stone and clay, no wheel",
     "facts": [
       "Nizamabad-Black-Pottery#f86c7d2f-e619-427d-902a-220574aec66f",
       "Nizamabad-Black-Pottery#3c76ec63-7148-4e49-baf7-ca1f9c969741"

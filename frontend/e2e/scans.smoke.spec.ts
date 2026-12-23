@@ -17,7 +17,7 @@ const PIECES = [
   "bamboo-frame-on-table",
   "sf-longpi-teapot"
 ];
-const TURNED = ["peacock-shubh-labh", "hand-of-blue-blossoms", "blossom-bowl", "sunset-shores", "bankura-horse"];
+const TURNED = ["peacock-shubh-labh", "hand-of-blue-blossoms", "blossom-bowl", "blue-floral-tile", "sunset-shores", "bankura-horse"];
 const QUARTER_TURN = 12;
 const MODEL_TIMEOUT_MS = 45_000;
 
@@ -150,11 +150,14 @@ test("every piece tells its own reading, with all its cited facts, before any sc
     const cited = factAddresses(pieceReading(piece)).length;
     await expect.soft(page.getByTestId("scan-fact"), piece).toHaveCount(cited);
     await expect.soft(page.getByTestId("source-row").first(), piece).toBeVisible({ visible: cited > 0 });
+    await page.getByTestId("seen-parts").screenshot({ path: test.info().outputPath(`seen-${piece}.png`) });
     const said = await page.locator("main").innerText();
     words.push(`${piece} ${said.trim().split(/\s+/).length}`);
   }
-  await page.goto("/scans");
-  words.push(`index ${(await page.locator("main").innerText()).trim().split(/\s+/).length}`);
+  for (const path of ["/scans", "/sounds"]) {
+    await page.goto(path);
+    words.push(`${path} ${(await page.locator("main").innerText()).trim().split(/\s+/).length}`);
+  }
   console.log(words.join("\n"));
 });
 
