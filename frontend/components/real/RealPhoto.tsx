@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { PlatePicture } from "@/components/editorial/Plate";
-import type { Area } from "@/lib/real";
+import type { Area } from "@/lib/realTypes";
 import type { CreditedPicture } from "@/lib/commonsPicture";
 import { windowRatio } from "@/lib/realView";
 
