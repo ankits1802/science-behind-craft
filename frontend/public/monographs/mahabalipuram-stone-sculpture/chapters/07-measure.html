@@ -1,13 +1,121 @@
-<section class="kv-ch" id="measure" data-stub data-label="The measure" data-rail="Measure" aria-labelledby="measure-h">
+<section class="kv-ch" id="measure" data-label="The body’s rule" data-rail="Measure" aria-labelledby="measure-h">
+<style>
+#measure .plate .ph { position: relative; }
+#measure .ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#measure .pin circle { r: calc(11px * var(--k, 1)); fill: var(--dye-mss-card); stroke: var(--dye-mss-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#measure svg[data-fit] .pin text { fill: var(--dye-mss-ink); font-weight: 600; text-anchor: middle; transform: translateY(calc(4px * var(--k, 1))); }
+#measure .pin.on circle { fill: var(--dye-mss-ink); stroke: var(--dye-mss-card); }
+#measure svg[data-fit] .pin.on text { fill: var(--dye-mss-card); }
+#measure svg[data-fit] .tag { display: none; fill: var(--dye-mss-ink); font-weight: 600; paint-order: stroke; stroke: var(--dye-mss-card); stroke-width: 5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transform: translate(calc(17px * var(--k, 1)), calc(4px * var(--k, 1))); }
+#measure svg[data-fit] .tag.l { text-anchor: end; transform: translate(calc(-17px * var(--k, 1)), calc(4px * var(--k, 1))); }
+#measure .mk path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+#measure .mk .halo { stroke: var(--dye-mss-ink); stroke-width: 5; }
+#measure .mk .line { stroke: var(--dye-mss-card); stroke-width: 2.4; }
+#measure .mk.quiet, #measure .pin.quiet, #measure svg[data-fit] .tag.quiet { opacity: 0; }
+#measure .kl li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: var(--space-2); break-inside: avoid; }
+#measure .kl li + li { margin-top: var(--space-3); }
+#measure .kl li > b { font: 600 var(--text-label)/1.7 var(--font-ui); font-variant-numeric: lining-nums; }
+#measure .kl li.on > b { color: var(--indigo); }
+#measure .kl li.on > span { box-shadow: -8px 0 0 -5px var(--indigo); }
+#measure .fig-body .plate figcaption { margin-top: var(--space-2); }
+#measure .fig-key[hidden], #measure [hidden] { display: none; }
+#measure .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#measure .two > * { min-width: 0; }
+#measure .card { fill: var(--dye-mss-card); }
+#measure svg[data-fit] .lab.k { fill: var(--dye-mss-ink); }
+#measure svg[data-fit] .lab.k2 { fill: var(--dye-mss-ink-2); }
+#measure .lead { fill: none; stroke: var(--dye-mss-ink-2); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#measure .ord { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#measure .ui { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 1024px) { #measure svg[data-fit] .tag { display: block; } }
+#fig-nine-faces { --fig-drawing-max: 100%; }
+#fig-nine-faces .nf-draw { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-nine-faces .nf-work { min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+#measure .nf-slide, #measure .fc-slide { display: grid; gap: 4px; font: 600 var(--text-label)/1.3 var(--font-ui); }
+#measure .nf-slide[hidden], #measure .fc-slide[hidden] { display: none; }
+#measure .nf-slide input, #measure .fc-slide input { width: 100%; height: 44px; margin: 0; accent-color: var(--indigo); }
+#fig-face-and-crown .fc-slide { margin-bottom: var(--space-4); }
+#fig-face-and-crown .fc-slide output { min-height: 1.5em; }
+#fig-nine-faces .nf-kinds li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: var(--space-3); align-items: start; padding-block: var(--space-3); border-top: 1px solid var(--rule-strong); }
+#fig-nine-faces .nf-kinds b { font: 500 var(--text-h2)/1 var(--font-headline); font-variant-numeric: lining-nums; }
+#fig-nine-faces .nf-kinds li span { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+@media (min-width: 1024px) { #fig-nine-faces .nf-draw { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-nine-faces .nf-work { justify-content: space-between; } #fig-face-and-crown .fc-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-nine-faces .nf-l { fill: none; stroke: var(--dye-mss-salt); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#fig-nine-faces .nf-c { r: calc(10px * var(--k, 1)); fill: var(--dye-mss-card); stroke: var(--dye-mss-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#fig-nine-faces svg[data-fit] .nf-n { fill: var(--dye-mss-ink); font-weight: 600; text-anchor: middle; transform: translateY(calc(4px * var(--k, 1))); }
+#fig-nine-faces .nf-b.on .nf-c { fill: var(--dye-mss-ink); stroke: var(--dye-mss-card); }
+#fig-nine-faces svg[data-fit] .nf-b.on .nf-n { fill: var(--dye-mss-card); }
+#fig-nine-faces .nf-face { fill: none; stroke: var(--dye-mss-salt); stroke-width: 4; vector-effect: non-scaling-stroke; }
+#fig-nine-faces .nf-t { fill: none; stroke: var(--dye-mss-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#fig-nine-faces .nf-r[data-r="120"], #fig-nine-faces .nf-r[data-r="108"] { display: none; }
+#fig-face-and-crown .fc-br { fill: none; stroke: var(--dye-mss-salt); stroke-width: 3; vector-effect: non-scaling-stroke; }
+#fig-face-and-crown svg[data-fit] .fc-t { display: block; }
+#fig-face-and-crown .fc-top { fill: none; stroke: var(--dye-mss-salt); stroke-width: 3; stroke-dasharray: 8 6; vector-effect: non-scaling-stroke; }
+#fig-face-and-crown .fc-halo { fill: none; stroke: var(--dye-mss-ink); stroke-width: 6; vector-effect: non-scaling-stroke; }
+#fig-face-and-crown .fc-now { fill: none; stroke: var(--dye-mss-salt); stroke-width: 3; vector-effect: non-scaling-stroke; }
+#fig-face-and-crown .fc-line.over .fc-now { stroke: var(--dye-mss-hill); }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-nine-faces .nf-face { transition: transform var(--dur-state) var(--ease-out); } }
+</style>
 <div class="kv-wrap kv-chapter">
 <div class="spread">
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="measure-h">The measure</h2>
+<h2 class="t-h2" id="measure-h">Nine parts, and a crown with a ceiling</h2>
+<p class="t-lede"><span class="s" data-src="657af996">The town’s sculptors say they keep strictly to the Agama Sastras while they carve.</span> Two of the rules can be tried on the gods in its shops.</p>
 </div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
-<div class="spread"><figure class="kv-fig wide" id="fig-nine-faces" aria-labelledby="fig-nine-faces-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-nine-faces-t">Nine faces tall, tried on a real god</h3></figcaption></figure></div>
-<div class="spread"><figure class="kv-fig wide" id="fig-face-and-crown" aria-labelledby="fig-face-and-crown-t"><figcaption><p class="fig-no">Fig. <b data-fig-no></b></p><h3 class="chart-title" id="fig-face-and-crown-t">Oval for her, long for him, and a crown with a ceiling</h3></figcaption></figure></div>
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="d9ccd6ac">The sculptures here also show the influence of early Buddhist traditions, of the Satavahanas and the Iksvaku in and around Andhra Pradesh.</span> What follows is about their proportions.</p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+<div class="spread">
+<figure class="kv-fig wide" id="fig-nine-faces" data-script="/monographs/mahabalipuram-stone-sculpture/figures/fig-nine-faces.js" data-facts="73cd5e72 72aee127 96785f0c" aria-labelledby="fig-nine-faces-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-nine-faces-t">Nine parts tall, tried on a real god</h3>
+<p class="chart-dek"><span class="s" data-src="73cd5e72">The sculptor measures with a scale and draws the sketch divided into nine parts, a technique called navatalam.</span> Here are nine equal parts, laid from crown to sole on a god in a shop.</p>
+</figcaption>
+<div class="fig-body"><div class="fig-dn">
+<div class="fig-drawing nf-draw"><div class="nf-work"><div class="fig-key nf-keys" role="toolbar" aria-label="Choose a ruler" hidden><button type="button" data-k="9" aria-pressed="true">Nine parts</button><button type="button" data-k="124" aria-pressed="false">124 parts</button><button type="button" data-k="120" aria-pressed="false">120 parts</button><button type="button" data-k="108" aria-pressed="false">108 angulas</button></div>
+<label class="nf-slide" hidden><span>Carry the first part down the body</span><input type="range" min="1" max="9" step="1" value="1"></label>
+<p class="ui nf-read">One part, laid over the face, is almost exactly as tall as the face from crown rim to chin. Laid nine times it runs from the crown’s tip to the soles. Measured from the crown’s rim instead, the body is fewer than eight faces tall.</p>
+<ol class="nf-kinds"><li><b>9</b><span><span class="s" data-src="72aee127">The finished sketch is normally divided into 124 parts; for some female figures into 120, and for Ganesha into only 5.</span></span></li><li><b>108</b><span><span class="s" data-src="96785f0c">In a study of Pallava sculpture the standard nava tala is nine face-lengths: a face of one taala or 12 angulas, a height of 108.</span></span></li></ol>
+<p class="ui">Nothing we hold says how 9 and 124 fit together, or what the 5 are parts of, so each count stands here as its own ruler.</p></div>
+<figure class="plate " id="pic-standing-god-four-arms"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/standing-god-four-arms-500.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/standing-god-four-arms-500.jpg 500w, /monographs/mahabalipuram-stone-sculpture/img/standing-god-four-arms-960.jpg 960w" sizes="(min-width: 1024px) 480px, 100vw" width="960" height="1434" alt="A four-armed god in dark stone stands square on, on a pale base at a shop door, with a tall carved crown." loading="lazy" decoding="async"><svg class="ov " viewBox="0 0 960 1434" data-fit aria-hidden="true" focusable="false"><g class="nf-bands"><g class="nf-b" data-n="1"><path class="nf-l" d="M330 345.0H800"/><circle class="nf-c" cx="372" cy="391.4"/><text class="lab nf-n" x="372" y="391.4">1</text></g><g class="nf-b" data-n="2"><path class="nf-l" d="M330 437.8H800"/><circle class="nf-c" cx="372" cy="484.2"/><text class="lab nf-n" x="372" y="484.2">2</text></g><g class="nf-b" data-n="3"><path class="nf-l" d="M330 530.6H800"/><circle class="nf-c" cx="372" cy="576.9"/><text class="lab nf-n" x="372" y="576.9">3</text></g><g class="nf-b" data-n="4"><path class="nf-l" d="M330 623.3H800"/><circle class="nf-c" cx="372" cy="669.7"/><text class="lab nf-n" x="372" y="669.7">4</text></g><g class="nf-b" data-n="5"><path class="nf-l" d="M330 716.1H800"/><circle class="nf-c" cx="372" cy="762.5"/><text class="lab nf-n" x="372" y="762.5">5</text></g><g class="nf-b" data-n="6"><path class="nf-l" d="M330 808.9H800"/><circle class="nf-c" cx="372" cy="855.3"/><text class="lab nf-n" x="372" y="855.3">6</text></g><g class="nf-b" data-n="7"><path class="nf-l" d="M330 901.7H800"/><circle class="nf-c" cx="372" cy="948.1"/><text class="lab nf-n" x="372" y="948.1">7</text></g><g class="nf-b" data-n="8"><path class="nf-l" d="M330 994.4H800"/><circle class="nf-c" cx="372" cy="1040.8"/><text class="lab nf-n" x="372" y="1040.8">8</text></g><g class="nf-b" data-n="9"><path class="nf-l" d="M330 1087.2H800"/><circle class="nf-c" cx="372" cy="1133.6"/><text class="lab nf-n" x="372" y="1133.6">9</text></g><path class="nf-l" d="M330 1180H800"/></g><rect class="nf-face" x="500" y="345" width="190" height="92.8"/><g class="nf-r" data-r="124"><rect class="card" x="826" y="345" width="100" height="835"/><path class="nf-t" d="M826 345.0h74M826 351.7h32M826 358.5h32M826 365.2h32M826 371.9h32M826 378.7h52M826 385.4h32M826 392.1h32M826 398.9h32M826 405.6h32M826 412.3h74M826 419.1h32M826 425.8h32M826 432.5h32M826 439.3h32M826 446.0h52M826 452.7h32M826 459.5h32M826 466.2h32M826 472.9h32M826 479.7h74M826 486.4h32M826 493.1h32M826 499.9h32M826 506.6h32M826 513.3h52M826 520.1h32M826 526.8h32M826 533.5h32M826 540.3h32M826 547.0h74M826 553.8h32M826 560.5h32M826 567.2h32M826 574.0h32M826 580.7h52M826 587.4h32M826 594.2h32M826 600.9h32M826 607.6h32M826 614.4h74M826 621.1h32M826 627.8h32M826 634.6h32M826 641.3h32M826 648.0h52M826 654.8h32M826 661.5h32M826 668.2h32M826 675.0h32M826 681.7h74M826 688.4h32M826 695.2h32M826 701.9h32M826 708.6h32M826 715.4h52M826 722.1h32M826 728.8h32M826 735.6h32M826 742.3h32M826 749.0h74M826 755.8h32M826 762.5h32M826 769.2h32M826 776.0h32M826 782.7h52M826 789.4h32M826 796.2h32M826 802.9h32M826 809.6h32M826 816.4h74M826 823.1h32M826 829.8h32M826 836.6h32M826 843.3h32M826 850.0h52M826 856.8h32M826 863.5h32M826 870.2h32M826 877.0h32M826 883.7h74M826 890.4h32M826 897.2h32M826 903.9h32M826 910.6h32M826 917.4h52M826 924.1h32M826 930.8h32M826 937.6h32M826 944.3h32M826 951.0h74M826 957.8h32M826 964.5h32M826 971.3h32M826 978.0h32M826 984.7h52M826 991.5h32M826 998.2h32M826 1004.9h32M826 1011.7h32M826 1018.4h74M826 1025.1h32M826 1031.9h32M826 1038.6h32M826 1045.3h32M826 1052.1h52M826 1058.8h32M826 1065.5h32M826 1072.3h32M826 1079.0h32M826 1085.7h74M826 1092.5h32M826 1099.2h32M826 1105.9h32M826 1112.7h32M826 1119.4h52M826 1126.1h32M826 1132.9h32M826 1139.6h32M826 1146.3h32M826 1153.1h74M826 1159.8h32M826 1166.5h32M826 1173.3h32M826 1180.0h32"/></g><g class="nf-r" data-r="120"><rect class="card" x="826" y="345" width="100" height="835"/><path class="nf-t" d="M826 345.0h74M826 352.0h32M826 358.9h32M826 365.9h32M826 372.8h32M826 379.8h52M826 386.8h32M826 393.7h32M826 400.7h32M826 407.6h32M826 414.6h74M826 421.5h32M826 428.5h32M826 435.5h32M826 442.4h32M826 449.4h52M826 456.3h32M826 463.3h32M826 470.3h32M826 477.2h32M826 484.2h74M826 491.1h32M826 498.1h32M826 505.0h32M826 512.0h32M826 519.0h52M826 525.9h32M826 532.9h32M826 539.8h32M826 546.8h32M826 553.8h74M826 560.7h32M826 567.7h32M826 574.6h32M826 581.6h32M826 588.5h52M826 595.5h32M826 602.5h32M826 609.4h32M826 616.4h32M826 623.3h74M826 630.3h32M826 637.3h32M826 644.2h32M826 651.2h32M826 658.1h52M826 665.1h32M826 672.0h32M826 679.0h32M826 686.0h32M826 692.9h74M826 699.9h32M826 706.8h32M826 713.8h32M826 720.8h32M826 727.7h52M826 734.7h32M826 741.6h32M826 748.6h32M826 755.5h32M826 762.5h74M826 769.5h32M826 776.4h32M826 783.4h32M826 790.3h32M826 797.3h52M826 804.3h32M826 811.2h32M826 818.2h32M826 825.1h32M826 832.1h74M826 839.0h32M826 846.0h32M826 853.0h32M826 859.9h32M826 866.9h52M826 873.8h32M826 880.8h32M826 887.8h32M826 894.7h32M826 901.7h74M826 908.6h32M826 915.6h32M826 922.5h32M826 929.5h32M826 936.5h52M826 943.4h32M826 950.4h32M826 957.3h32M826 964.3h32M826 971.3h74M826 978.2h32M826 985.2h32M826 992.1h32M826 999.1h32M826 1006.0h52M826 1013.0h32M826 1020.0h32M826 1026.9h32M826 1033.9h32M826 1040.8h74M826 1047.8h32M826 1054.8h32M826 1061.7h32M826 1068.7h32M826 1075.6h52M826 1082.6h32M826 1089.5h32M826 1096.5h32M826 1103.5h32M826 1110.4h74M826 1117.4h32M826 1124.3h32M826 1131.3h32M826 1138.3h32M826 1145.2h52M826 1152.2h32M826 1159.1h32M826 1166.1h32M826 1173.0h32M826 1180.0h74"/></g><g class="nf-r" data-r="108"><rect class="card" x="826" y="345" width="100" height="835"/><path class="nf-t" d="M826 345.0h74M826 352.7h32M826 360.5h32M826 368.2h32M826 375.9h32M826 383.7h52M826 391.4h32M826 399.1h32M826 406.9h32M826 414.6h32M826 422.3h74M826 430.0h32M826 437.8h32M826 445.5h32M826 453.2h32M826 461.0h52M826 468.7h32M826 476.4h32M826 484.2h32M826 491.9h32M826 499.6h74M826 507.4h32M826 515.1h32M826 522.8h32M826 530.6h32M826 538.3h52M826 546.0h32M826 553.8h32M826 561.5h32M826 569.2h32M826 576.9h74M826 584.7h32M826 592.4h32M826 600.1h32M826 607.9h32M826 615.6h52M826 623.3h32M826 631.1h32M826 638.8h32M826 646.5h32M826 654.3h74M826 662.0h32M826 669.7h32M826 677.5h32M826 685.2h32M826 692.9h52M826 700.6h32M826 708.4h32M826 716.1h32M826 723.8h32M826 731.6h74M826 739.3h32M826 747.0h32M826 754.8h32M826 762.5h32M826 770.2h52M826 778.0h32M826 785.7h32M826 793.4h32M826 801.2h32M826 808.9h74M826 816.6h32M826 824.4h32M826 832.1h32M826 839.8h32M826 847.5h52M826 855.3h32M826 863.0h32M826 870.7h32M826 878.5h32M826 886.2h74M826 893.9h32M826 901.7h32M826 909.4h32M826 917.1h32M826 924.9h52M826 932.6h32M826 940.3h32M826 948.1h32M826 955.8h32M826 963.5h74M826 971.3h32M826 979.0h32M826 986.7h32M826 994.4h32M826 1002.2h52M826 1009.9h32M826 1017.6h32M826 1025.4h32M826 1033.1h32M826 1040.8h74M826 1048.6h32M826 1056.3h32M826 1064.0h32M826 1071.8h32M826 1079.5h52M826 1087.2h32M826 1095.0h32M826 1102.7h32M826 1110.4h32M826 1118.1h74M826 1125.9h32M826 1133.6h32M826 1141.3h32M826 1149.1h32M826 1156.8h52M826 1164.5h32M826 1172.3h32M826 1180.0h32"/></g></svg></div><figcaption><p class="cap">The lines are ours, drawn from this photograph. It was taken from standing height, so the parts near the feet look a little shorter than they are.</p><p class="credit" data-credit="standing-god-four-arms"></p></figcaption></figure></div>
+<div class="fig-notes"><div><h4>A little longer, a little shorter</h4><p><span class="s" data-src="e478a1f9">The same study gives the canon two sub-types, one four angulas longer and one four shorter.</span></p></div>
+<div><h4>The rule, broken in the great relief</h4><p><span class="s" data-src="fc64c4ee">The main ascetic of Arjuna’s Penance has legs too long for the canon, and the figure does not meet its norms.</span> The figure itself is in <a class="kv-figref inline" href="#fig-two-reliefs" data-fig-ref></a>.</p></div>
+<div><h4>Then and now</h4><p><span class="s" data-src="4495f7ac">In past days carvers used correct measurements and worked wholly by hand, a carver told the Centre; nowadays, it is said, they do not measure but simply draw the work and make it.</span></p></div>
+<div><h4>A stick, a hand, a thread</h4><p><span class="s" data-src="e234b1e8">Mostly they measure an idol with a stick, say the carvers in Mathivanan’s interview, and a hand is around half a face.</span> <span class="s" data-src="e8092751">For a circle they fix a thread in the middle of the block and turn a pencil or marker round it.</span></p></div></div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+<div class="spread">
+<figure class="kv-fig wide" id="fig-face-and-crown" data-script="/monographs/mahabalipuram-stone-sculpture/figures/fig-face-and-crown.js" data-facts="0ecefea4 7cbf4c7f" aria-labelledby="fig-face-and-crown-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-face-and-crown-t">Oval for her, long for him, and a crown with a ceiling</h3>
+<p class="chart-dek"><span class="s" data-src="7cbf4c7f">The journal sets a limit on the crown: not more than one and a half times the size of the idol’s face.</span> The dashed line is that ceiling; the solid line is the crown as carved.</p>
+</figcaption>
+<div class="fig-body"><div class="fig-dn">
+<div class="fig-drawing"><label class="fc-slide" hidden><span>Raise the crown</span><input type="range" min="50" max="160" step="1" value="138"><output class="ui"></output></label>
+<div class="two fc-two"><figure class="plate " id="pic-goddess-head-and-crown"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/goddess-head-and-crown-500.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/goddess-head-and-crown-500.jpg 500w, /monographs/mahabalipuram-stone-sculpture/img/goddess-head-and-crown-844.jpg 844w" sizes="(min-width: 1024px) 480px, 100vw" width="844" height="844" alt="Head of a dark stone goddess, turned slightly, under a tall pale cone of carved rings." loading="lazy" decoding="async"><svg class="ov " viewBox="0 0 844 844" data-fit aria-hidden="true" focusable="false"><path class="fc-br" d="M600 482h29.540000000000003V802h-29.540000000000003"/><text class="lab tag fc-t" x="625.32" y="642">1 face</text><path class="fc-top" d="M120 6.8H629.54"/><g class="fc-line" data-rim="482" data-face="320"><path class="fc-halo" d="M120 54H629.54"/><path class="fc-now" d="M120 54H629.54"/></g></svg></div><figcaption><p class="cap">Her crown measures about 1.3 faces.</p><p class="credit" data-credit="goddess-head-and-crown"></p></figcaption></figure>
+<figure class="plate " id="pic-god-head-and-crown"><div class="ph"><img src="/monographs/mahabalipuram-stone-sculpture/img/god-head-and-crown-500.jpg" srcset="/monographs/mahabalipuram-stone-sculpture/img/god-head-and-crown-500.jpg 500w, /monographs/mahabalipuram-stone-sculpture/img/god-head-and-crown-700.jpg 700w" sizes="(min-width: 1024px) 480px, 100vw" width="700" height="700" alt="Head of a dark stone god, square on, under a tall pale crown of carved bands with a knob on top." loading="lazy" decoding="async"><svg class="ov " viewBox="0 0 700 700" data-fit aria-hidden="true" focusable="false"><path class="fc-br" d="M560 365h24.500000000000004V595h-24.500000000000004"/><text class="lab tag fc-t" x="581" y="480">1 face</text><path class="fc-top" d="M130 20.0H584.5"/><g class="fc-line" data-rim="365" data-face="230"><path class="fc-halo" d="M130 40H584.5"/><path class="fc-now" d="M130 40H584.5"/></g></svg></div><figcaption><p class="cap">His crown measures about 1.4 faces.</p><p class="credit" data-credit="god-head-and-crown"></p></figcaption></figure></div></div>
+<div class="fig-notes"><div><h4>How we measured</h4><p>From the rim of the crown to the chin is one face; from the rim to the tip is the crown. Both are read off the photographs, so a lean of the camera is in them. Both crowns keep under the ceiling, and not by much.</p></div>
+<div><h4>Oval and long</h4><p><span class="s" data-src="0ecefea4">The stamp of the craft, the journal says, is an oval face for a woman and a long one for a man, with a protruding forehead and an enigmatic smile.</span> Hers narrows to an oval here. His, between rim and chin, is about as wide as it is high.</p></div>
+<div><h4>A nose between two rules</h4><p><span class="s" data-src="7c2f8bc9">Noses measured on the town’s monuments are longer than the canon’s four angulas, but shorter than the 5.4 typical of the Rajasimha period.</span></p></div>
+<div><h4>Three tempers for a pose</h4><p><span class="s" data-src="5c3a063a">Only poses prescribed in the Shilpa Shastras are used, and each is serene, sathva; introspective, thamasa; or warrior-like and royal, rajasha.</span></p></div></div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
 </div>
 </section>

@@ -27,7 +27,7 @@ BP.figure('fig-one-slip', function (fig, kit) {
   hit.addEventListener('click', function () {
     set(true);
     stone.classList.remove('on');
-    kit.say('Cracked through. There is no undo: only the poet knows a man who could mend it.');
+    kit.say('Cracked through. There is no undo: only the poet knows a hand that could mend it.');
     mend.focus();
   });
 });
