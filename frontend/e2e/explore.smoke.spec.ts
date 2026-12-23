@@ -57,7 +57,7 @@ for (const width of [SMALL_PHONE, DESKTOP]) {
         await expect(page.getByTestId("explore-door")).toHaveCount(DOORS.length);
         await shot(page, `explore-${door.key}-${width.key}-${scheme}`);
         await expect.soft(lead.getByTestId("door-link"), `${door.key}'s link on the first screen`).toBeInViewport({ ratio: 1 });
-        await expect.soft(lead.locator("figure").first(), `${door.key}'s picture on the first screen`).toBeInViewport({ ratio: 0.4 });
+        await expect.soft(lead.locator("figure, [data-testid=explore-play]").first(), `${door.key}'s picture on the first screen`).toBeInViewport({ ratio: 0.4 });
         expect(await sideways(page)).toBeLessThanOrEqual(0);
         if (door === DOORS[0]) await whole(page, `explore-whole-${width.key}-${scheme}`);
         expect(errors).toEqual([]);
