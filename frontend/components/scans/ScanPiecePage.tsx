@@ -1,13 +1,16 @@
 import { LeaveAsDocument } from "@/components/scans/LeaveAsDocument";
 import { KinPieces } from "@/components/scans/KinPieces";
-import { PieceMaking } from "@/components/scans/PieceMaking";
+import { CitedPart } from "@/components/scans/CitedPart";
+import { PieceGap } from "@/components/scans/PieceGap";
+import { MakingNotice, PieceMaking } from "@/components/scans/PieceMaking";
 import { ScanHandoff } from "@/components/scans/ScanHandoff";
 import { ScanViewer } from "@/components/scans/ScanViewer";
 import { SeenParts } from "@/components/scans/SeenParts";
 import { ToScale } from "@/components/scans/ToScale";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
-import { pieceReading } from "@/lib/pieceReadings";
+import type { Arrival } from "@/lib/arrival";
+import { factAddresses, pieceReading, type PieceReading } from "@/lib/pieceReadings";
 import { isSized, isUnnamed, neighbours, poseNote, scanHref, type Scan } from "@/lib/scans";
 import { sizeSentence, type ScanSize } from "@/lib/scansSizes";
 import type { CitedPiece } from "@/lib/scansView";
@@ -104,7 +107,8 @@ function Neighbours({ piece }: { piece: string }) {
   );
 }
 
-function Contents({ made }: { made: boolean }) {
+function Contents({ reading }: { reading: PieceReading }) {
+  const made = reading.material ? `About ${reading.material}` : "How the craft is made";
   return (
     <nav aria-label="On this page" className="border-t border-rule pt-4 font-ui text-ui" data-testid="piece-contents">
       <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
@@ -113,10 +117,10 @@ function Contents({ made }: { made: boolean }) {
             What to look for
           </a>
         </li>
-        {made ? (
+        {factAddresses(reading).length > 0 ? (
           <li>
             <a href="#made" className={LINK}>
-              How such work is made
+              {made}
             </a>
           </li>
         ) : null}
@@ -130,7 +134,26 @@ function Contents({ made }: { made: boolean }) {
   );
 }
 
-export function ScanPiecePage({ scan, cited }: { scan: Scan; cited: CitedPiece }) {
+function Making({ scan, reading, cited }: { scan: Scan; reading: PieceReading; cited: Arrival<CitedPiece> }) {
+  const kin = <KinPieces kin={reading.kin} />;
+  return (
+    <CitedPart
+      arrival={cited}
+      waiting={
+        <MakingNotice scan={scan} reading={reading} state="waiting">
+          {kin}
+        </MakingNotice>
+      }
+      draw={(facts) => (
+        <PieceMaking scan={scan} reading={reading} cited={facts}>
+          {kin}
+        </PieceMaking>
+      )}
+    />
+  );
+}
+
+export function ScanPiecePage({ scan, cited }: { scan: Scan; cited: Arrival<CitedPiece> }) {
   const reading = pieceReading(scan.piece);
   return (
     <article className="grid min-w-0 gap-8 pb-section">
@@ -152,14 +175,10 @@ export function ScanPiecePage({ scan, cited }: { scan: Scan; cited: CitedPiece }
           <Estimate scan={scan} />
         </div>
       </div>
-      <Contents made={cited.sources.length > 0} />
+      <Contents reading={reading} />
       <SeenParts scan={scan} reading={reading} />
-      {reading.gap ? (
-        <p className="m-0 max-w-measure border-s-2 border-ink-1 ps-4 font-ui text-ui text-ink-1">{reading.gap}</p>
-      ) : null}
-      <PieceMaking scan={scan} reading={reading} cited={cited}>
-        <KinPieces kin={reading.kin} />
-      </PieceMaking>
+      {factAddresses(reading).length === 0 ? <PieceGap gap={reading.gap} /> : null}
+      <Making scan={scan} reading={reading} cited={cited} />
       <Neighbours piece={scan.piece} />
     </article>
   );

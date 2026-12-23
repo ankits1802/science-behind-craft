@@ -58,6 +58,7 @@
       }
     ],
     "about": [
+      "Nizamabad-Black-Pottery#f86b4b7c-ebbe-5c30-a54b-ce9d08dadd8f",
       "Nizamabad-Black-Pottery#42ca3bc6-e847-4527-ad49-f02b2238e55d"
     ],
     "steps": [
@@ -85,7 +86,7 @@
         ]
       },
       {
-        "title": "Smoke",
+        "title": "Firing without oxygen",
         "facts": [
           "Nizamabad-Black-Pottery#366c1697-ea97-5158-a028-46711b74a7c5"
         ]
@@ -158,6 +159,7 @@
       }
     ],
     "about": [
+      "Nizamabad-Black-Pottery#f86b4b7c-ebbe-5c30-a54b-ce9d08dadd8f",
       "Nizamabad-Black-Pottery#3f5a7d50-9465-5228-bcbd-0f41152bdd44",
       "Nizamabad-Black-Pottery#dcf6cb08-9e0c-5e09-8b1b-8147ac4907af"
     ],
@@ -176,14 +178,14 @@
         ]
       },
       {
-        "title": "Firing without air",
+        "title": "Firing in sealed smoke",
         "facts": [
           "Nizamabad-Black-Pottery#cca7886a-0407-4502-9b65-927ea3b594f0",
           "Nizamabad-Black-Pottery#9a542636-b646-410d-80a1-fb20cb07ea1c"
         ]
       },
       {
-        "title": "What the potter checks",
+        "title": "What one potter checks",
         "facts": [
           "Nizamabad-Black-Pottery#46b26eed-61ba-45ed-8fdc-97ec5cf61a96",
           "Nizamabad-Black-Pottery#38c3f8ff-3e38-42b2-a346-586797a10264"
@@ -227,8 +229,8 @@
       },
       {
         "side": "front",
-        "title": "Small dents",
-        "text": "A few shallow dents show in the smooth belly.",
+        "title": "Two dark marks",
+        "text": "The small black marks on the belly are holes in the scan, not dents in the piece.",
         "pin": [
           0.4,
           0.63
@@ -246,6 +248,7 @@
       }
     ],
     "about": [
+      "Nizamabad-Black-Pottery#f86b4b7c-ebbe-5c30-a54b-ce9d08dadd8f",
       "Nizamabad-Black-Pottery#36903ab5-5139-5084-b19f-784c30a4c35d"
     ],
     "steps": [
@@ -253,6 +256,12 @@
         "title": "Clay from the ponds",
         "facts": [
           "Nizamabad-Black-Pottery#b6014980-dda6-5e18-9511-ada403078d05"
+        ]
+      },
+      {
+        "title": "Pots on the wheel",
+        "facts": [
+          "Nizamabad-Black-Pottery#ca3c9e28-d304-4b6a-b132-e18eebc724bd"
         ]
       },
       {
@@ -278,8 +287,7 @@
       }
     ],
     "differ": [
-      "Nizamabad-Black-Pottery#9eb6ff16-f5f5-55be-b034-daaffd072ae4",
-      "Nizamabad-Black-Pottery#ca3c9e28-d304-4b6a-b132-e18eebc724bd"
+      "Nizamabad-Black-Pottery#9eb6ff16-f5f5-55be-b034-daaffd072ae4"
     ],
     "kin": [
       "black-elephant",

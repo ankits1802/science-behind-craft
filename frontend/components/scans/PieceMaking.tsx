@@ -2,13 +2,12 @@ import type { ReactNode } from "react";
 
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { CitedFact } from "@/components/scans/CitedFact";
+import { CITED_HEADING, CITED_LEAD, CitedNotice } from "@/components/scans/CitedNotice";
+import { PieceGap } from "@/components/scans/PieceGap";
 import { listedSourceNumbers } from "@/lib/citations";
-import type { PieceReading } from "@/lib/pieceReadings";
+import { factAddresses, type PieceReading } from "@/lib/pieceReadings";
 import type { Scan } from "@/lib/scans";
 import type { CitedPiece, ScanFact } from "@/lib/scansView";
-
-const HEADING = "m-0 font-headline text-h2 text-ink-1";
-const NOTE = "m-0 max-w-measure font-ui text-ui text-ink-2";
 
 function headingOf(scan: Scan, reading: PieceReading): string {
   if (reading.material) return `About ${reading.material} in general`;
@@ -27,9 +26,9 @@ function Facts({ facts }: { facts: readonly ScanFact[] }) {
 
 function Steps({ steps }: { steps: CitedPiece["steps"] }) {
   return (
-    <ol className="m-0 grid list-none gap-5 p-0">
+    <ol className="m-0 grid list-none gap-x-8 gap-y-5 p-0 lg:grid-cols-2">
       {steps.map((step) => (
-        <li key={step.title} className="grid gap-2 border-s-2 border-rule ps-4">
+        <li key={step.title} className="grid content-start gap-2 border-s-2 border-rule ps-4">
           <h3 className="m-0 font-headline text-h3 text-ink-1">{step.title}</h3>
           <Facts facts={step.facts} />
         </li>
@@ -38,10 +37,50 @@ function Steps({ steps }: { steps: CitedPiece["steps"] }) {
   );
 }
 
+function Differ({ facts }: { facts: readonly ScanFact[] }) {
+  if (facts.length === 0) return null;
+  return (
+    <div className="grid gap-2" data-testid="piece-differ">
+      <h3 className="m-0 font-headline text-h3 text-ink-1">Where accounts differ</h3>
+      <Facts facts={facts} />
+    </div>
+  );
+}
+
+function CraftLink({ scan }: { scan: Scan }) {
+  if (!scan.craft) return null;
+  return (
+    <p className="m-0 font-ui text-ui">
+      <a href={`/crafts/${scan.craft.slug}`} className="kv-link">
+        Read the whole page on {scan.craft.name}
+      </a>
+    </p>
+  );
+}
+
+type NoticeProps = { scan: Scan; reading: PieceReading; state: "waiting" | "missing"; children: ReactNode };
+
+export function MakingNotice({ scan, reading, state, children }: NoticeProps) {
+  if (factAddresses(reading).length === 0) return children;
+  return (
+    <>
+      <CitedNotice id="made" title={headingOf(scan, reading)} state={state}>
+        <CraftLink scan={scan} />
+      </CitedNotice>
+      {children}
+    </>
+  );
+}
+
 type Props = { scan: Scan; reading: PieceReading; cited: CitedPiece; children: ReactNode };
 
 export function PieceMaking({ scan, reading, cited, children }: Props) {
-  if (cited.sources.length === 0) return children;
+  if (cited.sources.length === 0)
+    return (
+      <MakingNotice scan={scan} reading={reading} state="missing">
+        {children}
+      </MakingNotice>
+    );
   return (
     <CitedReading sources={cited.sources} numbers={listedSourceNumbers(cited.sources)}>
       <section
@@ -50,25 +89,15 @@ export function PieceMaking({ scan, reading, cited, children }: Props) {
         className="grid min-w-0 scroll-mt-24 gap-4"
         data-testid="piece-making"
       >
-        <h2 id="made-title" className={HEADING}>
+        <h2 id="made-title" className={CITED_HEADING}>
           {headingOf(scan, reading)}
         </h2>
-        <p className={NOTE}>{leadOf(reading)}</p>
+        <p className={CITED_LEAD}>{leadOf(reading)}</p>
+        <PieceGap gap={reading.gap} />
         <Facts facts={cited.about} />
         <Steps steps={cited.steps} />
-        {cited.differ.length > 0 ? (
-          <div className="grid gap-2" data-testid="piece-differ">
-            <h3 className="m-0 font-headline text-h3 text-ink-1">Other accounts</h3>
-            <Facts facts={cited.differ} />
-          </div>
-        ) : null}
-        {scan.craft ? (
-          <p className="m-0 font-ui text-ui">
-            <a href={`/crafts/${scan.craft.slug}`} className="kv-link">
-              Read the whole page on {scan.craft.name}
-            </a>
-          </p>
-        ) : null}
+        <Differ facts={cited.differ} />
+        <CraftLink scan={scan} />
       </section>
       {children}
       <ListedSources sources={cited.sources} idPrefix="scan-source" />

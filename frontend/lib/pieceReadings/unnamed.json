@@ -27,16 +27,9 @@
     ],
     "steps": [
       {
-        "title": "Cutting to length",
+        "title": "Straightening a crooked culm",
         "facts": [
-          "Bareilly-Cane-Bamboo-Craft#923033c5-af4c-5fd4-81f4-9625aa43e431"
-        ]
-      },
-      {
-        "title": "Straightening and bending",
-        "facts": [
-          "Cane-Bamboo-Craft#4758e914-da3f-5ed2-92e5-b9734cdacfd0",
-          "Bareilly-Cane-Bamboo-Craft#dbf22725-80ac-5f2f-9ff7-231d9176ccae"
+          "Cane-Bamboo-Craft#4758e914-da3f-5ed2-92e5-b9734cdacfd0"
         ]
       },
       {
@@ -44,6 +37,19 @@
         "facts": [
           "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954",
           "Cane-Bamboo-Craft#f8919d61-cad2-5a42-af03-76c3db50065d"
+        ]
+      },
+      {
+        "title": "What the wall is made of",
+        "facts": [
+          "Cane-Bamboo-Craft#8d90ac2c-f47d-52a6-899f-16fc05f3f4cf",
+          "Cane-Bamboo-Craft#0db71629-b23b-52d4-bb3c-bd45ecae59d2"
+        ]
+      },
+      {
+        "title": "How long it lasts",
+        "facts": [
+          "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
         ]
       }
     ],
@@ -90,22 +96,16 @@
       {
         "side": "left",
         "title": "The feet",
-        "text": "Two half-rounds of split bamboo stop the base from rolling."
+        "text": "The base lies on two half-rounds of split bamboo."
       }
     ],
     "about": [
       "Cane-Bamboo-Craft#eba39c16-9610-576f-b4d8-78172147695b",
-      "Cane-Bamboo-Craft#8d90ac2c-f47d-52a6-899f-16fc05f3f4cf"
+      "Cane-Bamboo-Craft#d33d1ab7-5766-5b0a-ad7d-c1446ba60089"
     ],
     "steps": [
       {
-        "title": "Cutting and splitting",
-        "facts": [
-          "Bareilly-Cane-Bamboo-Craft#e5913f0e-87ef-5539-970f-69ba27168e2a"
-        ]
-      },
-      {
-        "title": "Why the node matters",
+        "title": "What changes at the node",
         "facts": [
           "Cane-Bamboo-Craft#f8919d61-cad2-5a42-af03-76c3db50065d"
         ]
@@ -118,16 +118,21 @@
         ]
       },
       {
-        "title": "Smoke and water",
+        "title": "Water and smoke",
         "facts": [
-          "Cane-Bamboo-Craft#0476cd63-822f-5a17-8855-c96e18b3614a",
-          "Cane-Bamboo-Craft#661a6288-7f94-54dd-933e-0cb0cc92da71"
+          "Cane-Bamboo-Craft#661a6288-7f94-54dd-933e-0cb0cc92da71",
+          "Cane-Bamboo-Craft#5664f555-174a-53ac-b207-da0742a5e1ce"
+        ]
+      },
+      {
+        "title": "How long it lasts",
+        "facts": [
+          "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286",
+          "Cane-Bamboo-Craft#0f95269e-2978-511b-b8d2-3bff747ae973"
         ]
       }
     ],
-    "differ": [
-      "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
-    ],
+    "differ": [],
     "kin": [
       "bamboo-stand",
       "bamboo-frame-on-table"
@@ -137,13 +142,13 @@
   {
     "piece": "bamboo-stand",
     "seen": [
-      "One thick length of bamboo held up high on a post and two thin, curved legs. The legs are very light beside the cylinder they help to steady."
+      "One thick length of bamboo held up high on a post and two thin, curved legs. The legs look very light beside the cylinder."
     ],
     "parts": [
       {
         "side": "front",
         "title": "The post",
-        "text": "A single upright carries the weight of the cylinder down the middle."
+        "text": "A single upright stands under the middle of the cylinder."
       },
       {
         "side": "front",
@@ -167,36 +172,35 @@
     ],
     "steps": [
       {
-        "title": "Bending with heat",
+        "title": "Heat",
         "facts": [
           "Cane-Bamboo-Craft#4758e914-da3f-5ed2-92e5-b9734cdacfd0",
-          "Bareilly-Cane-Bamboo-Craft#dbf22725-80ac-5f2f-9ff7-231d9176ccae"
+          "Cane-Bamboo-Craft#924abed4-74b5-5729-8146-b95e5406449b"
         ]
       },
       {
-        "title": "Smoothing the skin",
-        "facts": [
-          "Bareilly-Cane-Bamboo-Craft#7eb5c723-3b04-5700-b7e8-673d9a2413f2",
-          "Cane-Bamboo-Craft#447641bc-4f14-53dc-824e-dea91ab42c20"
-        ]
-      },
-      {
-        "title": "Strong on the outside",
+        "title": "Stronger towards the outside",
         "facts": [
           "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954"
+        ]
+      },
+      {
+        "title": "Hard to soak through",
+        "facts": [
+          "Cane-Bamboo-Craft#162f43b8-d8d0-5da6-9320-30072aff59b5",
+          "Cane-Bamboo-Craft#26f0ed9b-9d6a-5f88-8435-e8ce94db6f9e",
+          "Cane-Bamboo-Craft#447641bc-4f14-53dc-824e-dea91ab42c20"
         ]
       },
       {
         "title": "Making it last",
         "facts": [
           "Cane-Bamboo-Craft#661a6288-7f94-54dd-933e-0cb0cc92da71",
-          "Cane-Bamboo-Craft#924abed4-74b5-5729-8146-b95e5406449b"
+          "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
         ]
       }
     ],
-    "differ": [
-      "Cane-Bamboo-Craft#88614870-04f6-5ff2-a8f8-f9028f02f286"
-    ],
+    "differ": [],
     "kin": [
       "bamboo-sentinel",
       "bamboo-frame-on-table"
@@ -246,24 +250,23 @@
         ]
       },
       {
-        "title": "Drying without splits",
+        "title": "Ends that split",
         "facts": [
-          "Udayagiri-Wooden-Cutlery#99718521-c379-4478-9084-299ef0278fde",
-          "Udayagiri-Wooden-Cutlery#65c582f8-bc55-4a91-a0b7-852bb301c590"
+          "Udayagiri-Wooden-Cutlery#99718521-c379-4478-9084-299ef0278fde"
         ]
       },
       {
         "title": "A smooth surface",
         "facts": [
-          "Udayagiri-Wooden-Cutlery#f3f3312f-8276-48ee-8154-6c4d24dc1452",
-          "Udayagiri-Wooden-Cutlery#7463bc73-c9b1-45be-b82e-2f377a6bc1b9"
+          "Udayagiri-Wooden-Cutlery#f3f3312f-8276-48ee-8154-6c4d24dc1452"
         ]
       },
       {
-        "title": "Oil or varnish",
+        "title": "Oils and wax",
         "facts": [
           "Udayagiri-Wooden-Cutlery#027c38c1-dba0-4930-8772-d2d2d0d7f599",
-          "Udayagiri-Wooden-Cutlery#61cdf9c6-5009-4fe5-966b-3524bb88ee07"
+          "Udayagiri-Wooden-Cutlery#d75dcde4-665e-4cb0-8381-3578e5f6bc4c",
+          "Udayagiri-Wooden-Cutlery#fb4aed83-35c9-4062-a717-3d9fe5ebcc55"
         ]
       }
     ],
@@ -379,10 +382,10 @@
     ],
     "steps": [
       {
-        "title": "Reading the grain",
+        "title": "Along the grain and across it",
         "facts": [
-          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c",
-          "Udayagiri-Wooden-Cutlery#c7228b65-da6a-422a-affd-ec5102608fc1"
+          "Udayagiri-Wooden-Cutlery#c7228b65-da6a-422a-affd-ec5102608fc1",
+          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c"
         ]
       },
       {
@@ -441,27 +444,27 @@
       }
     ],
     "about": [
+      "Udayagiri-Wooden-Cutlery#ffee10e8-ef4a-41cd-a121-6b7621dafce2",
       "Udayagiri-Wooden-Cutlery#6191fa2d-4496-4e38-9399-ccc8c3f47824"
     ],
     "steps": [
       {
-        "title": "Why the grain matters",
+        "title": "Wood and damp",
         "facts": [
-          "Udayagiri-Wooden-Cutlery#5ee0fe6a-fb2b-4fb6-a521-eb764fe7bc24",
-          "Udayagiri-Wooden-Cutlery#36bc9742-5d59-4f2e-8f5a-6a955043a29c"
-        ]
-      },
-      {
-        "title": "Drying",
-        "facts": [
-          "Udayagiri-Wooden-Cutlery#99718521-c379-4478-9084-299ef0278fde",
+          "Udayagiri-Wooden-Cutlery#e0e9cfbe-2bfd-4aaf-8a8b-04a3fed67f2d",
+          "Udayagiri-Wooden-Cutlery#8faceca6-a235-4a70-a4ce-e3459a30d31c",
           "Udayagiri-Wooden-Cutlery#e80d4e26-a02f-423d-b3ad-f352cc8573bb"
         ]
       },
       {
-        "title": "Finishing",
+        "title": "How slope weakens it",
         "facts": [
-          "Udayagiri-Wooden-Cutlery#7463bc73-c9b1-45be-b82e-2f377a6bc1b9",
+          "Udayagiri-Wooden-Cutlery#5ee0fe6a-fb2b-4fb6-a521-eb764fe7bc24"
+        ]
+      },
+      {
+        "title": "Varnish and lacquer",
+        "facts": [
           "Udayagiri-Wooden-Cutlery#61cdf9c6-5009-4fe5-966b-3524bb88ee07"
         ]
       }

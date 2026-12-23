@@ -2,13 +2,13 @@
   {
     "piece": "peacock-shubh-labh",
     "seen": [
-      "Two peacocks made as a pair, each on its own plaque and meant to hang side by side. Raised gold letters in Gujarati read શુભ (Shubh) on one and લાભ (Labh) on the other."
+      "Two peacocks shown side by side, each on its own plaque. Raised gold letters in Gujarati read શુભ (Shubh) on one and લાભ (Labh) on the other."
     ],
     "parts": [
       {
         "side": "front",
         "title": "The lettering",
-        "text": "Gold letters stand up from the dark blue body, so they stay readable from an angle."
+        "text": "Gold letters stand up from the dark blue body."
       },
       {
         "side": "front",
@@ -18,7 +18,7 @@
       {
         "side": "front",
         "title": "Head and neck",
-        "text": "A gold crest, a red beak and a ball of many colours at the neck mark where the bird turns."
+        "text": "A gold crest and a red beak, with a ball of many colours at the neck."
       },
       {
         "side": "left",
@@ -38,10 +38,11 @@
     ],
     "steps": [
       {
-        "title": "The dough",
+        "title": "The dough, then and now",
         "facts": [
           "Mud-Mirror-Work-Lippon-Painting#ef1cd98a-f9ac-5774-838f-201b456712f8",
-          "Mud-Mirror-Work-Lippon-Painting#2a7c535e-f732-5acd-8b3b-5397686bed18"
+          "Mud-Mirror-Work-Lippon-Painting#2a7c535e-f732-5acd-8b3b-5397686bed18",
+          "Mud-Mirror-Work-Lippon-Painting#6da03855-28f4-50a5-b914-b2da03087290"
         ]
       },
       {
@@ -60,8 +61,7 @@
       }
     ],
     "differ": [
-      "Mud-Mirror-Work-Lippon-Painting#5ffd7e63-dc9a-5f68-8cbd-7db1ce1ae9bb",
-      "Mud-Mirror-Work-Lippon-Painting#6da03855-28f4-50a5-b914-b2da03087290"
+      "Mud-Mirror-Work-Lippon-Painting#5ffd7e63-dc9a-5f68-8cbd-7db1ce1ae9bb"
     ],
     "kin": [
       "sunset-shores"
@@ -78,7 +78,7 @@
         "title": "The sun",
         "text": "The orange disc sits left of the middle, with small birds in the sky beside it.",
         "pin": [
-          0.4,
+          0.29,
           0.28
         ]
       },
@@ -105,6 +105,7 @@
     ],
     "about": [
       "Mud-Mirror-Work-Lippon-Painting#5e931743-5527-56c7-b1ea-87a568b30093",
+      "Mud-Mirror-Work-Lippon-Painting#8f41df24-01d2-5d29-ab8a-b513fda59874",
       "Mud-Mirror-Work-Lippon-Painting#4cc132c0-2ba5-5d91-ac9c-c2f6aae4786e",
       "Mud-Mirror-Work-Lippon-Painting#f2b4d7a4-4769-5e98-88dd-25266f01ab23"
     ],
@@ -124,7 +125,7 @@
         ]
       },
       {
-        "title": "Mirrors, then and now",
+        "title": "Mirrors, and beliefs about them",
         "facts": [
           "Mud-Mirror-Work-Lippon-Painting#1cb45e1a-8535-54ba-a5b5-297d4cba8b37",
           "Mud-Mirror-Work-Lippon-Painting#880eb040-9850-5757-9832-1a8d1c8e7d0e"

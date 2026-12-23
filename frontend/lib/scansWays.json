@@ -1,10 +1,10 @@
 [
   {
-    "way": "wheel",
-    "title": "Nizamabad’s way: the wheel, then smoke",
+    "way": "slip",
+    "title": "Nizamabad: one slip, red or black",
     "facts": [
-      "Nizamabad-Black-Pottery#504fb464-a1eb-5e3c-aa7f-d8276ff24559",
-      "Nizamabad-Black-Pottery#366c1697-ea97-5158-a028-46711b74a7c5"
+      "Nizamabad-Black-Pottery#b0de1b0e-8aaf-43a4-a406-a268f832d425",
+      "Nizamabad-Black-Pottery#f9f19f01-f33d-49eb-a66b-d68453aa5bd7"
     ],
     "pieces": [
       "miniature-pottery",
@@ -14,7 +14,7 @@
   },
   {
     "way": "mould",
-    "title": "Jaipur’s way: a quartz dough in a mould",
+    "title": "Jaipur: a quartz dough and a mould",
     "facts": [
       "Blue-Pottery-Of-Jaipur#fd9035ea-bd0b-576a-8fb9-dd6885bba1ed",
       "Blue-Pottery-Of-Jaipur#ae7df742-4a3f-5553-84a8-3bc1e146d159"
@@ -26,11 +26,11 @@
     ]
   },
   {
-    "way": "frame",
-    "title": "Krishnanagar’s way: clay built up by hand",
+    "way": "clay",
+    "title": "Ghurni and Krishnanagar: river clay, worked into a dough",
     "facts": [
-      "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
-      "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
+      "Krishnanagar-Terracotta#fdd050ea-5b38-5373-803d-592406a1dfd5",
+      "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
     ],
     "pieces": [
       "the-basket-weaver",
@@ -44,7 +44,7 @@
   },
   {
     "way": "relief",
-    "title": "Kutch’s way: mud and mirror",
+    "title": "Kutch: mud and mirrors",
     "facts": [
       "Mud-Mirror-Work-Lippon-Painting#8f41df24-01d2-5d29-ab8a-b513fda59874",
       "Mud-Mirror-Work-Lippon-Painting#51e1a9ee-e77c-5a2e-933f-5fbc486c50df"
@@ -56,7 +56,7 @@
   },
   {
     "way": "stone",
-    "title": "Longpi’s way: stone and clay, no wheel",
+    "title": "Longpi: stone and clay, no wheel",
     "facts": [
       "Nizamabad-Black-Pottery#f86c7d2f-e619-427d-902a-220574aec66f",
       "Nizamabad-Black-Pottery#3c76ec63-7148-4e49-baf7-ca1f9c969741"
@@ -67,10 +67,10 @@
   },
   {
     "way": "bamboo",
-    "title": "Bamboo, by the culm and the split",
+    "title": "Bamboo: along the culm and at the nodes",
     "facts": [
       "Cane-Bamboo-Craft#e74c59a9-d5a9-5333-9cac-2644d0206954",
-      "Bareilly-Cane-Bamboo-Craft#e5913f0e-87ef-5539-970f-69ba27168e2a"
+      "Cane-Bamboo-Craft#f8919d61-cad2-5a42-af03-76c3db50065d"
     ],
     "pieces": [
       "bamboo-frame-on-table",
@@ -80,7 +80,7 @@
   },
   {
     "way": "wood",
-    "title": "Wood, along the grain",
+    "title": "Wood: along the grain and across it",
     "facts": [
       "Udayagiri-Wooden-Cutlery#6191fa2d-4496-4e38-9399-ccc8c3f47824",
       "Udayagiri-Wooden-Cutlery#5ee0fe6a-fb2b-4fb6-a521-eb764fe7bc24"

@@ -36,25 +36,23 @@
       {
         "side": "back",
         "title": "The back",
-        "text": "The back is plain. The figure was finished to be met from the front."
+        "text": "The back is plain."
       }
     ],
     "about": [
       "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
-      "Krishnanagar-Terracotta#9170ec23-c338-5a60-9b6a-cb5aeff1d566"
+      "Krishnanagar-Terracotta#06b5c263-0b45-5fb9-9f98-02d48510a32b"
     ],
     "steps": [
       {
         "title": "Preparing the mud",
         "facts": [
-          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110",
-          "Krishnanagar-Terracotta#ebed8d6e-1994-5666-b7ab-9ecec4b9ab94"
+          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
         ]
       },
       {
-        "title": "Frame and body",
+        "title": "Coils on a frame",
         "facts": [
-          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
           "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
         ]
       },
@@ -62,7 +60,8 @@
         "title": "Face, hair and hands",
         "facts": [
           "Krishnanagar-Terracotta#faa35da5-869b-5037-9654-149d97c4e625",
-          "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
+          "Krishnanagar-Terracotta#13c628ba-bb63-5d1a-a205-43232e1cb7ec",
+          "Krishnanagar-Terracotta#767c4d25-4be3-566f-b056-269a37dda5b9"
         ]
       },
       {
@@ -85,7 +84,7 @@
   {
     "piece": "mud-ganesha",
     "seen": [
-      "Ganesha on a round pedestal, with a tall crown of leaf shapes and a string of beads. The surface is mottled, dark in the hollows and earthy yellow on the raised parts."
+      "Ganesha on a round pedestal, with a tall crown of leaf shapes and a string of beads. The surface is mottled, orange and red-brown, darker in the hollows."
     ],
     "parts": [
       {
@@ -116,6 +115,7 @@
     ],
     "about": [
       "Krishnanagar-Terracotta#949cee34-74cb-5ea2-ba59-bb79db4e1f9d",
+      "Krishnanagar-Terracotta#3e3b2324-f1e6-5f5f-b52a-1352278f61f8",
       "Krishnanagar-Terracotta#9e1af466-3b3a-5217-b216-6baa00c09c00"
     ],
     "steps": [
@@ -123,32 +123,25 @@
         "title": "The soil",
         "facts": [
           "Krishnanagar-Terracotta#fdd050ea-5b38-5373-803d-592406a1dfd5",
-          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
+          "Krishnanagar-Terracotta#152d7f8b-c626-5d87-8279-f640bb30bbed"
         ]
       },
       {
-        "title": "Modelling",
+        "title": "The body",
         "facts": [
-          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
-          "Krishnanagar-Terracotta#13c628ba-bb63-5d1a-a205-43232e1cb7ec"
+          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd"
         ]
       },
       {
-        "title": "Tools",
+        "title": "Fine detail and tools",
         "facts": [
+          "Krishnanagar-Terracotta#13c628ba-bb63-5d1a-a205-43232e1cb7ec",
           "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
-        ]
-      },
-      {
-        "title": "Drying",
-        "facts": [
-          "Krishnanagar-Terracotta#bf3d788a-a64a-5a68-92c7-e075cf4dcbdb"
         ]
       }
     ],
     "differ": [
-      "Krishnanagar-Terracotta#93f86c77-1d2b-5100-82b6-3ac9cf4b6611",
-      "Krishnanagar-Terracotta#1bc456c4-f11d-5289-9772-49bb164f6894"
+      "Krishnanagar-Terracotta#93f86c77-1d2b-5100-82b6-3ac9cf4b6611"
     ],
     "kin": [
       "twin-clay-ganeshas",
@@ -204,25 +197,24 @@
       {
         "title": "Making the mud workable",
         "facts": [
-          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110",
+          "Krishnanagar-Terracotta#571a1dac-8684-5a30-b3d9-1dc9e321f8d0",
+          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
+        ]
+      },
+      {
+        "title": "A night’s rest",
+        "facts": [
           "Krishnanagar-Terracotta#ebed8d6e-1994-5666-b7ab-9ecec4b9ab94"
         ]
       },
       {
         "title": "Shaping by hand",
         "facts": [
-          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
-          "Krishnanagar-Terracotta#faa35da5-869b-5037-9654-149d97c4e625"
+          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd"
         ]
       },
       {
-        "title": "Drying",
-        "facts": [
-          "Krishnanagar-Terracotta#bf3d788a-a64a-5a68-92c7-e075cf4dcbdb"
-        ]
-      },
-      {
-        "title": "Where paint would come",
+        "title": "Paint and dress",
         "facts": [
           "Krishnanagar-Terracotta#e917583e-7386-5587-a2e4-2e6bdb324297"
         ]
@@ -271,23 +263,22 @@
     ],
     "steps": [
       {
-        "title": "The soil",
+        "title": "Mud from the river",
         "facts": [
-          "Krishnanagar-Terracotta#fdd050ea-5b38-5373-803d-592406a1dfd5",
-          "Krishnanagar-Terracotta#63cd9a35-2e4e-5d13-ba4c-4924fc51b110"
+          "Krishnanagar-Terracotta#571a1dac-8684-5a30-b3d9-1dc9e321f8d0",
+          "Krishnanagar-Terracotta#41a1839f-d5cb-5e0a-a31b-14a14346ecf5"
         ]
       },
       {
-        "title": "A frame, sometimes",
+        "title": "What else the makers use",
         "facts": [
-          "Krishnanagar-Terracotta#34d24087-e63a-5230-a27a-bf9fb6ae8dcd",
+          "Krishnanagar-Terracotta#868c72c2-c4f6-5cc6-86bd-e0cb018291b5"
+        ]
+      },
+      {
+        "title": "Shaping on a frame",
+        "facts": [
           "Krishnanagar-Terracotta#a958d981-a768-52e5-80c9-249a6a3376cc"
-        ]
-      },
-      {
-        "title": "Working the detail",
-        "facts": [
-          "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
         ]
       },
       {
@@ -298,8 +289,7 @@
       }
     ],
     "differ": [
-      "Krishnanagar-Terracotta#ca849ef8-cec0-5d3e-b946-e7b30ccec1be",
-      "Krishnanagar-Terracotta#1bc456c4-f11d-5289-9772-49bb164f6894"
+      "Krishnanagar-Terracotta#ca849ef8-cec0-5d3e-b946-e7b30ccec1be"
     ],
     "kin": [
       "bankura-horse",
@@ -318,7 +308,7 @@
         "title": "The reins on one side",
         "text": "They loop out from the neck and stand free, so you can see through them.",
         "pin": [
-          0.2,
+          0.03,
           0.42
         ]
       },
@@ -327,7 +317,7 @@
         "title": "The reins on the other side",
         "text": "The loop repeats here. Turn the piece and the gaps open and close.",
         "pin": [
-          0.85,
+          0.97,
           0.42
         ]
       },
@@ -370,17 +360,11 @@
         "facts": [
           "Krishnanagar-Terracotta#9eb7c4d1-bf15-5fe0-8650-79be16a39176"
         ]
-      },
-      {
-        "title": "Drying",
-        "facts": [
-          "Krishnanagar-Terracotta#bf3d788a-a64a-5a68-92c7-e075cf4dcbdb"
-        ]
       }
     ],
     "differ": [
       "Krishnanagar-Terracotta#62b493ca-ea10-5e64-9870-9803a606e92e",
-      "Krishnanagar-Terracotta#1bc456c4-f11d-5289-9772-49bb164f6894"
+      "Krishnanagar-Terracotta#93f86c77-1d2b-5100-82b6-3ac9cf4b6611"
     ],
     "kin": [
       "horse-figurine",

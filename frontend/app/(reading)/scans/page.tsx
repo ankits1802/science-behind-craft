@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 
+import { CitedNotice } from "@/components/scans/CitedNotice";
+import { CitedPart } from "@/components/scans/CitedPart";
 import { ScanLimits } from "@/components/scans/ScanLimits";
 import { ScanLineUp } from "@/components/scans/ScanLineUp";
 import { ScanShelf } from "@/components/scans/ScanShelf";
-import { ScanWays } from "@/components/scans/ScanWays";
+import { ScanWays, WAYS_TITLE } from "@/components/scans/ScanWays";
+import { arrivalOf } from "@/lib/arrival";
 import { SCANS } from "@/lib/scans";
 import { serverWays } from "@/lib/scansServer";
 
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
 
 const LINK = "text-indigo underline underline-offset-4 hover:text-indigo-hover";
 
-function Contents({ ways }: { ways: boolean }) {
+function Contents() {
   return (
     <nav aria-label="Ways in" className="border-t border-rule pt-4 font-ui text-ui">
       <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
@@ -31,13 +34,11 @@ function Contents({ ways }: { ways: boolean }) {
             What a scan shows
           </a>
         </li>
-        {ways ? (
-          <li>
-            <a href="#ways" className={LINK}>
-              By how things are made
-            </a>
-          </li>
-        ) : null}
+        <li>
+          <a href="#ways" className={LINK}>
+            What each craft or material is like
+          </a>
+        </li>
       </ul>
     </nav>
   );
@@ -45,7 +46,7 @@ function Contents({ ways }: { ways: boolean }) {
 
 export default async function ScansPage() {
   await connection();
-  const cited = await serverWays();
+  const cited = await arrivalOf(serverWays());
   return (
     <div className="grid min-w-0 gap-8 pb-section">
       <header className="grid gap-2 pt-4">
@@ -57,12 +58,16 @@ export default async function ScansPage() {
         </p>
       </header>
       <ScanLineUp />
-      <Contents ways={cited.ways.length > 0} />
+      <Contents />
       <div id="crafts" className="scroll-mt-24">
         <ScanShelf />
       </div>
       <ScanLimits />
-      <ScanWays cited={cited} />
+      <CitedPart
+        arrival={cited}
+        waiting={<CitedNotice id="ways" title={WAYS_TITLE} state="waiting" />}
+        draw={(facts) => <ScanWays cited={facts} />}
+      />
     </div>
   );
 }

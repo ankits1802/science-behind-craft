@@ -1,10 +1,13 @@
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { CitedFact } from "@/components/scans/CitedFact";
+import { CITED_HEADING, CITED_LEAD, CitedNotice } from "@/components/scans/CitedNotice";
 import { PieceCrop } from "@/components/scans/PieceCrop";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { listedSourceNumbers } from "@/lib/citations";
 import { cropShare, scanByPiece, scanHref, type Scan } from "@/lib/scans";
 import type { CitedWay, CitedWays } from "@/lib/scansWays";
+
+export const WAYS_TITLE = "Start from the craft or the material";
 
 function WayPiece({ scan }: { scan: Scan }) {
   return (
@@ -41,7 +44,7 @@ function Way({ way }: { way: CitedWay }) {
 }
 
 export function ScanWays({ cited }: { cited: CitedWays }) {
-  if (cited.ways.length === 0) return null;
+  if (cited.ways.length === 0) return <CitedNotice id="ways" title={WAYS_TITLE} state="missing" />;
   return (
     <CitedReading sources={cited.sources} numbers={listedSourceNumbers(cited.sources)}>
       <section
@@ -50,10 +53,10 @@ export function ScanWays({ cited }: { cited: CitedWays }) {
         className="grid min-w-0 scroll-mt-24 gap-4"
         data-testid="scan-ways"
       >
-        <h2 id="ways-title" className="m-0 font-headline text-h2 text-ink-1">
-          Start from how things are made
+        <h2 id="ways-title" className={CITED_HEADING}>
+          {WAYS_TITLE}
         </h2>
-        <p className="m-0 max-w-measure font-ui text-ui text-ink-2">
+        <p className={CITED_LEAD}>
           The cited lines are about each craft or material in general, not about these pieces. Pieces whose craft the
           workshop has not named are set beside their material only.
         </p>

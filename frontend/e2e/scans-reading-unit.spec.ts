@@ -3,9 +3,10 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
+import { arrivalOf } from "@/lib/arrival";
 import { PIECE_READINGS, factAddresses, pieceReading } from "@/lib/pieceReadings";
 import { SCANS, isUnnamed, scanByPiece } from "@/lib/scans";
-import { citedPiece, craftOf, factsAt, scanFactPageShape, type FactPages } from "@/lib/scansView";
+import { citedPiece, craftOf, factsAt, scanFactPageShape, sourcesOf, type FactPages } from "@/lib/scansView";
 import { SCAN_WAYS, citedWays } from "@/lib/scansWays";
 import { parseShape } from "@/lib/shape";
 
@@ -34,6 +35,44 @@ test("every fact a reading names is published, cited and shown with its source",
     for (const fact of factsAt(addresses, PAGES))
       for (const citation of fact.citations) expect(listed, fact.id).toContain(citation.sourceId);
   }
+});
+
+const CRAFT_SOURCE = /craft|journal|geographical indication|cutlery|science behind/i;
+const SHAPED_HOW = /\b(wheels?|thrown|coils?|armature|frame|made by hand|moulds?)\b/i;
+
+test("a general heading over an unnamed piece never rests on one craft’s own method", () => {
+  const unnamed = SCANS.filter(isUnnamed).map((scan) => pieceReading(scan.piece));
+  const told = [...unnamed.map((reading) => citedPiece(reading, PAGES).sources), citedMaterials()];
+  for (const source of told.flat()) {
+    expect(source.title).not.toMatch(CRAFT_SOURCE);
+    expect(source.title).not.toMatch(PLACES);
+  }
+});
+
+function citedMaterials() {
+  const facts = SCAN_WAYS.filter((way) => way.pieces.some((piece) => isUnnamed(scanByPiece(piece)!))).flatMap((way) => way.facts);
+  return sourcesOf(factsAt(facts, PAGES), PAGES);
+}
+
+test("a way in never tells the shaping of a piece whose page says no account does", () => {
+  for (const way of citedWays(PAGES).ways) {
+    const silent = way.pieces.filter((piece) => scanByPiece(piece)?.craft && pieceReading(piece).gap);
+    if (silent.length === 0) continue;
+    for (const line of [way.title, ...way.facts.map((fact) => fact.text)]) expect(line, silent.join()).not.toMatch(SHAPED_HOW);
+  }
+});
+
+test("only facts whose sources differ stand under the accounts that differ", () => {
+  for (const reading of PIECE_READINGS)
+    for (const fact of factsAt(reading.differ, PAGES)) expect(fact.sourcesDiffer, `${reading.piece}: ${fact.text}`).toBe(true);
+});
+
+test("facts that come at once are ready, and late ones leave the page free to show", async () => {
+  expect((await arrivalOf(Promise.resolve("facts"), 50)).ready).toBe("facts");
+  const late = new Promise<string>((resolve) => setTimeout(resolve, 200, "facts"));
+  const arrival = await arrivalOf(late, 10);
+  expect(arrival.ready).toBeNull();
+  expect(await arrival.pending).toBe("facts");
 });
 
 test("a named piece is told only from its own craft’s facts, and an open scan says whose they are", () => {
@@ -84,6 +123,10 @@ test("each way in leads to pieces of the craft its facts tell, and skips a piece
   expect(citedWays(PAGES).ways).toHaveLength(SCAN_WAYS.length);
   const led = SCAN_WAYS.flatMap((way) => way.pieces);
   expect([...led, "harvest-guardian"].sort()).toEqual(SCANS.map((scan) => scan.piece).sort());
+  const near = new Map([["Ghurni-Clay-Doll-Craft", "Krishnanagar-Terracotta"]]);
+  for (const way of SCAN_WAYS)
+    for (const { craft } of way.pieces.map((piece) => scanByPiece(piece)!))
+      if (craft) expect(way.facts.map(craftOf), way.way).toContain(near.get(craft.slug) ?? craft.slug);
 });
 
 test("no reading claims a size nobody measured", () => {

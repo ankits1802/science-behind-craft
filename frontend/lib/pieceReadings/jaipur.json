@@ -10,8 +10,8 @@
         "title": "The flower",
         "text": "Turquoise petals round a rust-red centre, in the middle of the palm.",
         "pin": [
-          0.45,
-          0.65
+          0.66,
+          0.56
         ]
       },
       {
@@ -37,6 +37,7 @@
     ],
     "about": [
       "Blue-Pottery-Of-Jaipur#943280a2-234a-5595-9aec-b2ea1aefa81d",
+      "Blue-Pottery-Of-Jaipur#33983326-d96a-4d5c-aee3-e4ae749bee1a",
       "Blue-Pottery-Of-Jaipur#98183211-0b27-55f7-ac82-c8be819be4c2"
     ],
     "steps": [
@@ -55,7 +56,7 @@
         ]
       },
       {
-        "title": "A white coat",
+        "title": "A coat before painting",
         "facts": [
           "Blue-Pottery-Of-Jaipur#d6bd5eac-62bf-557f-a596-c1bcff65710e"
         ]
@@ -76,6 +77,8 @@
       }
     ],
     "differ": [
+      "Blue-Pottery-Of-Jaipur#165ca232-18ef-5571-85fc-083c7e2ecec3",
+      "Blue-Pottery-Of-Jaipur#be5ebab9-3ac2-5f36-aa68-59c6d894d4ed",
       "Blue-Pottery-Of-Jaipur#58c49cfa-ce54-5ba3-8331-b618ac7e586b",
       "Blue-Pottery-Of-Jaipur#6dbbd10d-3f3c-57dd-902a-dd367edad6b3"
     ],
@@ -125,7 +128,7 @@
       {
         "side": "left",
         "title": "The edge",
-        "text": "The tile is thin, and its edges are not perfectly straight."
+        "text": "Edge on, the tile is thin."
       },
       {
         "side": "back",
@@ -134,6 +137,7 @@
       }
     ],
     "about": [
+      "Blue-Pottery-Of-Jaipur#d65012c4-5374-5cb3-b28d-5999bd3588a2",
       "Blue-Pottery-Of-Jaipur#45442d48-9e10-5eab-846e-9a47b97cf0a5",
       "Blue-Pottery-Of-Jaipur#2ac1c746-383a-50be-8e61-776c063313bc"
     ],
@@ -217,15 +221,6 @@
       },
       {
         "side": "front",
-        "title": "A pale patch",
-        "text": "Near the top rim the turquoise turns pale and speckled.",
-        "pin": [
-          0.6,
-          0.08
-        ]
-      },
-      {
-        "side": "front",
         "title": "The white line",
         "text": "A thin line follows the rim all the way round."
       },
@@ -241,6 +236,7 @@
       }
     ],
     "about": [
+      "Blue-Pottery-Of-Jaipur#f8c05eab-5729-49b3-a02d-51d3c3f2a1ba",
       "Blue-Pottery-Of-Jaipur#2ac1c746-383a-50be-8e61-776c063313bc",
       "Blue-Pottery-Of-Jaipur#a78353ef-7508-5aec-8f27-ca57cb8e7058"
     ],
@@ -260,7 +256,7 @@
         ]
       },
       {
-        "title": "White ground, then painting",
+        "title": "A coat, then painting",
         "facts": [
           "Blue-Pottery-Of-Jaipur#d6bd5eac-62bf-557f-a596-c1bcff65710e",
           "Blue-Pottery-Of-Jaipur#5f9e5900-4551-546a-a366-70f59e4104fb"
@@ -274,6 +270,12 @@
         ]
       },
       {
+        "title": "Lead in the glass",
+        "facts": [
+          "Blue-Pottery-Of-Jaipur#c4634f3b-694d-4dc5-82e8-18ba99ff76c4"
+        ]
+      },
+      {
         "title": "Slow cooling",
         "facts": [
           "Blue-Pottery-Of-Jaipur#c1a4d501-9861-55f6-a01d-57fdfe66c814"
@@ -281,6 +283,8 @@
       }
     ],
     "differ": [
+      "Blue-Pottery-Of-Jaipur#165ca232-18ef-5571-85fc-083c7e2ecec3",
+      "Blue-Pottery-Of-Jaipur#be5ebab9-3ac2-5f36-aa68-59c6d894d4ed",
       "Blue-Pottery-Of-Jaipur#58c49cfa-ce54-5ba3-8331-b618ac7e586b",
       "Blue-Pottery-Of-Jaipur#6dbbd10d-3f3c-57dd-902a-dd367edad6b3"
     ],

@@ -17,8 +17,8 @@ const PIECES = [
   "bamboo-frame-on-table",
   "sf-longpi-teapot"
 ];
-const TURNED = ["peacock-shubh-labh", "hand-of-blue-blossoms", "blossom-bowl", "blue-floral-tile", "sunset-shores", "bankura-horse"];
 const QUARTER_TURN = 12;
+const LOOK_DOWN = 9;
 const MODEL_TIMEOUT_MS = 45_000;
 
 test.beforeAll(() => {
@@ -106,7 +106,7 @@ for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
     for (const piece of PIECES) {
       test(`${piece} at ${width.key} in ${scheme}`, async ({ browser }) => {
-        test.setTimeout(4 * MODEL_TIMEOUT_MS);
+        test.setTimeout(2 * MODEL_TIMEOUT_MS);
         const { page, errors } = await visit(browser, contextOptions(width, scheme), `/scans/${piece}`);
         const said = piece === "bamboo-frame-on-table" ? "Size not known" : "our estimate";
         await expect(page.getByTestId("scan-size")).toContainText(said);
@@ -145,6 +145,7 @@ test("every piece tells its own reading, with all its cited facts, before any sc
   ).newPage();
   const words: string[] = [];
   for (const { piece } of SCANS) {
+    await page.request.get(`/scans/${piece}`);
     await page.goto(`/scans/${piece}`);
     await expect.soft(page.getByTestId("seen-parts"), piece).toBeVisible();
     const cited = factAddresses(pieceReading(piece)).length;
@@ -155,24 +156,30 @@ test("every piece tells its own reading, with all its cited facts, before any sc
     words.push(`${piece} ${said.trim().split(/\s+/).length}`);
   }
   for (const path of ["/scans", "/sounds"]) {
+    await page.request.get(path);
     await page.goto(path);
     words.push(`${path} ${(await page.locator("main").innerText()).trim().split(/\s+/).length}`);
   }
   console.log(words.join("\n"));
 });
 
-for (const piece of TURNED) {
-  test(`${piece} seen from its side and its back`, async ({ browser }) => {
+for (const { piece } of SCANS) {
+  test(`${piece} seen from every side its page describes`, async ({ browser }) => {
     test.setTimeout(2 * MODEL_TIMEOUT_MS);
     const { page } = await visit(browser, contextOptions(DESKTOP, "light"), `/scans/${piece}`);
     const stage = page.locator("[data-stage]");
     await expect(stage).toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
     await stage.focus();
     await page.keyboard.press("Home");
+    const turned = (side: string) => stage.screenshot({ path: test.info().outputPath(`turned-${piece}-${side}.png`) });
     for (const side of ["left", "back"]) {
       for (let turn = 0; turn < QUARTER_TURN; turn += 1) await page.keyboard.press("ArrowRight");
-      await stage.screenshot({ path: test.info().outputPath(`turned-${piece}-${side}.png`) });
+      await turned(side);
     }
+    if (!pieceReading(piece).parts.some((part) => part.side === "above")) return;
+    await page.keyboard.press("Home");
+    for (let turn = 0; turn < LOOK_DOWN; turn += 1) await page.keyboard.press("ArrowUp");
+    await turned("above");
   });
 }
 

@@ -84,7 +84,7 @@ export function SeenParts({ scan, reading }: { scan: Scan; reading: PieceReading
           ))}
         </div>
       </div>
-      <p className="m-0 max-w-measure font-ui text-ui text-ink-2">
+      <p className="m-0 max-w-measure font-reading text-body text-ink-1">
         This is our own description of the scan. Drag the piece above to turn it, or use the arrow keys.
       </p>
     </section>

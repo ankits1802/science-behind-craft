@@ -1,11 +1,13 @@
 import type { SoundSource } from "@/lib/soundsClips";
 
 export type HeardFact = { slug: string; claimId: string };
-export type HeardGroup = { key: string; title: string; facts: readonly HeardFact[]; note: string | null };
+export type HeardPart = "makers" | "report" | "town";
+export type HeardGroup = { key: string; part: HeardPart; title: string; facts: readonly HeardFact[]; note: string | null };
 
 export const HEARD_GROUPS: readonly HeardGroup[] = [
   {
     key: "pot",
+    part: "makers",
     title: "A fired pot, struck",
     facts: [
       { slug: "Nizamabad-Black-Pottery", claimId: "38c3f8ff-3e38-42b2-a346-586797a10264" }
@@ -14,7 +16,8 @@ export const HEARD_GROUPS: readonly HeardGroup[] = [
   },
   {
     key: "stone",
-    title: "A stone that rings",
+    part: "makers",
+    title: "A stone, struck",
     facts: [
       { slug: "Mahabalipuram-Stone-Sculpture", claimId: "95932bcb-acd0-4492-919a-203dc5b021dd" },
       { slug: "Mahabalipuram-Stone-Sculpture", claimId: "ff7f19ff-eabc-48c4-bb5d-69b9396390a7" },
@@ -25,6 +28,7 @@ export const HEARD_GROUPS: readonly HeardGroup[] = [
   },
   {
     key: "name",
+    part: "makers",
     title: "What the ringing stone is called",
     facts: [
       { slug: "Mahabalipuram-Stone-Sculpture", claimId: "24825751-7af5-49da-b894-33af5c4047d8" },
@@ -35,7 +39,8 @@ export const HEARD_GROUPS: readonly HeardGroup[] = [
   },
   {
     key: "wood",
-    title: "A tool that changes its note",
+    part: "report",
+    title: "Udayagiri: a dull tool, a harder grain",
     facts: [
       { slug: "Udayagiri-Wooden-Cutlery", claimId: "56191567-2ea1-4feb-90a0-233f67c18497" },
       { slug: "Udayagiri-Wooden-Cutlery", claimId: "94bcdc57-3fdb-4850-94ed-865cf808cff3" }
@@ -44,12 +49,11 @@ export const HEARD_GROUPS: readonly HeardGroup[] = [
   },
   {
     key: "day",
-    title: "When the workshop is loud",
+    part: "town",
+    title: "Mammallapuram and Sanganer",
     facts: [
       { slug: "Mahabalipuram-Stone-Sculpture", claimId: "75bcd1b2-ccf8-4565-b35d-a2cb59040f37" },
-      { slug: "Konark-Stone-Carving", claimId: "da936d87-0536-40e2-a01d-2fb2cdad01cf" },
-      { slug: "Sanganeri-Hand-Block-Printing", claimId: "c8d3396e-d586-4024-aed6-2f3ad9011bd3" },
-      { slug: "Udayagiri-Wooden-Cutlery", claimId: "0ff11413-d596-400e-82a9-a01f8311130a" }
+      { slug: "Sanganeri-Hand-Block-Printing", claimId: "c8d3396e-d586-4024-aed6-2f3ad9011bd3" }
     ],
     note: null
   }

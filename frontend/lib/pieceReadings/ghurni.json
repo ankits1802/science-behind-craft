@@ -2,7 +2,7 @@
   {
     "piece": "the-basket-weaver",
     "seen": [
-      "A woman sits bent over a basket that is not finished yet. The figure, her basket, a bowl and a few split strips share one dark board, so the scene shows a moment of work rather than a pose."
+      "A woman sits bent over a basket that is not finished yet. The figure, her basket, a bowl and a few split strips share one dark board."
     ],
     "parts": [
       {
@@ -59,9 +59,10 @@
         ]
       },
       {
-        "title": "Drying",
+        "title": "Drying and firing",
         "facts": [
-          "Ghurni-Clay-Doll-Craft#5d503139-705e-558d-be5e-f267d50e7b61"
+          "Ghurni-Clay-Doll-Craft#5d503139-705e-558d-be5e-f267d50e7b61",
+          "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd"
         ]
       },
       {
@@ -74,7 +75,6 @@
       }
     ],
     "differ": [
-      "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd",
       "Ghurni-Clay-Doll-Craft#9998d6b2-5235-563f-b578-7dc7b8890ad6"
     ],
     "kin": [
@@ -143,6 +143,12 @@
         ]
       },
       {
+        "title": "Firing",
+        "facts": [
+          "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd"
+        ]
+      },
+      {
         "title": "Colour and real cloth",
         "facts": [
           "Ghurni-Clay-Doll-Craft#9c0845c8-58ed-57e4-aa0a-848cdb41afff",
@@ -151,7 +157,6 @@
       }
     ],
     "differ": [
-      "Ghurni-Clay-Doll-Craft#56b51dce-4cc3-51bc-9415-7ff3ea87dcbd",
       "Ghurni-Clay-Doll-Craft#9998d6b2-5235-563f-b578-7dc7b8890ad6"
     ],
     "kin": [

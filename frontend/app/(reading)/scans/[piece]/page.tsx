@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { ScanPiecePage } from "@/components/scans/ScanPiecePage";
+import { arrivalOf } from "@/lib/arrival";
 import { scanByPiece } from "@/lib/scans";
 import { serverPiece } from "@/lib/scansServer";
 import { sizeSentence } from "@/lib/scansSizes";
@@ -19,5 +20,5 @@ export default async function Page({ params }: Props) {
   await connection();
   const scan = scanByPiece((await params).piece);
   if (!scan) notFound();
-  return <ScanPiecePage scan={scan} cited={await serverPiece(scan.piece)} />;
+  return <ScanPiecePage scan={scan} cited={await arrivalOf(serverPiece(scan.piece))} />;
 }

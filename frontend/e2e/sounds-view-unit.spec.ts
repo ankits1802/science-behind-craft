@@ -89,6 +89,14 @@ test("what makers listen for is cited in full, and a lost line takes the note th
   expect(changed.heard.find((group) => group.key === named.key)?.note).toBeNull();
 });
 
+test("a report's suggestion never stands under what makers listen for", () => {
+  const under = (part: string) => HEARD_GROUPS.filter((group) => group.part === part).flatMap((group) => group.facts.map((fact) => fact.slug));
+  expect(under("makers")).not.toContain("Udayagiri-Wooden-Cutlery");
+  expect(new Set(under("report"))).toEqual(new Set(["Udayagiri-Wooden-Cutlery"]));
+  for (const group of soundsView(reads()).heard.filter((one) => one.part === "makers"))
+    for (const claim of group.claims) expect(claim.text).not.toMatch(/report suggests|hypothes/i);
+});
+
 test("a withdrawn or hypothetical sentence takes its sound with it, and a place with no sound leaves the map", () => {
   const given = reads();
   const key = "craft:Bidriware";

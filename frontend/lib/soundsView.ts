@@ -4,7 +4,7 @@ import type { PageFieldPhoto, PageVoice } from "@/lib/fieldVoicesContract";
 import { list, number, object, text, type Shape } from "@/lib/shape";
 import { SOUND_PEAKS } from "@/lib/soundPeaks";
 import { GENERATED_CLIPS, type GeneratedClip, type SoundSource } from "@/lib/soundsClips";
-import { HEARD_GROUPS, heardSource } from "@/lib/soundsHeard";
+import { HEARD_GROUPS, heardSource, type HeardPart } from "@/lib/soundsHeard";
 import { PLACES, type Place, type PlaceKey } from "@/lib/soundsPlaces";
 import { RECORDINGS, type Recording } from "@/lib/soundsRecorded";
 import { MAKER_WORDS } from "@/lib/soundsWords";
@@ -31,7 +31,7 @@ export type RecordedSound = Shared & { origin: "RECORDED"; caption: string; cred
 export type GeneratedSound = Shared & { origin: "GENERATED"; claim: SoundClaim; photo: SoundPhoto | null };
 export type Sound = RecordedSound | GeneratedSound;
 export type SoundPlace = Place & { key: PlaceKey; latitude: number; longitude: number; sounds: Sound[]; words: PageVoice[] };
-export type HeardView = { key: string; title: string; claims: SoundClaim[]; note: string | null };
+export type HeardView = { key: string; part: HeardPart; title: string; claims: SoundClaim[]; note: string | null };
 export type SoundsView = { places: SoundPlace[]; heard: HeardView[]; sources: SourceRef[]; recorded: number; generated: number; outlineCaption: string | null };
 
 export type SoundReads = {
@@ -69,9 +69,9 @@ function publishedClaim(source: SoundSource, claimId: string, reads: SoundReads)
 }
 
 function heardOf(reads: SoundReads): HeardView[] {
-  return HEARD_GROUPS.flatMap(({ key, title, facts, note }) => {
+  return HEARD_GROUPS.flatMap(({ key, part, title, facts, note }) => {
     const claims = facts.flatMap((fact) => publishedClaim(heardSource(fact), fact.claimId, reads) ?? []);
-    return claims.length > 0 ? [{ key, title, claims, note: claims.length === facts.length ? note : null }] : [];
+    return claims.length > 0 ? [{ key, part, title, claims, note: claims.length === facts.length ? note : null }] : [];
   });
 }
 
