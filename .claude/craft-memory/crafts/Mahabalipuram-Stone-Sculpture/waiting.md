@@ -63,3 +63,4 @@ They wait because the support check found a phrase that their quotes do not carr
 | mss-e-049-power-cut | `0c5f9fd0` | 14, Fig. 50 | An artisan of Mamallapuram, Bhaskaran, says the machines always depend on electricity, so when the power is out they have to go home. |
 | mss-e-064-bihar-gneiss | `b2604360` | 16, Fig. 54 | Before the Pallavas, hard rock had been cut for caves only in Bihar, where masses of quartzose gneiss were finished with an enamel-like polish, about a thousand years earlier. |
 | mss-e-071-unsold-months | `05b996cc` | 13, Fig. 48 | An artisan of Mamallapuram, Jayaseelan, has tried for months to sell the sculptures lined up outside his factory, as few foreign tourists have come in the last few years. |
+| mss-a-001-names | `b7b08f5d` | 12, Fig. 46 | **Not for the page.** A father and son from the town took part. The statement names the son, and the page never does. Reject or leave. |

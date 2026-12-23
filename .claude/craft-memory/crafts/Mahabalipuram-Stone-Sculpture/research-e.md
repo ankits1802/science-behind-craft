@@ -1,6 +1,6 @@
 # Research log, second wave (lane E)
 
-Run on 2026-12-23 by the settle pass, alone. 69 facts sent: **52 published, 6 wait for a reviewer, 11 refused, 0 still in the queue** when this was written. Each statement was tested with `read_source` first, except where a test is named below as not done.
+Run on 2026-12-23 by the settle pass, alone. 77 facts sent: **60 published, 6 wait for a reviewer, 11 refused, 0 still in the queue** when this was written. Each statement was tested with `read_source` first, except where a test is named below as not done.
 
 Repairs among them: D 030 as `mss-e-026`, B 111 as `mss-e-025`, A 078 and 079 as `mss-e-060` and `061` (their first copies, 043 and 044, carried a quote that is not in the page as fetched). The probe `mss-e-067` showed that a waiting fact blocks its own repair, so A's other tested repairs could not be sent: a reviewer must release or reject the first copy.
 
@@ -77,6 +77,14 @@ Repairs among them: D 030 as `mss-e-026`, B 111 as `mss-e-025`, A 078 and 079 as
 | mss-e-069-velmurugan-shop | DESIGN | 2, Fig. 2 | Velmurugan's shop in Mamallapuram displays elephants, swans, snakes, dancing figures and mythological figures in green granite, red marble, white marble, soap stone and cuddapah stone. | Stone, Stone Everywhere | Published `2b8abda0` |
 | mss-e-070-vajrayudham | MATERIALS | 9, Fig. 29 | In Tamil Nadu stone sculpture the arrowhead-shaped chisel that drills deep holes is called kandathuvara uli or vajrayudham, and the jumper uli, 1½ to 2½ feet long, serves a similar purpose. | A Study on Stone Sculpture Chisels in Tamil Nadu | Published `81939323` |
 | mss-e-071-unsold-months | ECONOMICS | 13, Fig. 48 | An artisan of Mamallapuram, Jayaseelan, has tried for months to sell the sculptures lined up outside his factory, as few foreign tourists have come in the last few years. | Carving a Story in Stone | Waits `05b996cc` |
+| mss-e-072-olympiad-power | ECONOMICS | 13, Fig. 48 | The laying of new power lines for the Chess Olympiad disrupted the power supply, and Mamallapuram's sculpture business suffered for 15 to 20 days. | Sculpting industry at Mamallapuram hopes for business from Chess Olympiad players, officials | Published `15d66102` |
+| mss-e-073-schooling | SOCIETY | 14, Fig. 50 | Among 125 stone sculptors in the rural areas of Mahabalipuram, 12 (9.6%) were illiterate and 36 (28.8%) had primary schooling. | A Cross-sectional Study of Lung Functions and Respiratory Morbidity in Stone Sculptors in Rural Areas of Kanchipuram District | Published `99a9b909` |
+| mss-e-074-sons-not-follow | SOCIETY | 14, Fig. 50 | Kumar, 55, who came into Mamallapuram's soft stone carving at 28, did not want his sons to follow him, as the business is dying and many have shifted to hard stone carvings. | Hard times for soft stone sculpture business in Mamallapuram | Published `eb1bfdb0` |
+| mss-e-075-entry-fee | ECONOMICS | 13, Fig. 48 | With an entry fee of Rs 600 a head to view the monuments, foreigners cut short their other purchases, says a report on Mamallapuram's soft stone sculpture business. | Hard times for soft stone sculpture business in Mamallapuram | Published `24b79fb9` |
+| mss-e-076-pandemic | ECONOMICS | 13, Fig. 48 | The Covid-19 pandemic and the lockdown affected Mamallapuram's sculpture trade very badly, as there were no tourists and exports. | Sculpting industry at Mamallapuram hopes for business from Chess Olympiad players, officials | Published `26495d6d` |
+| mss-e-077-nine-ascetics | DESIGN | 6, Fig. 18 | In the relief called Arjuna's Penance, the figure standing on one leg with raised arms above the little temple is one of nine ascetics, mistaken for Arjuna apparently because Siva stands beside it. | Pallava Architecture | Published `8247fd9c` |
+| mss-e-078-154-sculptures | DESIGN | 6, Fig. 18 | The panel of Arjuna's Penance at Mamallapuram contains 154 sculptures, each sharp and distinct. | Stone, Stone Everywhere | Published `40d17e71` |
+| mss-e-079-plastics | ECONOMICS | 13, Fig. 48 | A report on Mamallapuram's soft stone sculpture business says there are also sculptures made of cheaper materials like plastics, attractive at first in price but not lasting long. | Hard times for soft stone sculpture business in Mamallapuram | Published `7b86ca21` |
 
 ## What went wrong
 
@@ -91,6 +99,10 @@ Repairs among them: D 030 as `mss-e-026`, B 111 as `mss-e-025`, A 078 and 079 as
 - Newbold's Butterball, a "globular mass" shaped by exfoliation, and Chambers on sculptures defaced by the sea air: the scan breaks the quotes.
 - A stated speaker needs the speaker in the quote itself, not in a neighbouring one: 018 and 049 wait for that alone.
 
+## Lane C's drafts that were not sent
+
+Sent now: the entry fee, the pandemic, 154 sculptures (072 to 079 also carry four new facts from the same pages). Not tested and not sent, because each needs its quote found again in its source: Hunter finding the Naga's head; the relief's subject still uncertain (077 carries Longhurst's own view); a workshop of 2000 square metres; the season from September to January; over 500 families; the rathas carved inside and outside together; the rathas not excavated within (1830); Hultzsch and the inscriptions in 1890; Maria Graham and the green Varaha; Perumal Sthapati's birth and training; the Daniells; the name aravadittal; the lung study's advice on screening. Most would sit in chapters 6, 12 and 14. The lane that writes the chapter may test any it needs.
+
 ## Searches
 
 `search_sources`: Mamallapuram granite against Odisha, Rajasthan and Karnataka stone; the Government College's stone sculpture course; Swamimalai and Mahabalipuram sthapatis. All gave papers on other matters or bare web pages. No web search was used. Unread and worth a look: the bronze icon page at `gaatha.org`, and Vikaspedia's page on the college's postgraduate courses.
@@ -102,4 +114,4 @@ Repairs among them: D 030 as `mss-e-026`, B 111 as `mss-e-025`, A 078 and 079 as
 
 ## Budget
 
-About 195 source reads from 06:02 to 07:02 UTC by this lane's own count, then 8.
+About 195 source reads from 06:02 to 07:02 UTC by this lane's own count, then about 25 up to 07:15.

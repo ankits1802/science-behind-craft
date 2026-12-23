@@ -658,7 +658,7 @@ Works in the chapters repeat from one to another, so the column does not add up 
 
 ## The settle: published facts beside each target
 
-Read from the site on 2026-12-23, by script, over every lane. **455 facts are published, from 72 works** (each Art of Making record counted as one work together). "Wanted" is the storyboard's count of facts at home plus facts to find; the target's sentences include translations and sentences that reuse a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter.
+Read from the site on 2026-12-23, by script, over every lane. **463 facts are published, from 72 works** (each Art of Making record counted as one work together). "Wanted" is the storyboard's count of facts at home plus facts to find; the target's sentences include translations and sentences that reuse a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter.
 
 | # | Chapter | Target, sentences / works | Facts wanted | Published | Works | Waiting |
 |---|---|---|---|---|---|---|
@@ -668,20 +668,20 @@ Read from the site on 2026-12-23, by script, over every lane. **455 facts are pu
 | 3 | Three rocks, one word | 58 / 20 | 51 | 27 | 10 | 1 |
 | 4 | A grain at a time | 40 / 14 | 34 | 22 | 12 | 1 |
 | 5 | The stone that rings | 24 / 12 | 18 | 13 | 8 | 6 |
-| 6 | The hill that stopped halfway | 34 / 17 | 40 | 43 | 14 | 2 |
+| 6 | The hill that stopped halfway | 34 / 17 | 40 | 45 | 14 | 2 |
 | 7 | The measure | 20 / 9 | 21 | 15 | 6 | 4 |
 | 8 | From block to god | 66 / 14 | 70 | 51 | 15 | 12 |
 | 9 | Steel, fire and diamond | 30 / 15 | 32 | 29 | 7 | 4 |
 | 10 | Salt | 60 / 20 | 47 | 38 | 8 | 2 |
 | 11 | Hill, pit and shore | 62 / 27 | 53 | 43 | 24 | 2 |
-| 12 | A trade that began again | 80 / 26 | 74 | 53 | 24 | 4 |
-| 13 | Selling a god | 50 / 20 | 48 | 48 | 20 | 5 |
-| 14 | The carvers | 51 / 18 | 34 | 30 | 13 | 12 |
+| 12 | A trade that began again | 80 / 26 | 74 | 53 | 24 | 5 |
+| 13 | Selling a god | 50 / 20 | 48 | 52 | 20 | 5 |
+| 14 | The carvers | 51 / 18 | 34 | 32 | 14 | 12 |
 | 15 | What if | 15 / 17 | links | 0 | 0 | 0 |
 | 16 | Kin | 35 / 31 | 20 | 5 | 4 | 1 |
 | 17 | Reading in Tamil | 130 / 30 | links | 0 | 0 | 0 |
 | 18 | Where the sources differ | 44 / 45 | 3 | 3 | 2 | 0 |
-| | **The page** | **844 / 140** | **590** | **455** | **72** | **57** |
+| | **The page** | **844 / 140** | **590** | **463** | **72** | **58** |
 
 Published facts by chapter and home figure (first eight characters; `get_facts` gives each whole). "S" is a sentence with no figure.
 
@@ -693,15 +693,15 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 | 3 | Fig. 6: e06cdc5c, 46baa74b, acac2862, 36cf169e, e1c999b2, 8137c2c4, 64e133f9, 2c2706a4, 43c525f2, 77a8ad7b, 2980d8a3, c5e71a6e, 665f24d6. Fig. 7: 9e01c314, 6545a201, 387e99c4, 9938fb64, bd710994, a6aa1f09, 94e77c34. Fig. 8: 1bb3695e, 850ce881, 59eddc64, 83e30122. Fig. 9: 6c581827, e3637e4b, 5e7bedbb |
 | 4 | Fig. 2: ecfcfb65, 6730d4a2, 415ee23c. Fig. 10: 8136df4d, b0ec6ed8, f0e37a54, 05f08791, 22236266, 28545bdc, cbb30e59, 7945b5f2. Fig. 11: 3263ddd2, 07484711, c949dd64, 0f97c13a, 7c45b431, 21e91d71, 17353567. Fig. 12: bd8948f5, b51b8493, 4c633f28, f333ef54 |
 | 5 | Fig. 13: 24825751, 64ad6c33, 87ce999f, 04f15397, 95932bcb, ff7f19ff, ffc0a95f. Fig. 14: 591845f1, ae54621b, b2d88e65, c1424752, 1e2dae5f, 4660c756 |
-| 6 | S: d5393009, 3d92bce2, a5ff8ea2. Fig. 15: 1f315c4e, 66d8825c, 457095bb, 09c40d12, 29d3b73f, 706cb1c0, 74f499d3, 96aef93b, 5c251aa3. Fig. 16: ee4a4830, e9e779b2, 582eb198, 46ad9ef8, 4bc1a533, b9ee2d98, 8766d457, 6c456ec1, 1f4d2ea2, da0b042a, d0a4270d, 96db1778. Fig. 17: dd13b88f, f46e17ad, 0357978c, 9ff13d20, 12dcd6d3. Fig. 18: 47c6f7f3, 2a3670aa, 3b79d315, d05a2e02, 434da8e7, 88cbb63f, 84a78366, bd2d6cd6. Fig. 19: efd5192e, 76122597, 4c86057d, 5d11fd9a, 7a48950e, 0f8d5088 |
+| 6 | S: d5393009, 3d92bce2, a5ff8ea2. Fig. 15: 1f315c4e, 66d8825c, 457095bb, 09c40d12, 29d3b73f, 706cb1c0, 74f499d3, 96aef93b, 5c251aa3. Fig. 16: ee4a4830, e9e779b2, 582eb198, 46ad9ef8, 4bc1a533, b9ee2d98, 8766d457, 6c456ec1, 1f4d2ea2, da0b042a, d0a4270d, 96db1778. Fig. 17: dd13b88f, f46e17ad, 0357978c, 9ff13d20, 12dcd6d3. Fig. 18: 47c6f7f3, 2a3670aa, 3b79d315, d05a2e02, 434da8e7, 88cbb63f, 84a78366, bd2d6cd6, 8247fd9c, 40d17e71. Fig. 19: efd5192e, 76122597, 4c86057d, 5d11fd9a, 7a48950e, 0f8d5088 |
 | 7 | S: 657af996, d9ccd6ac. Fig. 20: 73cd5e72, 72aee127, 96785f0c, e478a1f9, fc64c4ee, 4495f7ac. Fig. 21: 0ecefea4, 7cbf4c7f, 7c2f8bc9, e8092751, e234b1e8. Fig. 22: 5c3a063a, 281fbe26 |
 | 8 | S: f49dc7f0, 4f7534fa, 56562b5e. Fig. 23: f5b80239, 26cb85da, ab0c2736, f15613d4, 9637b76f, 5e4af7d5, 6fe6f922, 60cb9beb, 7d73e37a, 2ea57a22, cebda25c, cf2f96d2. Fig. 24: 7f1640d6, d9b4c72b, e5c077de. Fig. 25: db60eee1, aa96236f, 0a98e822. Fig. 26: 772488c8, d3de5cd8, fa731f92, 2332f7fe, f5c303af, 2d26e441, 6aa67a4c, 804b8e15. Fig. 27: b9bcfee7, 7bf24ce6, d440d706, 4336e103, 1ee6c46e, 47541e62, 716d165d, 15ad711c, d4310c62, 50771377. Fig. 28: 0db717f2, f892a5ff, 4b152b6d, 53ce0114, 7edf9d48, 9448b48f, 8e6ed6f2, 12e287a4, 73be5f66, df60618d. Fig. 42: 286c832c, 63e7b172 |
 | 9 | Fig. 29: e231384e, f42d9bae, 427af560, fb5d8425, 1cc47e7d, 6d4e7287, 4eb84ffe, 41c7d784, 6c2c1780, 9968e09c, 81939323. Fig. 30: dfd191df, 080deb4e, a6443d98, fbe7aae9, 58109469, 7f9a95f5, 4351eb70, 9231367a. Fig. 31: 6b305304, 2725452d, ca94cdb8, 7a741090, 96001f07. Fig. 32: 7db143e9, 1fd7af4c. Fig. 33: d82e7789, ca117fe1, 5606feab |
 | 10 | Fig. 34: d2651c4d, c87d9365, 7b88b182, 92640e59, d8c015d7, f476d513, 5a9f3b05, d5754d77, 8a5ffb77, 218339f4, 2d12d9b4, f81c781f, 64ae01a0. Fig. 35: 014a8d1c, 248ab381, 1b5a5280. Fig. 36: 2d52bdc6, 96f2e669, 55bc216a, 8d5c3a08, 762c7f53. Fig. 37: ae7483cb, 14af5687, e18db11c, 480f9f21, c4ff54bc, f84d330b, a6f8fff1, 4735602f. Fig. 38: 8a1552d2, 74eed7d0, c30f0a75, 19f3998a, 84fa5b10, a956d255, be8a9afc, b0055da6, fcf4cc1e |
 | 11 | Fig. 39: 5b7effff, 113c0b24, 11aaf789, 11682de0, fcbd5a38, 6228301f, c10a4cb8, fc1d7986, 16905a27, 53502b6a, adaf0fe9, b672c8de, 770f38dc, 4e1bceef, 57012d06, 10ac6367, 283437e6, fc9af002, 0b3d5050. Fig. 40: 7f685cf3, 0d0beb64. Fig. 41: 262bdb01, 09b3a20e, c6b9d269, c61f439e, 8fe6b2eb. Fig. 42: aa3ae43f, 20547e3b, c0bbd9b8, ff3b32a6, fc9dd78e, 43c0ffa8, 3fe3c76a, 0010022d, 4c729ea5, 1e23ba03, 8112925a, 485c0e3f, 658eb821, 73afbc73, fafd5b1a, 40d10c8e, 3342f9b9 |
 | 12 | S: 0e57b6a7, ecde170f, a7c80b93, 51509760, 1ae7834b, 98129338, fabe70e7, e88e2ef7, 11328cfd, abefaacc, 2db448d2, 8064fb02, f4006fa8. Fig. 39: 487f32ef. Fig. 43: 0f491286, 0b181c85, b926fed5, 57cf46f1, 9190c831, 010a9acc, ea8ab132, 57a44ceb, 0028c0bb, 7cd16ce1, 8bb9642f, f6b8dec9, 042783cd, db4e2e30. Fig. 44: 2881207d, 20dfbac2, 49fe5ef2. Fig. 45: aedaf4f6, fc782db2, 394e74db, 6ce93965, 63bd25df, d3c3f188, 8e750d1a, df2473f8, 3b0a4bfd, 794395b7. Fig. 46: 2307c5e8, e95d30fc, 52de1b72, f41d1df0, 23a09a5f, 816db974, eac7625b, f03a88eb. Fig. 51: afb6d3d0, a34cd532. Fig. 56: 28e3fdb6, c6aadaf1 |
-| 13 | S: 8ef73249, 0aaa9c10, 344dbb69. Fig. 47: 6c81a64c, f7bcc1a3, 53827d3e, 736b0e75, be2e0a64, dcdd8387, 9ea6e010, 3d019b1e, 0403cf64, 6ea529cc, 75ac9009, d57e226f, 48e3cb67, 45b4c538. Fig. 48: a804b003, e15bb8fe, 661bf91c, ae400711, 8dac6860, 492807db, 3259295a, 8ef1d75c, 5f3cdc8a, cc01b570, b8adaa1a. Fig. 49: 04720c4c, e8278918, 13b40963, 7a7f238c, ef687af0, a2484437, a6f88da4, 93b5a2a3, 682fa7ad, 62b10216, 3da599f1, 386becbe, 9c41c1fb, 3c3fdc5d, 33a99fc6. Fig. 50: b83a15f1, 014fe518, 0962ee90, 008f33c9, 75bcd1b2 |
-| 14 | Fig. 46: 432ebf90, ccf32f43, 2ba4e48d. Fig. 50: adceb27b, 30b01f3d, e59654e1, 19b31580, 02c2b1bd, ff024fc1, 18361c29, f0e510cc, 77580449. Fig. 51: d5cf4afd, f71d6ad4, 3a44caf0, 1fd8d388, 322f7a72, 2fbbe595, 9291c894, 660a3371, 0c7440de. Fig. 52: 00b8c02f, 7efcbf40, dbde595c, c3995695, 90c61d7d, cbd5365d, 89ed00bb, 27928159, c8f58398 |
+| 13 | S: 8ef73249, 0aaa9c10, 344dbb69. Fig. 47: 6c81a64c, f7bcc1a3, 53827d3e, 736b0e75, be2e0a64, dcdd8387, 9ea6e010, 3d019b1e, 0403cf64, 6ea529cc, 75ac9009, d57e226f, 48e3cb67, 45b4c538. Fig. 48: a804b003, e15bb8fe, 661bf91c, ae400711, 8dac6860, 492807db, 3259295a, 8ef1d75c, 5f3cdc8a, cc01b570, b8adaa1a, 15d66102, 24b79fb9, 26495d6d, 7b86ca21. Fig. 49: 04720c4c, e8278918, 13b40963, 7a7f238c, ef687af0, a2484437, a6f88da4, 93b5a2a3, 682fa7ad, 62b10216, 3da599f1, 386becbe, 9c41c1fb, 3c3fdc5d, 33a99fc6. Fig. 50: b83a15f1, 014fe518, 0962ee90, 008f33c9, 75bcd1b2 |
+| 14 | Fig. 46: 432ebf90, ccf32f43, 2ba4e48d. Fig. 50: adceb27b, 30b01f3d, e59654e1, 19b31580, 02c2b1bd, ff024fc1, 18361c29, f0e510cc, 77580449, 99a9b909, eb1bfdb0. Fig. 51: d5cf4afd, f71d6ad4, 3a44caf0, 1fd8d388, 322f7a72, 2fbbe595, 9291c894, 660a3371, 0c7440de. Fig. 52: 00b8c02f, 7efcbf40, dbde595c, c3995695, 90c61d7d, cbd5365d, 89ed00bb, 27928159, c8f58398 |
 | 16 | Fig. 54: f4ea4ec5. Fig. 55: 992933bd, bc07e62f, deee383e, 99329873 |
 | 18 | Fig. 56: 0c832b2e, 597fe5e7, c49a26fc |
 
@@ -711,7 +711,7 @@ Published facts by chapter and home figure (first eight characters; `get_facts` 
 
 ## The figures after the research
 
-Written 2026-12-23, after the settle and the second wave. "Facts" counts the published facts whose first home is the figure; a figure also reuses facts told elsewhere, by link. **No figure is cut.** Fig. 22 gives up its number and becomes a sentence in Fig. 21. A fallback is the one its own entry above names, unless the note says otherwise.
+Written 2026-12-23, after the settle and the second wave. "Facts" counts the published facts whose first home is the figure; a figure also reuses facts told elsewhere, by link. **One figure is folded and two wait for the lead.** Fig. 22 becomes a sentence in Fig. 21 and its number stays empty. Figs. 36 and 48 failed their own conditions, and their entries say drop: the lead drops them or keeps the reduced form given here. That leaves 53 to 55 numbered figures. A fallback is the one its own entry above names, unless the note says otherwise.
 
 | Fig. | Facts | Standing | What arrived, and what the builder must not claim |
 |---|---|---|---|
@@ -723,20 +723,20 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 6 | 13 | Stands, stronger | Siruthamur's blocks and the used-up outcrops arrived. Its title stays "bought in" |
 | 7 | 7 | Stands, stronger | Charnockite's trade names arrived (a6aa1f09) |
 | 8 | 4 | Stands | Condition met: name, tomb and type rock are published |
-| 9 | 3 | Stands | With the geologists' names, and a reason beside the GI's "black granite": the Shore Temple's stone turns black in the sea spray (5e7bedbb). The caption says weather, light and camera change colour |
+| 9 | 3 | Stands | With the geologists' names. Set two sources side by side, the GI's "black granite" and the note that the Shore Temple's stone blackens in the sea spray (5e7bedbb); neither gives the other as its reason. The caption says weather, light and camera change colour |
 | 10 | 8 | Stands, one step cut | Minerals, grain sizes and oxides arrived. No share for each mineral, so the "read its share" step goes |
 | 11 | 7 | Fallback | Short points, careful parallel marks, very strong rock. No source gives the right angle, the force or what a slanted blow does: draw the blow with no angle written on it |
 | 12 | 4 | Fallback | No grain is drawn. Two plain slabs carry the sources' words. The dyke deposits labelled Black Granite (bd8948f5) are Kancheepuram's; no source ties a dyke to the carvers |
 | 13 | 7 | Stands | Generated sounds, each labelled "Generated sound, not a recording of this stone". It cannot say that a cracked block is silent |
 | 14 | 6 | Stands | With the conflict shown: carvers and Mandan disagree on what male stone is for |
 | 15 | 9 | Stands | Scarp, grid of grooves, cubes and order of work are published: the gap it feared is closed |
-| 16 | 12 | Stands | Cut from the top, exterior first, scaffold sockets: closed. Tool marks cut by a later crack (96db1778) show the rock split after work began |
+| 16 | 12 | Stands | Cut from the top, exterior first, scaffold sockets: closed. Tool marks cut by a later crack (96db1778) show the rock split after work began; the fact does not name which rock, so the caption does not either |
 | 17 | 5 | Stands | Curved brackets copied in stone (9ff13d20): closed |
-| 18 | 8 | Stands | Size, cistern, Nagas carved apart, and the reading as the Ganges (bd2d6cd6). No source matches figure to figure: join only what is plain to the eye and say the joining is ours |
+| 18 | 10 | Stands | Size, cistern, Nagas carved apart, and the reading as the Ganges (bd2d6cd6). No source matches figure to figure: join only what is plain to the eye and say the joining is ours |
 | 19 | 6 | Stands | Condition met by today's wedge practice and the question left open between wood and metal. The holes on the hill are undated, and the page says so. mss-c-101 waits |
 | 20 | 6 | Fallback | Nine parts and 108 are explained; 124 and the "5" for Ganesha stay as the GI journal states them. Two rulers, with no claim that one makes up the other |
 | 21 | 5 | Stands | On held facts and the carver's own |
-| 22 | 2 | Fallback | No text on the three tempers was found. One sentence in Fig. 21 with 5c3a063a; 281fbe26 (AI for cartoon characters) moves to chapter 2 as a sentence. The number is left empty |
+| 22 | 2 | Folded | No text on the three tempers was found. One sentence in Fig. 21 with 5c3a063a; 281fbe26 (AI for cartoon characters) moves to chapter 2 as a sentence. The number is left empty |
 | 23 | 12 | Stands | The signature of the making. The disc saw (446540df) waits: the saw stage uses the published cutting facts only |
 | 24 | 3 | Stands | Redrawing is published (7f1640d6, d9b4c72b, e5c077de). No guide line painted on a block is claimed |
 | 25 | 3 | Stands | Both orders are published |
@@ -750,7 +750,7 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 33 | 3 | Fallback | Order of tools with no depths. The polishing stone is harder than the black granite (5606feab); its name waits (92681d9d), so the figure does not name it |
 | 34 | 13 | Stands, stronger | Sides, heights and causes arrived |
 | 35 | 3 | Stands | Low porosity and the millimetre-thin salt film arrived |
-| 36 | 5 | Fallback | Humidity from 31% to 98.97% and the hot drying days arrived; no source gives the humidity at which the salt turns to brine. Draw the year with no turning line |
+| 36 | 5 | Lead decides | Its condition failed (G29) and its entry says drop. The reduced form, if kept: humidity from 31% to 98.97% and the hot drying days arrived; no source gives the humidity at which the salt turns to brine, so the year is drawn with no turning line |
 | 37 | 8 | Stands | Condition met: the counts by application are published |
 | 38 | 9 | Stands | Condition met: two lime layers and what became of the stone under them |
 | 39 | 20 | Stands | On held facts and new ones. The five named mines (c8801cbe) wait |
@@ -762,9 +762,9 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 45 | 10 | Stands | Dates and the digging of the relief are published, from Manucci (3b0a4bfd) and the visits of 1772 and 1776 (794395b7) on |
 | 46 | 11 | Stands | On held facts and the carvers' word on training |
 | 47 | 14 | Stands | Nothing had been counted here before the settle; the held registry facts are its home. Authorised users are the two in the archived record, dated as such |
-| 48 | 11 | Stands, changed | A price for soft stone by the ton in 2019, a Chaplin stone at Rs 60,000, a finished range and the buyers. No price for black granite by the block and no "once" against "now": rename it, and draw no series of cubes over time |
+| 48 | 15 | Lead decides | Its condition failed (G24) and its entry says drop. The reduced form, if kept: a price for soft stone by the ton in 2019, a Chaplin stone at Rs 60,000, a finished range and the buyers. No price for black granite by the block and no "once" against "now": rename it, and draw no series of cubes over time |
 | 49 | 15 | Stands | Many more than four places: Malaysia, Sri Lanka, Mauritius, the United States, Burma, the Maldives, Germany, Kauai, Bihar |
-| 50 | 14 | Stands | 162 units counted in 2010, beside the other counts, each with its source and year |
+| 50 | 16 | Stands | 162 units counted in 2010, beside the other counts, each with its source and year |
 | 51 | 11 | Stands | Mathivanan's own line of teaching, from the maternal uncle. The son is never named or shown |
 | 52 | 9 | Stands | The blade, dust, eyes, back and the lung study. Gloves (5541b7b3) and the lung and eye story (ca6405a8) wait: the glove half cannot be drawn until a reviewer approves them |
 | 53 | 0 | Links | By design it holds no fact of its own. Drop the "slanted point" switch (Fig. 11 fell back); six switches remain, above the least of five. "Ten years by the sea" becomes "by the sea": no source gives ten years |
@@ -772,7 +772,7 @@ Written 2026-12-23, after the settle and the second wave. "Facts" counts the pub
 | 55 | 4 | Stands | Wax and clay at Swamimalai (deee383e) in one casting (99329873), beside the shared Shilpa Shastra (bc07e62f) |
 | 56 | 5 | Stands | On held facts and the lanes' lists of conflicts |
 
-**44 stand, 11 take their fallback, 1 is links by design, none is cut.** The figures that show drawings where facts are thin (11, 12, 32, 33) say on the drawing that the shape is ours.
+**43 stand, 9 take their fallback, 1 is links by design, 1 is folded into another, 2 wait for the lead to drop or keep.** Fig. 53 loses one switch, the slanted point. The figures that show drawings where facts are thin (11, 12, 32, 33) say on the drawing that the shape is ours.
 
 **Wait for a reviewer, and must not be drawn:** the disc saw (23), the maker's forge (30), the polishing stone's Tamil name (33), the hard mineral that chips the blade (32), the five mines (39), the gloves and the lung and eye story (52). All are in `waiting.md`.
 
