@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
+from app.core.system_actor import event_actor
 from app.models import Chunk, Claim, ClaimSource, ReviewEvent, User
 from app.research.published_edits import FactEdit, fact_text_problems
 from app.research.quotes import quote_occurs
@@ -26,7 +27,6 @@ EDITED = "Edited: the fact reads as changed on every page that shows it, and its
 REFUSED = "The new text fails the quote check the fact passed: {problems}"
 GONE = "quote {number} ({locator}) is no longer in the passage stored for its source"
 NO_LOCATOR = "no locator"
-USER = "USER"
 
 
 async def _claim(session: AsyncSession, claim_id: uuid.UUID, *, lock: bool = False) -> Claim | None:
@@ -77,8 +77,7 @@ async def _edit(session: AsyncSession, decision: StagedDecision, reviewer: User,
     session.add(
         ReviewEvent(
             claimId=claim.id,
-            actorId=reviewer.id,
-            actorKind=USER,
+            **event_actor(reviewer),
             fromStatus=claim.status,
             toStatus=claim.status,
             fromLevel=claim.evidenceLevel,

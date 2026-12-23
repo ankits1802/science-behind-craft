@@ -16,7 +16,9 @@ item 6: published pictures over MCP) and
 (item 4: the staged action on published content). The contracts are
 `docs/contracts/review-queue.md` (Staged over MCP, Published content),
 `docs/contracts/image-contributions.md` (Removed or edited by an Admin), `docs/contracts/knowledge-api.md`
-(the admin row) and `docs/contracts/mcp-oauth.md` (the review scope).
+(the admin row) and `docs/contracts/mcp-oauth.md` (the review scope). It is
+amended by [decision 0303](0303-the-owner-s-named-corrections-are-applied-once-by-the-release-as-the-system.md):
+a closed list of the owner's corrections was applied once by a release, with no confirmation.
 
 | For | Read |
 |---|---|

@@ -7,7 +7,8 @@ from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
-from app.core.roles import Capability, can
+from app.core.roles import Capability
+from app.core.system_actor import permits
 from app.models import User
 from app.research.page_proposal_review import PageDecisionBody, PageScope
 from app.research.page_revalidation import PageOwners
@@ -105,7 +106,7 @@ async def _page_decided(
 
 
 async def _corrected(session: AsyncSession, decision: StagedDecision, reviewer: User) -> Applied:
-    if not can(reviewer, Capability.REVIEW_CONTRIBUTIONS):
+    if not permits(reviewer, Capability.REVIEW_CONTRIBUTIONS):
         raise NotYourQueue(NOT_AN_ADMIN)
     if decision.kind == SOURCES and decision.source is not None:
         owners = await correct_source(session, decision.id, decision.source, actor=reviewer)

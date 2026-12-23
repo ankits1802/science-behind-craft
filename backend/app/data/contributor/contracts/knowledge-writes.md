@@ -847,8 +847,10 @@ each named once by canonical URL: `{url, title, licence?, quotes [{text, locator
   a task that lists fewer ids than its count lets any fact through, a `DEAD_SOURCE` task the facts
   citing one of its sources).
 - **Checks**: the `QUOTES` and `SOURCE` gates of a fact, run on the fact's own statement with the new
-  sources (`candidate_gates.first_gates`). The duplicate and novelty gates do not run: the statement is
-  already held.
+  sources (`candidate_gates.first_gates`). A figure of the statement may be carried by a new quote or by a
+  quote the fact already holds that has not failed its check (decision 0303); each new quote is still found
+  word for word in its own source, and a figure no held or new quote carries refuses. The duplicate and
+  novelty gates do not run: the statement is already held.
 - **Passed**: each fetched page is kept (`keep_document`, a new page marked `CONTRIBUTION` with the
   proposer) and each quote becomes a `ClaimSource` with `quoteCheck PASS`, `checkedAt` now and `foundBy`
   the origin (`AGENT`), at once: the statement was reviewed when it was published and every quote is

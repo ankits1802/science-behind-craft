@@ -28,7 +28,12 @@ from .curation_claims import write_claims
 from .curation_import import BEHIND, IMPORTED, REFUSED, dossier_digest, write_pieces
 from .curation_overview import OverviewPieces, overview_pieces
 from .curation_sections import publish_dossier_sections
-from .curation_store import write_evidence, write_media_and_terms
+from .curation_store import (
+    drop_outlived_quotes,
+    rewritten_claims,
+    write_evidence,
+    write_media_and_terms,
+)
 from .curation_writes import stored_values, sync_rows
 from .monograph_generated_sections import SectionOwner
 from .source_identity import planned_aliases
@@ -128,8 +133,10 @@ async def import_category(
     plan = plan.with_sources(await planned_aliases(session, plan.part("sources")))
     marked = category_curated_claims(category.id)
     note = f"curation import {dossier.slug} v{dossier.version}"
+    rewritten = await rewritten_claims(session, plan.part("claims"))
     changed = {"claims": await write_claims(session, marked, plan.part("claims"), note)}
     changed |= await write_evidence(session, plan, marker=CuratedCategoryClaim)
+    changed["outlivedQuotes"] = await drop_outlived_quotes(session, rewritten)
     shown = {picture.media_ref_id for picture in previous.pictures} if previous else set()
     changed |= await write_media_and_terms(session, plan, previous_media=shown, marked=marked)
     await session.flush()

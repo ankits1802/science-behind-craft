@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
  "craftSlug": "Bidriware",
- "version": 2,
+ "version": 3,
  "curatedAt": "2026-12-23T14:58:00+00:00",
  "curator": "claude-code",
  "coverage": "FULL",
@@ -193,22 +193,6 @@
    "language": "en",
    "access": "ABSTRACT_ONLY",
    "reliability": "A",
-   "retrievedAt": "2026-11-18"
-  },
-  {
-   "id": "S06",
-   "kind": "BOOK_CHAPTER",
-   "title": "Bidri ware and its black patina",
-   "authors": [
-    "Susan La Niece"
-   ],
-   "publisher": "National Institute of Advanced Studies",
-   "year": 2015,
-   "url": "https://pennds.org/archaeobib/items/show/22389",
-   "archivedUrl": "https://web.archive.org/web/20241004233519id_/https://pennds.org/archaeobib/items/show/22389",
-   "language": "en",
-   "access": "ABSTRACT_ONLY",
-   "reliability": "B",
    "retrievedAt": "2026-11-18"
   },
   {
@@ -736,8 +720,8 @@
      "quote": "Bidri vessels have been manufactured in India from at least the 17th century until the present day"
     },
     {
-     "sourceId": "S06",
-     "locator": "line 1",
+     "sourceId": "S19",
+     "locator": "p. 185, abstract",
      "quote": "produced in India from the 17th century or earlier and which is still being made today"
     }
    ]
@@ -2758,8 +2742,8 @@
      "quote": "x-ray fluorescence (XRF) analysis and replication experiments have proved that the copper content of the alloy is critical for the patina formation"
     },
     {
-     "sourceId": "S06",
-     "locator": "line 1",
+     "sourceId": "S19",
+     "locator": "p. 185, abstract",
      "quote": "The patina is easy to produce in the laboratory on alloys of zinc with 2-10% copper, falling within the ε + η phase field of the binary copper-zinc equilibrium diagram, but it does not form on pure zinc or on brass"
     },
     {
@@ -2836,8 +2820,8 @@
    "text": "None of the commonly occurring zinc compounds is black, and La Niece wrote that no adequate explanation for the patina's colour had yet been published.",
    "quotes": [
     {
-     "sourceId": "S06",
-     "locator": "line 1",
+     "sourceId": "S19",
+     "locator": "p. 185, abstract",
      "quote": "None of the commonly occurring zinc compounds is black and no adequate explanation for the colour of the patina has yet been published."
     },
     {
@@ -2856,8 +2840,8 @@
    "text": "La Niece proposes that the patina looks matt black because its small, acicular particles absorb light, rather than because of additional components.",
    "quotes": [
     {
-     "sourceId": "S06",
-     "locator": "line 1",
+     "sourceId": "S19",
+     "locator": "p. 190",
      "quote": "it is now proposed that it is the ability of the patina particles, by reason of their small size and acicular form, to absorb light which gives the appearance of a matt black surface, rather than the existence of additional components within the patina."
     }
    ],

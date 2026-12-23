@@ -131,11 +131,12 @@ def statement_key(text: str) -> str:
     return quote_key(text).casefold().rstrip(" .")
 
 
-def quote_gate(statement: str, sources: Sequence[CitedSource]) -> GateOutcome:
+def quote_gate(statement: str, sources: Sequence[CitedSource], held: Sequence[str] = ()) -> GateOutcome:
     problems = [problem for source in sources for problem in _quote_problems(source)]
     quoted = [quote for source in sources for quote in source.quotes]
     dated = {figure for source in sources for figure in publication_figures(source.published)}
-    missing = [figure for figure in unsupported_figures(statement, quoted) if figure not in dated]
+    stated = unsupported_figures(statement, [*held, *quoted])
+    missing = [figure for figure in stated if figure not in dated]
     if missing:
         problems.append(f"{', '.join(missing)} in the statement appears in none of its quotes")
     if problems:
