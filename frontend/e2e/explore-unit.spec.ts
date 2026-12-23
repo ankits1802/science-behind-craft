@@ -15,6 +15,7 @@ import { keptDoor } from "@/components/explore/keptDoor";
 import { MAKING_SCRIPTS } from "@/components/making/scripts";
 import { publicLinks } from "@/components/nav/PublicNav";
 import { craftWays } from "@/lib/craftWays";
+import { REAL_CRAFTS } from "@/lib/real";
 import { EXPLORE_DOORS, presentDoors, withinExplore, type ExploreDoor } from "@/lib/exploreDoors";
 import { exploreView, leadIndex, type CoverRead } from "@/lib/exploreView";
 import { doorsInBuild } from "@/lib/server/exploreRoutes";
@@ -120,6 +121,7 @@ test("a craft page links each feature that serves the craft, whatever the case o
   expect([...new Set(ajrakh.map((way) => way.key))]).toEqual(["making", "science", "trails", "sounds"]);
   expect(ajrakh[0].href).toBe("/crafts/Kutch-Ajrakh/made");
   expect(craftWays("Nizamabad-Black-Pottery", all).map((way) => way.href)).toEqual(expect.arrayContaining(["/sounds#place-nizamabad", "/scans"]));
+  for (const craft of REAL_CRAFTS) expect(craftWays(craft.slug, all).map((way) => way.href), craft.slug).toContain(`/real/${craft.slug}`);
   expect(renderToStaticMarkup(createElement(CraftWaysList, { ways: ajrakh }))).toContain('href="/science/air-turns-the-dye-blue"');
   expect(renderToStaticMarkup(createElement(CraftWaysList, { ways: craftWays("No-Such-Craft", all) }))).toBe("");
 });
