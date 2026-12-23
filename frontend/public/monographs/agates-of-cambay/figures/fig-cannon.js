@@ -20,7 +20,7 @@ BP.figure('fig-cannon', function (fig, kit) {
   }
 
   var heads = Array.prototype.slice.call(fig.querySelectorAll('[data-head]'));
-  var words = { small: 'A small head opens the hole.', two: 'Two diamonds widen it.', twelve: 'Twelve in a circle cut the mouth to its full width.' };
+  var words = { small: 'A small head opens the hole.', two: 'Two diamonds widen it.', twelve: 'Twelve in a circle cut the widest ring.' };
   toolbar('head', function (at) {
     heads.forEach(function (head) { head.toggleAttribute('hidden', head.getAttribute('data-head') !== at); });
     kit.say(words[at]);

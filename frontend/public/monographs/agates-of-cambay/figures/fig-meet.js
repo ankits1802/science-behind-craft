@@ -30,10 +30,13 @@ BP.figure('fig-meet', function (fig, kit) {
     return hull(all);
   }
   function tube(from, to, offFrom, offTo, angle) { return hull(ring(from, offFrom, BORE / 2, angle).concat(ring(to, offTo, BORE / 2, angle))); }
-  var KINDS = [[0, 0, 0], [0, 4.6, 4.6], [0, 9, 0]];
+  function bands(angle) {
+    return [-0.82, -0.6, -0.52, -0.2, 0.04, 0.12, 0.42, 0.66, 0.74].map(function (t) { return 'M' + ring(t * LONG / 2, 0, WIDE / 2 * profile(t), angle).map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'; }).join('');
+  }
+  var KINDS = [[0, 0, 0], [4.6, 0, 0], [0, 9, 0]];
   function drawn(kind, angle) {
     var k = KINDS[kind], half = LONG / 2;
-    return { body: solid(angle), left: tube(-half, 0, k[0], k[0], angle), right: tube(half, kind === 2 ? -14 : 0, k[2], k[1], angle), mouth: hull(ring(half, k[2], BORE / 2, angle)), face: hull(ring(half, 0, WIDE / 2 * profile(1), angle)) };
+    return { body: solid(angle), bands: bands(angle), left: tube(-half, 0, k[0], k[0], angle), right: tube(half, kind === 2 ? -14 : 0, k[2], k[1], angle), mouth: hull(ring(half, k[2], BORE / 2, angle)), face: hull(ring(half, 0, WIDE / 2 * profile(1), angle)) };
   }
 
   var slider = fig.querySelector('input');
@@ -43,6 +46,7 @@ BP.figure('fig-meet', function (fig, kit) {
     beads.forEach(function (bead) {
       var now = drawn(Number(bead.getAttribute('data-kind')), angle);
       bead.querySelector('.gl-body').setAttribute('d', now.body);
+      bead.querySelector('.gl-bands').setAttribute('d', now.bands);
       bead.querySelector('.gl-face').setAttribute('d', now.face);
       bead.querySelector('.gl-mouth').setAttribute('d', now.mouth);
       var bores = bead.querySelectorAll('.gl-bore');
