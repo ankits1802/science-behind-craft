@@ -1,8 +1,8 @@
 .kv-exhibit {
   --exhibit-title: max(var(--text-h2), 5.2vmin);
-  --exhibit-said: max(var(--text-lede), 3.7vmin);
+  --exhibit-said: max(var(--text-lede), 3.55vmin);
   --exhibit-meta: max(var(--text-label), 1.9vmin);
-  --exhibit-bar: max(5.5rem, 8vmin);
+  --exhibit-bar: max(5rem, 7.2vmin);
   --exhibit-gap: max(var(--space-4), 2.4vmin);
   position: fixed;
   inset: 0;
