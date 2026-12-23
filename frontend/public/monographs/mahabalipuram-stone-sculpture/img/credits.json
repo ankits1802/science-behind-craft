@@ -31,20 +31,6 @@
       "retrieved": "2026-12-23",
       "changes": "a detail of a photograph shown on this page; resized"
     },
-    "thiruvalluvar-eyes": {
-      "files": [
-        "thiruvalluvar-eyes-500.jpg",
-        "thiruvalluvar-eyes-680.jpg"
-      ],
-      "shows": "The carved eyes and brows of the same statue, close",
-      "author": "Oleg Yunakov",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "a detail of a photograph shown on this page; resized"
-    },
     "sculptors-small-dark-pieces": {
       "files": [
         "sculptors-small-dark-pieces-500.jpg",
@@ -304,21 +290,6 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Unfinished_rock-cut_temple-WUS01950.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "resized"
-    },
-    "cave-hall-plain-pillars": {
-      "files": [
-        "cave-hall-plain-pillars-500.jpg",
-        "cave-hall-plain-pillars-960.jpg",
-        "cave-hall-plain-pillars-1600.jpg"
-      ],
-      "shows": "A cave hall at Mahabalipuram with plain pillars under a boulder",
-      "author": "Thamizhpparithi Maari",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dharmaraja_mandapam,_Mahabalipuram.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "resized"
@@ -1001,20 +972,6 @@
       "licence": "CC0",
       "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "source": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Descent_of_the_Ganges,_Mamallapuram_-_B2018.7.21_-_Yale_Center_for_British_Art.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-23",
-      "changes": "cropped to one elephant; resized"
-    },
-    "elephant-boeck": {
-      "files": [
-        "elephant-boeck-500.jpg",
-        "elephant-boeck-960.jpg"
-      ],
-      "shows": "The great elephant’s head and back in Kurt Boeck’s printed photograph",
-      "author": "Kurt Boeck",
-      "licence": "Public domain",
-      "licenceUrl": null,
-      "source": "https://commons.wikimedia.org/wiki/File:Kurt_boeck_indien_nepal_096B.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
       "changes": "cropped to one elephant; resized"
