@@ -13,6 +13,7 @@ BP.figure('fig-mast-chisel', function (fig, kit) {
     var level = TOP + (BOTTOM - TOP) * value / 100;
     var edge = TEETH.map(function (tooth, index) { return (index * 5) + '% ' + (level + tooth).toFixed(2) + '%'; });
     tint.style.clipPath = value >= 100 ? 'inset(100% 0 0 0)' : value <= 0 ? 'none' : 'polygon(' + edge.join(',') + ',100% 100%,0% 100%)';
+    tint.style.visibility = value >= 100 ? 'hidden' : 'visible';
     range.setAttribute('aria-valuetext', value >= 100 ? 'Beard, hair and robe struck pale' : value <= 0 ? 'Dark all over, before the chisel' : 'Struck pale for ' + Math.round(value) + ' per cent of the way down');
   }
   function stop() { cancelAnimationFrame(frame); frame = 0; }
