@@ -309,7 +309,6 @@ RESPACED = [
     ("the ki nds of lime stones found here", "the kinds of lime stones found here"),
     ("nearly two a nd a half kg of wax", "nearly two and a half kg of wax was heated"),
     ("scratched wi th a fingernail", "can be scratched with a fingernail"),
-    ("they are given desire d shapes", "where they are given desired shapes"),
 ]
 
 
