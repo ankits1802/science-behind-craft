@@ -17,6 +17,7 @@ from ..readers import sign_in_as
 from .stored_reads import AJRAKH, BAGRU, OUTLET, RECORDING, Asked, stored_reads
 
 SUMMARY = "/api/public/summary"
+SCIENCE_FACTS = f"/api/science/facts?id={uuid.UUID(int=41)}"
 PUBLIC_READS = (
     "/api/crafts/catalogue",
     f"/api/crafts/{AJRAKH}/page",
@@ -32,6 +33,7 @@ PUBLIC_READS = (
     f"/api/rivers/{OUTLET}",
     "/api/molecules/6293/conformer",
     "/api/terms/kut",
+    SCIENCE_FACTS,
     f"/api/crafts/{AJRAKH}/field-voices",
     f"/api/field-voices/recordings/{RECORDING}",
     SUMMARY,
@@ -45,6 +47,7 @@ CLAIM_READS = {
     f"/api/compare?crafts={AJRAKH}&crafts={BAGRU}": "craft_comparison",
     "/api/map/districts/449": "district_records",
     "/api/terms/kut": "term_lookup",
+    SCIENCE_FACTS: "science_facts",
 }
 READER_KEYS = ("email", "userId", "askedBy", "createdById", "ipHash", "passwordHash", "accessToken")
 SUMMARY_CACHE = "public, max-age=86400"

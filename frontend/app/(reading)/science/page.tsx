@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+import { connection } from "next/server";
+
+import { ScienceIndex } from "@/components/science/ScienceIndex";
+import { serverIdeas } from "@/lib/scienceViewServer";
+
+export const metadata: Metadata = {
+  title: "Science across crafts",
+  description: "One scientific idea at work in many crafts, each statement cited to its source."
+};
+
+export default async function SciencePage() {
+  await connection();
+  return <ScienceIndex ideas={await serverIdeas()} />;
+}

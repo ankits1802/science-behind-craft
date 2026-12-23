@@ -1,4 +1,16 @@
-export const READING_ROUTES = ["/crafts", "/categories", "/map", "/compare", "/data", "/voices", "/shared", "/scans"] as const;
+export const READING_ROUTES = [
+  "/crafts",
+  "/categories",
+  "/map",
+  "/compare",
+  "/data",
+  "/voices",
+  "/shared",
+  "/science",
+  "/sounds",
+  "/trails",
+  "/scans"
+] as const;
 
 export function isReadingRoute(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";

@@ -53,6 +53,7 @@ from app.api.routes import (
     review_queue,
     rivers,
     saved_explainers,
+    science,
     secrets,
     settings,
     shared,
@@ -127,6 +128,7 @@ api_router.include_router(page_proposal_reviews.router)
 api_router.include_router(review_queue.router)
 api_router.include_router(rivers.router)
 api_router.include_router(saved_explainers.router)
+api_router.include_router(science.router)
 api_router.include_router(secrets.router)
 api_router.include_router(settings.router)
 api_router.include_router(shared.router)

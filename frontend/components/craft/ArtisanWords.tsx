@@ -30,7 +30,7 @@ function English({ voice }: { voice: PageVoice }) {
   );
 }
 
-function VoiceItem({ voice }: { voice: PageVoice }) {
+export function VoiceItem({ voice }: { voice: PageVoice }) {
   return (
     <li className="min-w-0 border-b border-rule py-5" data-testid="field-voice" data-origin={voice.origin}>
       <figure className="grid max-w-measure gap-2">
