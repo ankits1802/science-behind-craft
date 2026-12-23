@@ -22,7 +22,7 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 - 1440 dark was not looked at, since the quick render does not make it. Every chapter was looked at whole at 1440 light, and at 360 in at least one theme; chapters 8 to 14 at 360 dark.
 - `toldTwice` is clear on this branch, and no sentence here repeats a fact cited in lane 1's sentences (compared with its worktree). Lane 3 could not be compared.
 - **How the facts were read.** Each was read whole with its quotes from `citations.json`, which was compared with the live page (487 facts, no difference in text or quote). Only five were also read one by one with `get_facts`.
-- **Cited sentences fall short of the targets:** 21, 27, 9, 14, 17, 39, 25 against 28, 50, 20, 34, 62, 80, 34. Every home fact of these chapters is told. Nothing was added to reach a count.
+- **Cited sentences fall short of the targets:** 21, 27, 9, 14, 17, 39, 25 against 28, 50, 20, 34, 62, 80, 34. Every home fact of these chapters is told; eleven more that the storyboard lists here as "also cites" are told in lane 1's figures. Nothing was added to reach a count.
 
 ## Forms that differ from the storyboard
 
@@ -34,7 +34,7 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 - `fig-ageing`: names marks, never causes.
 - `fig-polish`: a finder by what is wrong with the piece. The caption says that nobody we read tested a polish on the black.
 - `fig-map`: today's lines only; no open map of the border before 1956 was found, so there is no switch between years.
-- `fig-walls`: adds a section of crust, wall and moat on one height scale, and the spare picture `bidar-fort-ditch`. It does not say that the photographer's "Gunpowder Room" is one of the vaults.
+- `fig-walls`: adds a section of crust, wall and moat on one height scale, and the spare picture `bidar-fort-ditch`. The page's facts give the moat's depth and the wall's rock base, not that the ditch was cut, so its labels name only what is seen. It does not say that the photographer's "Gunpowder Room" is one of the vaults.
 - `fig-chevron`: lines on both photographs, on and off, not one slid over the other.
 - `fig-road`: ten tellings on four stops, no map. `fig-rain` and `fig-first-picture` are dropped, as settled.
 - `fig-old-baths`: the facts held do not list what is in the 1813 paste, so its one mark is hollow and explained.
@@ -54,6 +54,8 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 - **`img/credits.json`**: five entries added: `wire-meets-tile-detail`, `wire-coil-detail`, `salver-lost-silver-detail`, `madrasa-tower-tiles-detail`, `pandan-chevron-panel-detail`. Merge three ways.
 - **`chapters/data-credits.html`** (lane 1's file) needs one more line: KalaVigyan's district boundaries (version 791efb62cc30cf5d, 17 October 2026). External boundaries of India as depicted by Survey of India; district boundaries are indicative. https://kalavigyan.vercel.app/map. Used for `fig-map`.
 - **Lane 1, `fig-bath`, `fig-soil-lives`:** their flower is a generated rosette. The traced one (`#fig-vanish-m` in `09-bench.html`) would make the two flagships one tile.
+- **`bidar-fort-ditch`** was the spare for `fig-where-soil` in `pictures.md`; `fig-walls` has taken it.
+- **Town names on LACMA's pieces:** the town given to the salver and to the huqqa base in `fig-towns` is not in their `credits.json` entries. Check it against LACMA's record.
 - **Lane 3:** `fig-five-families` links to `fig-makers-count`, and `fig-vanish` to the price figure. Do not tell again: the working centres and their dates, the schools, the co-operatives' tools, the 1956 move to Hyderabad.
 - **Pictures no lane 1 or 2 chapter uses:** `covered-bowl-auckland` and its two other views, `madrasa-minaret-tiles`, `madrasa-wall-minaret`, `betel-box-marwar`. If lane 3 does not take them, delete them with their credits. `bidriware-stamp-1967`, the shops, the two makers and the kin pictures are lane 3's.
 - `vessel-lid-1851-vam` carries a thin dotted scan mark at its lower right edge, as the museum serves it.
@@ -66,3 +68,4 @@ Branch `craft-bdr-lane-2`, from the scaffold commit `bd55f930`.
 - `fig-schools` and the dated cards of `fig-exhibitions` are plain cards, the nearest here to a stock form.
 - The mould drawings are schematic; the sources give no shapes or sizes.
 - Chapter 12 leans on notes under its map, since the map can show only today's lines.
+- No 3D scan of a bidri piece is in these chapters.
