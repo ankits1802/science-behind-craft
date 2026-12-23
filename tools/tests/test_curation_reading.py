@@ -24,6 +24,9 @@ SNAPSHOT = "https://web.archive.org/web/20250101000000id_/https://example.org/te
 HELD_CAPTURE = "https://web.archive.org/web/20250101000000/https://example.org/test/resist"
 OTHER_CAPTURE = "https://web.archive.org/web/20230505000000/https://example.org/test/resist"
 OTHER_RAW = "https://web.archive.org/web/20230505000000id_/https://example.org/test/resist"
+OTHER_ADDRESS = "https://web.archive.org/web/20230505000000id_/https://example.org/test/moved"
+SAME = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+CHANGED = "765432ZYXWVUTSRQPONMLKJIHGFEDCBA"
 REGISTRY_PAGE = REPO / "backend" / "tests" / "fetcher" / "fixtures" / "registry-details.html"
 LAST_DOCUMENT_ROW = "| 4 | 9001 - Form GI-1 of the resist print - 15-10-2025 | 15-10-2025 | |"
 ARTICLE_LINES = [
@@ -120,7 +123,7 @@ def test_a_snapshot_url_is_read_directly_in_its_raw_form() -> None:
 
 def digests(held: str | None, other: str | None, *, served: str = OTHER_RAW) -> FakeHttp:
     def index(timestamp: str, digest: str | None) -> bytes:
-        rows = [["timestamp", "digest"], [timestamp, digest]] if digest else []
+        rows = [["timestamp", "digest"], [timestamp, digest]] if digest is not None else []
         return json.dumps(rows).encode()
 
     return FakeHttp(
@@ -133,7 +136,7 @@ def digests(held: str | None, other: str | None, *, served: str = OTHER_RAW) -> 
 
 
 def test_an_archive_address_is_read_from_another_capture_of_the_same_file() -> None:
-    http = digests("SAME", "SAME")
+    http = digests(SAME, SAME)
     reading = read_source(http, HELD_CAPTURE, archived_url=OTHER_CAPTURE)
     assert (reading.route, reading.url, reading.read_url) == ("ARCHIVE", HELD_CAPTURE, OTHER_RAW)
     assert ARTICLE_LINES[0] in reading.lines
@@ -143,10 +146,14 @@ def test_an_archive_address_is_read_from_another_capture_of_the_same_file() -> N
 @pytest.mark.parametrize(
     ("held", "other", "reason"),
     [
-        ("SAME", "CHANGED", "is another file: digest CHANGED, not SAME"),
-        ("SAME", None, f"gives no digest for this capture: {OTHER_CAPTURE}"),
-        (None, "SAME", f"gives no digest for this capture: {HELD_CAPTURE}"),
+        (SAME, CHANGED, f"is another file: digest {CHANGED}, not {SAME}"),
+        (SAME, None, f"gives no digest for this capture: {OTHER_CAPTURE}"),
+        (None, SAME, f"gives no digest for this capture: {HELD_CAPTURE}"),
         (None, None, "gives no digest for this capture"),
+        ("-", "-", "gives no digest for this capture"),
+        ("", "", "gives no digest for this capture"),
+        (SAME, "-", f"gives no digest for this capture: {OTHER_CAPTURE}"),
+        (SAME, "", f"gives no digest for this capture: {OTHER_CAPTURE}"),
     ],
 )
 def test_another_capture_is_refused_unread_unless_both_digests_are_known_and_equal(
@@ -159,17 +166,22 @@ def test_another_capture_is_refused_unread_unless_both_digests_are_known_and_equ
     assert OTHER_RAW not in http.asked
 
 
+def test_the_index_is_asked_only_for_captures_that_answered_with_a_page() -> None:
+    assert "filter=statuscode%3A200" in capture_digest_query(HELD_CAPTURE)
+
+
 def test_an_archive_address_that_names_itself_as_its_copy_is_read_directly() -> None:
     http = FakeHttp({SNAPSHOT: fetched(SNAPSHOT, article(), "text/html")})
     assert read_source(http, HELD_CAPTURE, archived_url=SNAPSHOT).read_url == SNAPSHOT
     assert http.asked == [SNAPSHOT]
 
 
-def test_another_capture_is_refused_when_the_archive_serves_a_third_one() -> None:
-    http = digests("SAME", "SAME", served=SNAPSHOT)
+@pytest.mark.parametrize("served", [SNAPSHOT, OTHER_ADDRESS])
+def test_another_capture_is_refused_when_the_archive_serves_a_third_one(served: str) -> None:
+    http = digests(SAME, SAME, served=served)
     with pytest.raises(ReadFailed) as failure:
         read_source(http, HELD_CAPTURE, archived_url=OTHER_CAPTURE)
-    assert failure.value.reasons == [f"archive: the Wayback Machine served another capture: {SNAPSHOT}"]
+    assert failure.value.reasons == [f"archive: the Wayback Machine served another capture: {served}"]
 
 
 def test_fetch_output_numbers_every_line() -> None:

@@ -20,6 +20,7 @@ CDX_URL = "https://web.archive.org/cdx/search/cdx"
 SNAPSHOT = re.compile(
     r"^https?://web\.archive\.org/web/(?P<timestamp>\d{4,14})(?:[a-z]{2}_)?/(?P<original>https?://.+)$"
 )
+DIGEST = re.compile(r"[A-Z2-7]{32}")
 
 
 def latest_snapshot_query(url: str) -> str:
@@ -54,7 +55,14 @@ def raw_snapshot_url(url: str) -> str:
 
 def capture_digest_query(snapshot: str) -> str:
     timestamp, original = _capture(snapshot)
-    query = {"url": original, "output": "json", "fl": "timestamp,digest", "from": timestamp, "to": timestamp}
+    query = {
+        "url": original,
+        "output": "json",
+        "fl": "timestamp,digest",
+        "filter": "statuscode:200",
+        "from": timestamp,
+        "to": timestamp,
+    }
     return f"{CDX_URL}?{urlencode(query)}"
 
 
@@ -66,13 +74,14 @@ def capture_digest(cdx_body: str, snapshot: str) -> str | None:
         return None
     header, *captures = rows
     at, digest = header.index("timestamp"), header.index("digest")
-    found = {str(row[digest]) for row in captures if str(row[at]) == timestamp and row[digest]}
-    return found.pop() if len(found) == 1 else None
+    found = {str(row[digest]) for row in captures if str(row[at]) == timestamp}
+    known = found.pop() if len(found) == 1 else ""
+    return known if DIGEST.fullmatch(known) else None
 
 
 def same_capture(first: str, second: str) -> bool:
     captures = (SNAPSHOT.match(first), SNAPSHOT.match(second))
-    return all(captures) and _capture(first)[0] == _capture(second)[0]
+    return all(captures) and _capture(first) == _capture(second)
 
 
 def _capture(snapshot: str) -> tuple[str, str]:

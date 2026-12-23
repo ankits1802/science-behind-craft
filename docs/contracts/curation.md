@@ -116,7 +116,7 @@ below). The rules on this page apply to every dossier, exported or written by ha
 | `title`, `authors[]`, `publisher`, `year` | as the source states them, never guessed; `year` 1000 to 2100 or absent |
 | `url` | https, the canonical page: no tracking parameters (`utm_*`, `fbclid`, `gclid`, ...), not a search result or redirect page |
 | `doi` | when there is one (`research/evidence.DOI_PATTERN`) |
-| `archivedUrl` | a Wayback Machine snapshot (`https://web.archive.org/web/<timestamp>[id_]/<url>`) when the live page blocks automated reading; `fetch.py` prints it |
+| `archivedUrl` | a Wayback Machine snapshot (`https://web.archive.org/web/<timestamp>[id_]/<url>`) when the live page blocks automated reading; `fetch.py` prints it. Beside a `url` that is itself a capture, another capture of the same file (see Reading and matching) |
 | `language` | ISO 639 code (`en`, `gu`, `hi`, ...); Indian-language sources are allowed (decision D4) |
 | `licence` | as the source states it |
 | `access` | `OPEN`, `ABSTRACT_ONLY` or `RESTRICTED`; restricted sources are cited from their open abstract only |
@@ -443,8 +443,8 @@ already meets every item; the checker catches some, the critic the rest.
   index), is read in its raw form (`<timestamp>id_`).
 - When a source's `url` is itself a Wayback Machine capture, that capture is read. With an
   `archivedUrl` naming another capture, that one is read instead, only when the CDX index gives both
-  captures the same digest (one file, byte for byte) and the archive serves the capture asked for. A
-  digest that differs or is not given refuses the source (`reading._read_same_file`).
+  captures, each answered with status 200, the same digest (one file, byte for byte) and the archive serves the capture asked for. A
+  digest that differs, is empty or is `-` refuses the source (`reading._read_same_file`).
 - HTML tables, read by the fetcher's extraction itself (`app.fetcher.table_rows`, decision 0273,
   which moved them there from `tools/curation/tables.py` so the live gate and the nightly upkeep
   read the same text): trafilatura keeps some tables and drops others (the GI registry's
