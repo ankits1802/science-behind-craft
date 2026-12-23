@@ -31,7 +31,7 @@ function Copies({ view }: { view: RealView }) {
             <Said claim={pair.hand} />
           </div>
           <div className="grid content-start gap-1">
-            <h3 className="kicker">The copy</h3>
+            <h3 className="kicker">{pair.other}</h3>
             <Said claim={pair.copy} />
           </div>
         </div>
@@ -58,6 +58,7 @@ function ShopList({ view }: { view: RealView }) {
           </li>
         ))}
       </ul>
+      {view.limit ? <p className="hidden font-ui text-label text-ink-2 print:block">{view.limit.text}</p> : null}
       <p className="font-ui text-label text-ink-2">A mark shows how something was done. It does not by itself prove who made a piece, or where.</p>
     </section>
   );

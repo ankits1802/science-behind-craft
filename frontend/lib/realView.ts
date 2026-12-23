@@ -22,7 +22,7 @@ export const realPageShape: Shape<RealPageRead> = object<RealPageRead>({
 });
 
 export type RealMarkView = { title: string; claims: RealClaim[]; area: Area; pin: Point; end: Point };
-export type RealPairView = { hand: RealClaim; copy: RealClaim };
+export type RealPairView = { hand: RealClaim; copy: RealClaim; other: string };
 export type RealCheckView = { text: string; claim: RealClaim; sources: string[] };
 export type RealView = {
   slug: string;
@@ -60,7 +60,7 @@ export function realView(craft: RealCraft, page: RealPageRead | null): RealView 
   const copies = craft.copies.flatMap((pair) => {
     const hand = claims.get(pair.hand);
     const copy = claims.get(pair.copy);
-    return hand && copy ? [{ hand: take(pair.hand)!, copy: take(pair.copy)! }] : [];
+    return hand && copy ? [{ hand: take(pair.hand)!, copy: take(pair.copy)!, other: pair.other }] : [];
   });
   const titles = new Map(page.sources.map((source) => [source.id, source.title]));
   const checked = ({ text: said, fact }: { text: string; fact: string }): RealCheckView[] => {

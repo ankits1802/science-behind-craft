@@ -65,7 +65,7 @@ for (const width of WIDTHS) {
         for (let number = 1; number <= craft.marks.length; number += 1) {
           await stage.locator(`label.kv-real-pin[for="real-mark-${number}"]`).click();
           await expect(page.locator(`#real-mark-${number}`)).toBeChecked();
-          await expect(stage.locator("label.kv-real-pin:visible")).toHaveCount(1);
+          await expect(stage.locator("g[data-mark]:visible")).toHaveAttribute("data-mark", String(number));
           await stage.screenshot({ path: test.info().outputPath(`${name}-mark-${number}.png`) });
         }
         expect.soft(errors, "errors the page threw").toEqual([]);
@@ -80,16 +80,16 @@ test("a mark is chosen from the keyboard", async ({ browser }) => {
   await page.locator("#real-mark-0").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.locator("#real-mark-1")).toBeChecked();
-  await expect(page.getByTestId("real-stage").locator("label.kv-real-pin:visible")).toHaveText("1");
+  await expect(page.getByTestId("real-stage").locator("g[data-mark]:visible")).toHaveAttribute("data-mark", "1");
   await page.context().close();
 });
 
 test("the marks are drawn and chosen without script", async ({ browser }) => {
   const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, realHref(REAL_CRAFTS[0].slug));
-  const pins = page.getByTestId("real-stage").locator("label.kv-real-pin:visible");
-  await expect(pins).toHaveCount(REAL_CRAFTS[0].marks.length);
+  const drawn = page.getByTestId("real-stage").locator("g[data-mark]:visible");
+  await expect(drawn).toHaveCount(REAL_CRAFTS[0].marks.length);
   await page.locator("#real-mark-2").check();
-  await expect(pins).toHaveText("2");
+  await expect(drawn).toHaveAttribute("data-mark", "2");
   await picturesDrawn(page);
   await noSidewaysScroll(page);
   await whole(page, "real-no-script");
@@ -104,6 +104,7 @@ test("each shop list prints alone on one page", async ({ browser }) => {
     await page.emulateMedia({ media: "print" });
     await expect(page.getByTestId("real-shop")).toBeVisible();
     await expect(page.getByTestId("real-stage")).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1 })).toBeHidden();
     const pdf = await page.pdf({ format: "A4", path: test.info().outputPath(`real-${craft.slug}-shop.pdf`) });
     expect.soft(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g), `pages printed for ${craft.slug}`).toHaveLength(1);
     await whole(page, `real-${craft.slug}-print`);

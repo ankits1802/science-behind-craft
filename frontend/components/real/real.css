@@ -136,32 +136,52 @@
     font-weight: 600;
   }
 
-  .kv-real-marked:has(#real-mark-1:checked) [data-mark]:not([data-mark="1"]) {
+  .kv-real-marked:has(#real-mark-1:checked) g[data-mark]:not([data-mark="1"]) {
     display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-1:checked) [data-mark]:not([data-mark="1"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
   }
 
   .kv-real-marked:has(#real-mark-1:checked) [data-entry="1"] {
     border-block-start: 2px solid var(--indigo);
   }
 
-  .kv-real-marked:has(#real-mark-2:checked) [data-mark]:not([data-mark="2"]) {
+  .kv-real-marked:has(#real-mark-2:checked) g[data-mark]:not([data-mark="2"]) {
     display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-2:checked) [data-mark]:not([data-mark="2"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
   }
 
   .kv-real-marked:has(#real-mark-2:checked) [data-entry="2"] {
     border-block-start: 2px solid var(--indigo);
   }
 
-  .kv-real-marked:has(#real-mark-3:checked) [data-mark]:not([data-mark="3"]) {
+  .kv-real-marked:has(#real-mark-3:checked) g[data-mark]:not([data-mark="3"]) {
     display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-3:checked) [data-mark]:not([data-mark="3"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
   }
 
   .kv-real-marked:has(#real-mark-3:checked) [data-entry="3"] {
     border-block-start: 2px solid var(--indigo);
   }
 
-  .kv-real-marked:has(#real-mark-4:checked) [data-mark]:not([data-mark="4"]) {
+  .kv-real-marked:has(#real-mark-4:checked) g[data-mark]:not([data-mark="4"]) {
     display: none;
+  }
+
+  .kv-real-marked:has(#real-mark-4:checked) [data-mark]:not([data-mark="4"]) .kv-real-pin {
+    background-color: var(--scrim-deep);
+    color: var(--photo-ink-1);
   }
 
   .kv-real-marked:has(#real-mark-4:checked) [data-entry="4"] {
@@ -199,7 +219,7 @@
 
   @media print {
     .kv-real-page > :not(.kv-real-shop) {
-      display: none;
+      display: none !important;
     }
 
     .kv-real-page {

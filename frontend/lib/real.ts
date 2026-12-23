@@ -2,7 +2,7 @@ export type Area = readonly [x: number, y: number, w: number, h: number];
 export type Point = readonly [x: number, y: number];
 
 export type RealMark = { title: string; facts: readonly string[]; area: Area; pin: Point };
-export type RealPair = { hand: string; copy: string };
+export type RealPair = { hand: string; copy: string; other: string };
 export type RealCheck = { text: string; fact: string };
 export type RealCraft = {
   slug: string;
@@ -30,7 +30,7 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
         title: "Gathered, puckered cloth",
         facts: ["552a8945-3901-5532-90a3-2575ccb06547"],
         area: [0.22, 0.42, 0.09, 0.32],
-        pin: [0.2, 0.9]
+        pin: [0.27, 0.14]
       },
       {
         title: "The shape, size and spacing of the dots",
@@ -39,10 +39,7 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
         pin: [0.83, 0.9]
       }
     ],
-    copies: [
-      { hand: "2b20f8e5-1e1c-5706-951e-6bcb0e6f7c04", copy: "fb02140c-47c7-59ec-80d2-ff5238d8b247" },
-      { hand: "552a8945-3901-5532-90a3-2575ccb06547", copy: "37c25162-1535-506a-a70c-39c9a608f065" }
-    ],
+    copies: [{ hand: "2b20f8e5-1e1c-5706-951e-6bcb0e6f7c04", copy: "37c25162-1535-506a-a70c-39c9a608f065", other: "An old copy" }],
     limit: { text: "Dots alone may not settle it: cloths of this kind appear to have been imitated with printing blocks.", fact: "37c25162-1535-506a-a70c-39c9a608f065" },
     shop: [
       { text: "Look for knots still tied: bandhani is often sold that way.", fact: "2b20f8e5-1e1c-5706-951e-6bcb0e6f7c04" },
@@ -56,25 +53,26 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
     photo: { id: "9c2a61d0-f756-5873-b574-61e74e228cb7", width: 1920, height: 3413, caption: "A blue pottery pilgrim flask with an elephant and a crocodile, in the Albert Hall Museum, Jaipur." },
     marks: [
       {
-        title: "Lines and leaves painted by brush",
-        facts: ["f19bf9d1-3fe7-5cef-92c4-8c45472db0cd", "3fe08915-d921-5325-bcea-77632f137580"],
+        title: "Leaves painted by hand",
+        facts: ["f19bf9d1-3fe7-5cef-92c4-8c45472db0cd"],
         area: [0.6, 0.43, 0.17, 0.14],
         pin: [0.89, 0.25]
+      },
+      {
+        title: "Outlines drawn with a brush",
+        facts: ["3fe08915-d921-5325-bcea-77632f137580"],
+        area: [0.14, 0.38, 0.14, 0.14],
+        pin: [0.09, 0.22]
       },
       {
         title: "A rough foot",
         facts: ["ff3d99bf-7b64-4a56-991d-d1305dfd38f8"],
         area: [0.29, 0.785, 0.47, 0.055],
         pin: [0.1, 0.74]
-      },
-      {
-        title: "A shine that is less glossy",
-        facts: ["506c290a-4d67-56ed-9dad-515c938ff221"],
-        area: [0.71, 0.36, 0.15, 0.13],
-        pin: [0.91, 0.64]
       }
     ],
-    copies: [{ hand: "ff3d99bf-7b64-4a56-991d-d1305dfd38f8", copy: "cf8c0a96-641e-4959-867b-66cd5bdb02e3" }],
+    copies: [{ hand: "ff3d99bf-7b64-4a56-991d-d1305dfd38f8", copy: "cf8c0a96-641e-4959-867b-66cd5bdb02e3", other: "The fake" }],
+    limit: { text: "Fakes are described as often of cheaper ceramic or clay, not always. A rough base alone does not settle it.", fact: "cf8c0a96-641e-4959-867b-66cd5bdb02e3" },
     shop: [
       { text: "Turn it over and feel the base for roughness.", fact: "ff3d99bf-7b64-4a56-991d-d1305dfd38f8" },
       { text: "Lift it: the ware is described as quite light.", fact: "506c290a-4d67-56ed-9dad-515c938ff221" },
@@ -94,7 +92,7 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
       },
       {
         title: "An even black ground",
-        facts: ["c96ffd62-cf88-505f-8056-e4620dd021a0", "d84f758a-6823-433e-8679-998c0b6b436d"],
+        facts: ["359e19ef-21d5-4f59-91eb-b45013af4059", "d84f758a-6823-433e-8679-998c0b6b436d", "c96ffd62-cf88-505f-8056-e4620dd021a0"],
         area: [0.52, 0.47, 0.09, 0.2],
         pin: [0.91, 0.36]
       },
@@ -105,8 +103,8 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
         pin: [0.12, 0.93]
       }
     ],
-    copies: [{ hand: "1bbc056a-390f-5467-8d1b-cdfa1a4e33cd", copy: "d5f95c25-4057-4802-be13-153d83b4c3d5" }],
-    limit: { text: "A maker says the difference in a screen-printed piece is conspicuous to the eye, and that buyers are told of it at the sale. Ask.", fact: "0e281d0a-4263-4ca3-a213-6f71a85ec197" },
+    copies: [{ hand: "1bbc056a-390f-5467-8d1b-cdfa1a4e33cd", copy: "d5f95c25-4057-4802-be13-153d83b4c3d5", other: "Screen printing" }],
+    limit: { text: "Sharp cuts and an even black speak of workmanship. They do not by themselves show who made a piece.", fact: "359e19ef-21d5-4f59-91eb-b45013af4059" },
     shop: [
       { text: "Ask whether the silver is inlaid or screen printed.", fact: "d5f95c25-4057-4802-be13-153d83b4c3d5" },
       { text: "Look for sharp cuts, flush silver and an even black.", fact: "359e19ef-21d5-4f59-91eb-b45013af4059" },
@@ -170,6 +168,7 @@ export const REAL_CRAFTS: readonly RealCraft[] = [
       }
     ],
     copies: [],
+    limit: { text: "Tight joins speak of fine work. They do not by themselves show that a piece was inlaid by hand.", fact: "135aa2f9-3f88-558a-8fa2-c55679294bff" },
     shop: [
       { text: "Feel it: real marble is heavy and cool to the touch.", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" },
       { text: "Look from the side for thin stone pieces set into cavities.", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" },
