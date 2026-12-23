@@ -114,7 +114,7 @@ for (const width of WIDTHS) {
       const { page, errors } = await visit(browser, contextOptions(width, "light"), scienceHref(idea.slug));
       const change = page.getByTestId("science-change").first();
       const plate = change.locator(".kv-change-plate").first();
-      expect.soft(await plate.evaluate((node) => node.getBoundingClientRect().top < window.innerHeight - 80), `${idea.slug} opens in the first screen`).toBe(true);
+      expect.soft(await plate.evaluate((node) => node.getBoundingClientRect().top < window.innerHeight - 140), `${idea.slug} opens in the first screen`).toBe(true);
       await page.screenshot({ path: test.info().outputPath(`science-first-${idea.slug}-${width.key}.png`) });
       const first = change.getByRole("group").getByRole("button").first();
       await first.press("Enter");

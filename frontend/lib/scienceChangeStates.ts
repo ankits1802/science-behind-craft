@@ -9,13 +9,12 @@ const still = (craft: string, name: string, width: number, height: number, alt: 
 
 const CLOTH = "var(--dye-cloth)";
 const HARDA = "var(--dye-harda)";
-const HARDA_PALE = "color-mix(in srgb, var(--dye-harda-dry) 55%, var(--dye-cloth))";
+const HARDA_DRY = "var(--dye-harda-dry)";
 const MADDER = "var(--dye-madder)";
 const KUT = "var(--dye-kut)";
-const BLACK = "color-mix(in srgb, var(--dye-kut) 60%, black)";
 const LEUCO = "var(--dye-leuco)";
-const PALE_BLUE = "color-mix(in srgb, var(--dip-1) 45%, var(--dye-cloth))";
-const DARK_BLUE = "var(--dip-3)";
+const FIRST_DIP = "var(--dip-1)";
+const LATER_DIP = "var(--dip-3)";
 const INDIGO = "var(--dye-indigo)";
 
 const AJRAKH: ChangePicture = {
@@ -33,6 +32,7 @@ export const HEAT: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Blue-Pottery-Of-Jaipur",
+        note: "The oxide in a museum dish, and a finished coaster.",
         states: [
           {
             step: 0,
@@ -103,9 +103,9 @@ export const AIR: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Dabu-Hand-Block-Printing",
-        note: "One print, photographed after each dip.",
+        note: "Two photographs of the same print.",
         states: [
-          { step: 0, label: "One blue", claim: "8718b8f3-d1d3-5a12-adbb-11b82931ab90", words: "dyed again to intensify the blue", picture: dabu("dabu-first-dip", 1303, "Leaf-printed cloth, one even blue after its first dip") },
+          { step: 0, label: "One blue, the mud still on", claim: "8718b8f3-d1d3-5a12-adbb-11b82931ab90", words: "dyed again to intensify the blue", picture: dabu("dabu-first-dip", 1303, "Leaf-printed cloth, blue after its first dip, the mud leaves still on it") },
           { step: 1, label: "Two blues: resist kept the first", claim: "8718b8f3-d1d3-5a12-adbb-11b82931ab90", words: "another layer of resist", picture: dabu("dabu-second-dip-washed", 525, "Lighter blue leaves and diamonds on a darker blue cloth") }
         ]
       },
@@ -113,8 +113,8 @@ export const AIR: readonly IdeaChange[] = [
         craft: "Bagru-Hand-Block-Print",
         note: "Drawing.",
         states: [
-          { step: 0, label: "Pale sky blue", claim: "07d5f632-a10c-5b24-9104-be86f63d0b98", words: "a pale sky blue shade", drawing: { kind: "cloth", ground: PALE_BLUE, marks: [], hung: true } },
-          { step: 1, label: "Darker blue", claim: "07d5f632-a10c-5b24-9104-be86f63d0b98", words: "darker indigo blue", drawing: { kind: "cloth", ground: DARK_BLUE, marks: [], hung: true } }
+          { step: 0, label: "Pale sky blue", claim: "07d5f632-a10c-5b24-9104-be86f63d0b98", words: "a pale sky blue shade", drawing: { kind: "cloth", ground: FIRST_DIP, marks: [], hung: true } },
+          { step: 1, label: "Darker blue", claim: "07d5f632-a10c-5b24-9104-be86f63d0b98", words: "darker indigo blue", drawing: { kind: "cloth", ground: LATER_DIP, marks: [], hung: true } }
         ]
       }
     ]
@@ -128,23 +128,23 @@ export const MORDANT: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Bagru-Hand-Block-Print",
-        note: "Drawing. Flowers are printed with alum, stars with iron.",
+        note: "Drawing. Flowers are printed with alum, stars with iron; dashes mark where the paste went on, not its colour.",
         states: [
           { step: 0, label: "Two mordants, no dye yet", claim: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81", words: "the two mordants", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "unseen" }, { motif: "star", style: "unseen" }] } },
-          { step: 1, label: "Red from alum, black from iron", claim: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81", words: "red (with alum ) and black (with ferrous)", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: BLACK }] } }
+          { step: 1, label: "Red from alum, black from iron", claim: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81", words: "red (with alum ) and black (with ferrous)", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: KUT }] } }
         ]
       },
       {
         craft: "Bagh-Prints-Of-Madhya-Pradesh",
-        note: "Drawing. Paisleys are printed with alum, stars with iron rust.",
+        note: "Drawing. Paisleys are printed with alum, stars with iron rust; dashes mark where each went on.",
         states: [
           { step: 0, label: "Alum is colourless", claim: "6b0e39c7-3a1e-5bff-9966-c11826f26c3b", words: "Alum is colourless", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }, { motif: "star", style: "unseen" }] } },
-          { step: 1, label: "Bright red and bright black", claim: "2e2b3372-3842-56da-b4eb-378e2f0ef6bd", words: "a bright black colour and with the alum solution to give a bright red", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: BLACK }] } }
+          { step: 1, label: "Bright red and bright black", claim: "2e2b3372-3842-56da-b4eb-378e2f0ef6bd", words: "a bright black colour and with the alum solution to give a bright red", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "solid", colour: MADDER }, { motif: "star", style: "solid", colour: KUT }] } }
         ]
       },
       {
         craft: "Machilipatnam-Kalamkari",
-        note: "Drawing. Alum in babul gum, and no iron.",
+        note: "Drawing. Alum in babul gum, and no iron; dashes mark where the paste went on, not its colour.",
         states: [
           { step: 0, label: "Alum in gum", claim: "278fbf07-3721-50c9-95e1-8eae1778e016", words: "A decoction of alum", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }, { motif: "flower", style: "unseen" }] } },
           { step: 1, label: "Firm red", claim: "278fbf07-3721-50c9-95e1-8eae1778e016", words: "firm red colour", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "solid", colour: MADDER }, { motif: "flower", style: "solid", colour: MADDER }] } }
@@ -172,7 +172,7 @@ export const IRON: readonly IdeaChange[] = [
         note: "Drawing.",
         states: [
           { step: 0, label: "Treated with harda", claim: "b135b1a6-fa18-5f34-b5ab-1863721c079b", words: "harda treated fabric", drawing: { kind: "cloth", ground: HARDA, marks: [] } },
-          { step: 1, label: "Black, once the air reaches it", claim: "b135b1a6-fa18-5f34-b5ab-1863721c079b", words: "turns black on getting exposure to the air", drawing: { kind: "cloth", ground: HARDA, marks: [{ motif: "flower", style: "solid", colour: BLACK }] } }
+          { step: 1, label: "Black, once the air reaches it", claim: "b135b1a6-fa18-5f34-b5ab-1863721c079b", words: "turns black on getting exposure to the air", drawing: { kind: "cloth", ground: HARDA, marks: [{ motif: "flower", style: "solid", colour: KUT }] } }
         ]
       }
     ]
@@ -183,10 +183,10 @@ export const IRON: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Machilipatnam-Kalamkari",
-        note: "Drawing. The same iron liquid is printed on both.",
+        note: "Drawing. The same iron liquid is printed on both; dashes mark where it went on.",
         states: [
           { step: 0, label: "The black does not take", claim: "5562efad-db82-5737-ab60-f91f14490f96", words: "the black colouring does not take effect", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "paisley", style: "unseen" }] } },
-          { step: 1, label: "Permanent black", claim: "5562efad-db82-5737-ab60-f91f14490f96", words: "a permanent black colour results", drawing: { kind: "cloth", ground: HARDA_PALE, marks: [{ motif: "paisley", style: "solid", colour: BLACK }] } }
+          { step: 1, label: "Permanent black", claim: "5562efad-db82-5737-ab60-f91f14490f96", words: "a permanent black colour results", drawing: { kind: "cloth", ground: HARDA_DRY, marks: [{ motif: "paisley", style: "solid", colour: KUT }] } }
         ]
       }
     ]
@@ -200,7 +200,7 @@ export const RESIST: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Dabu-Hand-Block-Printing",
-        note: "One print, photographed at three steps.",
+        note: "The same print at three steps.",
         states: [
           { step: 0, label: "Mud printed on the cloth", claim: "0013afaa-c9e1-58c2-8380-5547f1c323e2", words: "the clay-rich mud", picture: dabu("dabu-mud-on-white", 1120, "White cloth printed with flowers and leaves in dark mud") },
           { step: 1, label: "Dipped, the mud still on", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "dipped into dye", picture: dabu("dabu-dipped", 1133, "The cloth dark after its dip, the mud flowers dull on it") },
@@ -212,8 +212,7 @@ export const RESIST: readonly IdeaChange[] = [
         note: "Drawing. Paste of lime and gum.",
         states: [
           { step: 0, label: "Outlines in lime paste", claim: "efaa0585-7a92-59fe-b6fa-fc7f8969d520", words: "a resist paste containing lime and tree gum", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "star", style: "line", colour: "var(--dye-lime-edge)" }] } },
-          { step: 1, label: "Paste keeps the indigo off", claim: "a240ab02-a997-5cbf-af61-e6d70e5cfb18", words: "preventing indigo from staining the cloth beneath", drawing: { kind: "cloth", ground: INDIGO, marks: [{ motif: "star", style: "line", colour: "var(--dye-lime-edge)" }] } },
-          { step: 2, label: "White outlines", claim: "efaa0585-7a92-59fe-b6fa-fc7f8969d520", words: "Outlines of the design, where white is required", drawing: { kind: "cloth", ground: DARK_BLUE, marks: [{ motif: "star", style: "line", colour: CLOTH }] } }
+          { step: 2, label: "White outlines", claim: "efaa0585-7a92-59fe-b6fa-fc7f8969d520", words: "Outlines of the design, where white is required", drawing: { kind: "cloth", ground: LATER_DIP, marks: [{ motif: "star", style: "line", colour: CLOTH }] } }
         ]
       },
       {
@@ -258,7 +257,7 @@ export const RUBBING: readonly IdeaChange[] = [
       },
       {
         craft: "Nizamabad-Black-Pottery",
-        note: "Before the firing that turns them black.",
+        note: "The brown is the slip they were dipped in; the shine is the oil. Both are before the firing.",
         states: [
           { step: 0, label: "Turned on the wheel", claim: "a7fab460-f316-56d3-a1fc-7ed211f90c39", words: "turned on the wheel", picture: still("nizamabad-black-pottery", "workshop-film-turned-pots-close-500", 500, 500, "Small turned pots, dull grey-brown") },
           { step: 1, label: "Shinier, with mustard oil", claim: "33ca3bf8-8ab3-5488-a5b7-dc08e3f99652", words: "rubbed on it to make it shinier", picture: still("nizamabad-black-pottery", "workshop-film-slipped-pots-set-out-500", 360, 480, "Brown oiled bottles and cups with a soft shine") }
@@ -289,39 +288,6 @@ export const CASTING: readonly IdeaChange[] = [
           { step: 0, label: "Alloy sealed in the cup", claim: "8d54edd7-8170-5e19-aa33-b3941d030c54", words: "fills the cup with fragments of the alloy", drawing: { kind: "mirror-mould", stage: "before" } },
           { step: 1, label: "Tipped over: metal fills the gap", claim: "870094da-5060-52b2-abeb-d58bd313a9b2", words: "tipped over so that it flows into the gap", drawing: { kind: "mirror-mould", stage: "pour" } },
           { step: 2, label: "A disc 3 mm thick", claim: "9fca79cb-8843-5945-be07-5da9920667d5", words: "a thin 3 mm oval metal blank", drawing: { kind: "mirror-mould", stage: "out" } }
-        ]
-      }
-    ]
-  }
-];
-
-export const SUN: readonly IdeaChange[] = [
-  {
-    title: "Lay the cloth in dung and sun",
-    steps: ["Before", "Bleached"],
-    lanes: [
-      {
-        craft: "Sanganeri-Hand-Block-Printing",
-        note: "Drawing. Only the ground changes.",
-        states: [
-          { step: 0, label: "Dye has yellowed the ground", claim: "997943d7-eea6-5612-996d-d2d9b16f0f6b", words: "yellow", drawing: { kind: "cloth", ground: "var(--dye-harda-dry)", marks: [{ motif: "flower", style: "solid", colour: MADDER }] } },
-          { step: 1, label: "White again", claim: "11e5687f-49ac-513d-be1d-7233d71b3396", words: "making it look white again", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "flower", style: "solid", colour: MADDER }] } }
-        ]
-      },
-      {
-        craft: "Kutch-Ajrakh",
-        note: "Drawing. Specks are the camel dung.",
-        states: [
-          { step: 0, label: "Soaked in camel dung", claim: "983f9623-a226-5562-8ca4-c7e6dc6ad738", words: "soaked in a solution of camel dung", drawing: { kind: "cloth", ground: CLOTH, sprinkled: true, marks: [{ motif: "star", style: "solid", colour: MADDER }] } },
-          { step: 1, label: "Whites bleached in three days or more", claim: "983f9623-a226-5562-8ca4-c7e6dc6ad738", words: "at least three days", drawing: { kind: "cloth", ground: CLOTH, marks: [{ motif: "star", style: "solid", colour: MADDER }] } }
-        ]
-      },
-      {
-        craft: "Machilipatnam-Kalamkari",
-        note: "Drawing. Specks are the dung; the cloth has no print yet.",
-        states: [
-          { step: 0, label: "Soaked in goat or buffalo dung", claim: "f06149e5-b456-53a4-9b73-45def13cc4d8", words: "a goat or buffalo dung solution", drawing: { kind: "cloth", ground: CLOTH, sprinkled: true, marks: [] } },
-          { step: 1, label: "White in 4 to 5 days", claim: "f06149e5-b456-53a4-9b73-45def13cc4d8", words: "4-5 days for getting the cloth white", drawing: { kind: "cloth", ground: CLOTH, marks: [] } }
         ]
       }
     ]

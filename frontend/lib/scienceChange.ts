@@ -7,7 +7,7 @@ export type MarkMotif = "flower" | "star" | "paisley" | "cluster";
 export type MarkStyle = "solid" | "line" | "unseen" | "knot";
 export type ClothMark = { motif: MarkMotif; style: MarkStyle; colour?: string };
 export type ChangeDrawing =
-  | { kind: "cloth"; ground: string; marks: readonly ClothMark[]; hung?: boolean; sprinkled?: boolean }
+  | { kind: "cloth"; ground: string; marks: readonly ClothMark[]; hung?: boolean }
   | { kind: "wax-mould" | "mirror-mould"; stage: "before" | "pour" | "out" }
   | { kind: "cast-disc" };
 

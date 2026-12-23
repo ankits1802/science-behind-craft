@@ -1,5 +1,5 @@
 import type { IdeaChange } from "@/lib/scienceChange";
-import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING, SUN } from "@/lib/scienceChangeStates";
+import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienceChangeStates";
 
 export type IdeaRow = "in" | "done" | "out" | "differs";
 export type IdeaCells = Partial<Record<IdeaRow, readonly string[]>>;
@@ -137,27 +137,6 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
       { slug: "Bastar-Dhokra", states: "done", cells: { in: ["9d8fc3fd-ace6-563e-a17c-f357f3165ef3"], done: ["ce27e50f-2373-58f5-9667-fa0ce474ef29"], out: ["cdcfbd45-cc3d-54c2-9c66-8f1a21a05655"] } },
       { slug: "Aranmula-Kannadi", states: "done", cells: { in: ["22c2b7e6-fd45-52ce-b846-c997770d76c7", "8d54edd7-8170-5e19-aa33-b3941d030c54"], done: ["870094da-5060-52b2-abeb-d58bd313a9b2"], out: ["9fca79cb-8843-5945-be07-5da9920667d5"], differs: ["bb96a385-a46a-5ecb-a08e-fd7df719fb0b"] } },
       { slug: "Bidriware", states: "done", cells: { in: ["db219978-de2c-5bed-944d-9ba73cee5d7a"], done: ["69981fc3-19d2-568d-8a93-791efd7c30b8", "f5e0939c-6231-59ea-8dd0-1271837f58dd"], out: ["f4adfe25-bd58-5ab7-af74-65667ef7235e"] } }
-    ]
-  },
-  {
-    slug: "dung-and-sun-bleach-cloth",
-    title: "Dung and sun bleach the cloth",
-    lede: "11e5687f-49ac-513d-be1d-7233d71b3396",
-    changes: SUN,
-    strip: {
-      form: "marks",
-      title: "Whose dung",
-      columns: ["Camel", "Cow", "Buffalo", "Goat"],
-      lines: [
-        { craft: "Kutch-Ajrakh", claim: "983f9623-a226-5562-8ca4-c7e6dc6ad738", quote: "camel dung", marks: ["Camel"], note: "at least three days" },
-        { craft: "Sanganeri-Hand-Block-Printing", claim: "3e760c08-9613-53b7-93ba-d39354fe5fc3", quote: "cow dung", marks: ["Cow"] },
-        { craft: "Machilipatnam-Kalamkari", claim: "f06149e5-b456-53a4-9b73-45def13cc4d8", quote: "goat or buffalo dung", marks: ["Buffalo", "Goat"], note: "four or five days" }
-      ]
-    },
-    crafts: [
-      { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { in: ["997943d7-eea6-5612-996d-d2d9b16f0f6b"], done: ["3e760c08-9613-53b7-93ba-d39354fe5fc3"], out: ["11e5687f-49ac-513d-be1d-7233d71b3396"], differs: ["dfb1a1a4-f807-59b6-937c-a3d97e39ca67"] } },
-      { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["983f9623-a226-5562-8ca4-c7e6dc6ad738"] } },
-      { slug: "Machilipatnam-Kalamkari", states: "done", cells: { done: ["f06149e5-b456-53a4-9b73-45def13cc4d8"], differs: ["4a87a8a4-cb99-5ef0-841b-845563f6e3da"] } }
     ]
   }
 ];

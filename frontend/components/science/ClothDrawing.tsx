@@ -130,14 +130,6 @@ export function ClothDrawing({ drawing }: { drawing: Cloth }) {
           <path d="M0 .6 H2.4 M.6 0 V2.4" stroke="black" strokeOpacity=".06" strokeWidth=".5" />
           <path d="M0 1.8 H2.4 M1.8 0 V2.4" stroke="white" strokeOpacity=".09" strokeWidth=".5" />
         </pattern>
-        <pattern id={`${id}s`} width="34" height="31" patternUnits="userSpaceOnUse">
-          <g fill="var(--dye-mud)" fillOpacity=".8">
-            <circle cx="6" cy="8" r="2.6" />
-            <circle cx="21" cy="4" r="1.6" />
-            <circle cx="28" cy="18" r="2.9" />
-            <circle cx="13" cy="24" r="1.9" />
-          </g>
-        </pattern>
         <linearGradient id={`${id}f`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor="black" stopOpacity=".26" />
           <stop offset=".45" stopColor="white" stopOpacity=".12" />
@@ -154,7 +146,6 @@ export function ClothDrawing({ drawing }: { drawing: Cloth }) {
             ))
           )
         : null}
-      {drawing.sprinkled ? <rect x="-240" y="-60" width="720" height="420" fill={`url(#${id}s)`} /> : null}
       <rect x="-240" y="-60" width="720" height="420" fill={`url(#${id}w)`} />
       {drawing.hung ? FOLDS.slice(0, -1).map((x, at) => <rect key={x} x={x} y="-60" width={FOLDS[at + 1] - x} height="420" fill={`url(#${id}f)`} />) : null}
     </svg>
