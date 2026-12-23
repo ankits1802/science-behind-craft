@@ -219,3 +219,11 @@ Nothing must change before it goes live. D1 to D8 should follow soon, D1, D2 and
 
 Verdict: PASS
 Page: f1810e72d824bf8d
+
+## The corrected facts, 2026-12-23
+
+A fresh reviewer who built none of it compared every changed line of the page with its fact, its quotes and its source number, and looked at the changed figures on a quick render at 360 and 1440, light and dark. No defect to mend. The earlier verdict stands for everything else on the page.
+
+Verdict: PASS
+
+Page: 07a5e527dd8f7088
