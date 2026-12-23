@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "craftSlug": "Bidriware",
  "version": 2,
- "curatedAt": "2026-12-23T14:15:00+00:00",
+ "curatedAt": "2026-12-23T14:58:00+00:00",
  "curator": "claude-code",
  "coverage": "FULL",
  "searched": [
@@ -2924,12 +2924,17 @@
    "subject": {
     "type": "CRAFT"
    },
-   "text": "An experimental patina of the kind made on bidri measured only three to ten micrometres thick in cross-section under the electron microscope.",
+   "text": "An experimental patina of the kind made on bidri measured only about three to ten micrometres thick in cross-section under the electron microscope.",
    "quotes": [
     {
      "sourceId": "S19",
      "locator": "p. 188",
      "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick."
+    },
+    {
+     "sourceId": "S19",
+     "locator": "p. 188, caption of figure 7a",
+     "quote": "Figure 7a SEM Secondary electron image of a part-patinated piece of experimental bidri alloy."
     },
     {
      "sourceId": "S19",
