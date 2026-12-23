@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": 1,
+  "pictures": {
+    "thiruvalluvar-seated": {
+      "files": [
+        "thiruvalluvar-seated-500.jpg",
+        "thiruvalluvar-seated-960.jpg",
+        "thiruvalluvar-seated-1600.jpg"
+      ],
+      "shows": "A seated stone Thiruvalluvar at Mahabalipuram: smooth dark skin, tooled pale hair, beard and robe",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "thiruvalluvar-face-shoulder": {
+      "files": [
+        "thiruvalluvar-face-shoulder-500.jpg",
+        "thiruvalluvar-face-shoulder-960.jpg",
+        "thiruvalluvar-face-shoulder-1600.jpg"
+      ],
+      "shows": "The face, beard and shoulder of the same statue, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "sculptors-small-dark-pieces": {
+      "files": [
+        "sculptors-small-dark-pieces-500.jpg",
+        "sculptors-small-dark-pieces-960.jpg"
+      ],
+      "shows": "Two men on the ground at Mamallapuram, each working a small dark figure with a short tool and a hammer; the worked places are pale",
+      "author": "Sissssou",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/42150899@N02/4109446948",
+      "via": "Flickr",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shop-step-gods-animals": {
+      "files": [
+        "shop-step-gods-animals-500.jpg",
+        "shop-step-gods-animals-960.jpg",
+        "shop-step-gods-animals-1600.jpg"
+      ],
+      "shows": "A shop step at Mahabalipuram: gods, a bull, an elephant, a cobra, a fish skeleton and stone tables",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(26).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to leave out passers-by; resized"
+    },
+    "shops-buddha-head": {
+      "files": [
+        "shops-buddha-head-500.jpg",
+        "shops-buddha-head-960.jpg",
+        "shops-buddha-head-1344.jpg"
+      ],
+      "shows": "A Mamallapuram shop with Buddhas and gods outside and one very large Buddha head",
+      "author": "KARTY JazZ",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mamallapuram_Art_Sculpture_Shops.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "goddess-lotus-seat": {
+      "files": [
+        "goddess-lotus-seat-500.jpg",
+        "goddess-lotus-seat-960.jpg",
+        "goddess-lotus-seat-1600.jpg"
+      ],
+      "shows": "A seated four-armed goddess at a workshop in Mamallapuram, front view",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "fish-skeleton-dark-pale": {
+      "files": [
+        "fish-skeleton-dark-pale-500.jpg",
+        "fish-skeleton-dark-pale-960.jpg",
+        "fish-skeleton-dark-pale-1600.jpg"
+      ],
+      "shows": "A dark glossy stone fish with pale cut ribs, over a rough block",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_a_fish_bones.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "turtle-back-two-tone": {
+      "files": [
+        "turtle-back-two-tone-500.jpg",
+        "turtle-back-two-tone-960.jpg"
+      ],
+      "shows": "A large dark stone shell cut with pale lines, a pale reclining figure on it",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(39).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "durga-relief-draupadi-ratha": {
+      "files": [
+        "durga-relief-draupadi-ratha-500.jpg",
+        "durga-relief-draupadi-ratha-960.jpg"
+      ],
+      "shows": "The Durga relief inside the Draupadi Ratha, front view",
+      "author": "Jean-Pierre Dalbéra",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Les_temples_monolithes_(Mahabalipuram,_Inde)_(13923940573).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "unfinished-temple-boulder": {
+      "files": [
+        "unfinished-temple-boulder-500.jpg",
+        "unfinished-temple-boulder-960.jpg",
+        "unfinished-temple-boulder-1600.jpg"
+      ],
+      "shows": "A boulder shaped as a shrine above and left raw below, with a cut grid of squares",
+      "author": "Richard Mortel",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahishasuramardini_Mandapam,_Pallave_period,_7th_century,_Mahabalipuram_(7)_(37216208270).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "rathas-and-bull": {
+      "files": [
+        "rathas-and-bull-500.jpg",
+        "rathas-and-bull-960.jpg",
+        "rathas-and-bull-1600.jpg"
+      ],
+      "shows": "The Five Rathas in a row with a stone bull, all standing where they were cut",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Pancha_Rathas-Arjuna%27s_Ratha-Bhima%27s_Ratha-Dharmaraja_Ratha-Draupadi%27s_Ratha-Nandi-WUS01873.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "goddesses-workshop-floor": {
+      "files": [
+        "goddesses-workshop-floor-500.jpg",
+        "goddesses-workshop-floor-960.jpg",
+        "goddesses-workshop-floor-1600.jpg"
+      ],
+      "shows": "A row of stone goddesses and carved slabs on a workshop floor in Mamallapuram",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Narainii_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "idols-mortars-lamps": {
+      "files": [
+        "idols-mortars-lamps-500.jpg",
+        "idols-mortars-lamps-960.jpg",
+        "idols-mortars-lamps-1600.jpg"
+      ],
+      "shows": "Stone idols, mortars and small lamps set out by a wall in Mahabalipuram",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(48).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "dark-idols-rough-blocks": {
+      "files": [
+        "dark-idols-rough-blocks-500.jpg",
+        "dark-idols-rough-blocks-960.jpg",
+        "dark-idols-rough-blocks-1600.jpg"
+      ],
+      "shows": "Dark stone idols standing on brown rough blocks before a Mahabalipuram shop",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(18).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "charnock-epitaph": {
+      "files": [
+        "charnock-epitaph-500.jpg",
+        "charnock-epitaph-960.jpg"
+      ],
+      "shows": "The dark inscribed slab on Job Charnock’s tomb, St John’s churchyard, Kolkata",
+      "author": "SayantanRoni",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Epitaph_on_the_Job_Charnock%27s_Tomb_in_the_St._John%27s_Church_compound,Kolkata.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "charnock-mausoleum": {
+      "files": [
+        "charnock-mausoleum-500.jpg",
+        "charnock-mausoleum-960.jpg"
+      ],
+      "shows": "The white mausoleum over Job Charnock’s tomb, Kolkata",
+      "author": "Jayantanth",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_Job_Charnock.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to leave out a visitor; resized"
+    },
+    "charnockite-st-thomas-mount": {
+      "files": [
+        "charnockite-st-thomas-mount-500.jpg",
+        "charnockite-st-thomas-mount-960.jpg",
+        "charnockite-st-thomas-mount-1600.jpg"
+      ],
+      "shows": "A rock outcrop at St Thomas Mount, named charnockite by its page",
+      "author": "Nvvchar",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Charnockite_Rock_at_st._Thomas_Mount.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "olakkannesvara-wall-figure": {
+      "files": [
+        "olakkannesvara-wall-figure-500.jpg",
+        "olakkannesvara-wall-figure-960.jpg"
+      ],
+      "shows": "A wall figure and a lion pillar on the Olakkannesvara temple, close",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Olakkanesvara_Temple-WUS01932.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-low-sun": {
+      "files": [
+        "shore-temple-low-sun-500.jpg",
+        "shore-temple-low-sun-960.jpg"
+      ],
+      "shows": "The Shore Temple in low sun, brown stone",
+      "author": "B Balaji",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shore_Temple_(2443686883).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to leave out visitors; resized"
+    },
+    "unfinished-grid-close": {
+      "files": [
+        "unfinished-grid-close-500.jpg",
+        "unfinished-grid-close-960.jpg",
+        "unfinished-grid-close-1600.jpg"
+      ],
+      "shows": "The cut grid of squares and grooves on an unfinished rock-cut temple, close",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Unfinished_rock-cut_temple-WUS01950.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "standing-god-four-arms": {
+      "files": [
+        "standing-god-four-arms-500.jpg",
+        "standing-god-four-arms-960.jpg"
+      ],
+      "shows": "A standing four-armed god, square on, at a Mahabalipuram shop",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(46).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "goddess-many-arms": {
+      "files": [
+        "goddess-many-arms-500.jpg",
+        "goddess-many-arms-960.jpg"
+      ],
+      "shows": "A many-armed goddess on her mount at a Mahabalipuram shop",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(44).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "rathas-panorama": {
+      "files": [
+        "rathas-panorama-500.jpg",
+        "rathas-panorama-960.jpg",
+        "rathas-panorama-1600.jpg"
+      ],
+      "shows": "The Five Rathas in one strip",
+      "author": "Ssriram mt",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancha_Ratha_Panorama_(1).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "draupadi-ratha-front": {
+      "files": [
+        "draupadi-ratha-front-500.jpg",
+        "draupadi-ratha-front-960.jpg"
+      ],
+      "shows": "The Draupadi Ratha from the front: a thatch-shaped roof and door figures",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Pancha_Rathas-Draupadi%27s_Ratha-WUS01919.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "draupadi-ratha-three-quarter": {
+      "files": [
+        "draupadi-ratha-three-quarter-500.jpg",
+        "draupadi-ratha-three-quarter-960.jpg",
+        "draupadi-ratha-three-quarter-1600.jpg"
+      ],
+      "shows": "The Draupadi Ratha with animal heads carved under its floor",
+      "author": "$nowPearl",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Draupadi_Ratha,Mahabalipuram.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "unfinished-relief-lighthouse": {
+      "files": [
+        "unfinished-relief-lighthouse-500.jpg",
+        "unfinished-relief-lighthouse-960.jpg",
+        "unfinished-relief-lighthouse-1600.jpg"
+      ],
+      "shows": "The unfinished relief under the Mahabalipuram lighthouse",
+      "author": "Timothy A. Gonsalves",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Practise_Panel_Lighthouse_Mahabalipuram_Sep22_A7C_02532.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "great-relief-and-raw-rock": {
+      "files": [
+        "great-relief-and-raw-rock-500.jpg",
+        "great-relief-and-raw-rock-960.jpg",
+        "great-relief-and-raw-rock-1600.jpg"
+      ],
+      "shows": "The great relief at Mahabalipuram with raw rock beneath it",
+      "author": "Thamizhpparithi Maari",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Aesthetic_Arjuna%E2%80%99s_Penance-N-TN-C32-image-4%22.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "great-relief-elephants": {
+      "files": [
+        "great-relief-elephants-500.jpg",
+        "great-relief-elephants-960.jpg",
+        "great-relief-elephants-1600.jpg"
+      ],
+      "shows": "The great relief at Mahabalipuram, its whole width with the elephants",
+      "author": "Persuasive Writer MS",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arjuna_Tapas_unfinished_sculpture.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "relief-shrine-cleft-elephant": {
+      "files": [
+        "relief-shrine-cleft-elephant-500.jpg",
+        "relief-shrine-cleft-elephant-960.jpg",
+        "relief-shrine-cleft-elephant-1600.jpg"
+      ],
+      "shows": "A detail of the great relief: a shrine, the cleft and an elephant",
+      "author": "Anugarg2000",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Descent_of_Ganges,_mahabalipuram.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "workshop-floor-2010": {
+      "files": [
+        "workshop-floor-2010-500.jpg",
+        "workshop-floor-2010-960.jpg"
+      ],
+      "shows": "Four men at work on one workshop floor in Mahabalipuram, 2010",
+      "author": "John Hill",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Men_carving_stone_idols_or_murti._Mahabalipuram._2010.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "sculptor-ganesha-on-its-back": {
+      "files": [
+        "sculptor-ganesha-on-its-back-500.jpg",
+        "sculptor-ganesha-on-its-back-944.jpg"
+      ],
+      "shows": "A man working on a Ganesha laid on its back, Mamallapuram",
+      "author": "Sissssou",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/42150899@N02/4109446940",
+      "via": "Flickr",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "mackenzie-map-1808": {
+      "files": [
+        "mackenzie-map-1808-500.jpg",
+        "mackenzie-map-1808-960.jpg",
+        "mackenzie-map-1808-1550.jpg"
+      ],
+      "shows": "A map of Mahabalipuram in the Colin Mackenzie collection, with the hill, the shore and a written key",
+      "author": "Colin Mackenzie",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:1808_map_of_Mahabalipuram,_Colin_Mackenzie_collection.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "beach-and-tree-belt": {
+      "files": [
+        "beach-and-tree-belt-500.jpg",
+        "beach-and-tree-belt-960.jpg",
+        "beach-and-tree-belt-1600.jpg"
+      ],
+      "shows": "The sea at Mahabalipuram and a dense belt of trees behind the beach",
+      "author": "Bernard Gagnon",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the sea and the trees; resized"
+    },
+    "shore-temple-bulls-dusk": {
+      "files": [
+        "shore-temple-bulls-dusk-500.jpg",
+        "shore-temple-bulls-dusk-960.jpg",
+        "shore-temple-bulls-dusk-1600.jpg"
+      ],
+      "shows": "The Shore Temple in silhouette with its row of stone bulls",
+      "author": "Shikhers",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Skyhigh_Mahabalipuram_Shore_Temple.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "great-relief-old-photograph": {
+      "files": [
+        "great-relief-old-photograph-500.jpg",
+        "great-relief-old-photograph-960.jpg",
+        "great-relief-old-photograph-1600.jpg"
+      ],
+      "shows": "An old photograph of the great relief, Yale Center for British Art",
+      "author": "anonymous photographer, Yale Center for British Art",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Descent_of_the_Ganges,_Mamallapuram_-_B2018.7.21_-_Yale_Center_for_British_Art.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "great-relief-boeck": {
+      "files": [
+        "great-relief-boeck-500.jpg",
+        "great-relief-boeck-960.jpg",
+        "great-relief-boeck-1600.jpg"
+      ],
+      "shows": "The great relief in Kurt Boeck’s printed photograph",
+      "author": "Kurt Boeck",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Kurt_boeck_indien_nepal_096B.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to leave out the people before it; resized"
+    },
+    "split-block-row-of-slots": {
+      "files": [
+        "split-block-row-of-slots-500.jpg",
+        "split-block-row-of-slots-683.jpg"
+      ],
+      "shows": "A split block with a row of slots along its broken edge, Mahabalipuram",
+      "author": "James Marwood",
+      "licence": "CC BY-NC-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/30993871@N00/17018640279",
+      "via": "Flickr",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-thin-sections": {
+      "files": [
+        "shore-temple-thin-sections-500.jpg",
+        "shore-temple-thin-sections-960.jpg",
+        "shore-temple-thin-sections-1600.jpg"
+      ],
+      "shows": "Six thin sections of the Shore Temple’s rock under the microscope, labelled by the paper",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 8 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-honeycomb-side": {
+      "files": [
+        "shore-temple-honeycomb-side-500.jpg",
+        "shore-temple-honeycomb-side-960.jpg",
+        "shore-temple-honeycomb-side-1600.jpg"
+      ],
+      "shows": "The south side of the Shore Temple’s main tower, with the band of holes ringed by the paper",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 1 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-decay-map": {
+      "files": [
+        "shore-temple-decay-map-500.jpg",
+        "shore-temple-decay-map-960.jpg",
+        "shore-temple-decay-map-1600.jpg"
+      ],
+      "shows": "The paper’s map of decay on the south side of the Shore Temple",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 4 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-worn-relief": {
+      "files": [
+        "shore-temple-worn-relief-500.jpg",
+        "shore-temple-worn-relief-960.jpg",
+        "shore-temple-worn-relief-1600.jpg"
+      ],
+      "shows": "A carved figure on the Shore Temple worn until its face is gone",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 5 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-sem-sound": {
+      "files": [
+        "shore-temple-sem-sound-500.jpg",
+        "shore-temple-sem-sound-960.jpg",
+        "shore-temple-sem-sound-1600.jpg"
+      ],
+      "shows": "Four electron micrographs of a sound sample of the temple’s stone",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 9 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-sem-decayed": {
+      "files": [
+        "shore-temple-sem-decayed-500.jpg",
+        "shore-temple-sem-decayed-960.jpg",
+        "shore-temple-sem-decayed-1600.jpg"
+      ],
+      "shows": "Four electron micrographs of a decayed sample of the temple’s stone",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 10 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "shore-temple-paper-pulp": {
+      "files": [
+        "shore-temple-paper-pulp-500.jpg",
+        "shore-temple-paper-pulp-960.jpg",
+        "shore-temple-paper-pulp-1600.jpg"
+      ],
+      "shows": "The Shore Temple in scaffolding, its walls white with paper pulp",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 15 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "shore-temple-old-plaster": {
+      "files": [
+        "shore-temple-old-plaster-500.jpg",
+        "shore-temple-old-plaster-960.jpg",
+        "shore-temple-old-plaster-1600.jpg"
+      ],
+      "shows": "Remains of old lime plaster on carved figures of the Shore Temple",
+      "author": "S. Vinodh Kumar and M. R. Singh, Heritage 2019, 2(1), 17, Figure 6 of the paper",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.mdpi.com/2571-9408/2/1/17",
+      "via": "MDPI",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "field-hard-stone-chisels": {
+      "files": [
+        "field-hard-stone-chisels-500.jpg",
+        "field-hard-stone-chisels-960.jpg"
+      ],
+      "shows": "Five short stout chisels for granite and hard stone, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e92e8d2c-696a-5dab-a6f0-abcdcb6607f2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-soft-stone-chisels": {
+      "files": [
+        "field-soft-stone-chisels-500.jpg",
+        "field-soft-stone-chisels-960.jpg"
+      ],
+      "shows": "Five long thin chisels for soft stone only, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/034eaa98-fec5-507d-8c7c-2d4ae5ced4bd",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-hard-stone-chisel-heads": {
+      "files": [
+        "field-hard-stone-chisel-heads-500.jpg",
+        "field-hard-stone-chisel-heads-960.jpg"
+      ],
+      "shows": "The working ends of the hard-stone chisels, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0d8a9c7c-2b1b-54a5-a443-62cc8154ebe8",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "field-toothed-chisel-head": {
+      "files": [
+        "field-toothed-chisel-head-500.jpg",
+        "field-toothed-chisel-head-960.jpg"
+      ],
+      "shows": "The toothed head of a hard-stone chisel, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ddb96842-7881-530a-975f-25e5ada08f67",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "field-diamond-blade": {
+      "files": [
+        "field-diamond-blade-500.jpg",
+        "field-diamond-blade-960.jpg"
+      ],
+      "shows": "A granite diamond cutting blade, 110 mm",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/70aed94d-0daf-517f-b303-f97066bd1806",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "field-minute-dry-cutter": {
+      "files": [
+        "field-minute-dry-cutter-500.jpg",
+        "field-minute-dry-cutter-960.jpg"
+      ],
+      "shows": "The tool captioned Minute Dry Cutter, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/8661651b-1cb2-5031-bdf6-7bd92c8e7089",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-dry-cutter": {
+      "files": [
+        "field-dry-cutter-500.jpg",
+        "field-dry-cutter-960.jpg"
+      ],
+      "shows": "The tool captioned Dry Cutter, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/52a5b85e-b80f-5a91-bd20-ae7e6917e1d0",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-power-tool": {
+      "files": [
+        "field-power-tool-500.jpg",
+        "field-power-tool-960.jpg"
+      ],
+      "shows": "The tool captioned Power Tool, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/73a14a8b-686e-52e6-a483-b7643ac24880",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-diamond-bits": {
+      "files": [
+        "field-diamond-bits-500.jpg",
+        "field-diamond-bits-960.jpg"
+      ],
+      "shows": "Three diamond bits on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e2cbe166-b768-5dc8-9198-eef004bb26c9",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-chisel-diamond-bits": {
+      "files": [
+        "field-chisel-diamond-bits-500.jpg",
+        "field-chisel-diamond-bits-960.jpg"
+      ],
+      "shows": "Three tools captioned Chisel Diamond Bit, on a one-inch grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/b2053b66-04e9-57f2-877c-e84859b002b8",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "field-polishing-bits": {
+      "files": [
+        "field-polishing-bits-500.jpg",
+        "field-polishing-bits-960.jpg"
+      ],
+      "shows": "Four stone polishing bits on a grid",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/7807931f-eb03-514c-81b4-fa0ec1cd0a83",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "cropped; resized"
+    },
+    "workshop-film-red-sketch": {
+      "files": [
+        "workshop-film-red-sketch-500.jpg",
+        "workshop-film-red-sketch-960.jpg",
+        "workshop-film-red-sketch-1600.jpg"
+      ],
+      "shows": "Two hands draw a figure in red pencil on a grey-green block",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 0:56.000; cropped to the hands and the work; resized"
+    },
+    "workshop-film-first-chips": {
+      "files": [
+        "workshop-film-first-chips-500.jpg",
+        "workshop-film-first-chips-960.jpg",
+        "workshop-film-first-chips-1600.jpg"
+      ],
+      "shows": "The red sketch on the block after the first chips are struck from one edge",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 1:02.000; cropped to the hands and the work; resized"
+    },
+    "workshop-film-chisel-upright": {
+      "files": [
+        "workshop-film-chisel-upright-500.jpg",
+        "workshop-film-chisel-upright-960.jpg",
+        "workshop-film-chisel-upright-1600.jpg"
+      ],
+      "shows": "Two hands hold a pen-like tool upright on the chipped, sketched block",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 1:04.000; cropped to the hands and the work; resized"
+    },
+    "workshop-film-sketch-struck-away": {
+      "files": [
+        "workshop-film-sketch-struck-away-500.jpg",
+        "workshop-film-sketch-struck-away-960.jpg",
+        "workshop-film-sketch-struck-away-1600.jpg"
+      ],
+      "shows": "The block’s face roughed out, most of the red sketch gone",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 1:15.500; cropped to the hands and the work; resized"
+    },
+    "workshop-film-line-drawn-again": {
+      "files": [
+        "workshop-film-line-drawn-again-500.jpg",
+        "workshop-film-line-drawn-again-960.jpg",
+        "workshop-film-line-drawn-again-1600.jpg"
+      ],
+      "shows": "A hand draws the figure again in marker on the roughed-out stone",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 1:20.000; cropped to the hands and the work; resized"
+    },
+    "workshop-film-powered-tool-small-piece": {
+      "files": [
+        "workshop-film-powered-tool-small-piece-500.jpg",
+        "workshop-film-powered-tool-small-piece-960.jpg",
+        "workshop-film-powered-tool-small-piece-1600.jpg"
+      ],
+      "shows": "A powered tool cuts a small pierced piece held in one hand",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-23",
+      "changes": "frame at 1:36.000; cropped to the hands and the work; resized"
+    },
+    "god-head-and-crown": {
+      "files": [
+        "god-head-and-crown-500.jpg",
+        "god-head-and-crown-900.jpg"
+      ],
+      "shows": "The head and crown of a dark stone god, with room above",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(46).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "shop-three-deities": {
+      "files": [
+        "shop-three-deities-500.jpg",
+        "shop-three-deities-900.jpg"
+      ],
+      "shows": "Three standing deities at the back of the same shop step",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(26).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "goddess-head-and-crown": {
+      "files": [
+        "goddess-head-and-crown-500.jpg",
+        "goddess-head-and-crown-1000.jpg"
+      ],
+      "shows": "The head and crown of a dark stone goddess, with room above",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "goddess-face": {
+      "files": [
+        "goddess-face-500.jpg",
+        "goddess-face-687.jpg"
+      ],
+      "shows": "The face of the same seated goddess, close",
+      "author": "Sengai Podhuvan",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "elephant-old": {
+      "files": [
+        "elephant-old-467.jpg"
+      ],
+      "shows": "The great elephant of the relief in an old photograph, with the ground up to its belly",
+      "author": "anonymous photographer, Yale Center for British Art",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Descent_of_the_Ganges,_Mamallapuram_-_B2018.7.21_-_Yale_Center_for_British_Art.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one elephant; resized"
+    },
+    "elephant-today": {
+      "files": [
+        "elephant-today-500.jpg",
+        "elephant-today-712.jpg"
+      ],
+      "shows": "The great elephant today, with its feet and the young elephants under it in sight",
+      "author": "Persuasive Writer MS",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arjuna_Tapas_unfinished_sculpture.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to one elephant; resized"
+    },
+    "granite-tool-lines": {
+      "files": [
+        "granite-tool-lines-500.jpg",
+        "granite-tool-lines-900.jpg"
+      ],
+      "shows": "Lines of tool marks on a carved slab beside a polished dark figure, Mahabalipuram",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(18).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the marks"
+    },
+    "kin-soft-stone": {
+      "files": [
+        "kin-soft-stone-421.jpg"
+      ],
+      "shows": "Roughed figures in a pink stone panel, their hollows full of dust",
+      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1DaIKjJVNqSk5wD_zI1d4BfxH9n_jp68e/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-09",
+      "changes": "frame at 2:19.250; cropped to remove the burned-in logos"
+    },
+    "kin-marble": {
+      "files": [
+        "kin-marble-500.jpg",
+        "kin-marble-900.jpg"
+      ],
+      "shows": "Flowers carved in marble under an inlaid border, the Taj Mahal",
+      "author": "Adam Jones from Kelowna, BC, Canada",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Detail_of_Marble_Carving_and_Inlay_-_Mausoleum_-_Taj_Mahal_-_Agra_-_Uttar_Pradesh_-_India_(12650273685).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": "cropped; resized"
+    },
+    "chisel-tip-close": {
+      "files": [
+        "chisel-tip-close-400.jpg",
+        "chisel-tip-close-660.jpg"
+      ],
+      "shows": "One pointed chisel of the hard-stone kit, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e92e8d2c-696a-5dab-a6f0-abcdcb6607f2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "cutter-blade-close": {
+      "files": [
+        "cutter-blade-close-400.jpg",
+        "cutter-blade-close-720.jpg"
+      ],
+      "shows": "The notched blade of the dry cutter, close",
+      "author": "Mathivanan",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/52a5b85e-b80f-5a91-bd20-ae7e6917e1d0",
+      "via": "Field Repository",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "thiruvalluvar-brow": {
+      "files": [
+        "thiruvalluvar-brow-480.jpg"
+      ],
+      "shows": "A smooth dark stone forehead and one carved brow, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "thiruvalluvar-beard": {
+      "files": [
+        "thiruvalluvar-beard-480.jpg"
+      ],
+      "shows": "A stone beard cut into fine pale waves, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "buddha-eyes": {
+      "files": [
+        "buddha-eyes-540.jpg"
+      ],
+      "shows": "The eyes and brows of a great pale stone Buddha head, close",
+      "author": "KARTY JazZ",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mamallapuram_Art_Sculpture_Shops.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "hill-rock-close": {
+      "files": [
+        "hill-rock-close-540.jpg"
+      ],
+      "shows": "Weathered dark brown rock beside an unfinished rock-cut temple, close",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Unfinished_rock-cut_temple-WUS01950.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "shop-stone-close": {
+      "files": [
+        "shop-stone-close-540.jpg"
+      ],
+      "shows": "The polished head of a dark stone fish, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_a_fish_bones.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    }
+  }
+}
