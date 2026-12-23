@@ -119,7 +119,7 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    for (const trail of scheme === "light" ? TRAILS : DARK) {
+    for (const trail of scheme === "light" || width.key === SMALL_PHONE.key ? TRAILS : DARK) {
       test(`${trail.slug}, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme, trail));
     }
 
