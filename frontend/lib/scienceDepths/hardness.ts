@@ -114,8 +114,8 @@ export const HARDNESS_DEPTH: IdeaDepth = {
       {
         question: "Is marble a hard stone?",
         readings: [
-          said("Hard and durable, says the registration of Agra's inlay.", "08175e7e-10a1-5b75-8e60-93c03073d09f"),
-          said("Calcite, the main mineral in marble, is only 3 on the scale of hardness.", "9b89970f-4b8a-4482-beef-a2f835f1e9ec")
+          said("Hard and durable, says the GI application for Agra's inlay.", "08175e7e-10a1-5b75-8e60-93c03073d09f"),
+          said("Calcite, the main mineral in marble, has a hardness of 3, says a college's mineral page.", "9b89970f-4b8a-4482-beef-a2f835f1e9ec")
         ]
       },
       {

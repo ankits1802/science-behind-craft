@@ -156,7 +156,7 @@ These pages add no route to the API. Each reads its facts by id from `GET /craft
 - `/trails/{trail}`: crafts along one road, river or shore (`lib/trails.ts`); also reads `GET /map/crafts` and the crafts of each stop's district (`lib/trailsServer.ts`).
 - `/sounds`: workshop sounds, recorded or generated, each saying which (`lib/soundsRecorded.ts`, `lib/soundsClips.ts`); also reads a category's page, the makers' photographs and words, and the map's layers (`lib/soundsServer.ts`).
 - `/scans` and `/scans/{piece}`: the workshop's 3D scans to one scale, and one piece set down in the reader's room (decision 0298; `lib/scansPieces.json`, `lib/scansSizes.ts`). Link to them with a plain anchor: only a piece's own document may open the camera view.
-- `/real` and `/real/{slug}`: what to look at on a piece, on one photograph, for each craft with enough facts (decision 0300; `lib/realCrafts/`, `lib/realGuide.ts`, `lib/realView.ts`); `/real` is also a guide to looking and asking.
+- `/real` and `/real/{slug}`: what to look at on a piece, on one photograph, for each craft with enough facts (decisions 0300 and 0302; `lib/realCrafts/`, `lib/realGuide.ts`, `lib/realView.ts`); `/real` is also a guide to looking and asking.
 - `/exhibit`: sets up a public screen; `/exhibit/all` and `/exhibit/{slug}` play it, and `/exhibit/{slug}/show` gives its scenes as JSON, read again each round (decision 0301; `lib/exhibit.ts`).
 - `/moment/{slug}`: the front page opened on one craft's moment.
 

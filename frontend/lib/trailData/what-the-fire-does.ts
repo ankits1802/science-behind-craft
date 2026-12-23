@@ -85,7 +85,7 @@ export const whatTheFireDoes: Trail = {
     {
       ask: "What burns",
       cells: [
-        { text: "Cow dung, by the GI journal", claims: ["abb5d206-e240-5c6e-b915-06272d3636d9"] },
+        { text: "Cow dung, by the GI journal of 2015", claims: ["abb5d206-e240-5c6e-b915-06272d3636d9"] },
         { text: "Wood and charcoal, in one account", claims: ["5a67d571-41a4-5bb2-b4ce-d6e382bfc826"] },
         { text: "Natural gas in most units, by one 2013 account", claims: ["a03f5545-d41f-50bb-ab68-107b7fa4fed3"] }
       ]

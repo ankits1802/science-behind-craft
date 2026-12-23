@@ -44,7 +44,7 @@ export const jaipurInTheSun: Trail = {
       },
       see: ["631e3ec3-08a1-4925-a715-d039f502a585", "edfd7fe9-6ab9-53b6-9b02-358eec8c3424"],
       tell: [
-        { part: "material", title: "Fine cotton, and one 2012 report on its dyes", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d", "866fa179-74ff-5313-b23c-2cb5b90bdd36", "cc912cde-a1df-565a-aa87-b42268df395d"] },
+        { part: "material", title: "Fine cotton, and dyes reported mostly synthetic in 2012", claims: ["c7d0982d-af62-5549-91d6-32f12527ed2d", "866fa179-74ff-5313-b23c-2cb5b90bdd36", "cc912cde-a1df-565a-aa87-b42268df395d"] },
         { part: "makers", title: "Chhipa printers, and the washers before them", claims: ["5c9867b9-1574-585b-8ffe-51a1e17b34ff", "f61cea41-1777-4971-9deb-671e987ff387"] },
         { part: "work", title: "Printed, aged, dyed, then bleached", claims: ["e7418df8-4e00-599d-9481-a602195fc166", "82c80046-5239-5841-9c79-ac52621cd1bc", "1683035f-9a82-57b2-a9e3-0a2a0cac31f0", "997943d7-eea6-5612-996d-d2d9b16f0f6b"] },
         { part: "look", title: "Small sprigs at measured distances", claims: ["41ead7a7-360a-5b42-935f-3561562ae868", "c02fad24-5123-5c99-a923-e04555afcf94", "4fd58283-fb61-53bf-93e1-abac3fbeab42"] },

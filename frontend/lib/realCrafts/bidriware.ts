@@ -153,14 +153,14 @@ export const BIDRIWARE: RealCraft = {
     "No source read for this page says what a screen-printed piece looks like beside an inlaid one, only that the difference is there to be shown."
   ],
   ask: [
-    "Is the silver inlaid, or printed on?",
+    "Is the pattern inlaid, or printed on?",
     "Is it wire or sheet, and is it silver?",
     "How was the ground blackened?",
     "How would a printed piece differ? Can you show me one?"
   ],
   shop: [
     {
-      text: "A maker quoted in 2019 says some artisans now screen print: ask whether the metal is inlaid.",
+      text: "A maker quoted in 2019 says some artisans now screen print: ask whether the pattern is inlaid.",
       fact: "d5f95c25-4057-4802-be13-153d83b4c3d5"
     },
     {

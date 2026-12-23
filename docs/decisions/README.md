@@ -338,8 +338,9 @@ flowchart LR
 | [0297](0297-a-generated-workshop-sound-is-labelled-where-it-plays-and-never-stands-for-a-recording.md) | A generated workshop sound is labelled wherever it appears and never stands for a recording | · |
 | [0298](0298-a-scan-s-size-is-our-estimate-until-it-is-measured-and-only-its-own-page-may-open-the-camera.md) | A 3D scan's size is called an estimate until it is measured, and only the scan's own page may open the camera view | · |
 | [0299](0299-explore-has-a-door-only-to-what-exists-and-built-craft-pages-get-their-links-as-they-are-served.md) | Explore has a door only to what exists, and built craft pages get their feature links as they are served | · |
-| [0300](0300-is-it-real-shows-marks-a-reader-can-see-and-never-gives-a-verdict-on-a-piece-or-a-seller.md) | "Is it real?" shows marks a reader can see, and never gives a verdict on a piece or a seller | · |
+| [0300](0300-is-it-real-shows-marks-a-reader-can-see-and-never-gives-a-verdict-on-a-piece-or-a-seller.md) | "Is it real?" shows marks a reader can see, and never gives a verdict on a piece or a seller | [0302](0302-is-it-real-opens-with-a-guide-and-a-craft-needs-three-facts-a-buyer-can-use.md) |
 | [0301](0301-the-exhibit-plays-by-itself-in-silence-and-keeps-its-own-copy-for-when-the-network-is-down.md) | The exhibit plays by itself in silence, and keeps its own copy for when the network is down | · |
+| [0302](0302-is-it-real-opens-with-a-guide-and-a-craft-needs-three-facts-a-buyer-can-use.md) | "Is it real?" opens with a guide to looking, and a craft needs three facts a buyer can use | · |
 
 ## How this document is kept true
 

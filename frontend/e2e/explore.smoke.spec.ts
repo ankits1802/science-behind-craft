@@ -341,6 +341,7 @@ test("a built craft page's links open the feature they name, one of each kind", 
     const { page } = await opened(browser, contextOptions(DESKTOP, "light"), way.href);
     const heading = page.getByRole("heading", { level: 1 });
     if (way.key === "real") await expect(heading.locator("xpath=preceding-sibling::p[1]")).toHaveText(way.door);
+    if (way.key === "real") await expect(heading).not.toBeEmpty();
     else expect([way.label, way.door]).toContain(await heading.textContent());
     const anchor = new URL(way.href, "http://localhost").hash.slice(1);
     if (anchor) await expect(page.locator(`[id="${anchor}"]`)).toHaveCount(1);
