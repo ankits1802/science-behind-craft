@@ -38,7 +38,7 @@
     }
 
     .kv-real-stage {
-      max-width: calc(min(100vh - 8rem, max(30rem, 100vh - 21rem)) * var(--real-ratio));
+      max-width: calc(min(100vh - 8rem, max(30rem, 100vh - var(--real-above))) * var(--real-ratio));
     }
   }
 
