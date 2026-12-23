@@ -52,7 +52,7 @@ export const printingAndTheRains: Trail = {
         { part: "look", title: "Pale shapes in a run of blues", claims: ["48cd82f9-f02d-572c-aabb-a0279d599fef", "9172be6a-8018-5a8d-92c9-2e050a4bbf24", "69209556-f9f8-52c5-b341-740e10005eb1"] },
         { part: "place", title: "A printing region, and bad groundwater at Pipar City", claims: ["96aff998-e27a-5574-8484-a400b7918fcb", "27f87498-e22c-4ccb-9ec8-35fc285629d0"] }
       ],
-      season: { claim: "3a8dbd10-0b67-59eb-8606-c6432dc10806", tag: "Dabu work is not done in the rainy season" },
+      season: { claim: "3a8dbd10-0b67-59eb-8606-c6432dc10806", tag: "Dabu work is not done in the rainy season, by an account of 2011" },
       photo: { id: "2266efe7-6c73-5ddf-aaf9-7f100d80c67b", caption: "Dabu-printed cloth, with white and pale blue motifs on deep indigo." }
     },
     {

@@ -24,7 +24,7 @@ export const polishedUntilItShines: Trail = {
       tell: [
         { part: "material", title: "Stone tested by eye, sound and water", claims: ["95932bcb-acd0-4492-919a-203dc5b021dd", "ecfcfb65-86c0-4d77-8835-ba97321a7e49", "4c633f28-9a55-4a90-bf89-fb613fa24045", "6730d4a2-77a6-4331-9d76-9ca57b86cfd6"] },
         { part: "makers", title: "Trained at a college, at home, or by watching", claims: ["f6b8dec9-96c9-4747-9186-3358f3f36091", "ff024fc1-d75a-4606-9398-ef3cc649ea3f", "2ba4e48d-4624-49e5-8448-871ef799af20", "660a3371-bbdd-483c-9900-be1c8ac8434b"] },
-        { part: "work", title: "From a face outward, lying flat", claims: ["60cb9beb-b967-5df1-8cf7-681d1f9013ef", "e5c077de-691c-4e01-bb51-efe565fe02d1", "50771377-1604-48ec-aed9-9966ae7ba48a", "26cb85da-2903-5eae-8638-bc1857eea2d0"] },
+        { part: "work", title: "Where a carver starts", claims: ["60cb9beb-b967-5df1-8cf7-681d1f9013ef", "e5c077de-691c-4e01-bb51-efe565fe02d1", "50771377-1604-48ec-aed9-9966ae7ba48a", "26cb85da-2903-5eae-8638-bc1857eea2d0"] },
         { part: "look", title: "An oval face and a set number of parts", claims: ["3b0f7f53-b42e-5e69-ab36-b9cd29407d54", "73cd5e72-9b6e-5097-b5d6-d82d82b3af35", "be40f88d-d812-5ae9-b5d7-f3d5588340f0"] },
         { part: "place", title: "A shore of rock already carved", claims: ["77a8ad7b-521a-4247-a9d4-8897ccbcceee", "0f491286-5368-57f0-86c6-32ee2c070175", "53ce0114-ab9f-4146-b93b-9b39273ced95"] }
       ],

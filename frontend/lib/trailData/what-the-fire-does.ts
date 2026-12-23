@@ -48,7 +48,7 @@ export const whatTheFireDoes: Trail = {
         { part: "work", title: "A glaze melted, cooled and ground", claims: ["84a05e0e-363a-592b-9770-b4b26d14638e", "89ee3b80-5a19-5900-9d7d-2024494d9424", "716a3833-becc-58e8-ac90-d69a8b22a7ec", "5a67d571-41a4-5bb2-b4ce-d6e382bfc826", "d4d26f09-ee70-5020-bd62-b3442457eff6"] },
         { part: "look", title: "Colour that arrives in the kiln", claims: ["37b8d58a-7a2d-5c8e-975c-8bc250a8bb04", "8b41b564-9be8-54dc-89fd-91daa78a2c7a", "45442d48-9e10-5eab-846e-9a47b97cf0a5", "f876284e-e9cf-5c27-a809-87b366412572"] }
       ],
-      season: { claim: "33509731-bbfd-469a-857f-26a67d4b48ac", tag: "Potters are left without work in the monsoon" },
+      season: { claim: "33509731-bbfd-469a-857f-26a67d4b48ac", tag: "Potters are left without work in the monsoon, by a craft documentation of 2024" },
       photo: { id: "e4f89ec7-b09a-50a3-97a8-d14ab9955fda", caption: "A painted piece of blue pottery, ready for the furnace." },
       detail: { id: "9c2a61d0-f756-5873-b574-61e74e228cb7", caption: "A pilgrim flask with an animal fight, in the Albert Hall Museum, Jaipur." }
     },
@@ -85,7 +85,7 @@ export const whatTheFireDoes: Trail = {
     {
       ask: "What burns",
       cells: [
-        { text: "Cow dung", claims: ["abb5d206-e240-5c6e-b915-06272d3636d9"] },
+        { text: "Cow dung, by the GI journal", claims: ["abb5d206-e240-5c6e-b915-06272d3636d9"] },
         { text: "Wood and charcoal, in one account", claims: ["5a67d571-41a4-5bb2-b4ce-d6e382bfc826"] },
         { text: "Natural gas in most units, by one 2013 account", claims: ["a03f5545-d41f-50bb-ab68-107b7fa4fed3"] }
       ]

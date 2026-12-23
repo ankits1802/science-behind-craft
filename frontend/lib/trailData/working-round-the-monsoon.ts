@@ -14,7 +14,7 @@ export const workingRoundTheMonsoon: Trail = {
     { text: "What joins them is the rainy season, and what is done or advised about it.", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605", "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "cb5f9b57-ab8e-581d-9a81-967d7493ddab"] }
   ],
   why: [
-    { text: "Three crafts, and three answers to the rain: a drying chamber is recommended for Ghurni's dolls, more gum goes into the coating of an Odisha canvas, and in Bastar most casting families turn to farming.", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605", "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "cb5f9b57-ab8e-581d-9a81-967d7493ddab"] },
+    { text: "Three crafts, and three answers to the rain: a drying chamber is recommended for Ghurni's dolls, by the GI application more gum goes into the coating of an Odisha canvas, and in Bastar most casting families turn to farming.", claims: ["fba27b12-3b44-5c46-bda6-d3c31af5b605", "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", "cb5f9b57-ab8e-581d-9a81-967d7493ddab"] },
     { text: "All three begin with something that must dry before the next step: a clay model, a glued canvas, and the clay core of a brass figure.", claims: ["5d503139-705e-558d-be5e-f267d50e7b61", "e920e5dc-fae6-5b44-8cc4-74ecf71e29f2", "c8a447a1-455a-5fa5-98ee-1d2616204aaf"] },
     { text: "All three are family work.", claims: ["9f379f75-732a-508b-b538-290ce9cc1a4e", "f0e8fb69-c971-552b-9eb8-6c35102e83e8", "c378a07c-3b5d-5386-a011-ca9c4eb926b0"] }
   ],
@@ -51,7 +51,7 @@ export const workingRoundTheMonsoon: Trail = {
         { part: "look", title: "Eyes from the front, faces from the side", claims: ["058ffdd2-2706-5d6e-b60e-a65bd34178c9", "2930b7aa-3125-540f-9bd7-c89397ed2363", "e7a4d03f-b32e-5737-a182-08c8cd2a8670"] },
         { part: "place", title: "A heritage village on the Bhargavi", claims: ["365bf631-a0a7-5a34-8591-729e3fec6dac", "0c08821f-18a6-57fe-823b-7a1d1b05f582", "d3e8098f-2b07-5463-b026-88d247a96531"] }
       ],
-      season: { claim: "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", tag: "More gum goes into the canvas coating" },
+      season: { claim: "183f46f9-a2c8-5929-83d7-8ff9aab73bf3", tag: "More gum goes into the canvas coating, by the GI application" },
       photo: { id: "7446f880-1312-5208-b0b4-ceb567ef3130", caption: "A painter fills the small roundels of a pattachitra in Raghurajpur." }
     },
     {
