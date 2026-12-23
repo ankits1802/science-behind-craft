@@ -29,7 +29,7 @@ export const EXPLORE_DOORS: readonly ExploreDoor[] = [
     href: "/science",
     opens: "Science across crafts",
     title: "Follow one idea across crafts",
-    line: "Press a step and see what changes. Then see the same idea at work in other crafts.",
+    line: "See what one step changes. Then see the same idea at work in other crafts.",
     action: "Pick an idea"
   },
   {

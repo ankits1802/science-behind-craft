@@ -34,7 +34,7 @@ function browserObserver(): NearObserverMaker | null {
   return (seen, options) => new IntersectionObserver((entries) => seen(entries), options);
 }
 
-export function whenNear(element: Element | null, reach: () => void, make: NearObserverMaker | null = browserObserver()): () => void {
+export function whenNear(element: Element | null, reach: () => void, make: NearObserverMaker | null = browserObserver(), margin: string = NEAR_MARGIN): () => void {
   if (!element || !make) {
     reach();
     return () => undefined;
@@ -45,7 +45,7 @@ export function whenNear(element: Element | null, reach: () => void, make: NearO
       observer.disconnect();
       reach();
     },
-    { rootMargin: NEAR_MARGIN }
+    { rootMargin: margin }
   );
   observer.observe(element);
   return () => observer.disconnect();
@@ -64,7 +64,7 @@ export function nearBlocksLoaded(): Promise<void> {
   return Promise.all(SERVER_LOADS).then(() => undefined);
 }
 
-export function nearBlock<P extends object>(load: () => Promise<ComponentType<P>>, reserve: ReactNode): ComponentType<P> {
+export function nearBlock<P extends object>(load: () => Promise<ComponentType<P>>, reserve: ReactNode, margin: string = NEAR_MARGIN): ComponentType<P> {
   const loader = retryableLazy(load);
   let ready: ComponentType<P> | null = null;
   const keep = (view: ComponentType<P>) => {
@@ -75,7 +75,7 @@ export function nearBlock<P extends object>(load: () => Promise<ComponentType<P>
     const holder = useRef<HTMLDivElement | null>(null);
     const [signal] = useState(() => nearSignal(onServer()));
     const [drawn, setDrawn] = useState(() => ({ round: 0, Lazy: loader.current() }));
-    useEffect(() => whenNear(holder.current, signal.reach), [signal]);
+    useEffect(() => whenNear(holder.current, signal.reach, undefined, margin), [signal]);
     const retry = () => setDrawn({ round: drawn.round + 1, Lazy: loader.retry(drawn.Lazy) });
     const View = onServer() && ready ? ready : drawn.Lazy;
     return (

@@ -28,7 +28,7 @@ export function anyCase(name: string): string {
 }
 
 export function builtMonographRewrite(name: string): BuiltMonographRewrite {
-  return { source: `/crafts/:slug(${anyCase(name)})`, destination: `/monographs/${name}/${BUILT_PAGE_FILE}` };
+  return { source: `/crafts/:slug(${anyCase(name)})`, destination: `/monographs/${name}` };
 }
 
 const BUILT_MONOGRAPHS = builtMonographs();

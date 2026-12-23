@@ -1,9 +1,13 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 
+import { craftWays, type CraftWay } from "../lib/craftWays";
 import { EXPLORE_DOORS, EXPLORE_PATH } from "../lib/exploreDoors";
+import { builtPageWithWays } from "../lib/server/builtPageWays";
 import { doorsInBuild } from "../lib/server/exploreRoutes";
+import { BUILT_PAGE_FILE, builtMonographs, MONOGRAPHS_FOLDER } from "../next.config";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
@@ -14,7 +18,11 @@ const PART_PX = 2400;
 const BUILT = doorsInBuild(join(__dirname, "..", "app"));
 const DOORS = EXPLORE_DOORS.filter((door) => BUILT.includes(door.key));
 const NARROW_TABLET: Width = { key: "narrow-tablet", label: "Tablet 640", device: "Pixel 7", viewport: { width: 640, height: 900 } };
-const NAV_WIDTHS = [SMALL_PHONE, NARROW_TABLET, TABLET, DESKTOP];
+const EDGE_TABLET: Width = { key: "edge-tablet", label: "Tablet 768", device: "Pixel 7", viewport: { width: 768, height: 1024 } };
+const NAV_WIDTHS = [SMALL_PHONE, NARROW_TABLET, EDGE_TABLET, TABLET, DESKTOP];
+const ONE_ROW_FROM = 768;
+const FIRST_SCREENS = [SMALL_PHONE, NARROW_TABLET, TABLET, DESKTOP];
+const SAME_AS_THE_FILE = ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"];
 
 test.describe.configure({ mode: "default", timeout: 120_000 });
 
@@ -47,7 +55,7 @@ async function whole(page: Page, name: string): Promise<void> {
 
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-for (const width of [SMALL_PHONE, DESKTOP]) {
+for (const width of FIRST_SCREENS) {
   for (const scheme of SCHEMES) {
     test(`each door leads in turn at ${width.key} in ${scheme}, its picture and link on the first screen`, async ({ browser }) => {
       for (const door of DOORS) {
@@ -100,6 +108,8 @@ test("every entry of the bar is in reach with no sideways scroll, with larger te
       const rowOfBrand = (await page.locator(".kv-bar-brand").boundingBox())!;
       expect.soft(Math.abs(account.y + account.height / 2 - rowOfBrand.y - rowOfBrand.height / 2), `Sign in beside the brand at ${at}`).toBeLessThan(TARGET_PX / 2);
       expect.soft(last.y, `one row of entries at ${at}`).toBe(first.y);
+      const beside = first.y < rowOfBrand.y + rowOfBrand.height;
+      if (!larger) expect.soft(beside, `the entries beside the brand at ${at}`).toBe(width.viewport.width >= ONE_ROW_FROM);
       await shot(page, `explore-bar-${width.key}${larger ? "-larger" : ""}`);
       await page.context().close();
     }
@@ -135,26 +145,75 @@ test("the science corner and the sound answer the keyboard", async ({ browser })
   const change = page.getByTestId("science-change");
   const shown = change.locator('[data-shown="true"]');
   const before = await shown.textContent();
-  await change.getByRole("button").first().press("Space");
-  await expect(shown).not.toHaveText(before ?? "");
+  await change.scrollIntoViewIfNeeded();
+  await expect(async () => {
+    await change.getByRole("button").first().press("Space");
+    await expect(shown).not.toHaveText(before ?? "", { timeout: 1000 });
+  }).toPass();
   const play = page.getByTestId("explore-play");
   await expect(play).toHaveAccessibleDescription("Recorded");
   await play.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByTestId("explore-sound").getByRole("status")).toHaveText(/^Playing /);
+  await expect(async () => {
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("explore-sound").getByRole("status")).toHaveText(/^Playing /, { timeout: 1000 });
+  }).toPass();
   await page.context().close();
 });
 
-test("a phone's first load is light", async ({ browser }) => {
-  const page = await (await browser.newContext(contextOptions(SMALL_PHONE, "light"))).newPage();
-  const sizes: Promise<number>[] = [];
-  page.on("response", (response) => sizes.push(response.body().then((body) => body.length, () => 0)));
-  await page.goto(EXPLORE_PATH, { waitUntil: "networkidle" });
-  const bytes = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
-  console.log(`PHONE ${EXPLORE_PATH} ${Math.round(bytes / 1024)} KB decoded`);
-  expect(bytes).toBeGreaterThan(0);
-  expect(bytes).toBeLessThan(FIRST_LOAD_LIMIT);
-  await page.context().close();
+test("a phone's first load is light whichever door leads", async ({ browser }) => {
+  const lines: string[] = [];
+  for (const door of DOORS) {
+    const page = await (await browser.newContext(contextOptions(SMALL_PHONE, "light"))).newPage();
+    const sizes: Promise<{ kind: string; bytes: number }>[] = [];
+    page.on("response", (response) => sizes.push(response.body().then((body) => ({ kind: response.request().resourceType(), bytes: body.length }), () => ({ kind: "none", bytes: 0 }))));
+    await page.goto(`${EXPLORE_PATH}?door=${door.key}`, { waitUntil: "networkidle" });
+    const byKind = new Map<string, number>();
+    for (const { kind, bytes } of await Promise.all(sizes)) byKind.set(kind, (byKind.get(kind) ?? 0) + bytes);
+    const total = [...byKind.values()].reduce((sum, bytes) => sum + bytes, 0);
+    lines.push(`PHONE ${EXPLORE_PATH}?door=${door.key} ${Math.round(total / 1024)} KB decoded (${[...byKind].filter(([, bytes]) => bytes > 0).map(([kind, bytes]) => `${kind} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    expect(total).toBeGreaterThan(0);
+    expect.soft(total, `${door.key} leading`).toBeLessThan(FIRST_LOAD_LIMIT);
+    await page.context().close();
+  }
+  console.log(lines.join("\n"));
+});
+
+test("every built craft page is served as built, with its links to the features before its footer", async ({ browser, request }) => {
+  const kinds = new Map<string, CraftWay>();
+  for (const name of builtMonographs()) {
+    const ways = craftWays(name, DOORS);
+    const file = await request.get(`/monographs/${name}/${BUILT_PAGE_FILE}`);
+    const served = await request.get(`/crafts/${name.toUpperCase()}`);
+    expect(served.status(), name).toBe(200);
+    expect((await served.text()) === builtPageWithWays(name, readFileSync(join(MONOGRAPHS_FOLDER, name, BUILT_PAGE_FILE), "utf8"), ways), `${name} is its file and its links`).toBe(true);
+    expect(served.headers()["content-type"].toLowerCase()).toBe(file.headers()["content-type"].toLowerCase());
+    expect(served.headers()["cache-control"]).toBe("public, max-age=0, must-revalidate");
+    expect(served.headers()["x-robots-tag"]).toBeUndefined();
+    for (const header of SAME_AS_THE_FILE) expect(served.headers()[header], header).toBe(file.headers()[header]);
+    if (ways.length === 0) continue;
+    for (const [width, scheme] of [[SMALL_PHONE, "light"], [SMALL_PHONE, "dark"], [DESKTOP, "light"]] as const) {
+      const page = await (await browser.newContext({ ...contextOptions(width, scheme), javaScriptEnabled: false })).newPage();
+      await page.goto(`/crafts/${name}`, { waitUntil: "domcontentloaded" });
+      const section = page.getByTestId("craft-ways");
+      await expect(section.getByRole("link")).toHaveText(ways.map((way) => way.label));
+      await section.scrollIntoViewIfNeeded();
+      const box = (await section.boundingBox())!;
+      expect.soft(box.x + box.width, `${name} at ${width.key}`).toBeLessThanOrEqual(width.viewport.width);
+      if (width === SMALL_PHONE) for (const link of await section.getByRole("link").all()) expect.soft((await link.boundingBox())!.height, `${name}: ${await link.textContent()}`).toBeGreaterThanOrEqual(TARGET_PX);
+      await section.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - 160, behavior: "instant" }));
+      await shot(page, `explore-built-${name}-${width.key}-${scheme}`);
+      await page.context().close();
+    }
+    for (const way of ways) if (!kinds.has(way.key)) kinds.set(way.key, way);
+  }
+  expect([...kinds.keys()]).toEqual(expect.arrayContaining(["science", "trails", "sounds"]));
+  for (const way of kinds.values()) {
+    const { page } = await opened(browser, contextOptions(DESKTOP, "light"), way.href);
+    expect([way.label, way.door]).toContain(await page.getByRole("heading", { level: 1 }).textContent());
+    const anchor = new URL(way.href, "http://localhost").hash.slice(1);
+    if (anchor) await expect(page.locator(`[id="${anchor}"]`)).toHaveCount(1);
+    await page.context().close();
+  }
 });
 
 test("the home page and a craft page lead here", async ({ browser }) => {

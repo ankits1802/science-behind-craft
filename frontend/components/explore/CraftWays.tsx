@@ -1,5 +1,5 @@
 import { TextLink } from "@/components/ui/TextLink";
-import { craftWays, type CraftWay } from "@/lib/craftWays";
+import { craftWays, WAYS_HEADING, type CraftWay } from "@/lib/craftWays";
 
 const HEADING_ID = "craft-ways-h";
 
@@ -8,7 +8,7 @@ export function CraftWaysList({ ways }: { ways: readonly CraftWay[] }) {
   return (
     <section aria-labelledby={HEADING_ID} className="grid min-w-0 gap-5 border-t border-ink-1 py-section" data-testid="craft-ways">
       <h2 id={HEADING_ID} className="font-headline text-h2 text-ink-1">
-        More ways into this craft
+        {WAYS_HEADING}
       </h2>
       <ul className="grid min-w-0 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {ways.map((way) => (

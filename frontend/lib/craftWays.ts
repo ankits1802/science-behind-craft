@@ -6,6 +6,8 @@ import { RECORDINGS } from "@/lib/soundsRecorded";
 import { placeAnchor } from "@/lib/soundsView";
 import { TRAILS } from "@/lib/trails";
 
+export const WAYS_HEADING = "More ways into this craft";
+
 export type CraftWay = { key: string; door: string; label: string; href: string };
 type Way = Pick<CraftWay, "label" | "href">;
 type WaysOf = (slug: string, door: ExploreDoor) => Way[];

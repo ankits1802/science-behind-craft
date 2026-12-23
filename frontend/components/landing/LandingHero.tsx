@@ -67,7 +67,7 @@ function HeroActions() {
             Start asking
           </SiteLink>
           <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
-            Explore the crafts
+            See all the crafts
           </SiteLink>
         </ActionGroup>
         <WaysLine />
@@ -78,7 +78,7 @@ function HeroActions() {
     <>
       <ActionGroup align="start" className="kv-hero-actions">
         <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "primary", onPhoto: true })}>
-          Explore the crafts
+          See all the crafts
         </SiteLink>
         <SiteLink href="/login" {...buttonLook({ variant: "quiet", onPhoto: true })}>
           Sign in
