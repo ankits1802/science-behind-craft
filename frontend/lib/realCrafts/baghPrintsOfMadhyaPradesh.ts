@@ -127,7 +127,15 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
   ],
   limits: [
     {
-      text: "A regular repeat does not settle it. A block repeats, and so does a printing machine."
+      text: "A regular repeat does not settle how a cloth was printed."
+    },
+    {
+      text: "Not every motif is geometric. The marigold is a common one.",
+      fact: "054b64b5-dc61-51bd-8fa8-980ad7d95ac0"
+    },
+    {
+      text: "Other colours are made too, green, grey and yellow among them.",
+      fact: "947182db-f425-55cc-857b-757ee99965fd"
     },
     {
       text: "The picture shows black on a light ground. That it shows no red does not count against it."
@@ -148,7 +156,7 @@ export const BAGH_PRINTS_OF_MADHYA_PRADESH: RealCraft = {
   ],
   shop: [
     {
-      text: "Look for repeating geometry, mainly red and black, mostly on white.",
+      text: "Look at the pattern: Bagh prints are described as repeating geometry, mainly red and black, mostly on white.",
       fact: "efc97a55-58d2-5ed2-a170-350a64673ec2"
     },
     {

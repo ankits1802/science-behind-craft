@@ -46,10 +46,10 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
       pin: [0.93, 0.63]
     },
     {
-      title: "Pale wood under the colour",
-      look: "Look where the wood shows: at a hole, a base or a worn edge.",
+      title: "The wood under the colour",
+      look: "Look where the wood shows: at a hole, a base or a worn edge. A darker wood does not count against it.",
       facts: ["8b80f0c3-de99-5148-9d46-e8cd11c93df3"],
-      how: [],
+      how: ["b0e11f2c-e5b9-5a7b-9b71-62c69bf77ac9"],
       area: [0.2, 0.155, 0.2, 0.12],
       pin: [0.1, 0.24]
     }
@@ -120,7 +120,14 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
   ],
   limits: [
     {
-      text: "A power lathe does not by itself mean a toy is not made by hand. The sources describe turners who hold the tool against it."
+      text: "A power lathe does not by itself mean a toy is not made by hand."
+    },
+    {
+      text: "Teak and rosewood are in use as well as pale wood, one report says.",
+      fact: "b17d8fb7-93d0-5f49-a42a-79e20b9f67cf"
+    },
+    {
+      text: "A toy of darker wood, or one with a part that is not round, is not by that sign a copy."
     },
     {
       text: "A bright, even colour does not settle what the colour is made of."
@@ -138,8 +145,8 @@ export const CHANNAPATNA_TOYS_DOLLS: RealCraft = {
   ],
   shop: [
     {
-      text: "Look at the base or a hole for light-coloured wood.",
-      fact: "8b80f0c3-de99-5148-9d46-e8cd11c93df3"
+      text: "Ask which wood it is: hale is preferred, but teak, rosewood and others are used too.",
+      fact: "b0e11f2c-e5b9-5a7b-9b71-62c69bf77ac9"
     },
     {
       text: "Look at it from above: the shapes are turned in the round.",

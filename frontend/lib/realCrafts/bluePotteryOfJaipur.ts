@@ -113,7 +113,11 @@ export const BLUE_POTTERY_OF_JAIPUR: RealCraft = {
   ],
   limits: [
     {
-      text: "Weight alone does not settle it. No source here gives one to measure against."
+      text: "Weight alone does not settle it."
+    },
+    {
+      text: "The ware is not always light. One report calls the older vases and pots big and heavy.",
+      fact: "31652888-d3b9-43d4-bc81-a26b55ba8d3b"
     },
     {
       text: "A rough base alone does not settle it, and neither does a smooth one. Ask how the foot was finished."

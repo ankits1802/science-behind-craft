@@ -16,7 +16,7 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   marks: [
     {
       title: "Dark outlines, colour inside",
-      look: "Look at the dark lines round each leaf, then at the colours inside. The Census describes the lines as printed first, from blocks.",
+      look: "Look at the dark lines round each leaf, then at the colours inside. The sources describe the lines as printed first, from blocks.",
       facts: ["da30364a-773a-5a64-abae-ed1cd17f4531"],
       how: ["7cba58a7-8586-5f89-b985-e286e1c09ed2"],
       area: [0.5, 0.36, 0.1, 0.09],
@@ -113,10 +113,18 @@ export const MACHILIPATNAM_KALAMKARI: RealCraft = {
   ],
   limits: [
     {
-      text: "The word kalamkari does not settle it. It is used for cloth drawn with a pen and for cloth printed with blocks."
+      text: "The word kalamkari does not by itself say whether a cloth was drawn or printed."
     },
     {
-      text: "These marks describe the design as well as the hand. A screen can carry the same flowers, and a cloth without them is not by that sign a copy."
+      text: "Some cloths have one colour only.",
+      fact: "088b2e99-02f7-5731-82b9-b4414e0a5969"
+    },
+    {
+      text: "Not every pattern is of flowers. Geometric designs, animals and human figures are named too.",
+      fact: "2857019a-83cd-5eb7-bbfc-4e80e53b754f"
+    },
+    {
+      text: "These marks describe the design as well as the hand. A cloth without them is not by that sign a copy."
     }
   ],
   unknown: [

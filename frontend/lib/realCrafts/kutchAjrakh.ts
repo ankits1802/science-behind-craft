@@ -31,7 +31,7 @@ export const KUTCH_AJRAKH: RealCraft = {
     },
     {
       title: "Several blocks for one pattern",
-      look: "Find one star. Its outline and each filling colour came from a separate block.",
+      look: "Choose one shape. Its outline and each filling colour came from a separate block.",
       facts: ["1d67c573-4e5f-556d-9019-4640cae32881"],
       how: [],
       area: [0.17, 0.37, 0.23, 0.24],
@@ -139,13 +139,17 @@ export const KUTCH_AJRAKH: RealCraft = {
   ],
   limits: [
     {
-      text: "A pattern on one face only does not settle it. The sources name one-sided prints as well as two-sided ones."
+      text: "A pattern on one face only does not settle it."
     },
     {
       text: "Small slips between blocks do not by themselves show hand work, and a clean print does not show the lack of it."
     },
     {
-      text: "The four colours are the GI application's description of the traditional cloth. They do not test who printed a piece."
+      text: "Other colours are made too. One account tells how green is dyed.",
+      fact: "2cf56579-02b5-5358-b161-7aac685b5771"
+    },
+    {
+      text: "The colours do not by themselves show who printed a piece."
     },
     {
       text: "A piece cut from a longer cloth may have no borders. That does not count against it."

@@ -106,10 +106,19 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
   ],
   limits: [
     {
-      text: "Black clay ware is made in other places too. The colour does not by itself show that a pot is from Nizamabad."
+      text: "Black pots are made in Meghalaya too, so the colour alone does not place a pot.",
+      fact: "f2506de1-8d37-42ca-bafd-6305abad72af"
     },
     {
-      text: "A plain pot is no less a pot. Not every piece is engraved."
+      text: "Not every black piece is described this way. A museum calls one huqqa base, probably from Nizamabad or Azamgarh, glazed and painted with silver.",
+      fact: "c3cfaafb-710a-47f0-ac63-cc556de2daf7"
+    },
+    {
+      text: "One institute advises against using pots with filled lines, because the metals in them can be harmful.",
+      fact: "419d5ce8-83b1-4d7d-83cd-9da52dc04dfd"
+    },
+    {
+      text: "A plain pot is no less a pot."
     },
     {
       text: "Petals that match do not show a machine, and petals that differ do not show a hand."
@@ -119,8 +128,7 @@ export const NIZAMABAD_BLACK_POTTERY: RealCraft = {
     }
   ],
   unknown: [
-    "No source read for this page says how a copy looks beside an engraved pot, so we show no pair.",
-    "None tests whether a pot with filled lines is safe for food, so ask before you use one for eating or drinking."
+    "No source read for this page says how a copy looks beside an engraved pot, so we show no pair."
   ],
   ask: [
     "Was this engraved by hand?",

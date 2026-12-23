@@ -31,7 +31,7 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Turn it over",
-      look: "See the back, the base and the inside. Ask before you lift a piece that is not yours.",
+      look: "See the back, the base and the inside. No one of them settles it. Ask before you lift a piece that is not yours.",
       view: { slug: "Blue-Pottery-Of-Jaipur", area: [0.29, 0.785, 0.47, 0.055] },
       facts: [
         { slug: "Blue-Pottery-Of-Jaipur", fact: "ff3d99bf-7b64-4a56-991d-d1305dfd38f8" },
@@ -58,7 +58,7 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Feel its weight",
-      look: "Lift it beside something else of the same size.",
+      look: "Lift it beside something else of the same size. Weight by itself settles nothing.",
       facts: [
         { slug: "Blue-Pottery-Of-Jaipur", fact: "506c290a-4d67-56ed-9dad-515c938ff221" },
         { slug: "Agra-Marble-Inlay", fact: "cad90632-4b67-4001-9c7f-ccaab40317d8" }
@@ -66,7 +66,7 @@ export const REAL_GUIDE: RealGuide = {
     },
     {
       title: "Listen, and use your nose",
-      look: "Let the seller do the tapping. A sound or a smell belongs to a material. It does not name a maker.",
+      look: "Let the seller do the tapping. Do not read a maker's name into a sound or a smell.",
       facts: [
         { slug: "Nizamabad-Black-Pottery", fact: "38c3f8ff-3e38-42b2-a346-586797a10264" },
         { slug: "Mud-Mirror-Work-Lippon-Painting", fact: "6da03855-28f4-50a5-b914-b2da03087290" }

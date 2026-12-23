@@ -96,7 +96,7 @@ export function Tag({ view }: { view: RealView }) {
     <RealSection
       id="real-tag"
       title="What the GI papers say"
-      lede="GI is short for geographical indication. A tag speaks of a name and a place. It does not judge the piece in your hand."
+      lede="GI is short for geographical indication. It does not judge the piece in your hand."
     >
       <SaidList claims={view.tag} />
     </RealSection>

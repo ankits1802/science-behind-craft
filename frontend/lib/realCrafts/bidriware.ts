@@ -3,7 +3,7 @@ import type { RealCraft } from "@/lib/realTypes";
 export const BIDRIWARE: RealCraft = {
   slug: "Bidriware",
   name: "Bidriware",
-  note: "This is an old museum piece whose surface has aged. A new one will look different.",
+  note: "This is an old museum piece. A new one may look different.",
   photo: {
     id: "03432eb0-8f89-563f-bc05-30928fcdc658",
     width: 1826,
@@ -132,6 +132,14 @@ export const BIDRIWARE: RealCraft = {
   limits: [
     {
       text: "Sharp cuts and an even black speak of workmanship. They do not by themselves show who made a piece."
+    },
+    {
+      text: "The inlay need not be silver. One old water pipe base is inlaid only with brass.",
+      fact: "c66d682c-5748-46be-af8a-6c975d7ac324"
+    },
+    {
+      text: "The black and the silver can change places: in aftabi work the silver is the ground.",
+      fact: "da08c645-e6d1-5423-9a61-c6d4131696f7"
     },
     {
       text: "These marks describe fine work. Visible joins or softer lines do not by themselves mean a piece is not hand work."

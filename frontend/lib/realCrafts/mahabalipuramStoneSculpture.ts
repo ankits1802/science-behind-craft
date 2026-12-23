@@ -14,8 +14,8 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
   },
   marks: [
     {
-      title: "Ornament cut after polishing",
-      look: "Look at the necklace and the crown. These were cut last, after the body was polished.",
+      title: "Ornament cut with a chisel",
+      look: "Look at the necklace and the crown. The GI application puts this work last, after the polish.",
       facts: ["4d876a1d-22cf-5020-af2d-b41ec69caafc"],
       how: ["7bf24ce6-4b71-50c5-82c2-b896fa3bbb5c"],
       area: [0.39, 0.105, 0.17, 0.285],
@@ -51,7 +51,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
     },
     {
       title: "What the stone is",
-      look: "Ask for its name. Black granite is a trade name for more than one rock.",
+      look: "Ask for its name.",
       facts: ["ecfcfb65-86c0-4d77-8835-ba97321a7e49", "e1c999b2-0a3e-54e4-9539-65cc1041d29d", "2b8abda0-db1b-4d52-9bb0-92d5f8e1796b"]
     },
     {
@@ -108,10 +108,10 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
   ],
   limits: [
     {
-      text: "A power tool does not by itself mean a figure is not carved by hand. The sources describe both in one piece of work."
+      text: "A power tool does not by itself mean a figure is not carved by hand."
     },
     {
-      text: "A dark, even colour does not settle what the stone is. The sources describe oil that darkens it."
+      text: "A dark, even colour does not settle what the stone is."
     },
     {
       text: "The order is not the same in every account. One puts a last polish with sandpaper after the ornament.",
@@ -133,7 +133,7 @@ export const MAHABALIPURAM_STONE_SCULPTURE: RealCraft = {
   ],
   shop: [
     {
-      text: "Look at the ornament: it is cut with hammer and chisel after the stone is polished.",
+      text: "Look at the ornament: in the GI application it is cut with hammer and chisel, after the polish.",
       fact: "4d876a1d-22cf-5020-af2d-b41ec69caafc"
     },
     {

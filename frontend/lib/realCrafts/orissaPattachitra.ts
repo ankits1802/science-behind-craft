@@ -119,13 +119,13 @@ export const ORISSA_PATTACHITRA: RealCraft = {
   ],
   limits: [
     {
-      text: "Shop-bought colour does not by itself mean a painting is not hand work. It means the paint was bought."
+      text: "Shop-bought colour does not by itself mean a painting is not hand work."
     },
     {
       text: "Fine lines speak of a trained hand. They do not by themselves show whose hand it was."
     },
     {
-      text: "A picture on silk, wood or palm leaf will not show a coated canvas. The sources name all three."
+      text: "A picture on silk, wood or palm leaf will not show a coated canvas. That does not count against it."
     }
   ],
   unknown: [

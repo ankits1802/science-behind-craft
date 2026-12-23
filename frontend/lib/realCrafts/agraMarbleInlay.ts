@@ -108,7 +108,7 @@ export const AGRA_MARBLE_INLAY: RealCraft = {
       text: "These marks describe fine work. Visible joins or softer lines do not by themselves mean a piece is not hand work."
     },
     {
-      text: "A base that is not marble does not count against the work. The sources name soapstone and alabaster too."
+      text: "A base that is not marble does not count against the work."
     },
     {
       text: "A loose stone does not settle it. At the Taj Mahal's own garden, even well-fitted pieces could be picked out with a knife.",

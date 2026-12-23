@@ -123,10 +123,10 @@ export const BASTAR_DHOKRA: RealCraft = {
   ],
   limits: [
     {
-      text: "Wax thread is not used on Bastar work alone. The sources give parallel lines and lattice to Dhokra in general."
+      text: "Parallel lines and lattice do not by themselves show that a piece is from Bastar."
     },
     {
-      text: "A smooth place does not count against a piece. Hands and files clean the metal after the mould is broken."
+      text: "A smooth place does not count against a piece."
     },
     {
       text: "A piece without lattice, spirals or pellets is not by that sign a copy."

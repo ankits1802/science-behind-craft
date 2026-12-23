@@ -128,14 +128,18 @@ export const MADHUBANI_PAINTINGS: RealCraft = {
   ],
   limits: [
     {
-      text: "Bought paint does not by itself mean a picture is not painted by hand. The sources describe painters who use it."
+      text: "Bought paint does not by itself mean a picture is not painted by hand."
+    },
+    {
+      text: "One style, now said to be extinct, had no ornament and stressed volume and depth.",
+      fact: "a242c22e-702c-5097-80c5-1bbf6623314d"
     },
     {
       text: "The style does not settle whose hand it was: techniques and images have often passed between artists.",
       fact: "c7f932c8-b357-5085-8f91-25a7fdd6ed27"
     },
     {
-      text: "These marks describe the style. A print can carry every one of them, and a painting that lacks one is not by that sign a copy."
+      text: "These marks describe the style. They do not by themselves show that a picture was painted, and a painting that lacks one is not by that sign a copy."
     }
   ],
   unknown: [

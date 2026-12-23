@@ -131,7 +131,7 @@ export const ARANMULA_KANNADI: RealCraft = {
   ],
   limits: [
     {
-      text: "One report says buyers find the cheap tin mirrors hard to tell from the metal ones. Looking may not be enough."
+      text: "Looking may not be enough to tell a tin mirror from a cast one."
     },
     {
       text: "Do not drop, bend or scratch a mirror to test it."

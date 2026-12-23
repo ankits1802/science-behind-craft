@@ -103,7 +103,7 @@ export const MUD_MIRROR_WORK_LIPPON_PAINTING: RealCraft = {
   ],
   limits: [
     {
-      text: "New materials do not by themselves mean a panel is not hand work. The sources say many artisans changed the mixture."
+      text: "New materials do not by themselves mean a panel is not hand work."
     },
     {
       text: "Bright colours do not settle its age or its maker."

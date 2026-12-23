@@ -98,7 +98,7 @@ export function HandAndMachine({ guide }: { guide: RealGuideView }) {
 
 export function GiTag({ guide }: { guide: RealGuideView }) {
   return (
-    <RealSection id="guide-tag" title="What a GI tag says, and what it does not" lede="GI is short for geographical indication: a registered name that ties goods to a place.">
+    <RealSection id="guide-tag" title="What a GI tag says, and what it does not" lede="GI is short for geographical indication.">
       <div className="grid min-w-0 gap-8 md:grid-cols-2">
         <div className="grid content-start gap-4">
           <h3 className="font-headline text-h3 text-ink-1">What it says</h3>
