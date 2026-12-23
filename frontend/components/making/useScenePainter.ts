@@ -13,9 +13,9 @@ const THEME_ATTRIBUTES = ["data-theme", "data-high-contrast"];
 
 export type DrawnBeat = Pick<BeatView, "state" | "move">;
 
-function rasterSize(canvas: HTMLCanvasElement): number {
+function rasterSize(canvas: HTMLCanvasElement, largest: number): number {
   const wanted = Math.round(canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1));
-  return Math.max(240, Math.min(wanted, window.innerWidth < PHONE_WIDTH ? LARGEST_ON_PHONE : LARGEST));
+  return Math.max(240, Math.min(wanted, window.innerWidth < PHONE_WIDTH ? LARGEST_ON_PHONE : largest));
 }
 
 function drawAt(painter: ScenePainter, beats: readonly DrawnBeat[], progress: number): void {
@@ -23,7 +23,7 @@ function drawAt(painter: ScenePainter, beats: readonly DrawnBeat[], progress: nu
   painter.draw({ from: beats[from].state, to: beats[to].state, move: beats[to].move, share });
 }
 
-export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, scene: MakingScene, beats: readonly DrawnBeat[], on: boolean) {
+export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, scene: MakingScene, beats: readonly DrawnBeat[], on: boolean, largest = LARGEST) {
   const painter = useRef<ScenePainter | null>(null);
   const progress = useRef(0);
   const [ready, setReady] = useState(false);
@@ -48,7 +48,7 @@ export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, sce
     contrast.addEventListener("change", redraw);
     const prepare = async () => {
       const make = await scene.painter();
-      const made = await make(node, rasterSize(node), () => stopped);
+      const made = await make(node, rasterSize(node, largest), () => stopped);
       if (stopped || !made) return;
       painter.current = made;
       drawAt(made, beats, progress.current);
@@ -62,7 +62,7 @@ export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, sce
       themes.disconnect();
       contrast.removeEventListener("change", redraw);
     };
-  }, [canvas, scene, beats, on, turned]);
+  }, [canvas, scene, beats, on, turned, largest]);
   const show = useCallback(
     (next: number) => {
       progress.current = next;
