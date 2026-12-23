@@ -6,6 +6,8 @@ type Mould = Extract<ChangeDrawing, { kind: "wax-mould" | "mirror-mould" }>;
 
 const METAL = "var(--ink-2)";
 const CLAY = "color-mix(in srgb, var(--dye-river-soil) 45%, var(--raised))";
+const SILVER_GREY = "color-mix(in srgb, black 30%, white)";
+const DISC_EDGE = "color-mix(in srgb, black 72%, white)";
 const BELL = "M120 96 C168 96 176 140 178 176 C180 200 188 214 194 226 H46 C52 214 60 200 62 176 C64 140 72 96 120 96 Z M120 112 C84 112 80 148 78 178 C76 200 72 214 70 226 H170 C168 214 164 200 162 178 C160 148 156 112 120 112 Z";
 const BLOCK = "M28 238 V120 C28 84 60 66 98 62 L84 22 H156 L142 62 C180 66 212 84 212 120 V238 Z";
 const FUNNEL = "M92 28 H148 L127 74 V100 H113 V74 Z";
@@ -40,9 +42,9 @@ function MirrorMould({ stage, strata }: { stage: Mould["stage"]; strata: string 
   if (stage === "out") {
     return (
       <>
-        <ellipse cx="124" cy="152" rx="70" ry="92" fill="var(--ink-1)" />
-        <ellipse cx="118" cy="150" rx="70" ry="92" fill="color-mix(in srgb, var(--ink-3) 45%, var(--raised))" stroke="var(--ink-1)" strokeWidth="1.4" />
-        <path d="M76 116 q14 -26 42 -34 M82 190 q20 24 48 26" fill="none" stroke="var(--ink-2)" strokeOpacity=".5" strokeWidth="1.2" />
+        <ellipse cx="124" cy="152" rx="70" ry="92" fill={DISC_EDGE} />
+        <ellipse cx="118" cy="150" rx="70" ry="92" fill={SILVER_GREY} stroke="var(--ink-1)" strokeWidth="1.4" />
+        <path d="M76 116 q14 -26 42 -34 M82 190 q20 24 48 26" fill="none" stroke={DISC_EDGE} strokeOpacity=".5" strokeWidth="1.2" />
       </>
     );
   }
@@ -80,11 +82,11 @@ export function MouldDrawing({ drawing }: { drawing: Mould }) {
 
 export function CastDisc() {
   return (
-    <svg viewBox="0 30 240 240" preserveAspectRatio="xMidYMid slice" className="kv-change-art" aria-hidden focusable="false">
-      <ellipse cx="124" cy="153" rx="78" ry="98" fill="var(--ink-1)" />
-      <ellipse cx="118" cy="150" rx="78" ry="98" fill="color-mix(in srgb, var(--ink-3) 45%, var(--raised))" stroke="var(--ink-1)" strokeWidth="1.4" />
+    <svg viewBox="32 40 178 222" preserveAspectRatio="xMidYMid meet" className="kv-change-art" aria-hidden focusable="false">
+      <ellipse cx="124" cy="153" rx="78" ry="98" fill={DISC_EDGE} />
+      <ellipse cx="118" cy="150" rx="78" ry="98" fill={SILVER_GREY} stroke="var(--ink-1)" strokeWidth="1.4" />
       {[0, 1, 2, 3, 4, 5, 6].map((line) => (
-        <path key={line} d={`M${62 + line * 4} ${92 + line * 19} q52 ${line % 2 ? 9 : -9} 98 ${line % 2 ? -4 : 5}`} fill="none" stroke="var(--ink-2)" strokeOpacity=".55" strokeWidth="1.1" />
+        <path key={line} d={`M${62 + line * 4} ${92 + line * 19} q52 ${line % 2 ? 9 : -9} 98 ${line % 2 ? -4 : 5}`} fill="none" stroke={DISC_EDGE} strokeOpacity=".45" strokeWidth="1.1" />
       ))}
     </svg>
   );

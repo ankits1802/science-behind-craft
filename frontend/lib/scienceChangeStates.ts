@@ -59,7 +59,7 @@ export const HEAT: readonly IdeaChange[] = [
       },
       {
         craft: "Agates-Of-Cambay",
-        note: "The amulet is North Indian; its workshop is not recorded.",
+        note: "A carnelian amulet from northern India.",
         states: [
           {
             step: 1,
@@ -103,6 +103,7 @@ export const AIR: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Dabu-Hand-Block-Printing",
+        note: "One print, photographed after each dip.",
         states: [
           { step: 0, label: "One blue", claim: "8718b8f3-d1d3-5a12-adbb-11b82931ab90", words: "dyed again to intensify the blue", picture: dabu("dabu-first-dip", 1303, "Leaf-printed cloth, one even blue after its first dip") },
           { step: 1, label: "Two blues: resist kept the first", claim: "8718b8f3-d1d3-5a12-adbb-11b82931ab90", words: "another layer of resist", picture: dabu("dabu-second-dip-washed", 525, "Lighter blue leaves and diamonds on a darker blue cloth") }
@@ -199,10 +200,11 @@ export const RESIST: readonly IdeaChange[] = [
     lanes: [
       {
         craft: "Dabu-Hand-Block-Printing",
+        note: "One print, photographed at three steps.",
         states: [
           { step: 0, label: "Mud printed on the cloth", claim: "0013afaa-c9e1-58c2-8380-5547f1c323e2", words: "the clay-rich mud", picture: dabu("dabu-mud-on-white", 1120, "White cloth printed with flowers and leaves in dark mud") },
-          { step: 1, label: "Dipped, the mud still on", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "dipped into dye", picture: dabu("dabu-dipped", 1133, "The same cloth dark after its dip, the mud flowers dull on it") },
-          { step: 2, label: "Washed: pale where the mud was", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "so that the print is visible", picture: dabu("dabu-washed", 1051, "The same cloth washed: pale flowers and leaves on indigo blue") }
+          { step: 1, label: "Dipped, the mud still on", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "dipped into dye", picture: dabu("dabu-dipped", 1133, "The cloth dark after its dip, the mud flowers dull on it") },
+          { step: 2, label: "Washed: pale where the mud was", claim: "0fb1a461-5563-5e0c-b9fd-0229ec8ea3b7", words: "so that the print is visible", picture: dabu("dabu-washed", 1051, "The cloth washed: pale flowers and leaves on indigo blue") }
         ]
       },
       {
