@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { PHONE_FILM_MEDIA, stillFile } from "@/components/landing/moments/filmFiles";
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { receivedShow, type ExhibitShow } from "@/lib/exhibit";
+import { exhibitStill, shapeNow } from "@/lib/exhibitFilm";
 
 async function latestShow(slug: string): Promise<ExhibitShow | null> {
   try {
@@ -15,9 +15,9 @@ async function latestShow(slug: string): Promise<ExhibitShow | null> {
   }
 }
 
-function stillsOf(show: ExhibitShow): string[] {
-  const shape = window.matchMedia(PHONE_FILM_MEDIA).matches ? "phone" : "desktop";
-  return show.crafts.flatMap(({ film }) => film?.steps.map((_, step) => stillFile(film.folder, shape, step)) ?? []);
+export function stillsOf(show: ExhibitShow): string[] {
+  const shape = shapeNow();
+  return show.crafts.flatMap(({ film }) => film?.steps.map((_, step) => exhibitStill(film.folder, shape, step)) ?? []);
 }
 
 function useKeptStills(show: ExhibitShow): void {
@@ -45,7 +45,6 @@ export function useExhibitShow(slug: string, initial: ExhibitShow, round: number
   useKeptStills(show);
   useReadyPainters(show);
   useEffect(() => {
-    if (round === 0) return;
     let live = true;
     void latestShow(slug).then((latest) => {
       if (live && latest) setShow((held) => (JSON.stringify(held) === JSON.stringify(latest) ? held : latest));

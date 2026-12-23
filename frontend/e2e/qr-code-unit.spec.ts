@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { expect, test } from "@playwright/test";
 
-import { qrModules, qrPath, qrSide } from "../lib/qrCode";
+import { errorWords, formatBits, qrModules, qrPath, qrSide, versionBits } from "../lib/qrCode";
 
 const REFERENCE: readonly (readonly [string, number, number, string])[] = [
   ["kv", 0, 1, "f31f2194512a9f0e9ea0c81b93341b7f4beed791d91d5b5ac5181f69c2e2a377"],
@@ -46,4 +46,11 @@ test("the mask chosen is one of the eight, and the path leaves a quiet zone of f
 test("a text past version 10 is refused by name", () => {
   expect(() => qrModules("c".repeat(214))).toThrow(RangeError);
   expect(qrModules("c".repeat(213)).length).toBe(57);
+});
+
+test("the standard's worked examples: check words of 01234567 at 1-M, the format bits and the version bits", () => {
+  const data = [0x10, 0x20, 0x0c, 0x56, 0x61, 0x80, 0xec, 0x11, 0xec, 0x11, 0xec, 0x11, 0xec, 0x11, 0xec, 0x11];
+  expect(errorWords(data, 10)).toEqual([0xa5, 0x24, 0xd4, 0xc1, 0xed, 0x36, 0xc7, 0x87, 0x2c, 0x55]);
+  expect(formatBits(0b101).toString(2).padStart(15, "0")).toBe("100000011001110");
+  expect(versionBits(7).toString(2).padStart(18, "0")).toBe("000111110010010100");
 });

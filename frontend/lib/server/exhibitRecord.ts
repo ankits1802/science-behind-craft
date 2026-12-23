@@ -42,5 +42,5 @@ async function readCraft(slug: string): Promise<ExhibitCraft | null> {
 
 export async function exhibitShow(asked: string): Promise<ExhibitShow> {
   const crafts = await Promise.all(exhibitSlugs(asked).map(readCraft));
-  return { version: EXHIBIT_VERSION, crafts: crafts.filter((craft) => craft !== null) };
+  return { version: EXHIBIT_VERSION, offline: process.env.EXHIBIT_OFFLINE !== "off", crafts: crafts.filter((craft) => craft !== null) };
 }

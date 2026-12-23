@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
@@ -7,7 +8,8 @@ import { MOMENTS, type FilmDefinition } from "@/components/landing/moments/momen
 import { filmMoment } from "@/components/landing/moments/resolveMoment";
 import { AJRAKH_FACTS, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
 import type { CraftPage } from "@/lib/craftPageContract";
-import { chunked, exhibitCraft, holdMs, receivedShow, sceneSources, SHORTEST_HOLD_MS, type ExhibitParts } from "@/lib/exhibit";
+import { chunked, exhibitCraft, holdMs, receivedShow, sceneSources, showScenes, SHORTEST_HOLD_MS, type ExhibitCraft, type ExhibitParts } from "@/lib/exhibit";
+import { exhibitFilm, exhibitStill, type ExhibitShape } from "@/lib/exhibitFilm";
 import { PLAYER_START, playerState } from "@/lib/exhibitPlayer";
 import { makingView } from "@/lib/making";
 import { stageAfters } from "@/lib/makingRecord";
@@ -92,8 +94,35 @@ test("the show goes round, a visitor steps it, and idleness puts it back to the 
 });
 
 test("a refreshed show is taken only in the shape this page knows, and the exhibit asks for no session", () => {
-  expect(receivedShow({ version: 1, crafts: [] })).toEqual({ version: 1, crafts: [] });
-  expect(receivedShow({ version: 2, crafts: [] })).toBeNull();
+  expect(receivedShow({ version: 2, crafts: [] })).toEqual({ version: 2, offline: true, crafts: [] });
+  expect(receivedShow({ version: 2, offline: false, crafts: [] })).toEqual({ version: 2, offline: false, crafts: [] });
+  expect(receivedShow({ version: 1, crafts: [] })).toBeNull();
   expect(receivedShow(null)).toBeNull();
   expect(isSignedOutRoute("/exhibit/all")).toBe(true);
+});
+
+test("blank cloth is one scene, and in the whole show each craft's film comes early between the drawings", () => {
+  const made = madeCraft() as ExhibitCraft;
+  expect(made.scenes[1].title).toContain(" · ");
+  expect(made.scenes[1].sentences).toHaveLength(2);
+  const films = ["Nizamabad-Black-Pottery", "Agra-Marble-Inlay"].map((slug) => filmCraft(slug) as ExhibitCraft);
+  const order = showScenes({ version: 2, offline: true, crafts: [made, ...films] }).map(({ craft, scene }) => `${craft.slug}/${scene.kind}`);
+  expect(order.slice(0, 2)).toEqual(["Nizamabad-Black-Pottery/film", "X/made"]);
+  expect(order.lastIndexOf("Agra-Marble-Inlay/film")).toBeLessThan(order.length - 5);
+  expect(order).toHaveLength(made.scenes.length + 4);
+});
+
+test("every film of a moment has the exhibit's own cut, both shapes, both formats and a still for each step, within 25 MB", () => {
+  let bytes = 0;
+  for (const moment of MOMENTS.filter((entry): entry is FilmDefinition => entry.kind === "film")) {
+    for (const shape of ["landscape", "portrait"] as ExhibitShape[]) {
+      const files = [...["webm", "mp4"].map((extension) => exhibitFilm(moment.folder, shape, extension)), ...moment.steps.map((_, step) => exhibitStill(moment.folder, shape, step))];
+      for (const file of files) {
+        const path = join(process.cwd(), "public", file);
+        expect(existsSync(path), file).toBe(true);
+        bytes += statSync(path).size;
+      }
+    }
+  }
+  expect(bytes).toBeLessThan(25 * 1024 * 1024);
 });

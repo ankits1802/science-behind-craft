@@ -8,6 +8,7 @@ import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import type { DrawingBeat } from "@/lib/exhibit";
 
 const TURN_MS = 2600;
+const KIOSK_RASTER = 2160;
 
 function useTurnedTo(target: number, draw: (progress: number) => void): void {
   const shown = useRef(Math.max(0, target - 1));
@@ -30,7 +31,7 @@ function useTurnedTo(target: number, draw: (progress: number) => void): void {
 type Drawn = { slug: string; beats: readonly DrawingBeat[]; beat: number };
 
 function Turning({ slug, beats, beat }: Drawn) {
-  const { frame, canvas, ready, draw } = useMakingDrawing(slug, beats, true);
+  const { frame, canvas, ready, draw } = useMakingDrawing(slug, beats, true, KIOSK_RASTER);
   useTurnedTo(beat, draw);
   const shown = beats[beat] ?? beats[0];
   return (

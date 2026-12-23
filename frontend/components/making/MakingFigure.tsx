@@ -16,11 +16,11 @@ export type MakingDrawing = {
   draw: (progress: number) => void;
 };
 
-export function useMakingDrawing(slug: string, beats: readonly FigureBeat[], moves: boolean): MakingDrawing {
+export function useMakingDrawing(slug: string, beats: readonly FigureBeat[], moves: boolean, largest?: number): MakingDrawing {
   const scene = MAKING_SCENES[slug];
   const frame = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const { ready, show } = useScenePainter(canvas, scene, beats, moves);
+  const { ready, show } = useScenePainter(canvas, scene, beats, moves, largest);
   const moveInner = useInnerMover(frame, scene, beats);
   const draw = useCallback(
     (progress: number) => {

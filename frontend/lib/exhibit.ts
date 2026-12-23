@@ -4,7 +4,7 @@ import { clusterEntries, clusterLabel, entryByline, entryRights } from "@/lib/ci
 import type { BeatView, MakingView } from "@/lib/making";
 import type { Citation, SourceRef } from "@/lib/types";
 
-export const EXHIBIT_VERSION = 1;
+export const EXHIBIT_VERSION = 2;
 export const EXHIBIT_ALL = "all";
 export const CHUNK_SENTENCES = 2;
 export const CHUNK_CHARACTERS = 240;
@@ -38,7 +38,7 @@ export type ExhibitCraft = {
   made: { beats: DrawingBeat[]; caption: string } | null;
   scenes: ExhibitScene[];
 };
-export type ExhibitShow = { version: typeof EXHIBIT_VERSION; crafts: ExhibitCraft[] };
+export type ExhibitShow = { version: typeof EXHIBIT_VERSION; offline: boolean; crafts: ExhibitCraft[] };
 
 export type ExhibitParts = {
   slug: string;
@@ -108,19 +108,38 @@ function beatStatements(beat: BeatView): Stated[] {
   return [...beat.said, ...timing, ...beat.inside, ...(beat.after ? [beat.after] : []), ...beat.colourSaid];
 }
 
-function beatScenes(beat: BeatView, index: number, mark: Marker): ExhibitScene[] {
-  const chunks = chunked(beatStatements(beat));
+type Beat = { beat: BeatView; index: number; statements: Stated[] };
+
+function isBlank({ state, inner }: BeatView): boolean {
+  return inner === null && new Set(Object.values(state.surface).map((part) => part.token)).size < 2;
+}
+
+function foldedBeats(beats: readonly BeatView[]): Beat[][] {
+  return beats.reduce<Beat[][]>((runs, beat, index) => {
+    const held = { beat, index, statements: beatStatements(beat) };
+    const last = runs.at(-1);
+    if (last && isBlank(beat) && isBlank(last[0].beat)) last.push(held);
+    else runs.push([held]);
+    return runs;
+  }, []);
+}
+
+function beatScenes(run: readonly Beat[], mark: Marker): ExhibitScene[] {
+  const [{ beat, index }] = run;
+  const folded = run.length > 1;
+  const chunks = folded ? [run.flatMap((held) => held.statements.slice(0, 1)).slice(0, CHUNK_SENTENCES)] : chunked(run[0].statements);
+  const title = folded ? [...new Set(run.map((held) => held.beat.heading))].join(" · ") : beat.heading;
   return chunks.map((statements, part) => {
     const sentences = statements.map(mark);
     const colours = beat.colours.map((colour) => ({ ...mark({ id: colour.name, text: colour.name, citations: colour.citations }), token: colour.token }));
-    return scene({ id: `${beat.id}-${part}`, kind: "made", title: beat.heading, sentences, colours, differs: beat.differs.length > 0, beat: index });
+    return scene({ id: `${beat.id}-${part}`, kind: "made", title, sentences, colours, differs: beat.differs.length > 0, beat: index });
   });
 }
 
 export function exhibitCraft(parts: ExhibitParts): ExhibitCraft | null {
   const { slug, name, link, film, made, caption } = parts;
   const book = sourceBook(parts);
-  const scenes = [...vatScenes(parts.vat, book.mark), ...filmScenes(film, book.mark), ...(made?.beats.flatMap((beat, index) => beatScenes(beat, index, book.mark)) ?? [])];
+  const scenes = [...vatScenes(parts.vat, book.mark), ...filmScenes(film, book.mark), ...foldedBeats(made?.beats ?? []).flatMap((run) => beatScenes(run, book.mark))];
   if (scenes.length === 0) return null;
   const beats = made?.beats.map(({ id, label, state, move, inner }) => ({ id, label, state, move, inner }));
   return { slug, name, link, sources: book.listed(), film, made: beats?.length ? { beats, caption } : null, scenes };
@@ -131,14 +150,22 @@ export function sceneSources(craft: ExhibitCraft, shown: ExhibitScene): ExhibitS
   return craft.sources.filter((source) => cited.has(source.number));
 }
 
-export function showScenes(show: ExhibitShow): { craft: ExhibitCraft; scene: ExhibitScene }[] {
-  return show.crafts.flatMap((craft) => craft.scenes.map((entry) => ({ craft, scene: entry })));
+type Played = { craft: ExhibitCraft; scene: ExhibitScene };
+
+export function showScenes(show: ExhibitShow): Played[] {
+  const all = show.crafts.flatMap((craft) => craft.scenes.map((entry) => ({ craft, scene: entry })));
+  const opening = all.filter(({ scene }) => scene.kind === "vat");
+  const drawn = all.filter(({ scene }) => scene.kind === "made");
+  const films = show.crafts.map((craft) => all.filter((played) => played.craft === craft && played.scene.kind === "film")).filter((film) => film.length > 0);
+  if (films.length === 0) return all;
+  const share = Math.ceil(drawn.length / films.length);
+  return [...opening, ...films.flatMap((film, index) => [...film, ...drawn.slice(index * share, (index + 1) * share)])];
 }
 
 export function receivedShow(body: unknown): ExhibitShow | null {
   if (typeof body !== "object" || body === null) return null;
-  const { version, crafts } = body as Partial<ExhibitShow>;
-  return version === EXHIBIT_VERSION && Array.isArray(crafts) ? { version, crafts } : null;
+  const { version, offline, crafts } = body as Partial<ExhibitShow>;
+  return version === EXHIBIT_VERSION && Array.isArray(crafts) ? { version, offline: offline !== false, crafts } : null;
 }
 
 export function minutesOf(scenes: readonly ExhibitScene[]): number {

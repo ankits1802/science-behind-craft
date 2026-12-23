@@ -4,26 +4,33 @@ import { useEffect, useReducer, useState } from "react";
 
 import { IDLE_MS, PLAYER_START, playerState, type PlayerAction, type PlayerState } from "@/lib/exhibitPlayer";
 
+const WAKE_RETRY_MS = 30_000;
 const KEY_ACTIONS: Readonly<Record<string, "next" | "back" | "pause" | "restart">> = { ArrowRight: "next", ArrowLeft: "back", " ": "pause", Home: "restart" };
 
 function useWakeLock(): void {
   useEffect(() => {
     let lock: WakeLockSentinel | null = null;
+    let asking = false;
     let live = true;
     const hold = async () => {
-      if (document.visibilityState !== "visible" || !("wakeLock" in navigator)) return;
+      if (!live || asking || (lock && !lock.released) || document.visibilityState !== "visible" || !("wakeLock" in navigator)) return;
+      asking = true;
       try {
         const next = await navigator.wakeLock.request("screen");
         if (live) lock = next;
         else await next.release();
+        next.addEventListener("release", () => void hold(), { once: true });
       } catch {
         lock = null;
       }
+      asking = false;
     };
     void hold();
+    const again = setInterval(() => void hold(), WAKE_RETRY_MS);
     document.addEventListener("visibilitychange", hold);
     return () => {
       live = false;
+      clearInterval(again);
       document.removeEventListener("visibilitychange", hold);
       lock?.release().catch(() => undefined);
     };
