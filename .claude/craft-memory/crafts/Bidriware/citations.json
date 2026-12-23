@@ -4186,10 +4186,25 @@
       ]
     },
     "5704d0a9-38e0-566c-b85f-7f1c5570bac5": {
-      "text": "An experimental patina on a specially prepared zinc alloy with about 4% copper measured only about three to ten micrometres thick in cross-section.",
+      "text": "An experimental patina of the kind made on bidri measured only about three to ten micrometres thick in cross-section under the electron microscope.",
       "field": "PHYSICS",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "The depth of the patina was measured in crosssection using the SEM and found to be only of the order of three to ten micrometres thick.",
+          "locator": "p. 188"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "Figure 7a SEM Secondary electron image of a part-patinated piece of experimental bidri alloy.",
+          "locator": "p. 188, caption of figure 7a"
+        },
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "To provide more information, the experimental patina was examined using FE SEM-EDX.",
+          "locator": "p. 188"
+        },
         {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The depth of the patina was measured in cross- section using the SEM and found to be only of the order of three to ten micrometres thick.",
@@ -4406,10 +4421,15 @@
       ]
     },
     "4f87f22d-6bf3-5a74-adab-b40dfbcbfba7": {
-      "text": "An IIT Madras thesis says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
+      "text": "La Niece says lead, tin and iron do not appear consistently in bidri alloys and are probably accidental ingredients.",
       "field": "MATERIALS",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
+          "locator": "p. 187"
+        },
         {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "Lead, tin and iron are sometimes mentioned in the literature, but do not appear consistently and are probably accidental ingredients.",
@@ -5666,10 +5686,15 @@
       ]
     },
     "49b157d5-2ef0-538c-adf7-6c0f374ef796": {
-      "text": "An IIT Madras thesis says the fort soil matters because it is saturated with salts and rich in nitrate, the walls being commonly used as a latrine.",
+      "text": "La Niece says the fort soil matters because it is saturated with salts, the walls being commonly used as a latrine, and an IIT Madras thesis calls it rich in nitrate.",
       "field": "GEOLOGY",
       "page": "Bidriware",
       "citations": [
+        {
+          "sourceId": "5891911f-90e5-597c-8c92-522c401ed018",
+          "quote": "The main significance of the soil around the fort used in the traditional recipes is that it is saturated with salts because the walls are commonly used as a latrine.",
+          "locator": "p. 188"
+        },
         {
           "sourceId": "d6996c21-5051-5c59-9aca-56062b914404",
           "quote": "The sand is rich in nitrate due to there being a latrine nearby.",

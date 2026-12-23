@@ -69,3 +69,12 @@ Round 2 passed (`review-round2.md`). Folded in, words and removals only: D1 (Fig
 **For the lead.** Fact c5a838de still says 1817; the account was printed in 1813. An editor must correct it. The page gives 1813 where a year is needed.
 
 **Not verified.** Dark at 1440 was looked at in fix round 1, on a throwaway branch that forced the theme. No one has tried the page on a real phone or with a screen reader.
+
+## Corrected facts, 2026-12-23
+
+The page follows three facts corrected in `backend/app/data/curation/Bidriware.json` on `release/2026-12-23-fourth`: `4f87f22d` (Fig. 14), `5704d0a9` (Fig. 23 and "How thick is it?") and `49b157d5` (Fig. 26). La Niece's chapter, source 8, now stands beside the thesis, source 9. The Khaleej Times report is dated 2021 in the source list and in "How many steps?", through `source-titles.json`.
+
+- **Must not merge before that release is live.** A fresh reviewer then checks the changes and writes the verdict and the `Page:` line.
+- `citations.json` was not fetched. The three facts were copied into it by script from the dossier, La Niece's quotes first. After the release, `--fetch` brings the live copy; if it orders the quotes otherwise, check the reading numbers in `reading-differ.mjs`.
+- `c5a838de` (1817, now 1813) is on no figure and was left as it was in `citations.json`; the next `--fetch` corrects it.
+- The stitch also copies three new colours from `frontend/app/tokens.css` (`--dye-cotton-bare`, `--dye-indigo-second`, `--dye-madder-second`). The page uses none of them, so they were left out of `index.html`.
