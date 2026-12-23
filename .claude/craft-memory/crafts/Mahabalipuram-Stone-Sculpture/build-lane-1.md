@@ -24,3 +24,9 @@
 - The workshop film's stills name no stone. Do not caption one as black granite.
 - `frame.html` on this branch gains two sampled tokens, okka and shore, with their rows in `chapters/README.md`.
 - `chapters/data-credits.html` is written by this lane and covers both maps and the sounds.
+
+## Runs
+
+- 51281445837 on 94334542: every gate passes and no finding is left in chapters 0, 1, 3, 4, 5, 10 and 11.
+- Four throwaway branches clicked the first four buttons of every toolbar on load and were rendered, so those states were seen, not only read in the script: 51281529721, 51281542817, 51281556836, 51281566747. The branches are deleted. One flag stays in all four: the dark veil in `fig-grains` that dims the photographs not asked for is meant to be dark. Two more flags were on states hidden at the time.
+- Not pressed in a render: the masthead slider, Strike and Fresh face in `fig-upright-blow`, the two sound buttons in `fig-ring`, and marks 5 to 7 in `fig-surveyors-map`.
