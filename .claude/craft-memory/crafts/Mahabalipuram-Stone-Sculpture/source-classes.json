@@ -314,5 +314,23 @@
   "reason": "A recording at the Centre's 2026 stone craft workshop, transcribed by the Centre",
   "apart": false,
   "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://archive.org/stream/dli.jZY9lup2kZl6TuXGlZQdjZM9k0Iy.TVA_BOK_0009006/TVA_BOK_0009006_Pallava_Architecture_djvu.txt": {
+  "kind": "Archaeological Survey of India memoir",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Longhurst’s memoir on Pallava architecture, in the 1998 reprint"
+ },
+ "https://web.archive.org/web/20180517230724id_/http://asi.nic.in/asi_monu_whs_mahabalipuram.asp": {
+  "kind": "Archaeological Survey of India page",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "The Survey’s own page on the monuments, read in the web archive"
+ },
+ "https://whc.unesco.org/en/list/249": {
+  "kind": "UNESCO’s World Heritage listing",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre page of the listed monuments"
  }
 }

@@ -18,19 +18,15 @@ BP.figure('fig-two-colours', function (fig, kit) {
     }
     return set;
   }
-  var drawing = fig.querySelector('.tc-r > svg');
+  var close = Array.prototype.slice.call(fig.querySelectorAll('.tc-close > div'));
   var photo = fig.querySelector('.ph > svg');
-  var buttons = Array.prototype.slice.call(fig.querySelectorAll('.kv-pick button'));
-  if (!drawing || !photo || !buttons.length) return;
   var SAID = {
-    polish: 'Smooth and dark, like the face and chest in the photograph.',
-    strike: 'Pitted and pale, like the hair, beard and robe in the photograph.',
-    oil: 'Darker and glossy. The photograph does not say whether this statue was oiled.',
-    whiten: 'Smoothed and whitened. The photograph does not say whether this statue was boiled.'
+    polish: 'Smooth and dark: the face and the chest.',
+    strike: 'Tooled and pale: the hair, the beard and the robe.'
   };
-  pick(buttons, function (value) {
-    drawing.setAttribute('data-v', value);
+  pick(Array.prototype.slice.call(fig.querySelectorAll('.kv-pick button')), function (value) {
     photo.setAttribute('data-lit', value);
+    close.forEach(function (part) { part.classList.toggle('on', part.dataset.k === value); });
     kit.say(SAID[value]);
   });
 });

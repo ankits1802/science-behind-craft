@@ -2617,6 +2617,43 @@
         }
       ]
     },
+    "6e3c8cda-7f50-44e8-8ecc-61e80f4b66c9": {
+      "text": "A study of ornamental granites measured the lightness L* of the stone Labrador Claro as 34.2 when polished, 50.0 when honed and 61.0 when sawn.",
+      "field": "CHEMISTRY",
+      "page": "Mahabalipuram-Stone-Sculpture",
+      "citations": [
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "(s) sawn, (b) bush hammered, (f) flamed.",
+          "locator": "Table 3, key"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "G: Grissal, BC: Blanco Cristal, RP: Rosa Porriño, LC: Labrador Claro, S: Silvestre, (p) polished, (pwg) polished without gloss, (h) honed,",
+          "locator": "Table 3, key"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "LCs 61.0±0.9c, A -0.4±0.1a, A",
+          "locator": "Table 3"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "LCp 34.2±0.5a, A -0.4±0.1a, A",
+          "locator": "Table 3"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "LCh 50.0±1.4b, A -0.7±0.1b, A",
+          "locator": "Table 3"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "L* a* b* C*ab hab (o) L* a* b* C*ab hab (o)",
+          "locator": "Table 3, header"
+        }
+      ]
+    },
     "12dcd6d3-5908-4a72-b4d7-8a9405c01821": {
       "text": "At Bhima's Ratha, the largest of the group, a wooden building was copied literally in granite, and even before the lower storey was nearly excavated the immense mass of material left above settled and cracked the edifice in all directions.",
       "field": "CHEMISTRY",
@@ -2986,6 +3023,23 @@
           "sourceId": "0ad1670a-d43a-5776-a2c7-b843b5f75a73",
           "quote": "Collected from inner circumbulatory wall Mamallapuram, shore temple shows characteristic very similar to plaster works of that period. Analysis report indicates a slightly dolomitic lime source",
           "locator": "Technical Report, p. 99, chemical analysis of lime plaster, Mamallapuram sample 1"
+        }
+      ]
+    },
+    "aba66957-f81e-4441-b4e9-3bb9a7f33736": {
+      "text": "Polishing gives an ornamental granite a flat and glossy surface with a perceptually darker tone than other treatments achieve.",
+      "field": "CHEMISTRY",
+      "page": "Mahabalipuram-Stone-Sculpture",
+      "citations": [
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "darker tone than achieved with other treatments. Honing is very similar to polishing, but",
+          "locator": "Surface finishes, line 541"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "The resulting surface is flat and glossy, with a perceptually",
+          "locator": "Surface finishes, line 540"
         }
       ]
     },
@@ -3574,6 +3628,28 @@
           "sourceId": "e67da1cc-3508-5778-9bee-f565e631299a",
           "quote": "the Erattai Valasal Uli (10) is used to reach deeper spaces and Sapbei Uli is used for extremely small recesses.",
           "locator": "Classification and Description of Tools, 9, p. a595"
+        }
+      ]
+    },
+    "212fb658-44c9-43d7-a2c1-101c3f1dac2a": {
+      "text": "Labrador Claro is a bluish-black coarse-grained rock, classified as a diorite-gabbro but also referred to as granite in the ornamental stone industry.",
+      "field": "MATERIALS",
+      "page": "Mahabalipuram-Stone-Sculpture",
+      "citations": [
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "which although classified petrographically as a diorite-gabbro, was included in this",
+          "locator": "Materials, line 455"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "also referred to as granite in the ornamental stone industry (Fig. 1)",
+          "locator": "Materials, line 458"
+        },
+        {
+          "sourceId": "18e537c5-ef2f-523d-a710-83125942a3df",
+          "quote": "spots due to biotite weathering, and Labrador Claro, a bluish-black coarse-grained rock",
+          "locator": "Materials, line 454"
         }
       ]
     },
@@ -29786,6 +29862,16 @@
       "year": 2015,
       "url": "https://archive.org/stream/saluvankuppamexc00badh/saluvankuppamexc00badh_djvu.txt",
       "kind": "BOOK",
+      "reliability": "A",
+      "page": "Mahabalipuram-Stone-Sculpture"
+    },
+    "18e537c5-ef2f-523d-a710-83125942a3df": {
+      "title": "Effect of Surface Finish on Roughness, Color, and Gloss of Ornamental Granites",
+      "authors": [],
+      "publisher": null,
+      "year": 2011,
+      "url": "https://minerva.usc.gal/rest/api/core/bitstreams/8505506c-f03e-4a24-9257-11bf408e5725/content",
+      "kind": "PAPER",
       "reliability": "A",
       "page": "Mahabalipuram-Stone-Sculpture"
     },

@@ -489,7 +489,7 @@
         "mackenzie-map-1808-960.jpg",
         "mackenzie-map-1808-1550.jpg"
       ],
-      "shows": "A map of Mahabalipuram drawn for Colin Mackenzie, with the hill, the shore and a written key",
+      "shows": "A map of Mahabalipuram in the Colin Mackenzie collection, with the hill, the shore and a written key",
       "author": "Colin Mackenzie",
       "licence": "Public domain",
       "licenceUrl": null,
@@ -853,7 +853,7 @@
         "workshop-film-red-sketch-1600.jpg"
       ],
       "shows": "Two hands draw a figure in red pencil on a grey-green block",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -868,7 +868,7 @@
         "workshop-film-first-chips-1600.jpg"
       ],
       "shows": "The red sketch on the block after the first chips are struck from one edge",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -883,7 +883,7 @@
         "workshop-film-chisel-upright-1600.jpg"
       ],
       "shows": "Two hands hold a pen-like tool upright on the chipped, sketched block",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -898,7 +898,7 @@
         "workshop-film-sketch-struck-away-1600.jpg"
       ],
       "shows": "The block’s face roughed out, most of the red sketch gone",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -913,7 +913,7 @@
         "workshop-film-line-drawn-again-1600.jpg"
       ],
       "shows": "A hand draws the figure again in marker on the roughed-out stone",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -928,7 +928,7 @@
         "workshop-film-powered-tool-small-piece-1600.jpg"
       ],
       "shows": "A powered tool cuts a small pierced piece held in one hand",
-      "author": "a still from the Centre's 2026 workshop film, IIT Kharagpur; filmed by Epictetus Photography",
+      "author": "a still from the Centre’s film titled “Mahabalipuram Stone”, 2026 workshop, IIT Kharagpur; filmed by Epictetus Photography",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view",
@@ -939,16 +939,16 @@
     "god-head-and-crown": {
       "files": [
         "god-head-and-crown-500.jpg",
-        "god-head-and-crown-700.jpg"
+        "god-head-and-crown-900.jpg"
       ],
-      "shows": "The head and crown of the same standing god, close",
+      "shows": "The head and crown of a dark stone god, with room above",
       "author": "Vinayaraj",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(46).jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
-      "changes": "a detail of a photograph shown on this page; resized"
+      "changes": "a detail of the photograph; resized"
     },
     "shop-three-deities": {
       "files": [
@@ -967,16 +967,16 @@
     "goddess-head-and-crown": {
       "files": [
         "goddess-head-and-crown-500.jpg",
-        "goddess-head-and-crown-844.jpg"
+        "goddess-head-and-crown-1000.jpg"
       ],
-      "shows": "The head and crown of the same seated goddess, close",
+      "shows": "The head and crown of a dark stone goddess, with room above",
       "author": "Sengai Podhuvan",
       "licence": "CC BY-SA 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lakshmi_-_sculpture-making_shop.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
-      "changes": "a detail of a photograph shown on this page; resized"
+      "changes": "a detail of the photograph; resized"
     },
     "goddess-face": {
       "files": [
@@ -1101,6 +1101,71 @@
       "via": "Field Repository",
       "retrieved": "2026-12-23",
       "changes": "a detail of a photograph shown on this page; resized"
+    },
+    "thiruvalluvar-brow": {
+      "files": [
+        "thiruvalluvar-brow-480.jpg"
+      ],
+      "shows": "A smooth dark stone forehead and one carved brow, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "thiruvalluvar-beard": {
+      "files": [
+        "thiruvalluvar-beard-480.jpg"
+      ],
+      "shows": "A stone beard cut into fine pale waves, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_Thiruvalluvar.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "buddha-eyes": {
+      "files": [
+        "buddha-eyes-540.jpg"
+      ],
+      "shows": "The eyes and brows of a great pale stone Buddha head, close",
+      "author": "KARTY JazZ",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mamallapuram_Art_Sculpture_Shops.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "hill-rock-close": {
+      "files": [
+        "hill-rock-close-540.jpg"
+      ],
+      "shows": "Weathered dark brown rock beside an unfinished rock-cut temple, close",
+      "author": "Rainer Halama",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Unfinished_rock-cut_temple-WUS01950.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
+    },
+    "shop-stone-close": {
+      "files": [
+        "shop-stone-close-540.jpg"
+      ],
+      "shows": "The polished head of a dark stone fish, close",
+      "author": "Oleg Yunakov",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture_of_a_fish_bones.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "a detail of the photograph; resized"
     }
   }
 }
