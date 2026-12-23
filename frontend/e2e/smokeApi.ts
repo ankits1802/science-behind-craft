@@ -16,6 +16,7 @@ import { PHONE_FIXTURE_CRAFT, phoneFixtureDocument } from "./phoneFixturePage";
 import { scienceRoutes } from "./scienceSmokeApi";
 import { soundsFixture, soundsPages, soundsRoutes } from "./soundsSmokeApi";
 import { templateDocument } from "./templateMonographFixture";
+import { realPages } from "./realSmokeApi";
 import { trailsFixture, trailsRoutes } from "./trailsSmokeApi";
 import { withUnknownFields } from "./unknownFields";
 
@@ -59,7 +60,7 @@ function answers(): Map<string, Route> {
   const trails = trailsFixture();
   const spots = JSON.stringify(joinedSpots(trails.points, soundsFixture().spots));
   const golden = { [NATIVE_CRAFT]: JSON.parse(readFileSync(CRAFT_GOLDEN, "utf8")) };
-  const crafts = [...joinedPages([golden, momentPages(), trails.pages, soundsPages()])].map(([slug, page]): [string, Route] => {
+  const crafts = [...joinedPages([golden, momentPages(), trails.pages, soundsPages(), realPages()])].map(([slug, page]): [string, Route] => {
     const body = JSON.stringify(page);
     return [`/api${CRAFT_PAGE_PATH(slug)}`, () => ({ status: 200, body })];
   });

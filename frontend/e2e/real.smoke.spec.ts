@@ -1,0 +1,120 @@
+import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
+
+import { REAL_CRAFTS } from "../lib/real";
+import { REAL_PATH, realHref } from "../lib/realView";
+
+import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Width } from "./production/matrix";
+import { smokeApiAddress } from "./smokeApi";
+
+const SMOKE_PROJECT = "desktop";
+const PICTURE_TIMEOUT_MS = 20_000;
+const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
+const A4_WIDTH_PX = 794;
+const A4_HEIGHT_PX = 1123;
+
+test.beforeAll(() => {
+  test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
+});
+
+async function visit(browser: Browser, options: BrowserContextOptions, path: string): Promise<{ page: Page; errors: string[] }> {
+  const page = await (await browser.newContext(options)).newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(path, { waitUntil: "networkidle" });
+  return { page, errors };
+}
+
+async function picturesDrawn(page: Page): Promise<void> {
+  for (const image of await page.locator("main img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.soft(image).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
+    expect.soft(await image.evaluate((node) => (node as HTMLImageElement).naturalWidth), `a picture that did not load: ${await image.getAttribute("src")}`).toBeGreaterThan(0);
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+}
+
+async function noSidewaysScroll(page: Page): Promise<void> {
+  expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "sideways scroll").toBeLessThanOrEqual(0);
+}
+
+async function whole(page: Page, name: string): Promise<void> {
+  await page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true, animations: "disabled" });
+}
+
+for (const width of WIDTHS) {
+  for (const scheme of SCHEMES) {
+    test(`the index at ${width.key} in ${scheme}`, async ({ browser }) => {
+      const { page, errors } = await visit(browser, contextOptions(width, scheme), REAL_PATH);
+      await expect(page.getByTestId("real-card")).toHaveCount(REAL_CRAFTS.length);
+      await picturesDrawn(page);
+      await noSidewaysScroll(page);
+      await whole(page, `real-index-${width.key}-${scheme}`);
+      expect.soft(errors, "errors the page threw").toEqual([]);
+      await page.context().close();
+    });
+
+    for (const craft of REAL_CRAFTS) {
+      test(`${craft.slug}, each mark highlighted, at ${width.key} in ${scheme}`, async ({ browser }) => {
+        const { page, errors } = await visit(browser, contextOptions(width, scheme), realHref(craft.slug));
+        const name = `real-${craft.slug}-${width.key}-${scheme}`;
+        const stage = page.getByTestId("real-stage");
+        await picturesDrawn(page);
+        await noSidewaysScroll(page);
+        await whole(page, name);
+        await stage.screenshot({ path: test.info().outputPath(`${name}-every-mark.png`) });
+        for (let number = 1; number <= craft.marks.length; number += 1) {
+          await stage.locator(`label.kv-real-pin[for="real-mark-${number}"]`).click();
+          await expect(page.locator(`#real-mark-${number}`)).toBeChecked();
+          await expect(stage.locator("label.kv-real-pin:visible")).toHaveCount(1);
+          await stage.screenshot({ path: test.info().outputPath(`${name}-mark-${number}.png`) });
+        }
+        expect.soft(errors, "errors the page threw").toEqual([]);
+        await page.context().close();
+      });
+    }
+  }
+}
+
+test("a mark is chosen from the keyboard", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), realHref(REAL_CRAFTS[0].slug));
+  await page.locator("#real-mark-0").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#real-mark-1")).toBeChecked();
+  await expect(page.getByTestId("real-stage").locator("label.kv-real-pin:visible")).toHaveText("1");
+  await page.context().close();
+});
+
+test("the marks are drawn and chosen without script", async ({ browser }) => {
+  const { page } = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, realHref(REAL_CRAFTS[0].slug));
+  const pins = page.getByTestId("real-stage").locator("label.kv-real-pin:visible");
+  await expect(pins).toHaveCount(REAL_CRAFTS[0].marks.length);
+  await page.locator("#real-mark-2").check();
+  await expect(pins).toHaveText("2");
+  await picturesDrawn(page);
+  await noSidewaysScroll(page);
+  await whole(page, "real-no-script");
+  await page.context().close();
+});
+
+test("each shop list prints alone on one page", async ({ browser }) => {
+  const context = await browser.newContext({ ...contextOptions(DESKTOP, "light"), viewport: { width: A4_WIDTH_PX, height: A4_HEIGHT_PX } });
+  const page = await context.newPage();
+  for (const craft of REAL_CRAFTS) {
+    await page.goto(realHref(craft.slug), { waitUntil: "networkidle" });
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByTestId("real-shop")).toBeVisible();
+    await expect(page.getByTestId("real-stage")).toBeHidden();
+    const pdf = await page.pdf({ format: "A4", path: test.info().outputPath(`real-${craft.slug}-shop.pdf`) });
+    expect.soft(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g), `pages printed for ${craft.slug}`).toHaveLength(1);
+    await whole(page, `real-${craft.slug}-print`);
+    await page.emulateMedia({ media: "screen" });
+  }
+  await context.close();
+});
+
+test("a craft without marks is not found", async ({ browser }) => {
+  const page = await (await browser.newContext(contextOptions(DESKTOP, "light"))).newPage();
+  const response = await page.goto(realHref("Kutch-Ajrakh"), { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(404);
+  await page.context().close();
+});
