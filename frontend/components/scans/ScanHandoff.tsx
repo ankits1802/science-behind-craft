@@ -72,7 +72,7 @@ export function ScanHandoff({ scan }: { scan: Scan }) {
   if (camera === "none" || failed) {
     return (
       <p className={NOTE} data-testid="handoff-viewer">
-        Turn the piece with a finger or the arrow keys. The drawing to scale shows its size beside an everyday object.
+        The drawing to scale shows its size beside an everyday object.
       </p>
     );
   }
