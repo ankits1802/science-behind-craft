@@ -41,7 +41,7 @@
 #fig-chevron .cv-b { display: grid; gap: var(--space-4); align-content: start; }
 #fig-chevron .zz path { fill: none; stroke: var(--photo-ink-1); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 #fig-chevron .zu path { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-#fig-chevron.plain :is(.zz, .zu) { opacity: 0; }
+#fig-chevron.plain .zz, #fig-chevron.plain .zu { opacity: 0; }
 @media (min-width: 768px) {
 #fig-map .v-w { display: block; } #fig-map .v-n { display: none; }
 #fig-walls .w2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
