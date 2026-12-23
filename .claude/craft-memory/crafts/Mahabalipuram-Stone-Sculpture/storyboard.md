@@ -24,7 +24,7 @@ Written 2026-12-22 on branch `craft/Mahabalipuram-Stone-Sculpture`. This file de
 | What a photograph may say | A caption names what is visible and what the photographer's own page states. It never says which stone, which stage or whose hand unless a source does. |
 | No body from nothing | No person or idol is drawn. Where a body must change, the page draws a **horizontal slice** of it (Fig. 23). |
 | People | `people-rule.md`. Makers may be named and quoted. A person who may be young, age unrecorded, is shown as hands and work only, cut into the file. Identity cards never. |
-| Sound | Plays only on the reader's press, and only if it is a recording of what its label says (lesson 73). No synthesised bell. |
+| Sound | Plays only on the reader's press, and is what its label says it is (lesson 73). By the owner's decision Fig. 13 may play generated sounds; each is labelled, beside its button, "Generated sound, not a recording of this stone". A generated sound illustrates a carver's word and is never evidence. |
 | Legibility | Labels at least 12 px at 360. Targets 44 px. Finished at first paint; motion stops under reduced motion. First load under 3 MB. |
 
 ## The story
@@ -200,7 +200,7 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 
 - **One fact:** a granite carver at the Centre's meeting said female granite gives a bell sound when struck with metal, and is the stone for idols (24825751).
 - **Form:** two blocks, each with a line of vibration running along it. The reader taps with a small steel hammer and the female block's line swings long. **The male block stays blank, marked "the carver did not say", until G11 gives its behaviour**: no held fact says it is silent, and one lead gives the bell to the male stone. The carver's words appear beneath in the quote's own form.
-- **Sound:** none unless a recording of a real block at Mamallapuram is supplied. Then the button is a plain "play the recording", credited. Never a synthetic tone.
+- **Sound:** generated in the browser, by the owner's decision, on the reader's press only: a long ring for the word "rings" and a short dead knock for "black sound" (ff7f19ff). Each button carries "Generated sound, not a recording of this stone". No pitch, length or loudness is stated as a stone's own. If a recording of a real block is supplied, it takes the button's place, credited.
 - **Reader:** tap either block at any of three places. If G10 closes, a third block with a crack drawn in it falls silent. **360:** two blocks stacked, tap areas 88 px high. **1440:** abreast with one shared time line. **Paper:** three frames of each line.
 - **Held:** 24825751. **C:** C10, C11. **Gap:** G10, G11. **Caution:** the lines are a picture of "long" and "short", not a measurement, and are labelled so until G10 gives data.
 - **If research fails:** the female block and the carver's words, and beside it the male block with its use and no line.
