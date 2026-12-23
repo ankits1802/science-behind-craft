@@ -160,7 +160,7 @@ export const BIDRIWARE: RealCraft = {
   ],
   shop: [
     {
-      text: "A maker quoted in 2019 says some artisans now screen print: ask whether the silver is inlaid.",
+      text: "A maker quoted in 2019 says some artisans now screen print: ask whether the metal is inlaid.",
       fact: "d5f95c25-4057-4802-be13-153d83b4c3d5"
     },
     {
