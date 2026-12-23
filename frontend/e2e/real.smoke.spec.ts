@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type BrowserContext, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Browser, type BrowserContextOptions, type Locator, type Page } from "@playwright/test";
 
 import { REAL_CRAFTS } from "../lib/real";
 import { REAL_GUIDE } from "../lib/realGuide";
@@ -24,26 +24,21 @@ test.beforeAll(() => {
 
 type Visit = { page: Page; errors: string[] };
 
-async function opened(context: BrowserContext, path: string, scheme?: Scheme): Promise<Visit> {
-  const page = await context.newPage();
+async function visit(browser: Browser, options: BrowserContextOptions, path: string): Promise<Visit> {
+  const page = await (await browser.newContext(options)).newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  if (scheme) await page.emulateMedia({ colorScheme: scheme });
   await page.goto(path, { waitUntil: "networkidle" });
   return { page, errors };
 }
 
-const visit = async (browser: Browser, options: BrowserContextOptions, path: string): Promise<Visit> => opened(await browser.newContext(options), path);
-
 async function inEachScheme(browser: Browser, width: Width, path: string, look: (page: Page, scheme: Scheme) => Promise<void>): Promise<void> {
-  const context = await browser.newContext(contextOptions(width, "light"));
   for (const scheme of SCHEMES) {
-    const { page, errors } = await opened(context, path, scheme);
+    const { page, errors } = await visit(browser, contextOptions(width, scheme), path);
     await look(page, scheme);
     expect.soft(errors, `errors the page threw in ${scheme}`).toEqual([]);
-    await page.close();
+    await page.context().close();
   }
-  await context.close();
 }
 
 async function picturesDrawn(page: Page): Promise<void> {
