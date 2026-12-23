@@ -1,0 +1,4772 @@
+{
+ "https://archive.org/stream/cu31924070623545/cu31924070623545_djvu.txt": {
+  "kind": "government gazetteer",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "An official gazetteer read in the Internet Archive scan; not peer reviewed"
+ },
+ "https://archive.org/stream/imperialgazettee09grea/imperialgazettee09grea_djvu.txt": {
+  "kind": "government gazetteer",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "An official gazetteer read in the Internet Archive scan; not peer reviewed"
+ },
+ "https://archive.org/stream/imperialgazettee21grea/imperialgazettee21grea_djvu.txt": {
+  "kind": "government gazetteer",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "An official gazetteer read in the Internet Archive scan; not peer reviewed"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.211843/2015.211843.The-Quaternary_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://collections.vam.ac.uk/item/O428521/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O450658/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O7771/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O18936/cup-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O450844/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O472605/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O472611/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://books.openedition.org/editionsmsh/8718": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8721": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8723": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8725": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8727": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8728": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://books.openedition.org/editionsmsh/8731": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of an edited scholarly book, Éditions de la Maison des sciences de l’homme; the site grades some copies as general web"
+ },
+ "https://archive.org/stream/orientalmemoirss03forb/orientalmemoirss03forb_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/travelsofpietrod00dell/travelsofpietrod00dell_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/cu31924010093056/cu31924010093056_djvu.txt": {
+  "kind": "government exhibition catalogue",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The official catalogue of 1903; not peer reviewed"
+ },
+ "https://archive.org/stream/dli.ernet.61002/61002-Colloquies%20On%20The%20Simples%20And%20Drugs%20Of%20India_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.00951/23567.61%2520B%2520275%2520%2528ii%2529%252021_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/englishfactories04fost/englishfactories04fost_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.25495/ignca-522-rb_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.bengal.10689.5205/10689.5205_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/McGillLibrary-136385-182/136385_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/cu31924030139236/cu31924030139236_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/b30529190_0001/b30529190_0001_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/travelsofludovic00vartrich/travelsofludovic00vartrich_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/indiainfifteenth00majorich/indiainfifteenth00majorich_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/details/ur-excavations-ii.-the-royal-cemetery-text": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/india.history.resource.87291/87291_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/details/india.history.resource.105790": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/travelsinindia01tave/travelsinindia01tave_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/b21780225/b21780225_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/details/in.ernet.dli.2015.70071": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://collections.vam.ac.uk/item/O15486/frieze-panel": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O19956/an-album-containing-fifty-three-painting-unknown": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.207529/2015.207529.Archaeological-Survey_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn790002.ca.archive.org/0/items/in.ernet.dli.2015.207529/2015.207529.Archaeological-Survey_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://collections.vam.ac.uk/item/O403922/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O472004/frieze/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O482776/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://collections.vam.ac.uk/item/O157758/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The museum’s own object record"
+ },
+ "https://archive.org/stream/artmanufactureso00mukhuoft/artmanufactureso00mukhuoft_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn760108.eu.archive.org/0/items/in.ernet.dli.2015.128691/2015.128691.The-Handicrafts-And-Industrial-Arts-Of-India_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.107101/2015.107101.Monograph-On-The-Pottery-And-Glass-Industries_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn760100.eu.archive.org/0/items/in.ernet.dli.2015.107101/2015.107101.Monograph-On-The-Pottery-And-Glass-Industries_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://ia600100.us.archive.org/33/items/in.ernet.dli.2015.107101/2015.107101.Monograph-On-The-Pottery-And-Glass-Industries_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/industrialartsof00birduoft/industrialartsof00birduoft_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn790006.ca.archive.org/0/items/industrialartsof00birduoft/industrialartsof00birduoft_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://ia600505.us.archive.org/2/items/indianartatdelhi00indi_0/indianartatdelhi00indi_0_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://ia800505.us.archive.org/2/items/indianartatdelhi00indi_0/indianartatdelhi00indi_0_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://ia600105.us.archive.org/10/items/tribal.potterytechnique0000baid/tribal.potterytechnique0000baid_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn710106.ca.archive.org/0/items/tribal.potterytechnique0000baid/tribal.potterytechnique0000baid_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.32152/2015.32152.Official-Report-Of-The-Calcutta-International-Exhibition-1883-84--Vol1_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://dn710900.ca.archive.org/0/items/JeyporeMuseum/Jeypore%20Museum_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/wbsl.3110/3110_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/traditionalpotte00jane/traditionalpotte00jane_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.351631/2015.351631.Commercial-Directory_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/karnataka-state-archives-RGVlcGFrMTA5NTIy-RGVlcGFrMQ/1911_RKQ112EDBOXNO59Fl4351911Sl15MUL_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ernet.27857/27857-Modern%20Pottery%20Manufacture_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.46095/2015.46095.Wealth-Of-India--Pt-2_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/sochara.potteryprofile0000tsbh_f8x5/sochara.potteryprofile0000tsbh_f8x5_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.02472/9367.E15332_A_Hand_Book_of_Indian_Products_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/crafts-of-varanasi/Crafts%20of%20Varanasi_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.206830/2015.206830.Dictionary-Of_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/details/DictionaryOfTheEconomicProductsOfIndia2": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/details/in.ernet.dli.2015.32153": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/imperialgazettee06greauoft/imperialgazettee06greauoft_djvu.txt": {
+  "kind": "government gazetteer",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "An official gazetteer read in the Internet Archive scan; not peer reviewed"
+ },
+ "https://archive.org/stream/tribescastesofno03croo/tribescastesofno03croo_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/ArtsAndCraftsOfIndiaAndPakistan/Arts%20and%20crafts%20of%20India%20and%20Pakistan_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.15622/2015.15622.District-Census-Handbook-Uttar-Pradesh-35--Azamgarh-District_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.csl.2370/2370_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/ancient-india-1_202601/Ancient%20India%201_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.107092/2015.107092.Monograph-On-The-Pottery-And-Glassware-Of-Bengal_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.68469/2015.68469.Report-Of-The-First-Indian-Industrial-Conference1905_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/in.ernet.dli.2015.91170/2015.91170.The-Asiatic-Review-Vol-18-No-54_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.csl.2379/2379_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/sim_american-ceramic-society-bulletin_1943-05-15_22_5/sim_american-ceramic-society-bulletin_1943-05-15_22_5_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/bk1297/1972%20-Indian%20Archaeology%201971-72%20A%20Review_record%20of%20death%20for%20Nur%20Mahammed%20%281297%29%20-D_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/qona_indian-handicrafts-by-kamala-devi-chattopadhyaya-1963-new-delhi-allied-publishers/Indian%20Handicrafts%20By%20Kamala%20Devi%20Chattopadhyaya%201963%20New%20Delhi%20-%20Allied%20Publishers_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08541/GR271_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08549/ODG-GANJAM_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08546/ODG-CUTTACK_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08558/ODG-MAYURBHANJ_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08560/ODG-PURI_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/dli.ministry.08555/ODG-KEONJHAR_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/konarkblackpagod00behe/konarkblackpagod00behe_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://archive.org/stream/konarak00mitr/konarak00mitr_djvu.txt": {
+  "kind": "printed book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A printed book read in the Internet Archive scan; not a peer-reviewed article"
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/31713/download/34894/44955_1961_SEL.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A census monograph; not peer reviewed"
+ },
+ "https://www.penn.museum/sites/expedition/cambay-beadmaking/": {
+  "kind": "museum magazine article by a scholar",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Expedition is the Penn Museum’s magazine"
+ },
+ "https://www.harappa.com/sites/default/files/pdf/Kenoyer2004_Sidis%20in%20the%20Agate%20Bead%20Industry%20of%20Western%20Indi.pdf": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter by the archaeologists who worked at Khambhat, hosted at harappa.com"
+ },
+ "https://www.harappa.com/sites/default/files/pdf/Kenoyer2003_Stone%20Beads%20and%20Pendant%20Making%20Techniques.pdf": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter by the archaeologists who worked at Khambhat, hosted at harappa.com"
+ },
+ "https://www.harappa.com/content/carnelian-bead-production-khambat-india-ethnoarchaeological-study": {
+  "kind": "scholarly book chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter by the archaeologists who worked at Khambhat, hosted at harappa.com"
+ },
+ "https://www.harappa.com/sites/default/files/essays/Chapter%208.pdf": {
+  "kind": "doctoral work, a chapter",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A chapter of the author’s study of Harappan stone sources, hosted at harappa.com"
+ },
+ "https://sai.columbia.edu/sites/sai.columbia.edu/files/content/Graves%20-%20Through%20the%20Eyes%20of%20the%20Lyre.pdf": {
+  "kind": "university paper",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Hosted by the South Asia Institute, Columbia University"
+ },
+ "https://doi.org/10.5962/bhl.title.106039": {
+  "kind": "museum book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A Field Museum leaflet; not peer reviewed"
+ },
+ "https://web.archive.org/web/20250209100251/https://pmc.ncbi.nlm.nih.gov/articles/PMC2796742/": {
+  "kind": "peer-reviewed article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Indian Journal of Occupational and Environmental Medicine"
+ },
+ "https://bharuch.nic.in/history/": {
+  "kind": "government website",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The district administration’s own page"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/661": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI Registry's public record of application 661, Intellectual Property India",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%5CGIR%5C2024%5CJournal_No._196%5CJournal+196.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Journal No. 196, the GI Registry's official journal, publishing application 661",
+  "apart": false
+ },
+ "https://www.outlooktraveller.com/explore/culture/parchin-kari-mughals-gem-studded-legacy-in-agra": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Outlook Traveller, a travel magazine",
+  "year": 2022,
+  "apart": false
+ },
+ "https://www.livehistoryindia.com/story/living-culture/marble-inlay": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Live History India, an online history magazine",
+  "byline": "Akshata Mokashi, Live History India",
+  "year": 2021,
+  "apart": false
+ },
+ "https://www.globalinch.org/craft/pacchikari-stone-inlay-of-agra-uttar-pradesh/": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Unsigned entry in Global InCH, an online encyclopedia of intangible heritage; shown only where no stronger source states the fact",
+  "apart": false
+ },
+ "https://shizuoka.repo.nii.ac.jp/record/11259/files/200909001.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Structural Geology, peer-reviewed; Shizuoka University's repository copy",
+  "byline": "Toshiaki Masuda and others, Journal of Structural Geology",
+  "year": 2018,
+  "apart": false
+ },
+ "https://pubs.usgs.gov/gip/7000029/report.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "USGS General Interest Publication, U.S. Geological Survey",
+  "byline": "U.S. Geological Survey",
+  "year": 1992,
+  "apart": false
+ },
+ "https://opentextbc.ca/physicalgeology2ed/chapter/2-6-mineral-properties/": {
+  "kind": "open textbook",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Physical Geology, 2nd edition, an open textbook by Steven Earle published by BCcampus",
+  "apart": false
+ },
+ "https://www.science.smith.edu/geosciences/petrology/petrography/calcite/calcite.html": {
+  "kind": "university teaching page",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Petrographic data file of Smith College's petrology course, Department of Geosciences",
+  "byline": "Department of Geosciences, Smith College",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs/IPOJournal/1_70_1/gi-journal-64.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Journal No. 64, the GI Registry's official journal, publishing application 405",
+  "apart": false
+ },
+ "https://pubs.usgs.gov/bul/0180/report.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "U.S. Geological Survey Bulletin 180 (Washington: Government Printing Office, 1901)",
+  "byline": "Joseph Hyde Pratt, U.S. Geological Survey",
+  "year": 1901,
+  "apart": false
+ },
+ "https://gem-a.com/wp-content/uploads/2023/10/2021_37_6.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "The Journal of Gemmology 37(6), Gem-A, peer-reviewed",
+  "byline": "Henry A. Hänni, Richard Brunk and Leander Franz, The Journal of Gemmology",
+  "apart": false
+ },
+ "https://medium.com/direct-create/pacchikari-stone-inlay-from-agra-7dafb8765358": {
+  "kind": "blog",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Blog of Direct Create, a craft enterprise, on Medium",
+  "apart": false
+ },
+ "https://www.core77.com/posts/25995/Ancient-Crafts-The-Stone-Inlays-of-the-Taj-Mahal": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Core77, a design magazine",
+  "apart": false
+ },
+ "https://www.gia.edu/gems-gemology/fall-2019-era-of-the-taj-mahal-and-mughals": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Gems & Gemology 55(3), the Gemological Institute of America's peer-reviewed journal",
+  "apart": false
+ },
+ "https://whc.unesco.org/en/list/252/": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre's record of World Heritage property 252",
+  "apart": false
+ },
+ "https://imp-art.org/perspectives/dispatches/in-perpetual-bloom-pietra-dura-ornamentation-at-the-taj-mahal/": {
+  "kind": "magazine essay",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Essay in Impart Perspectives, MAP Academy's online magazine",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Pietra_dura": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "byline": "Wikipedia contributors",
+  "apart": false
+ },
+ "https://www.ch.ic.ac.uk/rzepa/blog/?p=3604": {
+  "kind": "blog",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Chemistry blog of Henry Rzepa, Imperial College London",
+  "apart": false
+ },
+ "https://web.archive.org/web/20250212131818/https://pmc.ncbi.nlm.nih.gov/articles/PMC8074670/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Royal Society Open Science 8, peer-reviewed; PubMed Central copy, archived",
+  "byline": "Xueding Wang and others, Royal Society Open Science",
+  "apart": false
+ },
+ "https://web.archive.org/web/20240915144222/https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-023-01039-7": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Heritage Science 11, peer-reviewed (archived copy)",
+  "byline": "Xiaoguang Li and others, Heritage Science",
+  "apart": false
+ },
+ "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/03%3A_Mineral_Properties/3.09%3A_Reaction_to_Dilute_Hydrochloric_Acid": {
+  "kind": "open textbook",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Mineralogy, an open textbook by Dexter Perkins and others (OpenGeology), on LibreTexts",
+  "byline": "Dexter Perkins and others, Mineralogy, LibreTexts",
+  "apart": false
+ },
+ "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/14%3A_Mineral_Descriptions/14.07%3A_Carbonates_and_Nitrates/14.7.04%3A_Other_Carbonate_Minerals": {
+  "kind": "open textbook",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Mineralogy, an open textbook by Dexter Perkins and others (OpenGeology), on LibreTexts",
+  "byline": "Dexter Perkins and others, Mineralogy, LibreTexts",
+  "apart": false
+ },
+ "https://web.archive.org/web/20261012141806/https://www.mdpi.com/2079-6447/1/4/23": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Colorants 1(4), MDPI, peer-reviewed (archived copy)",
+  "byline": "Iris Peng and others, Colorants",
+  "apart": false
+ },
+ "https://www.nature.com/articles/s41598-021-99327-4.pdf?error=cookies_not_supported&code=f0fd639a-1772-4427-894b-f52132d3b8f9": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 11, peer-reviewed",
+  "byline": "Nicole Fan, Chunhui Zhou and Elina Myagkaya, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-021-99327-4"
+ },
+ "https://doi.org/10.1007/s12520-025-02228-0": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Archaeological and Anthropological Sciences 17, peer-reviewed",
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/07132021132729Talc%20Soapstone%20Steatite%202020.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook 2020, Indian Bureau of Mines, Ministry of Mines",
+  "byline": "Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/08012016122216Marble%20-2014-Final.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook 2014, Indian Bureau of Mines, Ministry of Mines",
+  "byline": "Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://archive.org/stream/asiaticresearche151825cal/asiaticresearche151825cal_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper in Asiatic Researches vol. XV (Calcutta, 1825), the Asiatic Society's transactions",
+  "byline": "H. Voysey, Asiatic Researches",
+  "apart": false
+ },
+ "https://www.deccanherald.com/features/smooth-marble-leaves-rough-edges-2564292": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Deccan Herald, newspaper",
+  "year": 2009,
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/17127559976616951dd4e5bmarble.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook 2022, Indian Bureau of Mines, Ministry of Mines",
+  "byline": "Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://www.portal.gsi.gov.in/gsiDoc/pub/cs_makrana_marble.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geological Survey of India report; its own address no longer resolves, so it is read at the Internet Archive",
+  "byline": "J. V. Natani, Geological Survey of India",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=2375a924-f549-46c4-9465-a8437eb1976a": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Geoheritage 11, peer-reviewed",
+  "byline": "Sanchit Garg and others, Geoheritage",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12371-018-00343-0"
+ },
+ "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=15d7d234-ed01-456f-bb6c-106106a2d191": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Geoheritage 11, peer-reviewed",
+  "byline": "Sanchit Garg and others, Geoheritage",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12371-018-00343-0"
+ },
+ "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=93abc8b7-f67a-47a0-aa3b-d01ba63e7ff7": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Geoheritage 11, peer-reviewed",
+  "byline": "Sanchit Garg and others, Geoheritage",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12371-018-00343-0"
+ },
+ "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=f99a7194-6883-4e46-86fc-3c82c80054e6": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Geoheritage 11, peer-reviewed",
+  "byline": "Sanchit Garg and others, Geoheritage",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12371-018-00343-0"
+ },
+ "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=6000de3a-dcb1-4f15-a028-3a5aafacb0a3": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Geoheritage 11, peer-reviewed",
+  "byline": "Sanchit Garg and others, Geoheritage",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12371-018-00343-0"
+ },
+ "https://reference-global.com/download/article/10.2478/bsmm-2022-0015.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "The Scientific Bulletin of Valahia University: Materials and Mechanics 18, peer-reviewed",
+  "byline": "Ionut Octavian Zaulet, Rodica-Mariana Ion and Claudiu Eduard Rizescu",
+  "apart": false
+ },
+ "https://link.springer.com/content/pdf/10.1007/s12665-012-1995-2.pdf?error=cookies_not_supported&code=43948e60-5f6f-41eb-b188-54eab6fe4506": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Environmental Earth Sciences 69, peer-reviewed",
+  "byline": "Victoria Shushakova, Edwin R. Fuller Jr. and Siegfried Siegesmund",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12665-012-1995-2"
+ },
+ "https://web.archive.org/web/20160214172707id_/http://www.portal.gsi.gov.in/gsiDoc/pub/cs_makrana_marble.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geological Survey of India report; its own address no longer resolves, so it is read at the Internet Archive",
+  "byline": "J. V. Natani, Geological Survey of India",
+  "apart": false
+ },
+ "https://graphics.stanford.edu/papers/bssrdf/bssrdf.pdf": {
+  "kind": "conference paper",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "SIGGRAPH 2001 proceedings, peer-reviewed",
+  "byline": "Henrik Wann Jensen, Stephen R. Marschner, Marc Levoy and Pat Hanrahan",
+  "apart": false
+ },
+ "https://www.gia.edu/lapis-lazuli-description-v1": {
+  "kind": "research-institute reference page",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Gem description by the Gemological Institute of America",
+  "byline": "Gemological Institute of America",
+  "year": null,
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Taj_Mahal": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "byline": "Wikipedia contributors",
+  "apart": false
+ },
+ "https://www.pbs.org/thestoryofindia/gallery/photos/20.html": {
+  "kind": "broadcaster's web page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "PBS companion site to the series The Story of India",
+  "apart": false
+ },
+ "https://www.thehindu.com/todays-paper/tp-features/tp-propertyplus/there-is-magic-in-the-makrana-marble/article2859017.ece": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "The Hindu, newspaper",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260831143528id_/https://bgm.revistas.csic.es/index.php/bgm/article/download/773/750": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Boletín Geológico y Minero 137(1), peer-reviewed (archived copy)",
+  "byline": "Gurmeet Kaur, Boletín Geológico y Minero",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Makrana_marble": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
+  "byline": "Wikipedia contributors",
+  "apart": false
+ },
+ "https://presentations.copernicus.org/EGU2020/EGU2020-12693_presentation.pdf": {
+  "kind": "conference abstract",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Abstract and presentation EGU2020-12693, EGU General Assembly 2020",
+  "byline": "Gurmeet Kaur, EGU General Assembly 2020",
+  "apart": false
+ },
+ "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-12693.html": {
+  "kind": "conference abstract",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Abstract and presentation EGU2020-12693, EGU General Assembly 2020",
+  "byline": "Gurmeet Kaur, EGU General Assembly 2020",
+  "apart": false
+ },
+ "https://www.hindustantimes.com/punjab/marble-used-for-taj-mahal-is-now-global-heritage-stone-resource/story-t67WWKE5kj05JL9o3qEdlO.html": {
+  "kind": "news article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Hindustan Times, newspaper",
+  "year": 2019,
+  "apart": false
+ },
+ "https://indiankanoon.org/doc/78433934/": {
+  "kind": "tribunal order",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Order of the National Green Tribunal, Central Zone Bench, in O.A. 81/2025(CZ), read on Indian Kanoon",
+  "byline": "National Green Tribunal, Central Zone Bench, Bhopal",
+  "year": 2026,
+  "apart": false
+ },
+ "https://iugs-geoheritage.org/geoheritage_stones/makrana-marble/": {
+  "kind": "scientific union record",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Designation record of the IUGS Subcommission on Heritage Stones",
+  "byline": "International Union of Geological Sciences",
+  "year": null,
+  "apart": false
+ },
+ "https://eqa.unibo.it/article/view/6309": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "EQA – International Journal of Environmental Quality, University of Bologna, peer-reviewed",
+  "byline": "Neha Saxena, EQA",
+  "apart": false
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC11855097/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of Environmental Research and Public Health 22, peer-reviewed",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1186/s12995-023-00379-1?error=cookies_not_supported&code=1e2923fd-c400-4f09-aca4-101d0628e5de": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology 18, peer-reviewed",
+  "byline": "Mihir P. Rupani, Journal of Occupational Medicine and Toxicology",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-023-00379-1"
+ },
+ "https://link.springer.com/article/10.1186/s12995-023-00379-1?error=cookies_not_supported&code=731ff218-0945-415a-b1ea-23b35b61dc61": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology 18, peer-reviewed",
+  "byline": "Mihir P. Rupani, Journal of Occupational Medicine and Toxicology",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-023-00379-1"
+ },
+ "https://link.springer.com/article/10.1186/s12995-023-00379-1?error=cookies_not_supported&code=29735725-933d-498e-9db0-11d01106f00f": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology 18, peer-reviewed",
+  "byline": "Mihir P. Rupani, Journal of Occupational Medicine and Toxicology",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-023-00379-1"
+ },
+ "https://web.archive.org/web/20250804072814/https://occup-med.biomedcentral.com/articles/10.1186/s12995-023-00379-1": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology 18, peer-reviewed",
+  "byline": "Mihir P. Rupani, Journal of Occupational Medicine and Toxicology",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-023-00379-1"
+ },
+ "https://artsandculture.google.com/story/HgUhBzMmLJ-aKQ": {
+  "kind": "NGO craft story",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Story by Dastkari Haat Samiti, a craft non-profit, on Google Arts & Culture",
+  "byline": "Dastkari Haat Samiti (text by Aloka Hiremath)",
+  "apart": false
+ },
+ "https://dn760008.eu.archive.org/0/items/processingchemis00unse/processingchemis00unse.pdf": {
+  "kind": "research-institute book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Book published by the Indian Council of Agricultural Research",
+  "apart": false,
+  "href": "https://archive.org/details/processingchemis00unse"
+ },
+ "https://dn720503.ca.archive.org/0/items/processingchemis00unse/processingchemis00unse.pdf": {
+  "kind": "research-institute book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Book published by the Indian Council of Agricultural Research",
+  "apart": false,
+  "href": "https://archive.org/details/processingchemis00unse"
+ },
+ "https://trepo.tuni.fi/bitstream/handle/10024/114401/heino_1575.pdf?sequence=1": {
+  "kind": "thesis",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Doctoral dissertation, Tampere University of Technology (Publication 1575)",
+  "byline": "Vuokko Heino, Tampere University of Technology",
+  "apart": false
+ },
+ "https://www.doitpoms.ac.uk/tlplib/tribology/wear_hard.php": {
+  "kind": "university teaching package",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "DoITPoMS teaching package, Department of Materials Science and Metallurgy, University of Cambridge",
+  "byline": "DoITPoMS, University of Cambridge",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260925064635/https://www.business-standard.com/india-news/pachchikari-artisans-agra-taj-mahal-inlay-work-struggles-income-125092800249_1.html": {
+  "kind": "news article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Business Standard, newspaper (archived copy)",
+  "byline": "Business Standard",
+  "apart": false
+ },
+ "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0150436&type=printable": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "PLOS ONE 11(3), peer-reviewed",
+  "apart": false
+ },
+ "https://web.archive.org/web/20261116191829/https://www.mdpi.com/2079-6412/11/3/261": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Coatings 11(3), MDPI, peer-reviewed (archived copy)",
+  "byline": "Adolfo Bucio, Rosario Moreno-Tovar and Lauro Bucio, Coatings",
+  "apart": false
+ },
+ "https://www.dovepress.com/article/download/94560": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Drug Design, Development and Therapy 18, peer-reviewed",
+  "byline": "Aathira Sujathan Nair and others",
+  "apart": false
+ },
+ "https://whc.unesco.org/en/list/255/": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre's record of World Heritage property 255",
+  "apart": false
+ },
+ "https://news.un.org/hi/story/2025/04/1084356": {
+  "kind": "news article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "UN News in Hindi, the United Nations' news service",
+  "apart": false
+ },
+ "https://raccefyn.co/index.php/raccefyn/es/article/download/3/3": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Revista de la Academia Colombiana de Ciencias 37(143), peer-reviewed",
+  "byline": "Diego Giraldo-Cañas",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Tomb_of_I%27tim%C4%81d-ud-Daulah": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "byline": "Wikipedia contributors",
+  "apart": false
+ },
+ "https://api.sci.gov.in/jonew/judis/14555.pdf": {
+  "kind": "court judgment",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Judgment of the Supreme Court of India, from the Court's own record",
+  "byline": "Supreme Court of India",
+  "year": 1996,
+  "apart": false
+ },
+ "https://journals.ap2.pt/index.php/ais/article/download/684/469": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Architecture Image Studies 6(4), peer-reviewed",
+  "byline": "Mohammed Zaheeruddin",
+  "apart": false
+ },
+ "https://web.archive.org/web/20250804211309id_/https://ttzauthority.com/Admin/uploads/PARLIAMENT%20262%20REPORT.pdf": {
+  "kind": "parliamentary report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "262nd report of a Rajya Sabha standing committee, presented 21 July 2015 (archived copy)",
+  "byline": "Rajya Sabha, Parliamentary Standing Committee on Science & Technology, Environment & Forests",
+  "apart": false
+ },
+ "https://dpccocmms.nic.in/SPCB_DOCUMENTS/Pollution_Control_Law.pdf": {
+  "kind": "statutes and rules",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "The Central Pollution Control Board's official compilation of the pollution control Acts, Rules and notifications",
+  "byline": "Central Pollution Control Board",
+  "apart": false
+ },
+ "https://web.archive.org/web/20240909094341/https://iopscience.iop.org/article/10.1088/1748-9326/11/10/104009": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Environmental Research Letters 11, peer-reviewed (archived copy)",
+  "byline": "Raj M. Lal and others, Environmental Research Letters",
+  "apart": false
+ },
+ "https://api.sci.gov.in/supremecourt/1984/63426/63426_1984_4_40_61051_Order_22-Apr-2025.pdf": {
+  "kind": "court order",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Record of proceedings of the Supreme Court of India, from the Court's own record",
+  "byline": "Supreme Court of India",
+  "apart": false
+ },
+ "https://gcris.iyte.edu.tr/server/api/core/bitstreams/203d824b-c89e-4673-b5cd-b7957d62a92a/content": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Progress in Organic Coatings 66, peer-reviewed; Izmir Institute of Technology's repository copy",
+  "byline": "Yilmaz Ocak and others, Progress in Organic Coatings",
+  "apart": false
+ },
+ "https://scholars.duke.edu/publication/1091197": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Environmental Science & Technology 49(2), peer-reviewed; Duke University's repository record",
+  "byline": "Michael H. Bergin and others, Environmental Science & Technology",
+  "year": 2015,
+  "apart": false
+ },
+ "https://www.nature.com/articles/nindia.2014.170?error=cookies_not_supported&code=2b586677-d311-4e88-ab57-fab4cda53937": {
+  "kind": "science news article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "News article in Nature India, Nature Publishing Group",
+  "byline": "Biplab Das, Nature India",
+  "apart": false,
+  "href": "https://doi.org/10.1038/nindia.2014.170"
+ },
+ "https://www.ibm.gov.in/writereaddata/files/08092017095859Fullersearth2015(Final).pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook 2015, Indian Bureau of Mines, Ministry of Mines",
+  "byline": "Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://static.pib.gov.in/WriteReadData/userfiles/NAAQS.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Report of the Central Pollution Control Board, Ministry of Environment, Forest and Climate Change",
+  "byline": "Central Pollution Control Board",
+  "apart": false
+ },
+ "https://www.nature.com/articles/s41598-025-09137-1?error=cookies_not_supported&code=7eed1684-288c-44d5-a0c9-2f5df6b8f979": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 15, peer-reviewed",
+  "byline": "Deepali Kushwaha and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-025-09137-1"
+ },
+ "https://www.nature.com/articles/s41598-025-09137-1?error=cookies_not_supported&code=508b8391-9e59-4a73-9491-8d1f1f7eb43c": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 15, peer-reviewed",
+  "byline": "Deepali Kushwaha and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-025-09137-1"
+ },
+ "https://www.nature.com/articles/s41598-025-09137-1?error=cookies_not_supported&code=cbe7c5b7-2002-4894-8c20-6def7c2ac383": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 15, peer-reviewed",
+  "byline": "Deepali Kushwaha and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-025-09137-1"
+ },
+ "https://web.archive.org/web/20250814152031id_/https://cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Monitoring data of the Central Pollution Control Board's Agra project office (archived copy)",
+  "byline": "Central Pollution Control Board, Project Office Agra",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O456617/table-top/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "byline": "Victoria and Albert Museum",
+  "year": null,
+  "apart": false
+ },
+ "https://web.archive.org/web/20251002214557/https://sites.lsa.umich.edu/khamseen/topics/2025/the-british-appropriation-of-mughal-pacchikari-stone-inlay-in-agra-ca-1840-1940/": {
+  "kind": "university online publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Khamseen: Islamic Art History Online, University of Michigan (archived copy)",
+  "byline": "Lola Cindrić, Khamseen (University of Michigan)",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O61542/table-top-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "byline": "Victoria and Albert Museum",
+  "year": null,
+  "apart": false
+ },
+ "https://www.archnet.org/sites/4001": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Archnet site record, Aga Khan Trust for Culture and MIT",
+  "year": null,
+  "apart": false
+ },
+ "https://web.archive.org/web/20250713105754/https://www.archnet.org/sites/4001": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Archnet site record, Aga Khan Trust for Culture and MIT",
+  "byline": "Archnet",
+  "year": null,
+  "apart": false
+ },
+ "https://www.outlooktraveller.com/explore/culture/up-close-and-personal-the-designs-on-the-taj-mahal": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Outlook Traveller, a travel magazine",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/216": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI Registry's public record of application 216, Intellectual Property India",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/405": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI Registry's public record of application 405, Intellectual Property India",
+  "apart": false
+ },
+ "https://ipindia.gov.in/frontend/pdf/gi/registered/State_wise_Registered_GI_of_India.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's list of registered GIs as on 31 December 2025, Intellectual Property India",
+  "byline": "Geographical Indications Registry, Intellectual Property India",
+  "apart": false
+ },
+ "https://www.journalijar.com/uploads/2016/11/619_IJAR-13752.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of Advanced Research 4(11), doi 10.21474/IJAR01/2320",
+  "byline": "Radhika Seth and Parul Bhatnagar",
+  "apart": false
+ },
+ "https://theprint.in/opinion/agras-parchinkari-how-odop-is-taking-mughal-era-marble-handicrafts-to-modern-markets/870956/": {
+  "kind": "opinion article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Opinion article in ThePrint, a news site",
+  "apart": false
+ },
+ "https://www.aiacaonline.org/craftkatha-pop-up/marble-inlay/": {
+  "kind": "practitioner site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Craft page of the All India Artisans and Craftworkers Welfare Association",
+  "byline": "All India Artisans and Craftworkers Welfare Association",
+  "apart": false
+ },
+ "https://nicpd.ac.in/ojs-/index.php/njirm/article/download/1913/1734/3442": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "National Journal of Integrated Research in Medicine 2(3), peer-reviewed",
+  "byline": "Qazi Rais Ahmed, Soudeep Kr. Sau, Sanjit Kr. Kar and Prakash Ch. Dhara",
+  "apart": false
+ },
+ "https://www.nature.com/articles/s41598-024-64837-4?error=cookies_not_supported&code=5a84bca2-c2cc-45fb-9846-e62c6ff92f4a": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 14, peer-reviewed",
+  "byline": "Mihir P. Rupani and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-024-64837-4"
+ },
+ "https://www.nature.com/articles/s41598-024-64837-4?error=cookies_not_supported&code=5b44f255-46b8-4a9d-92aa-0752c0b7bb4b": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 14, peer-reviewed",
+  "byline": "Mihir P. Rupani and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-024-64837-4"
+ },
+ "https://www.nature.com/articles/s41598-024-64837-4?error=cookies_not_supported&code=fd8fab0e-8bb7-4740-a6b6-97dd80f5a4fa": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 14, peer-reviewed",
+  "byline": "Mihir P. Rupani and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-024-64837-4"
+ },
+ "https://www.nature.com/articles/s41598-024-64837-4?error=cookies_not_supported&code=050de4ee-a155-4741-93f2-861a54e6598b": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports 14, peer-reviewed",
+  "byline": "Mihir P. Rupani and others, Scientific Reports",
+  "apart": false,
+  "href": "https://doi.org/10.1038/s41598-024-64837-4"
+ },
+ "https://www.cdc.gov/niosh/npg/npgd0095.html": {
+  "kind": "government reference",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "NIOSH Pocket Guide to Chemical Hazards, U.S. National Institute for Occupational Safety and Health",
+  "byline": "National Institute for Occupational Safety and Health",
+  "apart": false
+ },
+ "https://archive.org/download/StoneCarvingUP/StoneCarvingUP_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Provincial monograph written to a government order (Allahabad: Government Press, 1906)",
+  "apart": false
+ },
+ "https://ipindia.nic.in/girindia/journal/Supplementary_Journal_1.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Journal, Supplementary 1, the GI Registry's official journal (Agates of Cambay)",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%2FIPOJournal%2F1_2559_1%2FJournal_101.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Journal No. 101, the GI Registry's official journal (Varanasi Soft Stone Jali Work)",
+  "apart": false
+ },
+ "https://odishatourism.gov.in/Attractions/Handicrafts/Stone.aspx": {
+  "kind": "state tourism page",
+  "grade": "C",
+  "group": "Government records",
+  "reason": "Handicrafts page of Odisha Tourism, Government of Odisha",
+  "apart": false
+ },
+ "https://erepo.uef.fi/bitstream/123456789/18926/1/urn_isbn_978-952-61-2621-0.pdf": {
+  "kind": "thesis",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Doctoral dissertation, University of Eastern Finland",
+  "apart": false
+ },
+ "https://www.deccanherald.com/amp/story/india/karnataka/the-stunner-at-somanathapura-769399.html": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Deccan Herald, newspaper",
+  "apart": false
+ },
+ "https://epch.in/sites/default/files/project/proj009.pdf": {
+  "kind": "council project report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Project report of the Export Promotion Council for Handicrafts, supported by the Development Commissioner (Handicrafts)",
+  "apart": false
+ },
+ "https://www.outlooktraveller.com/see/mysurus-modern-architect-arun-yogiraj": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Outlook Traveller, a travel magazine",
+  "apart": false
+ },
+ "https://www.deccanherald.com/amp/story/india/karnataka/sculptors-mapping-mysuru-771032.html": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Deccan Herald, newspaper",
+  "apart": false
+ },
+ "https://www.ipindia.gov.in/writereaddata/Portal/IPOJournal/1_1532_1/Journal_99.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Journal No. 99, the GI Registry's official journal (Mahabalipuram Stone Sculpture)",
+  "apart": false
+ },
+ "https://www.lokmattimes.com/national/up-polls-varanasi-sculptors-urge-modi-government-to-help-revive-their-business/": {
+  "kind": "news article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "ANI report in Lokmat Times, newspaper",
+  "apart": false
+ },
+ "https://web.archive.org/web/20250906115714/https://pmc.ncbi.nlm.nih.gov/articles/PMC3062020/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Indian Journal of Occupational and Environmental Medicine 14(3), peer-reviewed",
+  "byline": "Rajnarayan R. Tiwari, Raj Narain and Y. K. Sharma",
+  "year": 2010,
+  "apart": false
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC3062020/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Indian Journal of Occupational and Environmental Medicine 14(3), peer-reviewed",
+  "byline": "Rajnarayan R. Tiwari, Raj Narain and Y. K. Sharma",
+  "year": 2010,
+  "apart": false
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/31726/download/34907/22310_1961_SEL.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Census of India 1961 crafts monograph, Office of the Registrar General",
+  "apart": false
+ },
+ "https://thefederal.com/category/the-eighth-column/parchin-kari-why-the-gem-studded-mughal-legacy-of-taj-mahal-is-facing-an-existential-crisis-122580": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "The Federal, a news site",
+  "apart": false
+ },
+ "https://www.ovid.com/jnls/lungindia/fulltext/10.4103/0970-2113.71955~silicosis-among-agate-workers-at-shakarpur-an-analysis-of": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Lung India 27(4), peer-reviewed",
+  "byline": "Nayanjeet Chaudhury and others, Lung India",
+  "year": 2010,
+  "apart": false
+ },
+ "https://www.iarc.who.int/wp-content/uploads/2024/07/pr352_E.pdf": {
+  "kind": "intergovernmental press release",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Press release 352 of the International Agency for Research on Cancer, WHO",
+  "byline": "International Agency for Research on Cancer",
+  "apart": false
+ },
+ "https://archive.org/stream/dli.csl.2960/2960_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "District gazetteer of the United Provinces (Allahabad: Government Press, 1905)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20251206195139id_/https://tourism.gov.in/sites/default/files/2025-02/India%20Tourism%20Data%20Compendium%20key%20highlights%202024.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Report of the Ministry of Tourism, Government of India (archived copy)",
+  "byline": "Ministry of Tourism, Government of India",
+  "apart": false
+ },
+ "https://web.archive.org/web/20240710201233/https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-022-00715-4": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Heritage Science 10, peer-reviewed (archived copy)",
+  "byline": "Luigi Campanella and others, Heritage Science",
+  "apart": false
+ },
+ "https://cool.culturalheritage.org/jaic/articles/jaic37-01-007_7.html": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of the American Institute for Conservation 37(1), peer-reviewed",
+  "byline": "John Griswold and Sari Uricheck",
+  "apart": false
+ },
+ "https://www.nps.gov/articles/mohs-hardness-scale.htm": {
+  "kind": "government reference",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Reference article of the U.S. National Park Service",
+  "apart": false
+ },
+ "https://web.archive.org/web/20250419181448/https://pmc.ncbi.nlm.nih.gov/articles/PMC6539233/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Molecules 24(9), MDPI, peer-reviewed; PubMed Central copy, archived",
+  "byline": "Szymon Kugler and others, Molecules",
+  "apart": false
+ },
+ "https://www.cam.ac.uk/research/discussion/opinion-harder-than-diamond-have-scientists-really-found-something-tougher-than-natures-invincible": {
+  "kind": "university publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Opinion article on the University of Cambridge's research site",
+  "apart": false
+ },
+ "https://archive.org/stream/cu31924024120200/cu31924024120200_djvu.txt": {
+  "kind": "scholarly book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Havell's handbook (London: Longmans, Green, 1904), a published book",
+  "apart": false
+ },
+ "https://archive.org/stream/agrahistoricald00latgoog/agrahistoricald00latgoog_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Latif's history of Agra (Calcutta Central Press, 1896), a published book",
+  "apart": false
+ },
+ "https://agramarblecrafts.com/how-marble-inlay-products-are-made-marble-inlay-technique/": {
+  "kind": "shop page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Page of Agra Marble Crafts, a handicraft shop",
+  "byline": "Agra Marble Crafts",
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/17127560886616957878fcdpyrophyllite.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook 2022, Indian Bureau of Mines, Ministry of Mines",
+  "byline": "Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://www.gia.edu/turquoise-description": {
+  "kind": "research-institute reference page",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Gem description by the Gemological Institute of America",
+  "byline": "Gemological Institute of America",
+  "year": null,
+  "apart": false
+ },
+ "https://www.historyjournal.net/article/155/4-2-14-644.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of History 4(2), doi 10.22271/27069109.2022.v4.i2a.155",
+  "byline": "Salim Javed Akhtar",
+  "year": 2022,
+  "apart": false
+ },
+ "https://30stades.com/2020/08/03/how-nizamabads-500-year-old-black-pottery-is-regaining-lost-glory-craft-uttar-pradesh/": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Rashmi Pratap, 30 Stades"
+ },
+ "https://archive.org/details/b29351789": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "Royal Commission, Colonial and Indian Exhibition",
+  "year": 1886
+ },
+ "https://archive.org/stream/dli.csl.2902/2902_djvu.txt": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Department of District Gazetteers, Uttar Pradesh",
+  "year": 1989
+ },
+ "https://archive.org/stream/dli.csl.2919/2919_djvu.txt": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "D. L. Drake-Brockman, United Provinces district gazetteers",
+  "year": 1911
+ },
+ "https://archive.org/stream/notesonindustri00chatgoog/notesonindustri00chatgoog_djvu.txt": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "A. C. Chatterjee, United Provinces",
+  "year": 1908
+ },
+ "https://archive.org/stream/wbsl.16041/16041_djvu.txt": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "F. H. Fisher, North-Western Provinces Government Press",
+  "year": 1883
+ },
+ "https://assets-eu.researchsquare.com/files/rs-593830/v1_covered.pdf?c=1631870770": {
+  "kind": "preprint",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Preprint, not yet peer reviewed",
+  "apart": false,
+  "byline": "K. Govind and others, Research Square",
+  "year": 2021
+ },
+ "https://assets-eu.researchsquare.com/files/rs-8132400/v1/9f4ec6f3-0e84-486c-b1b7-7ad3ef0410d2.pdf?c=1775736783": {
+  "kind": "preprint",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Preprint, not yet peer reviewed",
+  "apart": false,
+  "byline": "G. Vijay and others, Research Square",
+  "year": 2026
+ },
+ "https://assets.thehansindia.com/featured/sunday-hans/black-pottery-finds-global-voice-through-odop-reviving-a-dying-craft-in-up-1048612": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "The Hans India",
+  "year": 2026
+ },
+ "https://azamgarh.nic.in/tourist-place/nizamabad-black-pottery/": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "District Administration, Azamgarh"
+ },
+ "https://bhaktilipi.in/black-pottery-in-india-explained/": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Bhaktilipi",
+  "year": 2026
+ },
+ "https://bkgc.in/ejournal/paper_list/vol4_isu1_p49_56.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Sampriti Sanyal and Samhita Chaudhuri",
+  "year": 2023
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/30035/download/33216/21227_1951_AZA.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "Census of India",
+  "year": 2014
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/30946/download/34127/43626_1961_KHU.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "P. P. Bhatnagar, Census of India 1961",
+  "year": null
+ },
+ "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file--bisque-firing": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Ceramic Arts Network",
+  "year": 2018
+ },
+ "https://cgcri.csircentral.net/1586/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "C. S. Prasad and K. N. Maiti, Transactions of the Indian Ceramic Society",
+  "year": 1998
+ },
+ "https://cms.thewire.in/politics/makers-of-azamgarhs-famous-black-clayware-are-having-to-let-go-of-their-craft": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "K. K. Pandey, The Wire",
+  "year": 2022
+ },
+ "https://collections.vam.ac.uk/item/O449318": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Museum collection record",
+  "apart": false,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://digitalfire.com/glossary/dunting": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "Tony Hansen, Digitalfire Reference Library"
+ },
+ "https://digitalfire.com/glossary/quartz+inversion": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "Tony Hansen, Digitalfire Reference Library"
+ },
+ "https://dn721502.ca.archive.org/0/items/PARI.a-compendium-of-indian-handicrafts-handlooms-covered-under-geographical-indications-gi/a-compendium-of-indian-handicrafts-handlooms-covered-under-geographical-indications-gi_djvu.txt": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "Development Commissioner (Handicrafts), Ministry of Textiles",
+  "year": 2017
+ },
+ "https://doi.org/10.1080/10803548.2013.11077001": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "S. Sahu, S. Moitra, S. Maity and others, JOSE",
+  "year": 2013
+ },
+ "https://doi.org/10.18520/cs/v114/i11/2373-2380": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Vibha Tripathi and Parul Singh, Current Science",
+  "year": 2018
+ },
+ "https://drive.google.com/file/d/1XYhWTq1kzC6qC1zLXzUNxe9Bxp7yty0s/view": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "The Centre's own written process for its 2026 workshop",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://en.wikipedia.org/w/index.php?title=Kaolinite&oldid=1383311141": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/w/index.php?title=Quartz&oldid=1383182792": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Barro_negro_pottery": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Black-on-black_ware": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Clay": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Ghurni": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Nizamabad,_Uttar_Pradesh": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Nizamabad_black_clay_pottery": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wikipedia.org/wiki/Northern_Black_Polished_Ware": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://en.wiktionary.org/wiki/कुम्हार": {
+  "kind": "dictionary entry",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wiktionary entry, continuously revised",
+  "apart": false,
+  "byline": "Wiktionary contributors"
+ },
+ "https://en.wiktionary.org/wiki/भट्ठी": {
+  "kind": "dictionary entry",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wiktionary entry, continuously revised",
+  "apart": false,
+  "byline": "Wiktionary contributors"
+ },
+ "https://gaatha.org/Craft-of-India/khavda-pottery-kutch-gujarat/": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Gaatha, craft archive",
+  "year": 2023
+ },
+ "https://hst-journal.com/index.php/hst/en/article/download/833/559": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article, CC BY",
+  "apart": false,
+  "byline": "Juri Kalita and Nirmala Devi, History of Science and Technology",
+  "year": 2026
+ },
+ "https://ia600506.us.archive.org/9/items/black-pottery-of-nizamabad/Black%20Pottery%20Report%20by%20Mahek_djvu.txt": {
+  "kind": "student report",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A design student’s craft documentation report",
+  "apart": false,
+  "byline": "Mahek Tanna, INIFD Borivali",
+  "year": 2023
+ },
+ "https://ia800506.us.archive.org/9/items/black-pottery-of-nizamabad/Black%20Pottery%20Report%20by%20Mahek_djvu.txt": {
+  "kind": "student report",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A design student’s craft documentation report",
+  "apart": false,
+  "byline": "Mahek Tanna, INIFD Borivali",
+  "year": 2023
+ },
+ "https://ianslive.in/azamgarhs-black-pottery-revived-through-odop-artisans-credit-double-engine-govt--20260211182314": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "IANS",
+  "year": 2026
+ },
+ "https://icar-crida.res.in/CP/Uttar_Pradesh/UP27_Azamgarh-28.12.13.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "ICAR-CRIDA, Agriculture Contingency Plan",
+  "year": 2013
+ },
+ "https://icar-nbsslup.org.in/wp-content/uploads/2022/Books/Publication_Degraded-and-Wastelands.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "ICAR and NAAS",
+  "year": 2010
+ },
+ "https://ijpas.org/index.php/ijpas/article/download/120/170": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "year": 2023,
+  "byline": "S. Basu, S. Das, A. Dey, G. Paul and S. Sahu, Indian Journal of Physiology and Allied Sciences"
+ },
+ "https://invest.up.gov.in/wp-content/uploads/2021/11/press-release-16nov21-3.pdf": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "Invest UP, Government of Uttar Pradesh",
+  "year": 2021
+ },
+ "https://iris.who.int/server/api/core/bitstreams/8f9155c9-f546-4124-b76e-d759f9ccf7cf/content": {
+  "kind": "intergovernmental report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "WHO case study",
+  "apart": false,
+  "byline": "World Health Organization",
+  "year": 2021
+ },
+ "https://journals.ansfoundation.org/index.php/jans/article/download/2535/1995": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article (Journal of Applied and Natural Science, Applied and Natural Science Foundation)",
+  "apart": false,
+  "byline": "Sarthak Saxena and others, Journal of Applied and Natural Science, 13 (1)",
+  "year": 2021
+ },
+ "https://law.resource.org/pub/in/bis/S02/is.9806.2001.pdf": {
+  "kind": "standard",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Indian Standard",
+  "apart": false,
+  "byline": "Bureau of Indian Standards",
+  "year": 2001
+ },
+ "https://newliteraria.com/articles/v09i1/v09i1-17.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Sangita Das, New Literaria",
+  "year": 2026
+ },
+ "https://odopup.in/en/districts/azamgarh": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "ODOP Cell, Government of Uttar Pradesh"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC7663826/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "T. Húlan, I. Štubňa and others, Materials",
+  "year": 2020
+ },
+ "https://publicationsonline.carnegiescience.edu/publications_online/Ceramics_arch.pdf": {
+  "kind": "scholarly book",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Scholarly book or historical primary",
+  "apart": false,
+  "byline": "Anna O. Shepard, Carnegie Institution of Washington"
+ },
+ "https://scholar-event.s3.amazonaws.com/uploads/digital_content/asset/13483/Black_Pottery_of_Nizamabad__India_3.pdf": {
+  "kind": "conference paper, no venue named",
+  "grade": "C",
+  "group": "Scholarship",
+  "reason": "A paper posted on a conference platform with no venue, proceedings or review named; the site grades it C",
+  "apart": false,
+  "byline": "Arman Ovla",
+  "year": 2023
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/459": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%2FIPOJournal%2F1_74_1%2Fgi-journal-68.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Geographical Indications Registry, Government of India",
+  "year": 2015
+ },
+ "https://timesofindia.indiatimes.com/city/chennai/Now-GI-tag-for-black-clay-pottery-of-Nizamabad/articleshow/50003436.cms": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Manish Raj, The Times of India",
+  "year": 2015
+ },
+ "https://timesofindia.indiatimes.com/city/chennai/now-gi-tag-for-black-clay-pottery-of-nizamabad/articleshow/50003436.cms": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Manish Raj, The Times of India",
+  "year": 2015
+ },
+ "https://timesofindia.indiatimes.com/city/lucknow/azamgarhs-black-pottery-a-nine-year-journey-of-revival-through-gi-recognition-and-export-support/articleshow/133293289.cms": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "The Times of India",
+  "year": 2026
+ },
+ "https://timesofindia.indiatimes.com/city/lucknow/forget-the-pot-kettle-black-is-the-calling-in-nizamabad/articleshow/109557234.cms": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Akash Deep, The Times of India",
+  "year": 2024
+ },
+ "https://timesofindia.indiatimes.com/city/varanasi/Azamgarh-black-clay-pottery-in-race-to-get-GI-tag/articleshow/46883106.cms": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Binay Singh, The Times of India",
+  "year": 2015
+ },
+ "https://web.archive.org/web/20180921001935id_/http://ipindiaservices.gov.in:80/GI_DOC/459/459%20-%20GI%20-%20Reply%20to%20FCR%20-%20Statement%20of%20Case%20-%2022-07-2014.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Yuva Jagriti Pottery Shilp Samiti, filed with the GI Registry",
+  "year": 2014
+ },
+ "https://web.archive.org/web/20250408192015id_/https://cgwb.gov.in/old_website/District_Profile/UP/Azamgarh.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "U. B. Singh, Central Ground Water Board",
+  "year": 2014
+ },
+ "https://web.archive.org/web/20251002084457/https://www.pib.gov.in/PressReleasePage.aspx?PRID=2174018": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "Press Information Bureau, Government of India",
+  "year": 2025
+ },
+ "https://web.archive.org/web/20260107074146id_/https://www.thefreelibrary.com/Etched+Black+Pottery+from+Azamgarh,+Nizamabad,+India:+Chitra...-a0372884209": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Chitra Balasubramaniam, Ceramics Technical",
+  "year": 2014
+ },
+ "https://www.thefreelibrary.com/Etched+Black+Pottery+from+Azamgarh,+Nizamabad,+India%3A+Chitra...-a0372884209": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Chitra Balasubramaniam, Ceramics Technical",
+  "year": 2014
+ },
+ "https://web.archive.org/web/20260307145118/https://cameo.mfa.org/wiki/Lead": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "CAMEO, Museum of Fine Arts, Boston"
+ },
+ "https://web.archive.org/web/20260418193132/https://cameo.mfa.org/wiki/Amalgam": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "CAMEO, Museum of Fine Arts, Boston"
+ },
+ "https://web.archive.org/web/20260419110559/https://cameo.mfa.org/wiki/Mercury": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "CAMEO, Museum of Fine Arts, Boston"
+ },
+ "https://web.archive.org/web/20260610084450/https://cameo.mfa.org/wiki/Zinc": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": false,
+  "byline": "CAMEO, Museum of Fine Arts, Boston"
+ },
+ "https://web.archive.org/web/20260424070704id_/https://dcmsme.gov.in/dips/DIP%20Azamgarh%202209x.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": false,
+  "byline": "MSME-Development Institute",
+  "year": 2012
+ },
+ "https://web.archive.org/web/20261126044031/https://hindi.news18.com/news/uttar-pradesh/azamgarh-nizamabad-black-pottery-700-year-old-art-transition-from-local-to-global-local18-11006132.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Ujjwal Kumar, News18 Hindi",
+  "year": 2026
+ },
+ "https://www.aiacaonline.org/craftkatha-pop-up/azamgarh-pottery/": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "All India Artisans and Craftworkers Welfare Association",
+  "year": 2025
+ },
+ "https://www.cambridge.org/core/journals/clays-and-clay-minerals/article/comprehensive-examination-of-dehydroxylation-of-kaolinite-disordered-kaolinite-and-dickite-experimental-studies-and-density-functional-theory/9F667C379036AB2F76DAC9B237B49CDF": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "M. Izadifar, P. Thissen and others, Clays and Clay Minerals",
+  "year": 2020
+ },
+ "https://www.currentscience.ac.in/Volumes/106/03/0428.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "S. S. Rai, G. K. Rai, A. C. Pandey and U. C. Chattopadhyaya, Current Science",
+  "year": 2014
+ },
+ "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10337186/fullTextXML": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Mihir P. Rupani, Journal of Occupational Medicine and Toxicology",
+  "year": 2023
+ },
+ "https://www.folkartopedia.com/archive/black-pottery-of-nizamabad-azamgarh-uttar-pradesh/": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Yashaswini Singh, Folkartopedia",
+  "year": 2021
+ },
+ "https://www.hintoftradition.com/post/black-pottery-nizamabad": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Web article",
+  "apart": false,
+  "byline": "Jyoti Singh, Hint of Tradition",
+  "year": 2021
+ },
+ "https://www.iicd.ac.in/insights-on-black-pottery/": {
+  "kind": "design-school publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Indian Institute of Crafts and Design",
+  "apart": false,
+  "byline": "Indian Institute of Crafts and Design",
+  "year": 2020
+ },
+ "https://www.ijfmr.com/papers/2024/2/18045.pdf": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper in a general multidisciplinary journal outside DOAJ, Scopus and Web of Science: named-author scholarship, graded B as a conference paper is",
+  "apart": false,
+  "byline": "Farozan and Deepika Kumari, International Journal for Multidisciplinary Research",
+  "year": 2024
+ },
+ "https://www.ijfmr.com/papers/2025/6/64118.pdf": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper in a general multidisciplinary journal outside DOAJ, Scopus and Web of Science: named-author scholarship, graded B as a conference paper is",
+  "apart": false,
+  "byline": "Vinod Wankar, K. Venkat Rao and Manoj Sharma, International Journal for Multidisciplinary Research",
+  "year": 2025
+ },
+ "https://www.ijsdr.org/papers/IJSDR2406092.pdf": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper in a general multidisciplinary journal outside DOAJ, Scopus and Web of Science: named-author scholarship, graded B as a conference paper is",
+  "apart": false,
+  "byline": "LR Worchuirin Kazingmei, International Journal of Scientific Development and Research",
+  "year": 2024
+ },
+ "https://www.incredibleindia.gov.in/en/uttar-pradesh/nizamabad-black-pottery": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "Incredible India, Ministry of Tourism"
+ },
+ "https://www.ipindia.gov.in/storage/uploads/docs-operator/aa9ef4c8-ae0e-4717-9181-52b6a9479b82.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Geographical Indications Registry, IP India"
+ },
+ "https://www.legitquest.com/act/uttar-pradesh-minor-minerals-concession-thirty-seventh-amendment-rules-2014/BEA6": {
+  "kind": "statutes and rules",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "State rules, as published",
+  "apart": false,
+  "byline": "Government of Uttar Pradesh",
+  "year": 2014
+ },
+ "https://www.livehindustan.com/uttar-pradesh/azamgarh/story-empowerment-through-art-women-in-black-pottery-shine-in-azamgarh-201788804712202.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Live Hindustan",
+  "year": 2026
+ },
+ "https://www.lokmattimes.com/technology/nit-rourkelas-new-green-technology-to-revive-indias-black-terracotta-craft": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "IANS, Lokmat Times",
+  "year": 2025
+ },
+ "https://www.nabard.org/GI/GIProductDetails.aspx?Id=57": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": false,
+  "byline": "NABARD"
+ },
+ "https://www.origin-gi.com/wp-content/uploads/2017/01/208-nizamabad-black-pottery.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": false,
+  "byline": "Yuva Jagriti Pottery Shilp Samiti, filed with the GI Registry",
+  "year": 2013
+ },
+ "https://www.outlooktraveller.com/experiences/heritage/all-about-the-gi-tagged-nizamabad-black-pottery": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Outlook Traveller",
+  "year": 2023
+ },
+ "https://www.socialstudiesjournal.com/archives/2025/vol7issue1/PartC/7-1-45-102.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Dinesh Kumar Tiwari, International Journal of Arts, Humanities and Social Studies",
+  "year": 2025
+ },
+ "https://www.swadeshonline.com/page/black-pottery-of-nizamabad": {
+  "kind": "maker's product page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A shop’s product page",
+  "apart": false,
+  "byline": "Swadesh Online",
+  "year": 2026
+ },
+ "https://www.thehindu.com/news/national/karnataka/igrms-showcases-manipurs-unique-pottery-tradition-in-mysuru/article71731175.ece": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "The Hindu",
+  "year": 2026
+ },
+ "https://www.thequint.com/hindi/news/azamgarh-monsoon-rainfall-climate-change-impact-on-farmers-and-changing-cropping-pattern": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": false,
+  "byline": "Akash Kumar, The Quint",
+  "year": 2026
+ },
+ "https://zenodo.org/records/1403830/files/786-790_RRIJM180308142.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "byline": "Pinki Hira",
+  "year": 2018
+ },
+ "https://kalavigyan.vercel.app/voices/0382d5db-3096-5d2f-bd48-09ee3cf9872d": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/71afd3fd-d3eb-5d7c-b385-1b9f3026c207": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/83a6588e-5a5c-530d-b47d-85008a3ceac0": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/8eabe17c-5f40-5a5b-8617-55ea1160e9c4": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/90fee6d4-8c64-50d3-b63a-834643ed8631": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/947ee44a-91fa-5c94-a41e-933c098f1715": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/a36581fb-777b-5620-947b-e5b4bc383ede": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/ab9e340e-02d7-5949-bc4d-266d638e704a": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/bc5ef6a7-5578-50d0-8c19-1120965d9576": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/c2a54109-ea4d-5179-8faa-49fe49fb3644": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/cdc6562b-0a66-5c2f-8c71-ddac3e6152bb": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/dba13c4e-62ba-5b91-849e-56dfa67b5115": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://kalavigyan.vercel.app/voices/e9114cd7-8fb1-542a-b1e9-96a093865b76": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with Nizamabad's potters at the Centre's 2026 workshop, in its transcript; the potters' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://thefederal.com/category/the-eighth-column/the-persian-pottery-technique-that-india-made-its-own-174809": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": true,
+  "byline": "Veidehi Gite, The Federal",
+  "year": 2025
+ },
+ "https://acr.iitm.ac.in/wp-content/uploads/2018/08/AkshayKumar-Varma-MM13B006.pdf": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "IIT Madras thesis",
+  "apart": true,
+  "byline": "Akshaykumar Varma, IIT Madras",
+  "year": 2017
+ },
+ "https://cdnc.heyzine.com/files/uploaded/e7cb2aa775895c3fec169fe451116692f0e7e8f0.pdf": {
+  "kind": "student report",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A design student’s craft documentation",
+  "apart": true,
+  "byline": "NIFT, Fashion Communication Department",
+  "year": 2025
+ },
+ "https://www.origin-gi.com/wp-content/uploads/2017/01/13-bidriware.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": true,
+  "byline": "Karnataka State Handicrafts Development Corporation, filed with the GI Registry"
+ },
+ "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": true,
+  "byline": "K. P. Rolla, A. Shelke and others, International Journal of Conservation Science",
+  "year": 2023
+ },
+ "https://www.origin-gi.com/wp-content/uploads/2017/01/64-blue-pottery-of-jaipur.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": true,
+  "byline": "Development Commissioner (Handicrafts), filed with the GI Registry"
+ },
+ "https://ipindiaservices.gov.in/GI_DOC/540/540%20-%20Statement%20of%20Case%20-%2028-12-2015.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government record",
+  "apart": true,
+  "byline": "Development Commissioner (Handicrafts), filed with the GI Registry",
+  "year": 2015
+ },
+ "https://collections.vam.ac.uk/item/O153328/huqqa-base-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Museum collection record",
+  "apart": true,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://collections.vam.ac.uk/item/O16017/huqqa-base-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Museum collection record",
+  "apart": true,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://mci.si.edu/node/1221430": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": true,
+  "byline": "Susan La Niece and Graham Martin, Studies in Conservation",
+  "year": 1987
+ },
+ "https://www.incredibleindia.gov.in/en/karnataka/bidriware": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": true,
+  "byline": "Incredible India, Ministry of Tourism"
+ },
+ "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/Clay-Culture-Jaipur-Blue-Pottery-202409": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": true,
+  "byline": "Maggie Connolly, Ceramics Monthly",
+  "year": 2024
+ },
+ "https://doi.org/10.53555/kuey.v30i1.8542": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": true,
+  "byline": "Shivdutt Sharma, Educational Administration: Theory and Practice",
+  "year": 2024
+ },
+ "https://www.switch-asia.eu/site/assets/files/1983/research-baseline-study-environment-occupational-health-safety-issues-the-crafts-sector.pdf": {
+  "kind": "research report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A baseline study under the EU SWITCH-Asia programme",
+  "apart": true,
+  "byline": "SWITCH-Asia",
+  "year": 2010
+ },
+ "https://en.wikipedia.org/wiki/Matki_(earthen_pot)": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://digitalfire.com/article/firing:+what+happens+to+ceramic+ware+in+a+firing+kiln": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": true,
+  "byline": "Tony Hansen, Digitalfire Reference Library"
+ },
+ "https://ibm.gov.in/writereaddata/files/1712755880661694a8c51bdfullers_earth.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook, a government report",
+  "apart": true,
+  "byline": "Indian Bureau of Mines, Ministry of Mines",
+  "year": 2024
+ },
+ "https://digitalfire.com/glossary/water+smoking": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Reference work by a named publisher",
+  "apart": true,
+  "byline": "Tony Hansen, Digitalfire Reference Library"
+ },
+ "https://en.wikipedia.org/wiki/Quartz_inversion": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "apart": true,
+  "byline": "Wikipedia contributors"
+ },
+ "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202004120808039318anil_kumar_Black_and_Red_Ware_3.pdf": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "University lecture notes by a named teacher",
+  "apart": false,
+  "byline": "Anil Kumar, University of Lucknow",
+  "year": 2020
+ },
+ "https://cgcri.csircentral.net/939/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "A CGCRI paper in the institute's repository",
+  "apart": true,
+  "byline": "Kedar Nath Maiti and others, CGCRI",
+  "year": 2003
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp60.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": true,
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "year": 2005
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp46-c4.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government report",
+  "apart": true,
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "year": 2024
+ },
+ "https://www.atsdr.cdc.gov/toxfaqs/tfacts46.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government fact sheet",
+  "apart": true,
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "year": 2024
+ },
+ "https://www.fda.gov/food/environmental-contaminants-food/questions-and-answers-lead-glazed-traditional-pottery": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Government web page",
+  "apart": true,
+  "byline": "US Food and Drug Administration",
+  "year": 2024
+ },
+ "https://www.avestia.com/MCM2016_Proceedings/files/paper/ICMIE/111.pdf": {
+  "kind": "conference paper",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Conference paper",
+  "apart": true,
+  "byline": "Awadhesh Kumar and others",
+  "year": 2016
+ },
+ "https://doi.org/10.59436/jsiane.323.2583-2093": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": true,
+  "byline": "Sandhya Choudhary",
+  "year": 2025
+ },
+ "https://www.sahapedia.org/life-of-bidri-600-years-of-survival": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Sahapedia essay by a named author",
+  "apart": true,
+  "byline": "Monisha Dhamodaran, Sahapedia"
+ },
+ "https://imp-art.org/articles/bidriware/": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Encyclopedia of art by a named publisher",
+  "apart": true,
+  "byline": "Impart Encyclopedia of Art (MAP Academy)",
+  "year": 2023
+ },
+ "https://en.wikisource.org/wiki/Geographical_Indications_of_Goods_(Registration_and_Protection)_Act,_1999": {
+  "kind": "statutes and rules",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "An Act of Parliament",
+  "apart": true,
+  "byline": "Parliament of India",
+  "year": 1999
+ },
+ "https://www.thenewsminute.com/karnataka/exports-hit-declining-interest-karnataka-s-bidriware-artisans-struggle-earn-living-144528": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Newspaper or magazine report",
+  "apart": true,
+  "byline": "Sanjana Deshpande, The News Minute",
+  "year": 2021
+ },
+ "https://pennds.org/archaeobib/items/show/22389": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A bibliography record of La Niece's paper",
+  "apart": true,
+  "byline": "Susan La Niece"
+ },
+ "https://www.sahapedia.org/types-of-bidri-work": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Sahapedia essay by a named author",
+  "apart": true,
+  "byline": "Monisha Dhamodaran, Sahapedia"
+ },
+ "https://collections.vam.ac.uk/item/O77425/vessel-and-lid-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Museum catalogue record",
+  "apart": true,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://doi.org/10.29121/shodhkosh.v4.i2cdsdad.2023.1080": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": true,
+  "byline": "Amiksha Akshantala and others, ShodhKosh",
+  "year": 2024
+ },
+ "https://doi.org/10.5281/zenodo.17583090": {
+  "kind": "preprint",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A paper deposited on Zenodo",
+  "apart": true,
+  "byline": "Anitha Patil T. H.",
+  "year": 2025
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/20": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI registry's own record",
+  "apart": true,
+  "byline": "Geographical Indications Registry, IP India"
+ },
+ "https://bulandshahar.nic.in/history/": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district administration's page",
+  "apart": true,
+  "byline": "District Administration, Bulandshahr"
+ },
+ "https://techindiacsir.anusandhan.net/online/pottery-and-low-cost-earthen-wares-T-1279-tech.htm": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "CSIR's technology portal",
+  "apart": true,
+  "byline": "CSIR Technology Portal, Council of Scientific and Industrial Research"
+ },
+ "https://sansad.in/getFile/annex/270/AS240_m8Fgl9.pdf?source=pqars": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A minister's answer in Parliament",
+  "apart": true,
+  "byline": "Ministry of Commerce and Industry, Rajya Sabha",
+  "year": 2026
+ },
+ "https://hst-journal.com/index.php/hst/article/download/833/559": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article, CC BY",
+  "apart": false,
+  "byline": "Juri Kalita and Nirmala Devi, History of Science and Technology",
+  "year": 2026
+ },
+ "https://web.archive.org/web/20260303184044/https://womenshistory.si.edu/blog/fragments-ancient-pottery-inspired-maria-martinez": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "A museum’s own published account",
+  "apart": false,
+  "byline": "Smithsonian American Women’s History Museum",
+  "year": 2025
+ },
+ "https://museums.iastate.edu/news/blackware-pottery-maria-martinez": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "A university museum’s own published account",
+  "apart": false,
+  "byline": "University Museums, Iowa State University",
+  "year": 2020
+ },
+ "https://web.archive.org/web/2026/https://www.metmuseum.org/art/collection/search/736324": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "A museum’s object record and its audio guide",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art"
+ },
+ "https://ijplantenviro.com/index.php/IJPE/article/download/1283/739": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Science",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "Anjali Singh and Vishal Prasad, International Journal of Plant and Environment",
+  "year": 2020
+ },
+ "https://ijplantenviro.com/index.php/IJPE/article/download/1158/643": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Science",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "R. C. Nainwal and others, International Journal of Plant and Environment",
+  "year": 2016
+ },
+ "https://journal.indiansedimentologists.com/ojs/index.php/1/article/download/348/184": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Science",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "Ranjan Pratap Singh and others, Journal of the Indian Association of Sedimentologists",
+  "year": 2024
+ },
+ "https://ijfsmr.com/index.php/files/article/download/43/43": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper in a general multidisciplinary journal outside DOAJ, Scopus and Web of Science: named-author scholarship, graded B as a conference paper is",
+  "apart": false,
+  "byline": "Abhishek Singh and Dev Brat Mishra, International Journal of Frontier Science and Multidisciplinary Research",
+  "year": 2026
+ },
+ "https://scientifictemper.com/index.php/tst/article/download/67/32": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Science",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "R. B. Ram, A. K. Gautam and Rubee Lata, The Scientific Temper",
+  "year": 2010
+ },
+ "https://amu.hal.science/hal-03475151v1/file/Gandon%20Rotation%20Speed.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Journals and theses",
+  "reason": "Peer-reviewed journal article (DOI 10.1016/j.jasrep.2021.102987), read at its author copy",
+  "apart": false,
+  "byline": "Enora Gandon, Thelma Coyle, Frédéric Pous, Franck Buloup and Reinoud J. Bootsma, Journal of Archaeological Science: Reports",
+  "year": 2021
+ },
+ "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0239362&type=printable": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Journals and theses",
+  "reason": "Peer-reviewed journal article, CC BY",
+  "apart": false,
+  "byline": "Enora Gandon, Tetsushi Nonaka, John A. Endler, Thelma Coyle and Reinoud J. Bootsma, PLOS ONE",
+  "year": 2020
+ },
+ "https://kleijhsbr.researchcommons.org/journal/vol19/iss2/3": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "R. P. Babladi, N. S. Nalini and M. S. Vidhya, Indian Journal of Health Sciences and Biomedical Research KLEU"
+ },
+ "https://web.archive.org/web/20260713222238/https://ir.vidyasagar.ac.in/handle/123456789/6970": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "University journal article",
+  "apart": false,
+  "byline": "D. Arora, N. De, S. K. Sau and H. Mahata, Indian Journal of Biological Sciences, Vidyasagar University"
+ },
+ "https://ruhsjhs.in/articleDetails.php?artid=TXpBdw==": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "RUHS Journal of Health Sciences"
+ },
+ "https://web.archive.org/web/20230203042317/https://www.ancient-asia-journal.com/articles/10.5334/aa.12305/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Journals and theses",
+  "reason": "Peer-reviewed journal article (DOI 10.5334/aa.12305), CC BY, read at the Wayback copy of the journal's page",
+  "apart": false,
+  "byline": "Dilruba Sharmin and Fumio Okada, Ancient Asia",
+  "year": 2012
+ },
+ "https://kleijhsbr.researchcommons.org/journal/vol19/iss2/3/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Peer-reviewed journal article",
+  "apart": false,
+  "byline": "R. P. Babladi, N. S. Nalini and M. S. Vidhya, Indian Journal of Health Sciences and Biomedical Research KLEU",
+  "year": 2026
+ },
+ "https://web.archive.org/web/20260607113902/https://www.metmuseum.org/art/collection/search/736324": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "A museum’s object record and its audio guide",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art",
+  "year": 2026
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/66": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI Registry's public record of application 66, Intellectual Property India",
+  "apart": false
+ },
+ "https://web.archive.org/web/20171210123629id_/http://ipindiaservices.gov.in/GI_DOC/540/540%20-%20Statement%20of%20Case%20-%2028-12-2015.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Statement of case filed with the GI Registry for application 540, 2015",
+  "apart": false
+ },
+ "https://www.outlooktraveller.com/experiences/heritage/jaipur-blue-pottery-a-story-of-no-clay-pottery": {
+  "kind": "magazine feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Outlook Traveller travel feature",
+  "apart": false
+ },
+ "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY8.pdf": {
+  "kind": "school manual",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "CBSE skill-education manual, Grade VIII",
+  "apart": false
+ },
+ "https://archive.org/download/sim_journal-of-indian-art-and-industries_1916-10_17_129-136/sim_journal-of-indian-art-and-industries_1916-10_17_129-136_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Article in The Journal of Indian Art and Industry, vol. XVII (London: W. Griggs, 1916)",
+  "apart": false
+ },
+ "https://www.dsource.in/resource/blue-pottery-jaipur-rajasthan-0/making-process": {
+  "kind": "design-school publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "D'Source craft documentation, IDC School of Design, IIT Bombay",
+  "apart": false
+ },
+ "https://imp-art.org/articles/blue-glaze-pottery/": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Impart Encyclopedia of Art, MAP Academy",
+  "apart": false
+ },
+ "https://30stades.com/enterprise/how-jaipur-man-ramnarayan-prajapati-set-up-successful-blue-pottery-business-global-exports": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "30 Stades, business news site",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp33.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile, US Department of Health and Human Services, October 2024",
+  "apart": false
+ },
+ "https://web.archive.org/web/20251116191557/https://cameo.mfa.org/wiki/Copper_oxide_black": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://www.mdpi.com/2075-163X/12/2/158": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Minerals 12(2), MDPI, peer-reviewed",
+  "apart": false
+ },
+ "https://www.mdpi.com/2075-163X/12/2/158/pdf?version=1644481772": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Minerals 12(2), MDPI, peer-reviewed",
+  "apart": false
+ },
+ "https://meetingorganizer.copernicus.org/EMC2012/EMC2012-56-2.pdf": {
+  "kind": "conference abstract",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Abstract EMC2012-56-2, European Mineralogical Conference 2012",
+  "byline": "M. Hunault, G. Calas, L. Galoisy and others, European Mineralogical Conference",
+  "apart": false
+ },
+ "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY7.pdf": {
+  "kind": "school manual",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "CBSE skill-education manual, Grade VII",
+  "apart": false
+ },
+ "https://dn760104.eu.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Hendley's Memorials of the Jeypore Exhibition 1883, a published book (London: W. Griggs)",
+  "apart": false
+ },
+ "https://dn721608.ca.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Hendley's Memorials of the Jeypore Exhibition 1883, a published book (London: W. Griggs)",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O79144/jar-unknown": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260208132539/https://icaf.org.in/team-members/lt-kripal-singh-shekhawat/": {
+  "kind": "practitioner site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Profile page of the Indian Ceramic Art Foundation, a ceramics community site (archived copy)",
+  "byline": "Indian Ceramic Art Foundation (Mrin Foundation), via the Internet Archive",
+  "year": null,
+  "apart": false
+ },
+ "https://core.ac.uk/works/67084176": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Transactions of the Indian Ceramic Society 62(3), peer-reviewed",
+  "apart": false
+ },
+ "https://doi.org/10.5281/zenodo.2631401": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of Research - Granthaalayah 7(3), which states double-blind peer review",
+  "apart": false
+ },
+ "https://zenodo.org/records/2631401": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of Research - Granthaalayah 7(3), which states double-blind peer review",
+  "apart": false
+ },
+ "https://researchspace.bathspa.ac.uk/2098/": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Ceramic Review no. 170, a studio-ceramics magazine",
+  "apart": false
+ },
+ "https://core.ac.uk/works/392627016": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Ceramic Review no. 170, a studio-ceramics magazine",
+  "apart": false
+ },
+ "https://dn760107.eu.archive.org/0/items/JeyporeMuseum/Jeypore%20Museum_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Hendley's Handbook to the Jeypore Museum (1895), a published book",
+  "apart": false
+ },
+ "https://ia800706.us.archive.org/25/items/JeyporeMuseum/Jeypore%20Museum_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Hendley's Handbook to the Jeypore Museum (1895), a published book",
+  "apart": false
+ },
+ "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials": {
+  "kind": "design-school publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "D'Source craft documentation, IDC School of Design, IIT Bombay",
+  "apart": false
+ },
+ "https://gaatha.org/Craft-of-India/documentation-blue-pottery/": {
+  "kind": "craft documentation site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Gaatha's craft archive, a craft documentation and retail site",
+  "byline": "Gaatha",
+  "apart": false
+ },
+ "https://islamicceramics.ashmolean.org/Glossary/abulqasim.htm": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "J. W. Allan in Iran 11 (1973), reproduced on the Ashmolean Museum's Islamic ceramics site",
+  "byline": "J. W. Allan, Iran 11, reproduced by the Ashmolean Museum",
+  "year": 1973,
+  "apart": false
+ },
+ "https://intarch.ac.uk/journal/issue9/mason/sect3.htm": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Internet Archaeology 9, peer-reviewed",
+  "apart": false
+ },
+ "https://intarch.ac.uk/journal/issue9/mason/fig11.htm": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Internet Archaeology 9, peer-reviewed",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O79143/jar-unknown": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "apart": false
+ },
+ "https://www.mdpi.com/2073-4360/14/17/3648/pdf?version=1662125936": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Polymers 14, MDPI, peer-reviewed",
+  "apart": false
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC9460252/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Polymers 14, MDPI, peer-reviewed",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Tragacanth": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "year": null,
+  "apart": false
+ },
+ "https://web.archive.org/web/20260515081852/https://cameo.mfa.org/wiki/Manganese_dioxide": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Chromium(III)_oxide": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "byline": "Wikipedia contributors",
+  "year": null,
+  "apart": false
+ },
+ "https://web.archive.org/web/20260120064603/https://cameo.mfa.org/wiki/Iron_oxide_red": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260509141700/https://cameo.mfa.org/wiki/Cadmium_yellow": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260309153413/https://cameo.mfa.org/wiki/Vermilion": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260416055622/https://cameo.mfa.org/wiki/Zinc_oxide": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260420085651/https://cameo.mfa.org/wiki/Potassium_nitrate": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://web.archive.org/web/20260513134420/https://cameo.mfa.org/wiki/Red_lead": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
+  "apart": false
+ },
+ "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY6.pdf": {
+  "kind": "school manual",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "CBSE skill-education manual, Grade VI",
+  "apart": false
+ },
+ "https://studiopotter.org/contributions-women-development-jaipur-blue-pottery": {
+  "kind": "magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Studio Potter vol. 45 no. 1, a potters' magazine",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1007/s12040-018-0954-z?error=cookies_not_supported&code=406381d1-7761-44b7-ba7c-7e008d415283": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Earth System Science 127, peer-reviewed",
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/171015789265eef0449c986Cobalt_2022.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook, Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://web.archive.org/web/20151115051859/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_389.gif": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Imperial Gazetteer of India, new edition, vol. XIII (1908), read on the Digital South Asia Library",
+  "byline": "Published under the authority of His Majesty's Secretary of State for India in Council (Oxford: Clarendon Press), via the Digital South Asia Library",
+  "apart": false
+ },
+ "https://web.archive.org/web/20151115052007/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_393.gif": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Imperial Gazetteer of India, new edition, vol. XIII (1908), read on the Digital South Asia Library",
+  "byline": "Published under the authority of His Majesty's Secretary of State for India in Council (Oxford: Clarendon Press), via the Digital South Asia Library",
+  "apart": false
+ },
+ "https://web.archive.org/web/20151115051951/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_392.gif": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Imperial Gazetteer of India, new edition, vol. XIII (1908), read on the Digital South Asia Library",
+  "byline": "Published under the authority of His Majesty's Secretary of State for India in Council (Oxford: Clarendon Press), via the Digital South Asia Library",
+  "apart": false
+ },
+ "https://web.archive.org/web/20151115051909/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_407.gif": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Imperial Gazetteer of India, new edition, vol. XIII (1908), read on the Digital South Asia Library",
+  "byline": "Published under the authority of His Majesty's Secretary of State for India in Council (Oxford: Clarendon Press), via the Digital South Asia Library",
+  "apart": false
+ },
+ "https://discovery.ucl.ac.uk/id/eprint/1436575/1/1-s2.0-S0305440314002283-main.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Archaeological Science 49, peer-reviewed",
+  "byline": "M. S. Gill, Th. Rehren and I. Freestone",
+  "apart": false
+ },
+ "https://dn760007.eu.archive.org/0/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Mallet's paper in the Records of the Geological Survey of India, vol. XIV (1881)",
+  "apart": false
+ },
+ "https://ia800506.us.archive.org/11/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Mallet's paper in the Records of the Geological Survey of India, vol. XIV (1881)",
+  "apart": false
+ },
+ "https://dn790009.ca.archive.org/0/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Mallet's paper in the Records of the Geological Survey of India, vol. XIV (1881)",
+  "apart": false
+ },
+ "https://webmineral.com/data/Jaipurite.shtml": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Webmineral mineralogy database (David Barthelmy)",
+  "apart": false
+ },
+ "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cobaltite": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Encyclopaedia Britannica, eleventh edition (1911), transcribed on Wikisource",
+  "apart": false
+ },
+ "https://mausam.imd.gov.in/jaipur/docs/climate.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Climate of Jaipur, India Meteorological Department",
+  "byline": "Ajit Tyagi, O. P. Singh, S. S. Singh and Surender Kumar, India Meteorological Department",
+  "year": 2011,
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/1683715566645b75ee5929620_QuartzOther_Silica_Minerals.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Minerals Yearbook, Indian Bureau of Mines",
+  "apart": false
+ },
+ "https://dn790003.ca.archive.org/0/items/dli.csl.8735/8735_djvu.txt": {
+  "kind": "historical primary",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "T. Holbein Hendley's Medico-Topographical Account of Jeypore (Calcutta, 1895), a published book",
+  "apart": false
+ },
+ "https://www.mdpi.com/2072-6643/16/24/4278": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Nutrients 16(24), MDPI, peer-reviewed",
+  "apart": false
+ },
+ "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4_Cereals_and_Cereal_products.pdf": {
+  "kind": "regulation",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "Food Safety and Standards (Food Products Standards and Food Additives) Regulations, FSSAI",
+  "apart": false
+ },
+ "https://epubs.icar.org.in/index.php/AAZ/article/download/97984/38895": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Annals of Arid Zone 58(3-4), ICAR-CAZRI, peer-reviewed",
+  "year": 2019,
+  "apart": false
+ },
+ "https://www.sahapedia.org/khejri-wonder-tree-of-the-thar": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Sahapedia, an online encyclopedia of India's arts and heritage",
+  "apart": false
+ },
+ "https://india.mongabay.com/2025/09/a-beloved-tree-of-life-is-vanishing-from-an-already-scarce-desert/": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Mongabay India, environmental news",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1007/s12524-017-0701-y?error=cookies_not_supported&code=6560f35d-4554-4f50-aa53-a5080cc28b19": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of the Indian Society of Remote Sensing 46, peer-reviewed",
+  "apart": false
+ },
+ "https://www.tnslaim.tn.gov.in/docs/lib/The%20Wildlife%20(Protection)%20Act%201972.pdf": {
+  "kind": "statute",
+  "grade": "A",
+  "group": "Government records",
+  "reason": "Act of Parliament, Government of India",
+  "apart": false
+ },
+ "https://www.mha.gov.in/sites/default/files/2023-01/Year_Wise_main_25042017.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Padma Awards directory, Ministry of Home Affairs",
+  "apart": false
+ },
+ "https://web.archive.org/web/20251006173217id_/https://www.mha.gov.in/sites/default/files/2023-01/Year_Wise_main_25042017.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Padma Awards directory, Ministry of Home Affairs",
+  "apart": false
+ },
+ "https://www.nabard.org/GI/blue-pottery-of-jaipur.aspx": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI page of NABARD, the government-owned development bank",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/540": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "GI Registry's public record of application 540, Intellectual Property India",
+  "apart": false
+ },
+ "https://egov.eletsonline.com/2019/03/ruda-promoting-rajasthan-artisans-globally/": {
+  "kind": "magazine feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Elets eGov, governance magazine",
+  "apart": false
+ },
+ "https://www.aiacaonline.org/craftkatha-pop-up/blue-pottery/": {
+  "kind": "practitioner site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Craft page of the All India Artisans and Craftworkers Welfare Association",
+  "byline": "All India Artisans and Craftworkers Welfare Association (AIACA)",
+  "apart": false
+ },
+ "https://www.passionvista.com/ms-leela-bordia/": {
+  "kind": "magazine feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Passion Vista, business magazine",
+  "apart": false
+ },
+ "https://zenodo.org/records/15802993": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Yatharth 1(2), 2025, received, revised and accepted as its first page records",
+  "apart": false
+ },
+ "https://www.jisem-journal.com/index.php/journal/article/download/14120/6742/23996": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Information Systems Engineering and Management 9(4s), which states double-blind peer review",
+  "apart": false
+ },
+ "https://www.iarc.who.int/news-events/iarc-monographs-volume-131-cobalt-antimony-compounds-and-weapons-grade-tungsten-alloy": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "IARC Monographs announcement, International Agency for Research on Cancer (WHO)",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Kripal_Singh_Shekhawat": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised",
+  "year": null,
+  "apart": false
+ },
+ "https://dagworld.com/rajasthan-via-japan-on-kripal-singh-shekhawat.html": {
+  "kind": "gallery publication",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Essay in DAG's online journal; DAG is a commercial art gallery",
+  "byline": "DAG",
+  "apart": false
+ },
+ "https://www.deccanherald.com/content/530097/colour-me-bright-blue.html": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Deccan Herald, newspaper",
+  "apart": false
+ },
+ "https://www.homofaber.com/en/artisans/ram_gopal_blue_pottery-ceramics-jaipur": {
+  "kind": "practitioner site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Artisan listing in the Homo Faber craft guide",
+  "apart": false
+ },
+ "https://www.mdpi.com/2073-4360/17/23/3163": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Polymers 17(23), 3163, 2025, a peer-reviewed MDPI journal",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp132.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile for copper, US Department of Health and Human Services, 2024",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp151-c4.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile for manganese, chapter 4, US Department of Health and Human Services, 2012",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp7-c4.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile for chromium, chapter 4, US Department of Health and Human Services, 2012",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp5-c4.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR draft toxicological profile for cadmium, chapter 4, US Department of Health and Human Services",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp13-c4.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile for lead, chapter 4, US Department of Health and Human Services, 2020",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1002": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "International Chemical Safety Card 1002, lead tetroxide, ILO and WHO, October 2001",
+  "byline": "International Labour Organization and World Health Organization",
+  "apart": false
+ },
+ "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1577": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "International Chemical Safety Card 1577, ferric oxide, ILO and WHO, October 2004",
+  "byline": "International Labour Organization and World Health Organization",
+  "apart": false
+ },
+ "https://cnmnc.units.it/files/editor/IMA_Master_List_%282026-07%29.pdf": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The official list of mineral species of the International Mineralogical Association's Commission on New Minerals, Nomenclature and Classification, July 2026",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp5.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile, US Department of Health and Human Services, draft for public comment, 2026",
+  "apart": false
+ },
+ "https://japsonline.com/admin/php/uploads/3977_pdf.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Applied Pharmaceutical Science 13(10), 2023, a peer-reviewed journal",
+  "apart": false
+ },
+ "https://ndownloader.figshare.com/files/48878935": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Archaeological Science 49, peer-reviewed",
+  "byline": "M. S. Gill, Th. Rehren and I. Freestone",
+  "apart": false
+ },
+ "https://bookstore.teri.res.in/docs/books/Firozabad%20glass%20industry%20cluster.pdf": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "a report of TERI, a research institute",
+  "apart": false
+ },
+ "https://ipindia.nic.in/girindia/journal/Journal_54.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Geographical Indications Registry record, Government of India",
+  "apart": false
+ },
+ "https://nectar.dst.gov.in/sites/default/files/Publications/bamboo_craft_culm_containers.pdf": {
+  "kind": "training manual",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "a training manual of a government mission",
+  "apart": false
+ },
+ "https://nectar.dst.gov.in/sites/default/files/Publications/preservation_book.pdf": {
+  "kind": "training manual",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "a training manual of a government mission",
+  "apart": false
+ },
+ "https://irep.ntu.ac.uk/id/eprint/29181/1/PubSub6671_Edwards.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "a peer-reviewed journal article",
+  "apart": false
+ },
+ "https://epubl.ktu.edu/object/elaba:158662716/158662716.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "a peer-reviewed journal article",
+  "apart": false
+ },
+ "https://exhibitions-khamir.org/ajrakh/art-of-ajrakh": {
+  "kind": "exhibition website",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Khamir's exhibition website",
+  "apart": false
+ },
+ "https://publications.mingei.org/blue-gold/essays/essay-4-fra-sc/": {
+  "kind": "museum publication",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "an essay in the Mingei International Museum's publication",
+  "apart": false
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/31725/download/34906/22311_1961_SEL.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Census of India volume, Government of India",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/87": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 87",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://whc.unesco.org/en/list/246/": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre",
+  "apart": false,
+  "byline": "UNESCO World Heritage Centre"
+ },
+ "https://www.worldhistory.org/Konarak_Sun_Temple/": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "World History Encyclopedia, a reference work by a named publisher",
+  "apart": false,
+  "byline": "World History Encyclopedia"
+ },
+ "https://magazines.odisha.gov.in/orissaannualreference/ORA-2005/pdf/orissan_handicrafts.pdf": {
+  "kind": "government reference",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Orissa Reference Annual, Government of Odisha",
+  "apart": false
+ },
+ "https://web.archive.org/web/20240617151301id_/https://diodisha.nic.in/Doc/Cluster/cluster_stone.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The Directorate of Industries' diagnostic study of the Bhubaneswar stone carving cluster",
+  "apart": false,
+  "byline": "Directorate of Industries, Odisha"
+ },
+ "https://www.origin-gi.com/wp-content/uploads/2017/01/61-konark-stone-carving.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Form GI-1 as filed by the Orissa State Cooperative Handicrafts Corporation, a scanned copy",
+  "apart": false,
+  "byline": "Orissa State Cooperative Handicrafts Corporation"
+ },
+ "https://www.dodho.com/stone-carvings-orissa-abhishek-nandy/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.millenniumpost.in/sundaypost/insight/exquisite-carvings-of-konark-514500": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://en.wikipedia.org/wiki/Stone_carving_in_Odisha": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://collections.vam.ac.uk/item/O25164/king-narasimha-and-his-spiritual-relief-panel/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "V&A collection record",
+  "apart": false,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://puri.odisha.gov.in/en/about-district/administrative-setup/blocks": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district administration's web page",
+  "apart": false,
+  "byline": "District administration, Government of Odisha"
+ },
+ "https://www.orissapost.com/i-owe-my-success-to-1200-konark-artisans-maharana/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://kalavigyan.vercel.app/voices/200aea7a-419c-5947-bc70-91666e1befde": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/97c531be-8900-5dd0-a950-9a1fff9018e6": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://www.orissapost.com/fani-hit-artisans-facing-distress/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://drive.google.com/file/d/12euhkmniXIFb9uSxZDWIK76273RG8xeK/view": {
+  "kind": "institution record",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "The Centre's own record of its 2026 workshop and field meeting, an institution record",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+ },
+ "https://jajpur.odisha.gov.in/sites/default/files/2024-05/Draft_DSR_Jajpur_Khondalite--.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district survey report of the Government of Odisha",
+  "apart": false
+ },
+ "https://khordha.odisha.gov.in/sites/default/files/2024-11/DRAFT_DSR%20DECORATIVE%20STONE%20KHORDHA_compressed%20%281%29.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district survey report of the Government of Odisha",
+  "apart": false
+ },
+ "https://spentamultimedia.com/flipbooks/Paramparik-Crafts/files/assets/basic-html/page22.html": {
+  "kind": "craft book",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Paramparik Karigar's book of crafts, an artisans' association publication",
+  "apart": false,
+  "byline": "Paramparik Karigar"
+ },
+ "https://indianexpress.com/article/lifestyle/art-and-culture/veteran-sculptor-sudarshan-sahoo-padma-vibhushan-odisha-legacy-7614588/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://timesofindia.indiatimes.com/city/bhubaneswar/padma-vibhushan-for-sculptor-sudarshan-sahoo-and-padma-shri-for-five-others-in-odisha/articleshow/80454443.cms": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://timesofindia.indiatimes.com/city/bhubaneswar/indiana-jones-moment-at-konark-asi-drills-into-chamber-sealed-in-1903/articleshow/125860862.cms": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://chitrolekha.com/ns/v1n1/v1n103.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Chitrolekha Journal on Art and Design, peer-reviewed",
+  "apart": false,
+  "byline": "The Chitrolekha Journal on Art and Design"
+ },
+ "https://www.orissapost.com/keonjhar-sculpture-art-dying-a-slow-death-amid-lockdown/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.orissapost.com/iconic-konark-wheel-replicas-lose-sheen/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://web.archive.org/web/20250517054010id_/https://catalog.lib.kyushu-u.ac.jp/opac_download_md/7151706/p1581-1587.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Evergreen 10(3), peer-reviewed; read at its archived copy",
+  "apart": false,
+  "href": "https://doi.org/10.5109/7151706",
+  "byline": "Mishra and others, Evergreen 10(3)"
+ },
+ "https://www.ovid.com/jnls/ijoe/fulltext/10.4103/ijoem.ijoem_222_23~sculpting-a-modern-menace": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Indian Journal of Occupational and Environmental Medicine, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.4103/ijoem.ijoem_222_23",
+  "byline": "Ojha and others, Indian Journal of Occupational and Environmental Medicine"
+ },
+ "https://link.springer.com/content/pdf/10.1186/s12995-026-00496-7.pdf?error=cookies_not_supported&code=8afb976d-986d-4854-b5e3-bb5751c2cab5": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-026-00496-7",
+  "byline": "Ketsakorn and Chaiyadej, Journal of Occupational Medicine and Toxicology 21"
+ },
+ "https://www.ijrc.in/doi/pdf/10.4103/ijrc.ijrc_73_22": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Indian Journal of Respiratory Care, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.4103/ijrc.ijrc_73_22",
+  "byline": "Priya and others, Indian Journal of Respiratory Care"
+ },
+ "https://villagesquare.in/temple-carvers-unite-against-scourge-of-silicosis/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://kalavigyan.vercel.app/voices/9319431d-8441-5fa5-aa6c-8d65f2289066": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/8a8cdf7e-0fbb-5726-ba07-9a16a8511c76": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/d22479e3-49cf-5cac-ac2a-d3b154ace39d": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/5219fcc7-78b7-5720-a8ea-ca2b119c67ab": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/664d8f9e-95a6-51d9-9f61-16d06bf29897": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/203575ab-4262-5d40-aae7-e7059ff0114f": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/fb99d4b8-e110-5302-bd6f-2bd3d7be2c96": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://drive.google.com/file/d/1ExbwlH9BnxI636CuoY-zFxL3TacQlvre/view": {
+  "kind": "institution record",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "The Centre's own record of its 2026 workshop and field meeting, an institution record",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+ },
+ "https://www.theweek.in/leisure/society/2021/05/26/Carved-in-stone.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.orissapost.com/stone-shortage-pushes-sculptors-to-flee-state/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://sambadenglish.com/latest-news/iitf-2026-odisha-pavilion-showcases-cultural-heritage-traditional-craftsmanship-12809744": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://sambadenglish.com/stone-sculptures-by-odia-craftsmen-to-attract-tourists-in-australia/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.downtoearth.org.in/economy/covid-19-sales-hit-odisha-sculptors-struggle-to-stay-afloat-72184": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://gaatha.org/Craft-of-India/stone-carving-bhubaneshwar/": {
+  "kind": "craft documentation",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Gaatha's research archive of Indian crafts",
+  "apart": false,
+  "byline": "Gaatha"
+ },
+ "https://web.archive.org/web/20230519172658id_/https://crafts.odisha.gov.in/wp-content/uploads/2019/12/Activity-report-of-2018-19.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The Directorate of Handicrafts & Cottage Industries' activity report",
+  "apart": false,
+  "byline": "Directorate of Handicrafts & Cottage Industries, Odisha"
+ },
+ "https://web.archive.org/web/20230519171544id_/https://crafts.odisha.gov.in/wp-content/uploads/2022/01/Activity-report-of-2019-20.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The Directorate of Handicrafts & Cottage Industries' activity report",
+  "apart": false,
+  "byline": "Directorate of Handicrafts & Cottage Industries, Odisha"
+ },
+ "https://eodbodisha.odisha.gov.in/Upload/ODOP/Prod_Desc/Jajpur.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A One District One Product sheet, Government of Odisha",
+  "apart": false,
+  "byline": "Government of Odisha, EoDB"
+ },
+ "https://egazette.odisha.gov.in/Archival_ControllerEW/download_gazette/9359": {
+  "kind": "regulation",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Odisha's Artisan Grade Stone Policy, 2021, a notification in the Odisha Gazette",
+  "apart": false,
+  "byline": "Steel & Mines Department, Government of Odisha"
+ },
+ "https://www.epch.in/sites/default/files/policies/Odisha-handicrafts-Policy.pdf": {
+  "kind": "regulation",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Odisha Handicrafts Policy-2019, an Odisha Gazette notification",
+  "apart": false,
+  "byline": "Government of Odisha"
+ },
+ "https://en.wikipedia.org/wiki/Raghunath_Mohapatra": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://www.thehindu.com/entertainment/art/raghunath-mohapatra-the-sculptor-who-dared-to-dream-big/article34551593.ece": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.newindianexpress.com/magazine/2013/Mar/17/passion-for-the-stone-459222.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.orissapost.com/raw-material-shortage-hits-stone-carving-industry/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://zenodo.org/records/14435363": {
+  "kind": "case study",
+  "grade": "C",
+  "group": "Scholarship",
+  "reason": "A case study deposited at Zenodo, not peer-reviewed",
+  "apart": false
+ },
+ "https://doi.org/10.5281/zenodo.14435749": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Journal of Indian Museums, a museums association journal, deposited at Zenodo",
+  "apart": false
+ },
+ "https://kalavigyan.vercel.app/voices/2ef09cf3-3ae6-5980-a543-db73c172dc0e": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/b5950f62-e2c2-5224-98ce-35c7e3188196": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/9e09fc40-4938-5881-8fd7-1df7768cdeb8": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://doi.org/10.1144/gsl.qjeg.1993.026.02.07": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Quarterly Journal of Engineering Geology, peer-reviewed",
+  "apart": false
+ },
+ "https://f1000research.com/articles/13-1540/v2": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "F1000Research, peer-reviewed after publication (version 2)",
+  "apart": false
+ },
+ "https://frontline.thehindu.com/arts-and-culture/heritage/article28259106.ece": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://whc.unesco.org/document/216402": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre",
+  "apart": false,
+  "byline": "UNESCO World Heritage Centre"
+ },
+ "https://web.archive.org/web/20250506061834id_/https://magazines.odisha.gov.in/Orissareview/2012/June/engpdf/48-51.pdf": {
+  "kind": "government periodical",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Odisha Review, the Government of Odisha's monthly",
+  "apart": false,
+  "byline": "Odisha Review, Government of Odisha"
+ },
+ "https://web.archive.org/web/20251231151036id_/https://magazines.odisha.gov.in/orissareview/may2006/engpdf/or-may-06.pdf": {
+  "kind": "government periodical",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Odisha Review, the Government of Odisha's monthly",
+  "apart": false,
+  "byline": "Odisha Review, Government of Odisha"
+ },
+ "https://www.orissapost.com/stone-mining-elsewhere-hits-parabhadi-hill-hard/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://eodbodisha.odisha.gov.in/Upload/ODOP/Prod_Desc/Balasore.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A One District One Product sheet, Government of Odisha",
+  "apart": false,
+  "byline": "Government of Odisha, EoDB"
+ },
+ "https://www.hindustantimes.com/india-news/asi-resumes-operation-to-remove-sand-from-13th-13th-century-sun-temple-in-konark-101765213945500.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://timesofindia.indiatimes.com/city/bhubaneswar/core-drilling-of-konark-temple-wall-begins-ahead-of-sand-removal/articleshow/125820780.cms": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://timesofindia.indiatimes.com/city/bhubaneswar/asi-drills-another-hole-in-sun-temples-jagamohan-to-ascertain-sand-settlement/articleshow/125876505.cms": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://web.archive.org/web/20251231121957id_/https://magazines.odisha.gov.in/Orissareview/2019/Nov/engpdf/58-65.pdf": {
+  "kind": "government periodical",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Odisha Review, the Government of Odisha's monthly",
+  "apart": false,
+  "byline": "Odisha Review, Government of Odisha"
+ },
+ "https://collections.vam.ac.uk/item/O64464/fragment-of-a-relief-panel-relief-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "V&A collection record",
+  "apart": false,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://www.orissapost.com/lack-of-quality-khondalite-stones-a-roadblock-for-abadha-projects/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1007/s12040-021-01708-w?error=cookies_not_supported&code=d879cdd3-66eb-4dbb-9208-d0048844aa5c": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Earth System Science, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12040-021-01708-w"
+ },
+ "https://link.springer.com/article/10.1007/s12040-021-01708-w?error=cookies_not_supported&code=5f5e179f-c5a6-48da-9735-b462da92cd05": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Earth System Science, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.1007/s12040-021-01708-w"
+ },
+ "https://doi.org/10.18520/cs/v111/i8/1387-1393": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Current Science, peer-reviewed",
+  "apart": false
+ },
+ "https://ijsart.com/public/storage/paper/pdf/IJSARTV4I119535.pdf": {
+  "kind": "journal article",
+  "grade": "C",
+  "group": "Scholarship",
+  "reason": "IJSART, an open journal whose peer review is not shown",
+  "apart": false
+ },
+ "https://doi.org/10.21756/cab.v2i02.11119": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Cryptogam Biodiversity and Assessment, peer-reviewed",
+  "apart": false
+ },
+ "https://www.samacharjustclick.com/kandagarh-the-hidden-village-where-stones-come-alive/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.downtoearth.org.in/natural-disasters/cyclone-fani-artisans-to-fishermen-trail-of-devastation-has-left-none-64495": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://doi.org/10.1017/s0263593300007549": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Transactions of the Royal Society of Edinburgh: Earth Sciences, peer-reviewed",
+  "apart": false
+ },
+ "https://ibm.gov.in/writereaddata/files/12182015103408IMYB-2014_Talc(Adv).pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Indian Bureau of Mines, Indian Minerals Yearbook",
+  "apart": false,
+  "byline": "Indian Bureau of Mines"
+ },
+ "https://kendujhar.odisha.gov.in/sites/default/files/2023-07/2020021844.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district survey report of the Government of Odisha",
+  "apart": false
+ },
+ "https://khordha.odisha.gov.in/en/about-district/economy": {
+  "kind": "government web page",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A district administration's web page",
+  "apart": false,
+  "byline": "District administration, Government of Odisha"
+ },
+ "https://odishatv.in/news/odisha/massive-corruption-alleged-in-khondalite-stones-used-for-puri-srimandir-parikrama-prakalpa-240538": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://sambadenglish.com/odisha-reserves-6-khondalite-blocks-for-puri-heritage-project/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://openaccess.city.ac.uk/id/eprint/14148/1/433676.pdf": {
+  "kind": "doctoral thesis",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "A doctoral thesis, City University London",
+  "apart": false,
+  "byline": "David McTaggart, City University London"
+ },
+ "https://ignca.gov.in/asi_reports/orkhurda283.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "IGNCA's documentation of Khordha's monuments",
+  "apart": false,
+  "byline": "Indira Gandhi National Centre for the Arts"
+ },
+ "https://ignca.gov.in/asi_reports/orkhurda280.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "IGNCA's documentation of Khordha's monuments",
+  "apart": false,
+  "byline": "Indira Gandhi National Centre for the Arts"
+ },
+ "https://www.newindianexpress.com/states/odisha/2024/Jan/14/puri-basks-in-parikrama-glory-2650905.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://eodbodisha.odisha.gov.in/Upload/ODOP/Prod_Desc/Khurda.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A One District One Product sheet, Government of Odisha",
+  "apart": false,
+  "byline": "Government of Odisha, EoDB"
+ },
+ "https://www.orissapost.com/locals-protest-against-mining-at-parabhadi-hill-in-jajpur-district/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://odishatv.in/news/offbeat/renowned-sculptor-padma-vibhushan-raghunath-mohapatra-no-more-46323": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.mdpi.com/2076-0752/13/6/166": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Arts (MDPI), peer-reviewed",
+  "apart": false
+ },
+ "https://web.archive.org/web/20220331204556/https://www.dailypioneer.com/2022/state-editions/sculptors----expertise-could-have-added-value.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O403894/elevation-of-the-east-gateway-drawing-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "V&A collection record",
+  "apart": false,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://whc.unesco.org/en/list/246/documents/": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre",
+  "apart": false,
+  "byline": "UNESCO World Heritage Centre"
+ },
+ "https://web.archive.org/web/20250423042153/https://whc.unesco.org/en/soc/2343": {
+  "kind": "intergovernmental record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "UNESCO World Heritage Centre",
+  "apart": false,
+  "byline": "UNESCO World Heritage Centre"
+ },
+ "https://kalavigyan.vercel.app/voices/4481d695-fa2a-5149-b6a6-86155de739eb": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://kalavigyan.vercel.app/voices/8670d82b-368c-5ae4-97f2-cae686c39ed3": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://www.orissapost.com/7-wonders-of-konark-sun-temples-magnificent-engineering/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://kalavigyan.vercel.app/voices/a6a326aa-3cd0-5954-b392-926c24feccc7": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with an Odisha carver at the Centre's 2026 workshop, transcribed by the Centre",
+  "apart": false,
+  "byline": "Centre of Excellence, IIT Kharagpur (Field Repository)"
+ },
+ "https://web.archive.org/web/20250121142733/https://www.metmuseum.org/art/collection/search/38422": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Met collection record, archived",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art"
+ },
+ "https://web.archive.org/web/20260616095410/https://www.metmuseum.org/art/collection/search/38140": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Met collection record, archived",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art"
+ },
+ "https://web.archive.org/web/20260618182314/https://www.metmuseum.org/art/collection/search/38139": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Met collection record, archived",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art"
+ },
+ "https://web.archive.org/web/20260217142832/https://www.metmuseum.org/art/collection/search/38141": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Met collection record, archived",
+  "apart": false,
+  "byline": "The Metropolitan Museum of Art"
+ },
+ "https://collections.vam.ac.uk/item/O64362/mithuna-couple-sculpture-unknown/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "V&A collection record",
+  "apart": false,
+  "byline": "Victoria and Albert Museum"
+ },
+ "https://dsource.in/resource/stone-carving-bhubaneswar-orissa/tools-and-raw-materials": {
+  "kind": "craft documentation",
+  "grade": "C",
+  "group": "Craft documentation",
+  "reason": "IIT Bombay's design resource documenting Bhubaneswar's stone carving",
+  "apart": false,
+  "byline": "D'source, IDC School of Design, IIT Bombay"
+ },
+ "https://dsource.in/resource/stone-carving-bhubaneswar-orissa/making-process": {
+  "kind": "craft documentation",
+  "grade": "C",
+  "group": "Craft documentation",
+  "reason": "IIT Bombay's design resource documenting Bhubaneswar's stone carving",
+  "apart": false,
+  "byline": "D'source, IDC School of Design, IIT Bombay"
+ },
+ "https://utkalikaodisha.com/stone-carving/": {
+  "kind": "government corporation page",
+  "grade": "C",
+  "group": "Government records",
+  "reason": "The Odisha State Co-operative Handicraft Corporation's page on the craft",
+  "apart": false,
+  "byline": "Utkalika"
+ },
+ "https://web.archive.org/web/20240715225649id_/https://khordha.odisha.gov.in/about-district/art-culture": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The Khordha district administration's page, CC BY 4.0",
+  "apart": false,
+  "byline": "District administration, Khordha"
+ },
+ "https://web.archive.org/web/20250326085351id_/https://www.odishashop.com/art-handicraft-of-orissa/stone-carving/": {
+  "kind": "trade page",
+  "grade": "C",
+  "group": "Press and web",
+  "reason": "A seller's page on the craft, read at its Wayback copy",
+  "apart": false,
+  "byline": "Odisha Shop"
+ },
+ "https://timesofindia.indiatimes.com/city/bhubaneswar/150-from-odisha-bring-sculptures-to-life-at-ram-mandir/articleshow/105160413.cms": {
+  "kind": "news report",
+  "grade": "C",
+  "group": "Press and web",
+  "reason": "News report on Odisha's sculptors at Ayodhya",
+  "apart": false,
+  "byline": "The Times of India"
+ },
+ "https://nhrc.nic.in/assets/uploads/activity_events/Background%20Note%20on%20Silicosis.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The National Human Rights Commission's background note for its national conference on silicosis",
+  "apart": false,
+  "byline": "National Human Rights Commission, India"
+ },
+ "https://labour.odisha.gov.in/sites/default/files/2021-07/1003_0.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The Odisha Gazette's notification of the draft Occupational Safety, Health and Working Conditions Rules",
+  "apart": false,
+  "byline": "Labour & E.S.I. Department, Government of Odisha"
+ },
+ "https://www.thehindu.com/news/national/recreating-the-sun-temples-exquisite-carvings/article65592686.ece": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.newindianexpress.com/amp/story/states/odisha/2022/jul/10/eyesore-no-more-plain-stone-slabs-at-konark-temple-to-be-bedecked-with-carvings-2474932.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://www.newindianexpress.com/states/odisha/2021/Jun/09/not-enough-khondalite-stones-for-repair-of-temples-in-odisha-2313674.html": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1186/s12995-023-00379-1?error=cookies_not_supported&code=67055e61-1996-4c75-8002-9b00fb2d9d0a": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Occupational Medicine and Toxicology, peer-reviewed",
+  "apart": false,
+  "href": "https://doi.org/10.1186/s12995-023-00379-1",
+  "byline": "Rupani, Journal of Occupational Medicine and Toxicology 18"
+ },
+ "https://science.thewire.in/health/india-temple-builders-workers-silicosis-disease/": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false,
+  "byline": "Priyanka Jain and Jibitesh Sahoo, The Wire Science"
+ },
+ "https://theleaflet.in/equality/why-stone-carving-industry-in-rajasthan-should-be-identified-as-hazardous": {
+  "kind": "press",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A newspaper, magazine or news site",
+  "apart": false,
+  "byline": "Tanya Chaudhary, The Leaflet"
+ },
+ "https://kalavigyan.vercel.app/voices/b3068f42-2035-5eb8-8d9d-5cd761f8b361": {
+  "kind": "the Centre’s field recording",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+ },
+ "https://kalavigyan.vercel.app/voices/a71527ec-c5af-58eb-8153-1498d917791a": {
+  "kind": "the Centre’s field recording",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+ },
+ "https://kalavigyan.vercel.app/voices/d173956a-0336-5375-af5a-7643fc2d73b4": {
+  "kind": "the Centre’s field recording",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+ },
+ "https://kalavigyan.vercel.app/voices/6a2d9913-286a-5576-b910-7626b00a7cbf": {
+  "kind": "the Centre’s field recording",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "Workshop interview recorded and transcribed by the Centre, IIT Kharagpur"
+ }
+}

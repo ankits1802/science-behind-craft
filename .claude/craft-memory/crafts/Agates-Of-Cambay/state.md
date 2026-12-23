@@ -1,6 +1,6 @@
 # Agates of Cambay (Khambhat, Gujarat): state
 
-**Phase:** RESEARCH SETTLED, ready for the build (2026-12-23). 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
+**Phase:** BUILD (2026-12-23). The scaffold is on the craft branch; three lanes build on it. 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
 
 ## Held at start
 
@@ -9,6 +9,8 @@
 ## The bar
 
 Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root Carving, judged by eye, chapter by chapter (lesson 81). People: `people-rule.md`.
+
+**V&A pictures** must be relicensed or removed by December 2031 (lessons 27, 31).
 
 <!-- lanes:start -->
 
