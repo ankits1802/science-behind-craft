@@ -24,6 +24,7 @@ class Seen:
     refreshed: list[PageOwners] = field(default_factory=list)
     dropped: list[tuple[str, str, datetime]] = field(default_factory=list)
     waited: list[float] = field(default_factory=list)
+    steps: list[str] = field(default_factory=list)
 
     async def rebuild(self, session: Any, subject: Any, *, now: Any) -> Rebuilt:
         self.rebuilt.append(f"{subject.kind}:{subject.slug}")
@@ -35,6 +36,7 @@ class Seen:
 
     async def sleep(self, seconds: float) -> None:
         self.waited.append(seconds)
+        self.steps.append("wait")
 
     async def drop_withheld(self, session: Any, kind: str, slug: str, *, before: datetime) -> None:
         self.dropped.append((kind, slug, before))
@@ -55,7 +57,9 @@ def patched(
 
     @asynccontextmanager
     async def scope() -> AsyncIterator[object]:
+        seen.steps.append("open")
         yield object()
+        seen.steps.append("closed")
 
     async def rebuilds_here(session: Any) -> bool:
         return here
@@ -115,6 +119,7 @@ async def test_a_rebuild_that_finds_another_running_tries_again_within_seconds_a
     seen = patched(monkeypatch, busy_tries=2)
     await rebuilds.rebuild_wanted("craft", "Bagh-Print")
     assert seen.waited == [2, 5]
+    assert seen.steps[:6] == ["open", "closed", "wait", "open", "closed", "wait"]
     assert seen.rebuilt == ["craft:Bagh-Print"]
     assert seen.refreshed == [PageOwners(crafts=("Bagh-Print",))]
 
