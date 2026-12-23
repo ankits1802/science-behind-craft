@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { CitationChips } from "@/components/answer/CitationContext";
 import { RealCredit, RealWindow } from "@/components/real/RealPhoto";
 import { windowRatio, type RealView } from "@/lib/realView";
@@ -11,8 +13,8 @@ export function MarkedPhoto({ view }: { view: RealView }) {
   const ratio = windowRatio(picture, view.window);
   return (
     <div className="kv-real-marked">
-      <figure className="kv-real-figure">
-        <div className="kv-real-stage" style={{ maxWidth: `calc(85vh * ${ratio})` }} data-testid="real-stage">
+      <figure className="kv-real-figure" data-testid="real-figure">
+        <div className="kv-real-stage" dir="ltr" style={{ "--real-ratio": ratio } as CSSProperties} data-testid="real-stage">
           <RealWindow picture={picture} shown={view.window} sizes="(min-width: 1024px) 60vw, 100vw" priority />
           <svg className="kv-real-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {marks.map((mark, index) => {

@@ -13,7 +13,7 @@ export function RealWindow({ picture, shown, sizes, src, alt, priority = false, 
   const size = picture.width && picture.height ? { width: picture.width, height: picture.height } : undefined;
   const style = { aspectRatio: windowRatio(picture, shown), "--real-wide": `${100 / width}%`, "--real-x": `${-x * 100}%`, "--real-y": `${-y * 100}%` } as CSSProperties;
   return (
-    <div className="kv-real-window" style={style}>
+    <div className="kv-real-window" dir="ltr" style={style}>
       <PlatePicture alt={alt ?? picture.alt} sources={sources} size={size} priority={priority} className={className} />
     </div>
   );

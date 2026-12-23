@@ -75,6 +75,14 @@ test("a mark whose fact was withdrawn or lost its citation is not drawn", () => 
   }
 });
 
+test("a shop line goes with the fact behind it", () => {
+  const page = realPages()[bandhani.slug];
+  const PUCKERED = "552a8945-3901-5532-90a3-2575ccb06547";
+  const shop = realView(bandhani, { ...page, claims: page.claims.filter((claim) => claim.id !== PUCKERED) })!.shop;
+  expect(shop.map((check) => check.text)).toEqual(bandhani.shop.filter((check) => check.fact !== PUCKERED).map((check) => check.text));
+  expect(shop).toHaveLength(bandhani.shop.length - 1);
+});
+
 test("a craft without its photograph, without a mark or with too few facts is not shown", () => {
   const page = realPages()[bandhani.slug];
   const marked = bandhani.marks.flatMap((mark) => mark.facts);

@@ -27,7 +27,19 @@
   .kv-real-stage {
     position: relative;
     width: 100%;
+    max-width: calc(85vh * var(--real-ratio));
     margin-inline: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .kv-real-figure {
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .kv-real-stage {
+      max-width: calc((100vh - 10rem) * var(--real-ratio));
+    }
   }
 
   .kv-real-window {
@@ -239,6 +251,10 @@
 
     .kv-real-check {
       break-inside: avoid;
+    }
+
+    .kv-real-shop .kv-cite {
+      color: var(--ink-1);
     }
   }
 }

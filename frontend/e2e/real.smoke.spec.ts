@@ -3,7 +3,7 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 import { REAL_CRAFTS } from "../lib/real";
 import { REAL_PATH, realHref } from "../lib/realView";
 
-import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Width } from "./production/matrix";
+import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
@@ -11,6 +11,7 @@ const PICTURE_TIMEOUT_MS = 20_000;
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const A4_WIDTH_PX = 794;
 const A4_HEIGHT_PX = 1123;
+const PRINT_NUMERAL = ".kv-real-shop .kv-cite";
 
 test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
@@ -87,6 +88,56 @@ for (const width of WIDTHS) {
   }
 }
 
+for (const scheme of SCHEMES) {
+  test(`the page at ${TABLET.key} in ${scheme}`, async ({ browser }) => {
+    for (const craft of REAL_CRAFTS) {
+      const { page, errors } = await visit(browser, contextOptions(TABLET, scheme), realHref(craft.slug));
+      await picturesDrawn(page);
+      await noSidewaysScroll(page);
+      await page.screenshot({ path: test.info().outputPath(`real-${craft.slug}-${TABLET.key}-${scheme}-first-screen.png`) });
+      await whole(page, `real-${craft.slug}-${TABLET.key}-${scheme}`);
+      expect.soft(errors, "errors the page threw").toEqual([]);
+      await page.context().close();
+    }
+  });
+
+  test(`the photograph stays beside its marks at ${DESKTOP.key} in ${scheme}`, async ({ browser }) => {
+    for (const craft of REAL_CRAFTS) {
+      const { page } = await visit(browser, contextOptions(DESKTOP, scheme), realHref(craft.slug));
+      const name = `real-${craft.slug}-${DESKTOP.key}-${scheme}`;
+      await picturesDrawn(page);
+      await expect(page.getByTestId("real-mark").first()).toBeInViewport();
+      await expect(page.getByTestId("real-stage")).toBeInViewport();
+      await page.screenshot({ path: test.info().outputPath(`${name}-first-screen.png`) });
+      for (const [index, mark] of (await page.getByTestId("real-mark").all()).entries()) {
+        await mark.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3, behavior: "instant" }));
+        await expect(page.getByTestId("real-stage")).toBeInViewport({ ratio: 0.6 });
+        await page.screenshot({ path: test.info().outputPath(`${name}-beside-${index + 1}.png`) });
+      }
+      const figure = page.getByTestId("real-figure");
+      const height = await figure.evaluate((node) => node.getBoundingClientRect().height);
+      expect.soft(height, `${craft.slug} photograph taller than the screen`).toBeLessThanOrEqual(DESKTOP.viewport.height);
+      await page.context().close();
+    }
+  });
+}
+
+test("pins and crops keep their places in a right-to-left page", async ({ browser }) => {
+  const { page } = await visit(browser, contextOptions(DESKTOP, "light"), realHref(REAL_CRAFTS[0].slug));
+  const places = () =>
+    page.getByTestId("real-stage").evaluate((stage) => {
+      const origin = stage.getBoundingClientRect();
+      return [...stage.querySelectorAll(".kv-real-pin, img")].map((node) => {
+        const box = node.getBoundingClientRect();
+        return [Math.round(box.left - origin.left), Math.round(box.top - origin.top)];
+      });
+    });
+  const before = await places();
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  expect(await places()).toEqual(before);
+  await page.context().close();
+});
+
 test("a mark is chosen from the keyboard", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(DESKTOP, "light"), realHref(REAL_CRAFTS[0].slug));
   await page.locator("#real-mark-0").focus();
@@ -119,6 +170,8 @@ test("each shop list prints alone on one page", async ({ browser }) => {
     await expect(page.getByRole("heading", { level: 1 })).toBeHidden();
     const pdf = await page.pdf({ format: "A4", path: test.info().outputPath(`real-${craft.slug}-shop.pdf`) });
     expect.soft(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g), `pages printed for ${craft.slug}`).toHaveLength(1);
+    const ink = await page.getByTestId("real-shop").evaluate((node) => getComputedStyle(node).getPropertyValue("color"));
+    for (const numeral of await page.locator(PRINT_NUMERAL).all()) await expect.soft(numeral).toHaveCSS("color", ink);
     await whole(page, `real-${craft.slug}-print`);
     await page.emulateMedia({ media: "screen" });
   }
