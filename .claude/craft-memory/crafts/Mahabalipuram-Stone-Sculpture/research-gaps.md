@@ -166,3 +166,45 @@ G03 and G04 are not used.
 - **Confirmation** that "Mathivanan", credited on the field photographs, is the "Madhiwanan" of the dossier.
 - **Texts:** Sivonen's thesis; *The Unfinished*, chapter 8; the Kancheepuram mines report if the archive copy fails.
 - **Permission** from the Art of Making project (Will Wootton, King's College London) to publish Peter Rockwell's photographs of these workshops.
+
+<!-- shortfalls:start -->
+
+## Shortfalls after the research
+
+Written 2026-12-23, after two waves. "Wanted" is the storyboard's count of facts at home. A chapter not listed meets it.
+
+| Ch. | Published / wanted | Short | What is missing, and what was searched |
+|---|---|---|---|
+| 1. One stone, two colours | 4 / 9 | 5 | Why a struck skin is pale (G01). No source names a South Indian stone. Three registry searches and two of the web; two measured studies of other granites found and not sent (Careddu 2017: its file host bars the reader). |
+| 2. The work | 26 / 33 | 7 | More named works of today. The tourist, temple and garden pieces are covered; no source describes single pieces at length. Read: The Citizen, Lokmat, India Currents, Organiser, the interviews. |
+| 3. Three rocks, one word | 25 / 51 | 26 | Which stone the carvers use, by a geologist (G09), and one name for the monuments' rock (G06, closed as a dispute). Searched: dolerite dykes of Tamil Nadu, black granite, idol carving, petrography; Mamallapuram granite against Odisha, Rajasthan and Karnataka stone. Nothing usable. The largest shortfall for the words the storyboard asks. |
+| 4. A grain at a time | 22 / 34 | 12 | What a point does to locked grains (G02), the grain of black granite (G09), the right angle and force of the blow (G08). Searched: tool marks, point chisel, impact, crushing, microcracks, hard-stone carving in Egypt. The Art of Making pages were read and do not state the angle. |
+| 5. The stone that rings | 13 / 18 | 5 | Tests of an idol block, and the Mayamata itself (G10, G11). Searched: musical pillars, ultrasonic tests, the shilpa texts. Six facts wait. |
+| 7. The measure | 15 / 21 | 6 | How 124 and the "5" for Ganesha fit with 108 and 120 (G16); the three tempers in a text (G17). Texts on tala read: Mandan, Siromoney. Four facts wait. |
+| 8. From block to god | 50 / 70 | 20 | Diamond grit and stage by stage use (G23); what a repair workshop does (G19). The interviews were read whole. Twelve facts wait: the fastest gain on the page. |
+| 9. Steel, fire and diamond | 28 / 32 | 4 | Chisel sets for hard and for soft stone as such (G21). The Tamil chisel study filled the names. Three or four facts wait. |
+| 10. Salt | 38 / 47 | 9 | The humidity at which the salt turns to brine, from a source about this place (G29); a second full paper on the Shore Temple. Its citations were followed; the rest are closed or refuse the reader. |
+| 11. Hill, pit and shore | 42 / 53 | 11 | The 1808 map's key (G32); prices by depth (G24). Searched: the British Library, Wikimedia Commons, dealers. |
+| 12. A trade that began again | 51 / 74 | 23 | The ninth century to 1799 (G35), and the other four of seven names (G36). Searched: Epigraphia Indica, Carr's collection, Longhurst, Fergusson and Burgess, the annotated bibliography at Puratattva. MASI 26, Jouveau-Dubreuil and Rea were not opened. |
+| 13. Selling a god | 48 / 48 | 0 | Authorised users today (G38); the price of black granite by the block (G24). The live registry page was not read. Four facts wait. |
+| 14. The carvers | 28 / 34 | 6 | An official count of carvers (G40: none exists, by Sivonen); vibration, hearing, a welfare board (G41); women's work beyond one interview. Twelve facts wait: gloves, lung and eye trouble, family teaching. |
+| 16. Kin | 4 / 20 | 16 | A source that joins Swamimalai to Mahabalipuram by family or training (G42); kin stone crafts set against this granite. Searched: Swamimalai and Mahabalipuram sthapatis; the Government College's stone course; Mamallapuram granite against Odisha, Rajasthan and Karnataka stone. The gate also refuses kin sentences that only restate hard against soft (031, 037, 051, 052). The chapter is built mostly from links to Konark, Agra and Swamimalai, whose facts keep their homes there. |
+
+**What follows for the build.** A chapter does not reach its sentence target by padding. It is written to the facts it holds and to the links it owes. The page is measured against the bar by chapter and by eye; Reading in Tamil and the two "links" chapters reuse facts.
+
+**The recordings' dates disagree.** Lane D read ten of the seventeen recordings as dated 12 and 13 December 2026 at "Paschim Medinipur"; the site's API now dates all seventeen between 12 and 19 November 2026. `source-titles.json` follows the API. The page says "November 2026" only where the source title does.
+
+**Not repaired.** The fig-wood replica (080): its quote does not say Tamil Nadu. "Polishing Granite" (097): refused by the SOURCE gate, not tried again. Fergusson on the earliest rock-cut raths and the rubble repair of Arjuna's Ratha: no verbatim quote ties the name. The splitting method called aravadittal and the tortoise are not sent.
+
+### Only the owner can supply, after both waves
+
+- **A sample of the carvers' black granite**, struck, polished and oiled, with a thin section named by a geologist: it settles Figs. 1 and 12.
+- **A recording** of a maker striking a sound and a cracked block; until then Fig. 13 plays generated sounds, labelled.
+- **The 1808 map read whole** (British Library, Mss.Eur.Mack.General 21 f.276) and its key: Fig. 40.
+- **The price of black granite by the block**, with its date, from a maker or a dealer: Figs. 41 and 48.
+- **The GI registry's present list of authorised users**: Fig. 47.
+- **The papers listed under "Only the owner can supply" in `research-b.md`**, Careddu 2017 and Serotta 2023 first.
+- **Permission** from the Art of Making project for Peter Rockwell's photographs of these workshops: chapters 4 and 8.
+- **A Professor or Admin to read the queue in `waiting.md`.** It is the quickest gain for chapters 5, 7, 8, 13 and 14.
+
+<!-- shortfalls:end -->

@@ -6,7 +6,6 @@ They wait because the support check found a phrase that their quotes do not carr
 
 | Key | Fact | Chapter, figure | Statement |
 |---|---|---|---|
-| mss-a-001-names | `b7b08f5d` | 14, Fig. 51 | **Not for the page.** A father and son from the town took part. The statement names the son, and the page never does. Reject or leave. |
 | mss-a-003-disc-saw | `446540df` | 8, Fig. 23 | At the Centre's field meeting the Mahabalipuram carvers said the waste material is cut away by machine, a disc saw set with diamond, because granite is very hard. |
 | mss-a-005-forge | `ea71d009` | 9, Fig. 30 | At the Centre's field meeting a Mahabalipuram carver told how chisels were made: a bigger rod was bought and cut into smaller pieces, the metal heated in a furnace, hammered and put in water so that the iron got hard. |
 | mss-a-008-saana-kal | `92681d9d` | 9, Fig. 33 | At the Centre's field meeting a Mahabalipuram carver said granite is polished by hand, pouring water, with a stone called saana kal in Tamil that looks like pumice. |
@@ -58,3 +57,7 @@ They wait because the support check found a phrase that their quotes do not carr
 | mss-c-017 | `03e14ba4` | 6, Fig. 19 | Kavali Lakshmayya's account of the Pagodas says that holes were made in the large rocks on the hill near the Gopura with the intention of splitting the stone, and that the work is unfinished. |
 | mss-c-113 | `1ecdd28e` | 12, Fig. 45 | There are 61 photographs of Mamallapuram temples in a photography class's volume of 1862-1876. |
 | mss-c-119 | `b3c2e3e8` | 12, Fig. 56 | Sewell, writing in 1882, suggested that the Western Chalukyas excavated the monuments of Mamallapuram, and that they are incomplete because the Chalukyas had to leave after the Pallava resurgence. |
+| mss-e-018-pegs | `82846d8d` | 6, Fig. 19 | Bhupathi, a factory owner among the stone sculptors of Mamallapuram, says that once a good stone is located they insert pegs and then hammer to cut the stone into the desired size. |
+| mss-e-035-arappasam-four | `2aad9792` | 9, Fig. 33 | The arappasam, a finishing tool of Tamil Nadu stone sculpture, comes in four varieties, periya, nadu, siriya and pall arappasam, each suited to a stage of finishing. |
+| mss-e-040-linga-stones | `4c0b8010` | 3, Fig. 6 | Of the earliest Pallava lingas found at Mamallapuram, some were made in the local granite and others in black basalt brought from a distance. |
+| mss-e-049-power-cut | `0c5f9fd0` | 14, Fig. 50 | An artisan of Mamallapuram, Bhaskaran, says the machines always depend on electricity, so when the power is out they have to go home. |
