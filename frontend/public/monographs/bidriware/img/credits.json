@@ -474,7 +474,8 @@
     "bidri-shops-bidar": {
       "files": [
         "bidri-shops-bidar-500.jpg",
-        "bidri-shops-bidar-960.jpg"
+        "bidri-shops-bidar-960.jpg",
+        "bidri-shops-bidar-1600.jpg"
       ],
       "shows": "Shop fronts of Gawan Bidri Handi Crafts and Central Bidri Works, Bidar",
       "author": "Abhinaba Basu",
@@ -483,7 +484,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Bidar_-_Bidri_(4279024589).jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-23",
-      "changes": "resized"
+      "changes": "cropped to the upper part, the shop fronts and their boards; resized"
     },
     "bidri-stall-2021": {
       "files": [
