@@ -17,8 +17,8 @@
       },
       {
         "side": "front",
-        "title": "The poles below",
-        "text": "More lengths lie across under the frame."
+        "title": "The low rails",
+        "text": "Near the foot a length runs along each side and joins the legs."
       }
     ],
     "about": [
@@ -210,13 +210,13 @@
   {
     "piece": "wooden-spoon",
     "seen": [
-      "A wooden spoon stood on end, bowl at the top. The bowl is deep and oval. The handle starts plain and then opens into a pattern of holes."
+      "A wooden spoon stood on end, bowl at the top. The bowl is oval. The handle starts plain and then opens into a pattern of holes."
     ],
     "parts": [
       {
         "side": "front",
         "title": "The bowl",
-        "text": "Deep and oval, with a thin rim."
+        "text": "Oval, with a thin rim."
       },
       {
         "side": "front",

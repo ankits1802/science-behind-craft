@@ -17,7 +17,7 @@
       {
         "side": "front",
         "title": "The bowl",
-        "text": "A small bowl stands at her side, within reach of her hand.",
+        "text": "A small bowl stands at the front corner of the board.",
         "pin": [
           0.88,
           0.85
@@ -26,7 +26,7 @@
       {
         "side": "front",
         "title": "The strips",
-        "text": "Loose split strips lie on the board in front of her."
+        "text": "Loose split strips lie along the edges of the board."
       },
       {
         "side": "back",
@@ -35,8 +35,8 @@
       },
       {
         "side": "above",
-        "title": "Into the basket",
-        "text": "From above you can look down between the uprights to the bottom of the basket."
+        "title": "The uprights",
+        "text": "From above they fan out round the woven part."
       }
     ],
     "about": [
@@ -90,7 +90,7 @@
       {
         "side": "front",
         "title": "The drum",
-        "text": "It hangs from a strap across his body, and both his hands are at it.",
+        "text": "It hangs from a strap across his body.",
         "pin": [
           0.3,
           0.52

@@ -36,7 +36,7 @@
       {
         "side": "back",
         "title": "The back",
-        "text": "The back is plain."
+        "text": "The robe is plain here. The pleated collar runs right round the neck."
       }
     ],
     "about": [
@@ -105,12 +105,12 @@
       {
         "side": "left",
         "title": "The depth",
-        "text": "From the side the trunk, the garland and the belly come forward one after another."
+        "text": "From the side the trunk and the garland reach well forward of the cylinder behind them."
       },
       {
         "side": "back",
         "title": "The back",
-        "text": "Behind, there is only a plain, upright cylinder. All of the image is on the front."
+        "text": "The lower half is a plain, upright cylinder. The backs of the crown and ears show above it, without the detail of the front."
       }
     ],
     "about": [
@@ -308,8 +308,8 @@
         "title": "The reins on one side",
         "text": "They loop out from the neck and stand free, so you can see through them.",
         "pin": [
-          0.03,
-          0.42
+          0.1,
+          0.34
         ]
       },
       {
@@ -317,8 +317,8 @@
         "title": "The reins on the other side",
         "text": "The loop repeats here. Turn the piece and the gaps open and close.",
         "pin": [
-          0.97,
-          0.42
+          0.9,
+          0.34
         ]
       },
       {
@@ -329,7 +329,7 @@
       {
         "side": "left",
         "title": "The saddle",
-        "text": "Raised patterns cover the saddle cloth, and the short body looks small below the neck."
+        "text": "A saddle cloth with a raised border lies over the back, and the short body looks small below the neck."
       },
       {
         "side": "back",

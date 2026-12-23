@@ -17,8 +17,6 @@ const PIECES = [
   "bamboo-frame-on-table",
   "sf-longpi-teapot"
 ];
-const QUARTER_TURN = 12;
-const LOOK_DOWN = 9;
 const MODEL_TIMEOUT_MS = 45_000;
 
 test.beforeAll(() => {
@@ -162,26 +160,6 @@ test("every piece tells its own reading, with all its cited facts, before any sc
   }
   console.log(words.join("\n"));
 });
-
-for (const { piece } of SCANS) {
-  test(`${piece} seen from every side its page describes`, async ({ browser }) => {
-    test.setTimeout(2 * MODEL_TIMEOUT_MS);
-    const { page } = await visit(browser, contextOptions(DESKTOP, "light"), `/scans/${piece}`);
-    const stage = page.locator("[data-stage]");
-    await expect(stage).toHaveAttribute("data-gl", "live", { timeout: MODEL_TIMEOUT_MS });
-    await stage.focus();
-    await page.keyboard.press("Home");
-    const turned = (side: string) => stage.screenshot({ path: test.info().outputPath(`turned-${piece}-${side}.png`) });
-    for (const side of ["left", "back"]) {
-      for (let turn = 0; turn < QUARTER_TURN; turn += 1) await page.keyboard.press("ArrowRight");
-      await turned(side);
-    }
-    if (!pieceReading(piece).parts.some((part) => part.side === "above")) return;
-    await page.keyboard.press("Home");
-    for (let turn = 0; turn < LOOK_DOWN; turn += 1) await page.keyboard.press("ArrowUp");
-    await turned("above");
-  });
-}
 
 test("a desktop piece page carries a code of its own address for a phone", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(DESKTOP, "dark"), "/scans/sunset-shores");

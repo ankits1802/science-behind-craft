@@ -155,7 +155,7 @@
       {
         "side": "back",
         "title": "The rump",
-        "text": "A band runs down the middle with three round bosses on each side."
+        "text": "A patterned strip hangs down the middle, with three round bosses on each side."
       }
     ],
     "about": [
@@ -232,7 +232,7 @@
         "title": "Two dark marks",
         "text": "The small black marks on the belly are holes in the scan, not dents in the piece.",
         "pin": [
-          0.4,
+          0.29,
           0.63
         ]
       },
