@@ -1,0 +1,116 @@
+<section class="kv-ch" id="towns" data-label="Five towns, five bidris" data-rail="Towns" aria-labelledby="towns-h">
+<style>
+#towns .kv-pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#towns .kv-pick button { min-height: var(--target); }
+#towns .kv-pick [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
+#towns [hidden] { display: none; }
+#towns .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#towns .pl { font-family: var(--font-ui); font-weight: 600; font-size: calc(var(--text-caption) * var(--k, 1)); fill: var(--photo-ink-1); stroke: var(--dye-bdr-ink); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; paint-order: stroke; }
+#towns .pd { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#towns .pw { fill: none; stroke: var(--photo-ink-1); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#towns .ln { fill: none; stroke: var(--dye-bdr-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#towns .ink { fill: none; stroke: var(--dye-bdr-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+#towns .m-alloy { fill: var(--dye-bidri-white); } #towns .m-black { fill: var(--dye-bidri-black); } #towns .m-silver { fill: var(--dye-bidri-silver); } #towns .m-zinc { fill: var(--dye-bdr-zinc-bathed); } #towns .m-brass { fill: var(--dye-bdr-brass); } #towns .m-copper { fill: var(--dye-bdr-copper); } #towns .m-cup { fill: var(--dye-bdr-cuprite); } #towns .m-earth { fill: var(--dye-bdr-earth); } #towns .m-bath { fill: var(--dye-bdr-bath); } #towns .m-lead { fill: var(--dye-bdr-lead); } #towns .m-card { fill: var(--dye-bdr-card); }
+#towns svg[data-fit] .on-card { fill: var(--dye-bdr-ink); }
+#towns svg[data-fit] .on-card2 { fill: var(--dye-bdr-ink-2); }
+#towns .an { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#towns .an a, #towns .chart-dek a, #towns .fig-cap a, #towns .t-lede a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#towns .ah { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#towns .ak { font: 600 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#towns .cardp .s .kcite, #towns .cardp .kcite { color: var(--dye-bdr-ink); }
+#towns .cardp { background: var(--dye-bdr-card); color: var(--dye-bdr-ink); border-radius: var(--radius-plate); }
+#towns .fig-body > * + * { margin-top: var(--space-5); }
+@media print { #towns .kv-pick, #towns input[type="range"] { display: none; } }
+#towns .op { display: grid; gap: var(--space-5) var(--space-6); align-items: start; }
+#towns .op-t { display: grid; gap: var(--space-4); }
+#towns .op-t p { font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#towns .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#fig-towns .tn { display: grid; gap: var(--space-6) var(--space-4); }
+#fig-towns .tn-h { margin-bottom: var(--space-2); font: 480 var(--text-h3)/1.15 var(--font-headline); color: var(--ink-1); }
+#fig-towns .tn-t { margin-top: var(--space-3); }
+#fig-towns .tn-q { margin-top: var(--space-3); }
+#fig-towns .tn .ph img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+#fig-towns .tn-m { padding: var(--space-4); border: 2px dashed var(--dye-bdr-line); }
+#fig-old-baths .mx { position: relative; width: 100%; table-layout: fixed; border-collapse: collapse; }
+#fig-old-baths .mx th, #fig-old-baths .mx td { padding: 10px 2px; border-bottom: 1px solid var(--rule); font: 500 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-1); text-align: center; vertical-align: middle; position: relative; }
+#fig-old-baths .mx tr > :first-child { width: 31%; text-align: start; font-weight: 600; }
+#fig-old-baths .mx thead th b { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); font-variant-numeric: lining-nums; white-space: nowrap; }
+#fig-old-baths .mx thead th span { font-size: var(--text-caption); }
+#fig-old-baths .dt { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--dye-bdr-line); border: 2px solid var(--dye-bdr-line); vertical-align: middle; }
+#fig-old-baths .dt.qu { background: none; }
+#fig-old-baths .mx .off { color: var(--ink-2); }
+#fig-old-baths .mx .off .dt { opacity: 0.3; }
+#fig-old-baths .mx .both > * { background: var(--indigo-wash); }
+@media (min-width: 768px) {
+#towns .op { grid-template-columns: minmax(0, 589px) minmax(0, 1fr); }
+#fig-towns .tn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-towns .tn-m { grid-column: 1 / -1; }
+#fig-old-baths .mx tr > :first-child { width: 24%; }
+#fig-old-baths .mx thead th b { font: 480 var(--text-h4)/1.1 var(--font-headline); }
+}
+</style>
+<div class="kv-wrap kv-chapter">
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="towns-h">Five towns, one night sky</h2>
+<p class="t-lede">Bidri kept its first town’s name wherever it went. The metal stayed pale and the finish black; the flowers, the borders and the recipe for the black changed on the road.</p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+<div class="spread"><div class="wide op"><figure class="plate " id="pic-engraver-kipling-1870-vam">
+<div class="ph"><img src="/monographs/bidriware/img/engraver-kipling-1870-vam-589.jpg" srcset="/monographs/bidriware/img/engraver-kipling-1870-vam-500.jpg 500w, /monographs/bidriware/img/engraver-kipling-1870-vam-589.jpg 589w" sizes="(min-width: 768px) 589px, 100vw" width="589" height="423" alt="A pen and wash drawing of an engraver sitting at a low table by a window, cutting a small piece, with tools, a bowl and a bell-shaped base on the floor." loading="lazy" decoding="async"><svg viewBox="0 0 589 423" data-fit role="img" aria-labelledby="towns-k-st towns-k-sd"><title id="towns-k-st">At the engraver’s bench</title><desc id="towns-k-sd">Labels point to a huqqa base on the floor, to a hammer and to a bowl.</desc><path class="pd" d="M420 290L370 335"/><path class="pw" d="M420 290L370 335"/><text class="pl" x="429" y="290" dominant-baseline="central">huqqa base</text><path class="pd" d="M350 404L320 365"/><path class="pw" d="M350 404L320 365"/><text class="pl" x="359" y="404" dominant-baseline="central">hammer</text><path class="pd" d="M112 320L150 365"/><path class="pw" d="M112 320L150 365"/><text class="pl" x="103" y="320" dominant-baseline="central" text-anchor="end">bowl</text></svg></div>
+<figcaption><p class="cap">A Bidri engraver at Lucknow, drawn by John Lockwood Kipling in 1870.</p><p class="credit" data-credit="engraver-kipling-1870-vam"></p></figcaption>
+</figure>
+<div class="op-t"><p><span class="s" data-src="9d664f23">Bidri grew so popular that working centres opened at Murshidabad in Bengal, Lucknow and Purnea.</span></p><p>When is disputed. <span class="s" data-src="d7c094d0">One history has it at the courts of Purnea and Murshidabad by the late eighteenth century, and at Lucknow by the nineteenth.</span> <span class="s" data-src="2197a38d">Another puts all three in the early nineteenth.</span></p><p><span class="s" data-src="27e41be9">The Deccan’s own ware had long travelled further, to the Mughal court, to Rajasthan’s and to the Maratha kingdoms.</span></p></div></div></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-towns" data-script="/monographs/bidriware/figures/fig-towns.js" data-facts="a9953c46 ee5a30b5 a147f238 455bce7a 9ca6e159 4ab83f7f 5b6947e9 1f072d88 2b4a1b55 27872efd c849c2bb 50aca367 e06e97d6 64616ba3 b1bd5526" aria-labelledby="fig-towns-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-towns-t">One craft, five accents</h3>
+<p class="chart-dek">The same two metals, set by different hands. Hide the names, and see whether the pieces give their towns away.</p>
+</figcaption>
+<div class="fig-body"><div class="kv-pick" data-acts hidden><button class="kv-btn sm" type="button" data-a="play">Hide the towns and guess</button></div>
+<ul class="tn"><li data-town="bidar"><p class="tn-h"><span>Bidar</span></p><figure class="plate " id="pic-salver-worn-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/salver-worn-lacma-960.jpg" srcset="/monographs/bidriware/img/salver-worn-lacma-500.jpg 500w, /monographs/bidriware/img/salver-worn-lacma-960.jpg 960w, /monographs/bidriware/img/salver-worn-lacma-1600.jpg 1600w" sizes="(min-width: 768px) 480px, 100vw" width="960" height="960" alt="A great round dark tray set with silver flowers on a ground of fine wavy lines, worn in patches." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A salver of about 1675 to 1700.</p><p class="credit" data-credit="salver-worn-lacma"></p></figcaption>
+</figure><p class="an tn-t">Wire laid in close waves behind sheet flowers. A nearer view is in <a class="kv-figref inline" href="#fig-ageing" data-fig-ref></a>.</p><div class="kv-pick tn-q" hidden><button class="kv-btn sm" type="button" data-a="bidar">Bidar</button><button class="kv-btn sm" type="button" data-a="hyderabad">Hyderabad</button><button class="kv-btn sm" type="button" data-a="purnea">Purnea</button><button class="kv-btn sm" type="button" data-a="lucknow">Lucknow</button></div></li><li data-town="hyderabad"><p class="tn-h"><span>Hyderabad</span></p><figure class="plate " id="pic-huqqa-base-vine-tray-lacma">
+<div class="ph"><img src="/monographs/bidriware/img/huqqa-base-vine-tray-lacma-960.jpg" srcset="/monographs/bidriware/img/huqqa-base-vine-tray-lacma-500.jpg 500w, /monographs/bidriware/img/huqqa-base-vine-tray-lacma-960.jpg 960w" sizes="(min-width: 768px) 480px, 100vw" width="960" height="893" alt="A squat black water-pipe base with a handle and spout, on its own wide tray, all covered in bright vine leaves." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A water-pipe base on its tray.</p><p class="credit" data-credit="huqqa-base-vine-tray-lacma"></p></figcaption>
+</figure><p class="an tn-t"><span class="s" data-src="4ab83f7f">Under the Asaf Jahi rulers the industry flourished from the early 1700s to the middle of the 1900s.</span></p><div class="kv-pick tn-q" hidden><button class="kv-btn sm" type="button" data-a="bidar">Bidar</button><button class="kv-btn sm" type="button" data-a="hyderabad">Hyderabad</button><button class="kv-btn sm" type="button" data-a="purnea">Purnea</button><button class="kv-btn sm" type="button" data-a="lucknow">Lucknow</button></div></li><li data-town="purnea"><p class="tn-h"><span>Purnea</span></p><figure class="plate " id="pic-huqqa-base-leaf-net-vam">
+<div class="ph"><img src="/monographs/bidriware/img/huqqa-base-leaf-net-vam-768.jpg" srcset="/monographs/bidriware/img/huqqa-base-leaf-net-vam-500.jpg 500w, /monographs/bidriware/img/huqqa-base-leaf-net-vam-768.jpg 768w" sizes="(min-width: 768px) 480px, 100vw" width="768" height="767" alt="A bell-shaped huqqa base covered all over in a net of silver leaves, with plain bands at the foot." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A huqqa base of about 1850.</p><p class="credit" data-credit="huqqa-base-leaf-net-vam"></p></figcaption>
+</figure><p class="an tn-t"><span class="s" data-src="c849c2bb">It keeps the shape of Bidar’s huqqas, but runs lines round the borders where Bidar would set chevrons.</span></p><div class="kv-pick tn-q" hidden><button class="kv-btn sm" type="button" data-a="bidar">Bidar</button><button class="kv-btn sm" type="button" data-a="hyderabad">Hyderabad</button><button class="kv-btn sm" type="button" data-a="purnea">Purnea</button><button class="kv-btn sm" type="button" data-a="lucknow">Lucknow</button></div></li><li data-town="lucknow"><p class="tn-h"><span>Lucknow</span></p><figure class="plate " id="pic-bottle-lucknow-1886-vam">
+<div class="ph"><img src="/monographs/bidriware/img/bottle-lucknow-1886-vam-768.jpg" srcset="/monographs/bidriware/img/bottle-lucknow-1886-vam-500.jpg 500w, /monographs/bidriware/img/bottle-lucknow-1886-vam-768.jpg 768w" sizes="(min-width: 768px) 480px, 100vw" width="768" height="768" alt="A tall lidded bottle, black, with sheet-silver flowers caught in a lattice." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A bottle of about 1885.</p><p class="credit" data-credit="bottle-lucknow-1886-vam"></p></figcaption>
+</figure><p class="an tn-t"><span class="s" data-src="2b4a1b55">Lucknow also raised its patterns above the ground, a style called zarbuland that imitates the crusted copper and brass of Tanjore.</span></p><div class="kv-pick tn-q" hidden><button class="kv-btn sm" type="button" data-a="bidar">Bidar</button><button class="kv-btn sm" type="button" data-a="hyderabad">Hyderabad</button><button class="kv-btn sm" type="button" data-a="purnea">Purnea</button><button class="kv-btn sm" type="button" data-a="lucknow">Lucknow</button></div></li>
+<li class="tn-m"><p class="tn-h"><span>Murshidabad</span></p><p class="an">No piece surely from this town was found under an open licence, so its place stays empty. <span class="s" data-src="27872efd">Here, as at Purnea, wire was never used alone: silver or gold was cut in fairly large patches, as flowers or animals.</span></p></li></ul>
+<div class="fig-notes"><div class="keep"><h4>A workshop at Purnea</h4><p><span class="s" data-src="a9953c46">In 1809–10 Francis Buchanan found every stage done by its own set of workers, the piece passing from one hand to the next.</span> <span class="s" data-src="ee5a30b5">Resin and beeswax went into the crucible to prevent calcination.</span> <span class="s" data-src="a147f238">The metal was poured into a mould of baked clay, and other men finished its shape in a lathe.</span></p></div><div class="keep"><h4>Two grades at Purnea</h4><p><span class="s" data-src="455bce7a">Gharki bidri was the better finished, karna bidri the poorer.</span> <span class="s" data-src="1f072d88">Some of its ornament looks Chinese, which Sir George Birdwood put down to roads through Sikkim or Bhutan.</span></p></div><div class="keep"><h4>And at the edges</h4><p><span class="s" data-src="5b6947e9">A Mr Wilkins told Dr Heyné that the ware was made at Benares too.</span> <span class="s" data-src="50aca367">Subhana, a silversmith of Srinagar, worked his in remarkably little wire.</span></p></div><div class="keep"><h4>Hyderabad’s own patterns</h4><p>For its wire stars and its poppies see <a class="kv-figref inline" href="#fig-motifs" data-fig-ref></a>; for the raised work, <a class="kv-figref inline" href="#fig-five" data-fig-ref></a>.</p></div><div class="keep"><h4>Never stopped</h4><p><span class="s" data-src="9ca6e159">Bidri vessels have been made in India from at least the seventeenth century until today.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The towns are the museums’ attributions. One piece cannot stand for a town: these four are the ones with open pictures.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide" id="fig-old-baths" data-script="/monographs/bidriware/figures/fig-old-baths.js" data-facts="7b24db2c 430e2cbe ad55d61c ed3613f0 5f41f819 ed275586 2ce41d1b b1940c58 8ff9c436" aria-labelledby="fig-old-baths-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-old-baths-t">The black in four old accounts</h3>
+<p class="chart-dek">Today the piece is dipped (<a class="kv-figref inline" href="#fig-bath" data-fig-ref></a>). These four older accounts have no bath at all: a paste or a powder is put on the metal, and in two of them it is left there for hours or for days.</p>
+</figcaption>
+<div class="fig-body"><div class="kv-pick" role="toolbar" aria-label="Set two accounts side by side" hidden><button class="kv-btn sm" type="button" data-c="all" aria-pressed="true">All four</button><button class="kv-btn sm" type="button" data-c="0-1" aria-pressed="false">Purnea and 1813</button><button class="kv-btn sm" type="button" data-c="0-2" aria-pressed="false">Purnea and 1856</button><button class="kv-btn sm" type="button" data-c="0-3" aria-pressed="false">Purnea and 1903</button></div>
+<table class="mx"><caption class="vh">What each old account puts on the metal, and for how long</caption><thead><tr><td></td><th scope="col" data-c="0"><b>1809–10</b><span>Purnea</span></th><th scope="col" data-c="1"><b>1813</b><span>Biddery</span></th><th scope="col" data-c="2"><b>1856</b><span>Madras</span></th><th scope="col" data-c="3"><b>1903</b><span>Delhi</span></th></tr></thead><tbody><tr data-v="1121"><th scope="row">sal ammoniac</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><i class="dt"></i><span class="vh">named</span></td><td data-c="2"><i class="dt qu"></i><span class="vh">supposed</span></td><td data-c="3"><i class="dt"></i><span class="vh">named</span></td></tr><tr data-v="1001"><th scope="row">saltpetre</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><span class="vh">not named</span></td><td data-c="2"><span class="vh">not named</span></td><td data-c="3"><i class="dt"></i><span class="vh">named</span></td></tr><tr data-v="1100"><th scope="row">salty or saltpetre earth</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><i class="dt"></i><span class="vh">named</span></td><td data-c="2"><span class="vh">not named</span></td><td data-c="3"><span class="vh">not named</span></td></tr><tr data-v="0020"><th scope="row">chalky earth</th><td data-c="0"><span class="vh">not named</span></td><td data-c="1"><span class="vh">not named</span></td><td data-c="2"><i class="dt qu"></i><span class="vh">supposed</span></td><td data-c="3"><span class="vh">not named</span></td></tr><tr data-v="1100"><th scope="row">water</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><i class="dt"></i><span class="vh">named</span></td><td data-c="2"><span class="vh">not named</span></td><td data-c="3"><span class="vh">not named</span></td></tr><tr data-v="1001"><th scope="row">rape-seed oil</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><span class="vh">not named</span></td><td data-c="2"><span class="vh">not named</span></td><td data-c="3"><i class="dt"></i><span class="vh">named</span></td></tr><tr data-v="1001"><th scope="row">charcoal</th><td data-c="0"><i class="dt"></i><span class="vh">named</span></td><td data-c="1"><span class="vh">not named</span></td><td data-c="2"><span class="vh">not named</span></td><td data-c="3"><i class="dt"></i><span class="vh">named</span></td></tr>
+<tr class="mx-t"><th scope="row">left on</th><td data-c="0">four days</td><td data-c="1">no wait</td><td data-c="2"><span class="vh">not said</span></td><td data-c="3">hours</td></tr></tbody></table>
+<div class="fig-notes"><div class="keep"><h4>1809–10, Purnea</h4><p><span class="s" data-src="ad55d61c">A paste of sal ammoniac, unrefined nitre and a saline earth from old mud walls gives the black.</span> <span class="s" data-src="ed3613f0">The smeared piece is rubbed with rape-seed oil and powdered charcoal, left four days, and washed.</span></p></div><div class="keep"><h4>1813</h4><p><span class="s" data-src="7b24db2c">Dr Heyné has the vessel rubbed with equal parts of muriate of ammonia, the old name of sal ammoniac, and saltpetre earth from the foot of old mud walls, mixed with water.</span> <span class="s" data-src="430e2cbe">The colour changes almost instantaneously, and to the writer’s surprise the change lasts.</span></p></div><div class="keep"><h4>1856</h4><p><span class="s" data-src="5f41f819">The vase is gently warmed and blackened with a powder, supposed to be chalky earth and muriate of ammonia.</span></p></div><div class="keep"><h4>1903</h4><p><span class="s" data-src="ed275586">The Delhi catalogue has sal ammoniac and saltpetre, moistened in rape-seed oil and thickened with charcoal, for a dark green or black.</span> <span class="s" data-src="2ce41d1b">The vessel is warmed in the sun, rubbed, and left to cool for several hours.</span></p></div></div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">A full dot is a thing the account names. A hollow dot is a thing its writer only supposed. Where there is no dot, the words quoted here do not name it, which does not mean it was absent.</p>
+<p class="src-line" data-src-line></p>
+
+</div>
+</figure></div>
+
+
+</div>
+</section>
