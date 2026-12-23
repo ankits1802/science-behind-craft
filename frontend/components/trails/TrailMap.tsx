@@ -68,6 +68,7 @@ export function TrailMap({ stops, frame, settled = frame, current = -1, gapPx = 
       <svg viewBox={viewBoxOf(frame)} className="block h-auto w-full rounded-plate" aria-hidden="true" focusable="false">
         <IndiaMapBase
           frame={frame}
+          coast={land && "ground" in land && land.ground?.water ? null : undefined}
           underlay={land ? <Land land={land} /> : undefined}
           states={land?.still.states ? <StillStates still={land.still} d={land.still.states} /> : land ? null : undefined}
         />

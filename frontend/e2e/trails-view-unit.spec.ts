@@ -156,7 +156,7 @@ test("the index keeps the trails that read and fails only when none does", async
 test("distance is the straight line between the towns", () => {
   expect(straightKm({ latitude: 0, longitude: 0 }, { latitude: 0, longitude: 1 })).toBeCloseTo(111.19, 1);
   expect(straightKm({ latitude: 10, longitude: 75 }, { latitude: 11, longitude: 75 })).toBeCloseTo(111.19, 1);
-  expect([111.19, 42, 12.4].map((km) => kmText(shownKm(km)))).toEqual(["110 km", "40 km", "12 km"]);
+  expect([111.19, 42, 23.9].map((km) => kmText(shownKm(km)))).toEqual(["110 km", "42 km", "24 km"]);
   const view = trailView(jaipur, reads(trailsFixture()))!;
   expect(view.stops[1].legKm).toBe(shownKm(straightKm(TOWNS.jaipur, TOWNS.sanganer)));
   expect(view.totalKm).toBe(view.stops.reduce((total, stop) => total + (stop.legKm ?? 0), 0));
@@ -234,10 +234,12 @@ test("each local trail's ground lies where the map puts the land it shows", () =
   for (const trail of TRAILS.filter((one) => one.kind === "local")) {
     const picture = groundFor(trail.slug)!;
     const box = groundBox(picture);
-    const { peak } = picture;
-    const summit = { x: box.x + ((peak.column + 0.5) / peak.columns) * box.width, y: box.y + ((peak.row + 0.5) / peak.rows) * box.height };
-    const known = project(peak.longitude, peak.latitude);
-    expect(Math.hypot(summit.x - known.x, summit.y - known.y), peak.name).toBeLessThan(1 * UNITS_PER_KM);
+    for (const peak of picture.peaks) {
+      const summit = { x: box.x + ((peak.column + 0.5) / picture.columns) * box.width, y: box.y + ((peak.row + 0.5) / picture.rows) * box.height };
+      const known = project(peak.longitude, peak.latitude);
+      expect(Math.hypot(summit.x - known.x, summit.y - known.y), peak.name).toBeLessThan(1 * UNITS_PER_KM);
+    }
+    expect(picture.peaks.length + picture.coast.length).toBeGreaterThanOrEqual(2);
     for (const point of picture.coast) {
       const drawn = box.y + (point.row / point.rows) * box.height;
       const shore = project(point.longitude, southShore(point.longitude, picture.south)).y;

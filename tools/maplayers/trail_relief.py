@@ -10,14 +10,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from .layer_files import layer_text
 from .shading import hillshade, smoothed
+from .sources import TERRAIN_TILES, record
 
 __all__ = ["AREAS", "Area", "build", "main"]
 
-TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 AGENT = "KalaVigyan map layers build"
 ZOOM = 10
 TILE = 256
@@ -29,9 +29,12 @@ MOST_BYTES = 150_000
 STEEPENING = 9.0
 SHADE_GAMMA = 0.7
 SEA_SHARE = 0.005
-TINT_SMOOTHING = 8
 LAYERS = Path(__file__).resolve().parents[2] / "frontend" / "public" / "layers"
 FOLDER = "trail-relief"
+GRID = (
+    f"Bilinear resample of the zoom {ZOOM} Web Mercator tiles to an equal-degree grid of {CELL} degrees; "
+    "height classes are cut from these values, and only the hillshade is smoothed."
+)
 
 
 @dataclass(frozen=True)
@@ -42,7 +45,7 @@ class Area:
     east: float
     north: float
     breaks: tuple[int, ...]
-    peak: tuple[str, float, float]
+    peaks: tuple[tuple[str, float, float], ...]
     coast: tuple[float, ...] = ()
 
 
@@ -54,7 +57,10 @@ AREAS = (
         76.31,
         27.39,
         (400, 500),
-        ("OpenStreetMap peak node 8171518414", 75.8331261, 26.874302),
+        (
+            ("OpenStreetMap peak node 8171518414", 75.8331261, 26.874302),
+            ("OpenStreetMap peak node 8119105980", 75.7463737, 26.671561),
+        ),
     ),
     Area(
         "kachchh-keeping-out",
@@ -63,32 +69,10 @@ AREAS = (
         70.46,
         23.61,
         (20, 100),
-        ("Dhinodhar, GeoNames 1272766", 69.3423, 23.45457),
+        (("Dhinodhar, GeoNames 1272766", 69.3423, 23.45457),),
         (69.35, 69.6),
     ),
 )
-
-DATASET = {
-    "code": "AWS_TERRAIN_TILES",
-    "title": "Terrain Tiles, Terrarium elevation tiles",
-    "publisher": "Mapzen, hosted in the Registry of Open Data on AWS",
-    "edition": f"zoom {ZOOM}",
-    "version": None,
-    "period": None,
-    "nativeResolution": "zoom 10 tiles, about 150 m a pixel at the equator; SRTM on land, ETOPO1 in the sea",
-    "crs": "EPSG:3857",
-    "licence": "Public domain, with attribution",
-    "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-    "attribution": "Terrain Tiles; SRTM courtesy of the U.S. Geological Survey; ETOPO1, NOAA",
-    "redistributable": True,
-    "citation": (
-        "Terrain Tiles, Registry of Open Data on AWS. "
-        "SRTM data courtesy of the U.S. Geological Survey; ETOPO1 Global Relief Model, NOAA."
-    ),
-    "doi": None,
-    "landingUrl": "https://registry.opendata.aws/terrain-tiles/",
-    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/",
-}
 
 
 def mercator(longitude: np.ndarray, latitude: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -101,7 +85,9 @@ def mercator(longitude: np.ndarray, latitude: np.ndarray) -> tuple[np.ndarray, n
 def tile(folder: Path, x: int, y: int) -> bytes:
     held = folder / f"{ZOOM}-{x}-{y}.png"
     if not held.exists():
-        request = urllib.request.Request(TILES.format(z=ZOOM, x=x, y=y), headers={"User-Agent": AGENT})
+        request = urllib.request.Request(
+            TERRAIN_TILES.url.format(z=ZOOM, x=x, y=y), headers={"User-Agent": AGENT}
+        )
         with urllib.request.urlopen(request, timeout=60) as answer:
             held.write_bytes(answer.read())
     return held.read_bytes()
@@ -149,10 +135,7 @@ def shade_bytes(values: np.ndarray, area: Area) -> bytes:
 
 
 def tint_classes(values: np.ndarray, breaks: tuple[int, ...]) -> np.ndarray:
-    level = values
-    for _ in range(TINT_SMOOTHING):
-        level = smoothed(level)
-    return np.digitize(level, breaks)
+    return np.digitize(values, breaks)
 
 
 def tint_bytes(classes: np.ndarray, top: int) -> bytes:
@@ -171,9 +154,23 @@ def coast_cell(values: np.ndarray, area: Area, longitude: float) -> dict[str, fl
     return {"longitude": longitude, "row": row + 1, "rows": rows}
 
 
-def peak_cell(values: np.ndarray, area: Area) -> dict[str, object]:
+def sea_mask(values: np.ndarray) -> np.ndarray:
+    low = Image.fromarray(np.where(values <= 0, 255, 0).astype(np.uint8)).copy()
+    for column in range(low.width):
+        if low.getpixel((column, low.height - 1)) == 255:
+            ImageDraw.floodfill(low, (column, low.height - 1), 128)
+    return np.asarray(low) == 128
+
+
+def water_bytes(sea: np.ndarray) -> bytes:
+    held = io.BytesIO()
+    Image.fromarray((sea * 255).astype(np.uint8)).save(held, "WEBP", lossless=True, method=6)
+    return held.getvalue()
+
+
+def peak_cell(values: np.ndarray, area: Area, peak: tuple[str, float, float]) -> dict[str, object]:
     rows, columns = values.shape
-    name, longitude, latitude = area.peak
+    name, longitude, latitude = peak
     across = (area.east - area.west) / columns
     down = (area.north - area.south) / rows
     left = int((longitude - PEAK_REACH - area.west) / across)
@@ -189,8 +186,7 @@ def peak_cell(values: np.ndarray, area: Area) -> dict[str, object]:
         "latitude": latitude,
         "column": left + int(column),
         "row": top + int(row),
-        "columns": columns,
-        "rows": rows,
+        "metres": round(float(window[row, column])),
     }
 
 
@@ -206,6 +202,9 @@ def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
         tint = tint_bytes(classes, len(area.breaks))
         (out / f"{area.slug}-shade.webp").write_bytes(shade)
         (out / f"{area.slug}-tint.webp").write_bytes(tint)
+        water = f"/layers/{FOLDER}/{area.slug}-water.webp" if area.coast else None
+        if water:
+            (out / f"{area.slug}-water.webp").write_bytes(water_bytes(sea_mask(values)))
         pictures.append(
             {
                 "slug": area.slug,
@@ -215,20 +214,25 @@ def build(folder: Path, layers: Path = LAYERS) -> dict[str, object]:
                 "north": area.north,
                 "shade": f"/layers/{FOLDER}/{area.slug}-shade.webp",
                 "tint": f"/layers/{FOLDER}/{area.slug}-tint.webp",
+                "water": water,
+                "columns": values.shape[1],
+                "rows": values.shape[0],
                 "breaks": list(area.breaks),
                 "classes": sorted(int(value) for value in np.unique(classes)),
                 "sea": bool(np.mean(values < 0) > SEA_SHARE),
-                "peak": peak_cell(values, area),
+                "peaks": [peak_cell(values, area, peak) for peak in area.peaks],
                 "coast": [coast_cell(values, area, longitude) for longitude in area.coast],
             }
         )
     read = {
         "file": "terrarium tiles",
+        "url": TERRAIN_TILES.url,
         "readOn": datetime.now(tz=UTC).date().isoformat(),
         "sha256": seen.hexdigest(),
     }
     body = {
-        "datasets": [{**DATASET, **read}],
+        "datasets": [record(TERRAIN_TILES.code) | read],
+        "grid": GRID,
         "pictures": pictures,
     }
     (layers / "trail-relief.json").write_text(layer_text(body), encoding="utf-8", newline="\n")
@@ -240,7 +244,11 @@ def main(arguments: list[str]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     body = build(folder)
     for picture in body["pictures"]:
-        sizes = [(LAYERS.parent / picture[key].lstrip("/")).stat().st_size for key in ("shade", "tint")]
+        sizes = [
+            (LAYERS.parent / picture[key].lstrip("/")).stat().st_size
+            for key in ("shade", "tint", "water")
+            if picture[key]
+        ]
         print(picture["slug"], picture["classes"], picture["sea"], sizes, picture["coast"])
 
 

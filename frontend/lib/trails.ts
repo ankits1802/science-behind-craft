@@ -1,3 +1,4 @@
+import type { FocalBox } from "@/lib/commonsPicture";
 import type { CityKey, TownKey } from "@/lib/trailPlaces";
 
 export type TrailSeason = { claim: string; tag: string; months?: readonly number[] };
@@ -6,7 +7,7 @@ export type TrailStop = {
   town: TownKey;
   see: readonly string[];
   season?: TrailSeason;
-  photo: { id: string; caption: string };
+  photo: { id: string; caption: string; focal?: FocalBox };
 };
 export type TrailKind = "local" | "ideas";
 export type Trail = { slug: string; title: string; idea: string; cover: string; kind: TrailKind; cities: readonly CityKey[]; needsSeason?: true; stops: readonly TrailStop[] };
@@ -61,14 +62,14 @@ export const TRAILS: readonly Trail[] = [
         craft: "Mud-Mirror-Work-Lippon-Painting",
         town: "bhujodi",
         see: ["89f39bd1-96b5-51a6-8b04-21f3b16be08d", "90b4c1ac-7b3b-5413-9153-3f4b4957d463"],
-        season: { claim: "ebdb6bd6-f086-54ea-bb3a-8babdf78dac7", tag: "Replastering disinfects the walls after the monsoon" },
+        season: { claim: "ebdb6bd6-f086-54ea-bb3a-8babdf78dac7", tag: "Replastering helps disinfect the walls after the monsoon" },
         photo: { id: "46362741-86a7-5c77-8b37-d31b7db236dd", caption: "A circular panel of Kutch mud work, set with mirror and coloured glass." }
       },
       {
         craft: "Kutch-Bandhani",
         town: "mandvi",
         see: ["552a8945-3901-5532-90a3-2575ccb06547", "b0a9de05-4ad7-5e02-8f17-fab4d5ba1912"],
-        photo: { id: "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd", caption: "Rows of tied white dots on a woollen Rabari shawl from Kutch, with mirror embroidery." }
+        photo: { id: "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd", caption: "Rows of tied dots on a woollen Rabari shawl from Kutch, with mirror embroidery." }
       }
     ]
   },
@@ -140,7 +141,7 @@ export const TRAILS: readonly Trail[] = [
     slug: "wheel-and-heat",
     title: "Shaped by wheel and heat",
     idea: "Stone, glass and cane, each shaped with a wheel or with heat.",
-    cover: "Firozabad-Glass",
+    cover: "Agra-Marble-Inlay",
     kind: "ideas",
     cities: ["delhi", "lucknow"],
     stops: [
@@ -154,8 +155,8 @@ export const TRAILS: readonly Trail[] = [
         craft: "Firozabad-Glass",
         town: "firozabad",
         see: ["2e033bd5-bfa3-5a7c-a235-93a5fec1493e", "f526f046-ed7c-5058-b4cb-e8db76e063fc"],
-        season: { claim: "cad2bda9-5e21-5a7e-899a-0b6afae8c22a", tag: "A 1987 study measured severe heat stress on bangle workers in summer" },
-        photo: { id: "8ef4dda1-2247-5920-bb69-03393c9e6172", caption: "A worker sits among stacks of new glass bangles in Firozabad, 1955." }
+        season: { claim: "cad2bda9-5e21-5a7e-899a-0b6afae8c22a", tag: "A 1987 study measured heat stress on bangle workers in summer" },
+        photo: { id: "5b98d23a-8505-5af5-b67b-b7352502dc9a", caption: "Hands sort through a heap of broken coloured glass in Firozabad, 1955.", focal: [0, 0.57, 1, 0.43] }
       },
       {
         craft: "Bareilly-Cane-Bamboo-Craft",

@@ -260,7 +260,7 @@
       align-content: center;
       min-height: 62svh;
       padding-block: 2rem;
-      scroll-margin-top: calc(36svh + 4.5rem);
+      scroll-margin-top: calc(36svh + 8rem);
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-onward {
@@ -313,5 +313,12 @@
     html:not([data-reduced-motion="true"]) .kv-trail-step:first-child {
       min-height: 70svh;
     }
+  }
+}
+
+@media print {
+  .kv-trail-walk .kv-trail-photo {
+    max-width: 60%;
+    break-inside: avoid;
   }
 }

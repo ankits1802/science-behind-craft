@@ -8,12 +8,14 @@ import type { TrailLand } from "@/lib/trailsLandView";
 import type { TrailView } from "@/lib/trailsView";
 import { cn } from "@/lib/utils";
 
+const RIVER_EXTRA = { key: "rivers", label: "Rivers and streams", fill: "var(--map-river)" };
 const RANN_EXTRA = { key: "salt", label: "Salt flat: the Great and Little Rann", fill: "var(--map-salt)", edge: "var(--map-salt-hatch)", dashed: true };
 
 export function TrailKey({ view, land, className }: { view: TrailView; land: TrailLand; className?: string }) {
   const { ground, still } = land;
   const steps = ground ? groundSteps(ground) : reliefSteps().filter((_, at) => still.relief?.[at]);
-  const extras = [...(land.salt ? [RANN_EXTRA] : []), ...(still.neighbours ? [FOREIGN_EXTRA] : []), ...(!ground || ground.sea ? [WATER_EXTRA] : [])];
+  const waters = ground && (still.waters || still.rivers?.length) ? [RIVER_EXTRA] : [];
+  const extras = [...waters, ...(land.salt ? [RANN_EXTRA] : []), ...(still.neighbours ? [FOREIGN_EXTRA] : []), ...(!ground || ground.sea ? [WATER_EXTRA] : [])];
   return (
     <div className={cn("min-w-0 content-start gap-3 font-ui text-caption text-ink-3", className)} data-testid="trail-key">
       <p>

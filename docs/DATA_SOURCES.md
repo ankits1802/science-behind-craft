@@ -48,6 +48,7 @@ Owner direction: open datasets only, nothing that needs registration or a login;
 | `HYDRORIVERS_1_0` | HydroRIVERS v1.0 (Asia) | WWF HydroSHEDS | v10 | static | 15 arc-second network (reaches with upstream area >= 10 km2 or discharge >= 0.1 m3/s) | EPSG:4326 |
 | `USGS_MRDS` | Mineral Resources Data System | U.S. Geological Survey | snapshot at retrieval | compiled to 2011, no longer updated | point locations | EPSG:4326 |
 | `ETOPO1_ICE` | ETOPO1 1 Arc-Minute Global Relief Model, ice surface (the relief layer) | NOAA National Centers for Environmental Information | ice surface, grid-registered | 2009 | 1 arc-minute | EPSG:4326 |
+| `AWS_TERRAIN_TILES` | Terrain Tiles, Terrarium elevation tiles (the shaded relief under the local craft trails) | Mapzen, hosted in the Registry of Open Data on AWS | zoom 10 tiles, set per build: the date the tiles were read | set per build: the date the tiles were read | about 153 m a pixel at the equator (zoom 10) | EPSG:3857 |
 | `NATURAL_EARTH_10M_PHYSICAL` | Natural Earth 1:10m physical vectors (rivers, lakes, regions and peaks) | Natural Earth | 1:10m, version 5.0.0 | static | 1:10 million | EPSG:4326 |
 | `GLIM_1_0_05DEG` | Global Lithological Map Database v1.0 (gridded to 0.5 degree) | Universitat Hamburg, via PANGAEA | 1.0 | 2012 | 0.5 degree | EPSG:4326 |
 | `WIKIDATA_RIVER_NAMES` | Wikidata river items: English names, mouths and sources | Wikidata, Wikimedia Foundation | set per run: the date the names were read | the same | item coordinates (river mouth and river source) | EPSG:4326 |
@@ -76,6 +77,7 @@ Owner direction: open datasets only, nothing that needs registration or a login;
 | `OSM_RIVER_NAMES` | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): the names it gives are a derived database under the ODbL, kept in their own file and row | Yes, under the ODbL, apart from the CC-licensed data | © OpenStreetMap contributors | https://download.geofabrik.de/asia/india-latest.osm.pbf |
 | `OSM_WATERWAYS` | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): the small waters layer (`frontend/public/layers/waters.json` and its tiles) is a derived database under the ODbL, kept in its own files and row | Yes, under the ODbL, apart from the CC-licensed data | © OpenStreetMap contributors | https://download.geofabrik.de/asia/india-latest.osm.pbf |
 | `ETOPO1_ICE` | [Public domain (U.S. Government work)](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:316) | Yes | NOAA National Centers for Environmental Information, ETOPO1 | https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.html |
+| `AWS_TERRAIN_TILES` | [Public domain (SRTM and ETOPO1), with attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) | Yes | Terrain Tiles; SRTM courtesy of the U.S. Geological Survey; ETOPO1, NOAA | https://s3.amazonaws.com/elevation-tiles-prod/terrarium/ |
 | `NATURAL_EARTH_10M_PHYSICAL` | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) | Yes | Made with Natural Earth. | https://naciscdn.org/naturalearth/10m/physical/ |
 
 ## Citations
@@ -96,6 +98,7 @@ Owner direction: open datasets only, nothing that needs registration or a login;
 - `OSM_RIVER_NAMES`: OpenStreetMap contributors. OpenStreetMap, available under the Open Database License. https://www.openstreetmap.org/copyright (each name cites its ways, `refs` in the names file).
 - `OSM_WATERWAYS`: OpenStreetMap contributors. OpenStreetMap, available under the Open Database License. https://www.openstreetmap.org/copyright (each named dam cites its way, `ref` in its tile).
 - `ETOPO1_ICE`: Amante, C. and B.W. Eakins, 2009. ETOPO1 1 Arc-Minute Global Relief Model: Procedures, Data Sources and Analysis. NOAA Technical Memorandum NESDIS NGDC-24. https://doi.org/10.7289/V5C8276M
+- `AWS_TERRAIN_TILES`: Terrain Tiles, Registry of Open Data on AWS. SRTM data courtesy of the U.S. Geological Survey; ETOPO1 Global Relief Model, NOAA.
 - `NATURAL_EARTH_10M_PHYSICAL`: Natural Earth. Free vector and raster map data at naturalearthdata.com.
 
 ## Unit definitions (decision 0062)

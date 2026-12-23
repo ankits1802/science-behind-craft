@@ -16,14 +16,20 @@ export function TrailGround({ picture }: { picture: GroundPicture }) {
         <mask id={`${id}-tint`} maskUnits="userSpaceOnUse" {...box}>
           <image href={picture.tint} {...box} preserveAspectRatio="none" />
         </mask>
+        {picture.water ? (
+          <mask id={`${id}-water`} maskUnits="userSpaceOnUse" {...box}>
+            <image href={picture.water} {...box} preserveAspectRatio="none" />
+          </mask>
+        ) : null}
         <mask id={`${id}-shade`} maskUnits="userSpaceOnUse" {...box}>
           <image href={picture.shade} {...box} preserveAspectRatio="none" />
         </mask>
       </defs>
-      <g clipPath={`url(#${id}-land)`}>
-        <rect {...box} fill="var(--elevation-2)" />
-        <rect {...box} fill="var(--elevation-4)" mask={`url(#${id}-tint)`} />
+      <g clipPath={picture.water ? undefined : `url(#${id}-land)`}>
+        <rect {...box} fill="var(--elevation-1)" />
+        <rect {...box} fill="var(--elevation-5)" mask={`url(#${id}-tint)`} />
         <rect {...box} fill="var(--map-relief-shade)" mask={`url(#${id}-shade)`} style={{ opacity: STRONG_SHADE }} />
+        {picture.water ? <rect {...box} fill="var(--map-water)" mask={`url(#${id}-water)`} data-testid="trail-sea" /> : null}
       </g>
     </g>
   );

@@ -4,6 +4,7 @@ import { pageFieldPhotoShape, type PageFieldPhoto } from "@/lib/fieldVoicesContr
 import { rightsLine } from "@/lib/fieldVoicesView";
 import { mediaRefShape, type MediaRef } from "@/lib/explainerBlockBase";
 import { commonsSrcSet, commonsThumb, isCommonsFile } from "@/lib/commonsPicture";
+import type { FocalBox } from "@/lib/commonsPicture";
 import { photoCredit } from "@/lib/editorialText";
 import sanganeri from "@/public/monographs/sanganeri-hand-block-printing/img/credits.json";
 import { listedSourceNumbers } from "@/lib/citations";
@@ -54,7 +55,7 @@ export const trailDistrictShape: Shape<TrailDistrictRead> = object<TrailDistrict
   boundaryCaption: text
 });
 
-export type TrailPicture = { src: string; srcSet: string | undefined; width: number | null; height: number | null; alt: string; caption: string; credit: string; creditHref: string | null; rights: string | null };
+export type TrailPicture = { src: string; srcSet: string | undefined; width: number | null; height: number | null; alt: string; caption: string; credit: string; creditHref: string | null; rights: string | null; focal?: FocalBox };
 export type TrailClimate = { temperature: number[]; rain: number[]; monsoonShare: number | null };
 export type TrailStopView = {
   craft: { slug: string; name: string; path: string };
@@ -102,7 +103,7 @@ export function straightKm(from: { latitude: number; longitude: number }, to: { 
 }
 
 export function shownKm(km: number): number {
-  const step = km >= 100 ? 10 : km >= 20 ? 5 : 1;
+  const step = km >= 100 ? 10 : 1;
   return Math.round(km / step) * step;
 }
 
@@ -187,7 +188,8 @@ function stopPicture(page: TrailPageRead, photo: TrailStop["photo"]): TrailPictu
   const taken = page.fieldPhotos.find((one) => one.itemId === photo.id);
   if (taken) return fieldPicture(taken, photo.caption);
   const found = page.pictures.find((one) => one.media.id === photo.id);
-  return found ? commonsPicture(found.media, photo.caption) : null;
+  const picture = found ? commonsPicture(found.media, photo.caption) : null;
+  return picture && photo.focal ? { ...picture, focal: photo.focal, credit: `${picture.credit}, cropped` } : picture;
 }
 
 type Placed = { stop: Omit<TrailStopView, "legKm">; sources: SourceRef[] };

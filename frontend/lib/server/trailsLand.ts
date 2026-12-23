@@ -43,7 +43,7 @@ async function cutTrailLand(view: TrailView): Promise<TrailLand> {
   const districts = new Set(view.stops.map((stop) => stop.district));
   return {
     ground,
-    still: { ...geometry, valued: null, district: null },
+    still: { ...geometry, lines: ground ? null : geometry.lines, valued: null, district: null },
     labels: trailLandLabels(view),
     salt: decodeRings(RANN_RINGS).some((ring) => ring.some(([longitude, latitude]) => inFrame(box, project(longitude, latitude)))),
     shapes: shapes.districts

@@ -4,8 +4,8 @@ import { formatRange } from "@/lib/measure";
 import type { RegionDataset } from "@/lib/regionContract";
 import file from "@/public/layers/trail-relief.json";
 
-const LOW = "var(--elevation-2)";
-const HIGH = "var(--elevation-4)";
+const LOW = "var(--elevation-1)";
+const HIGH = "var(--elevation-5)";
 
 export type GroundPicture = (typeof file.pictures)[number];
 
