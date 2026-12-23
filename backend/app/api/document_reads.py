@@ -184,8 +184,9 @@ async def superseded_fallback(session: AsyncSession, subject: WorkSubject, versi
     return await superseded_copy(session, subject, version)
 
 
-def queue_rebuild(background: BackgroundTasks, served: ServedDocument) -> None:
+async def queue_rebuild(session: AsyncSession, background: BackgroundTasks, served: ServedDocument) -> None:
     if served.rebuild is not None:
+        await release_connection(session)
         background.add_task(rebuild_wanted, *served.rebuild)
 
 

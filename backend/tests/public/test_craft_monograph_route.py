@@ -1,6 +1,6 @@
 import hashlib
 import json
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Any
@@ -63,6 +63,7 @@ def in_hindi(body: Mapping[str, Any]) -> dict[str, Any]:
 class Calls:
     made: list[str] = field(default_factory=list)
     queued: list[tuple[str, str]] = field(default_factory=list)
+    steps: list[str] = field(default_factory=list)
     languages: list[tuple[tuple[str, str], str, str]] = field(default_factory=list)
     kept: dict[int, StoredCopy] = field(default_factory=dict)
     translated: list[tuple[tuple[str, str], str, str]] = field(default_factory=list)
@@ -104,13 +105,18 @@ def generated_digest() -> str:
     return hashlib.sha256(hashed.encode("utf-8")).hexdigest()
 
 
-async def no_session() -> AsyncIterator[object]:
-    yield object()
+class HeldSession:
+    def __init__(self, steps: list[str]) -> None:
+        self.steps = steps
+
+    async def commit(self) -> None:
+        self.steps.append("connection released")
 
 
 def watch_calls(monkeypatch: pytest.MonkeyPatch, calls: Calls) -> None:
     async def rebuild_wanted(kind: str, slug: str) -> None:
         calls.queued.append((kind, slug))
+        calls.steps.append("rebuild started")
 
     monkeypatch.setattr(document_reads, "rebuild_wanted", rebuild_wanted)
     monkeypatch.setattr(document_reads, "page_in_language", calls.in_language)
@@ -155,7 +161,7 @@ def served(
     monkeypatch.setattr(route, "stored_ground", stored_ground)
     watch_calls(monkeypatch, calls)
     app = create_app()
-    app.dependency_overrides[get_session] = no_session
+    app.dependency_overrides[get_session] = lambda: HeldSession(calls.steps)
     return TestClient(app), calls
 
 
@@ -264,6 +270,7 @@ def test_a_stale_generated_document_is_served_as_it_was_and_its_rebuild_queued(
     assert answer.status_code == 200
     assert answer.json() == GENERATED.model_dump(mode="json", by_alias=True)
     assert calls.queued == [("craft", "Kutch-Ajrakh")]
+    assert calls.steps == ["connection released", "rebuild started"]
     assert http.get(PATH, params={"lang": "hi"}).json()["language"] == "hi"
     assert calls.queued == [("craft", "Kutch-Ajrakh")] * 2
 

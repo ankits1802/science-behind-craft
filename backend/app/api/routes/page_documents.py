@@ -112,7 +112,7 @@ async def subject_answer(
         served = await subject_document(session, kind, asked, web=web)
     except HTTPException as missing:
         return not_found(str(missing.detail), web)
-    queue_rebuild(web.background, served)
+    await queue_rebuild(session, web.background, served)
     return document_response(request, reader, served, asked.part)
 
 
