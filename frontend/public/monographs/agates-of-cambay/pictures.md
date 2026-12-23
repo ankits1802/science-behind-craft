@@ -36,4 +36,4 @@ Every file is in `img/` with its entry in `img/credits.json`. The stitch writes 
 | `nawab-of-cambay` | chapter 15, beside fig-guilds | 3 | 500 × 658, 960 × 1264, 1600 × 2107 | James Forbes | Public domain |
 | `jami-masjid-khambhat` | chapter 11, beside fig-ports | 3 | 500 × 278, 960 × 534, 1600 × 889 | Mufaddal Abdul Hussain | CC BY-SA 3.0 |
 | `city-of-cambay-boucicaut` | spare for chapter 11 | 3 | 500 × 355, 722 × 512 | Boucicaut Master | Public domain |
-| `goats-on-agate-waste` | beside fig-what-is-left | 2 | 332 × 500 | lavannya goradia | CC BY-NC 2.0 |
+| `goats-on-agate-waste` | beside fig-what-is-left | 2 | 332 × 360, cropped and lightened | lavannya goradia | CC BY-NC 2.0 |

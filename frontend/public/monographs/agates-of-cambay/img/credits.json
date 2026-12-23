@@ -360,7 +360,7 @@
     },
     "goats-on-agate-waste": {
       "files": [
-        "goats-on-agate-waste-332.jpg"
+        "goats-on-agate-waste-332-light.jpg"
       ],
       "shows": "Goats on a heap of agate waste, Khambhat, uploaded in 2005",
       "author": "lavannya goradia",
@@ -369,7 +369,7 @@
       "source": "https://www.flickr.com/photos/lavannya/3413142/",
       "via": "Flickr",
       "retrieved": "2026-12-23",
-      "changes": null
+      "changes": "cropped and lightened"
     }
   }
 }
