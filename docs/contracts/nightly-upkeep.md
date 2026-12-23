@@ -95,7 +95,8 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   `quote_found`): case, typographic dashes and quotes, soft hyphens, line breaks and a pipe the
   extraction escaped inside a cell (`\|`) are folded. A quote not found that way is still found when
   its characters stand in the text in order with other spacing, or with a hyphen between two letters
-  added or dropped (`research/quotes.reread_found`, decision 0304), since a library upgrade changes
+  added or dropped, and a quote that ends where a hyphen or dash now joins the next word
+  (`research/quotes.reread_found`, decision 0304), since a library upgrade changes
   where a reading puts spaces. The words at each end stay whole. The QUOTES gate does not allow this.
 - **Verdicts:** found is `PASS`; not found in a complete text is `FAIL`; not found in a text the
   fetcher cut short (`truncated`) is left as it was. Both set `checkedAt`.

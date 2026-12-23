@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
+from dataclasses import dataclass
 from itertools import pairwise
 
 from .stated_figures import (
@@ -18,6 +19,7 @@ __all__ = [
     "FORMULA",
     "QUOTE_MIN_CHARS",
     "QUOTE_OVERLAP_MIN",
+    "Reread",
     "content_stem",
     "content_stems",
     "content_words",
@@ -33,9 +35,9 @@ __all__ = [
     "quote_key",
     "quote_occurs",
     "quote_overlap",
+    "reread",
     "reread_found",
     "rounded_figures",
-    "spacing_free",
     "spans_in_key",
     "states_value",
     "trivial_quote",
@@ -154,19 +156,32 @@ def quote_occurs(quote: str, text: str) -> bool:
     return occurs_in_key(quote, quote_key(text))
 
 
-def spacing_free(key: str) -> str:
-    return WORD_HYPHEN.sub("", WHITESPACE.sub("", key))
+@dataclass(frozen=True)
+class Reread:
+    key: str
+    spaced: str
+    unspaced: str
 
 
-def reread_found(quote: str, key: str, unspaced: str) -> bool:
-    if quote_found(quote, key):
+def reread(text: str) -> Reread:
+    folded = text.casefold()
+    spaced = normalise_quote_text(folded).replace(ESCAPED_PIPE, PIPE)
+    return Reread(quote_key(folded), spaced, _spacing_free(spaced))
+
+
+def reread_found(quote: str, read: Reread) -> bool:
+    if quote_found(quote, read.key):
         return True
-    needle = spacing_free(match_key(quote))
-    if not needle or needle not in unspaced:
+    needle = _spacing_free(match_key(quote))
+    if not needle or needle not in read.unspaced:
         return False
     gaps = (LETTER_GAP if a.isalpha() and b.isalpha() else ANY_GAP for a, b in pairwise(needle))
     body = "".join(re.escape(char) + gap for char, gap in zip(needle, gaps, strict=False))
-    return _within_words(needle, body + re.escape(needle[-1])).search(key) is not None
+    return _within_words(needle, body + re.escape(needle[-1])).search(read.spaced) is not None
+
+
+def _spacing_free(text: str) -> str:
+    return WORD_HYPHEN.sub("", WHITESPACE.sub("", text))
 
 
 def occurs_in_key(quote: str, key: str) -> bool:

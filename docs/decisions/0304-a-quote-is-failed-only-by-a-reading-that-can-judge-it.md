@@ -39,10 +39,12 @@ Date: 2026-12-24. Status: accepted.
    in it passes. A quote not found there keeps its verdict.
 3. **A re-read ignores spacing.** The re-check also finds a quote whose characters stand in the text in
    order with other spacing, and with a hyphen between two letters added or dropped
-   (`research/quotes.reread_found`). The words at each end stay whole, and a hyphen between figures
-   still counts. The QUOTES gate and `read_source` still require the quote as read today.
+   (`research/quotes.reread_found`), and one that ends where the reading now joins a hyphen or dash to
+   the next word (`producing kalachatty-handcrafted`). Letters and figures at each end stay whole, and
+   a hyphen between figures still counts. The QUOTES gate and `read_source` still require the quote as read today.
 4. **What the old rules judged is read again.** A source holding a `FAIL` quote and last checked before
-   `QUOTE_RULES_SINCE` (27 December) is due at once and ahead of every other, within the night's 50.
+   `QUOTE_RULES_SINCE` (3 January 2027) is due at once and ahead of every other, within the night's 50.
+   The date stands past the release, so until it passes such a source is read again every night.
    No verdict is set by hand.
 
 Rejected: pinning the old library versions (quotes cut since 12 December follow the new ones);
@@ -54,6 +56,10 @@ verdict (a migration for one night's work).
 
 - A supplied source whose page cannot be read and has no snapshot keeps a `FAIL` it already has. The
   silicosis article at Europe PMC is one: its address answers XML, which the fetcher does not read.
+- **A quote cut from another file of its work stays failed.** The bamboo review of BioResources is
+  held at its article page, which carries the abstract and a shorter text; six quotes were cut from
+  its PDF. They are found in the PDF and not in the page, so no reading of the stored address can
+  pass them.
 - A supplied source whose extract misses a quote is now fetched, so it can count towards a night when
   the fetcher is away, and can be re-titled from its page.
 - A later library upgrade that changes letters, not spacing, would fail quotes again. The night's

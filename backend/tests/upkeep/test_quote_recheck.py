@@ -307,6 +307,10 @@ RESPACED = [
     ("retained the original colour , like stars", "had retained the original colour, like stars"),
     ("to attain a uniform grey - blue tone", "to attain a uniform greyblue tone,"),
     ("a kind of lime stones found here", "a ki nd of lime stones found here"),
+    (
+        "historically been involved in producing kalachatty",
+        "historically been involved in producing kalachatty-handcrafted utensils made from soapstone.",
+    ),
 ]
 
 
