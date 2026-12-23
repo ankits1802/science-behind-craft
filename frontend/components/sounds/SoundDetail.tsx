@@ -6,7 +6,7 @@ function Tool({ name, photo }: { name: string; photo: SoundPhoto | null }) {
   return (
     <figure className="flex min-w-0 items-center gap-3">
       {photo ? (
-        <span className="block w-20 shrink-0 overflow-hidden rounded-plate border border-rule bg-white">
+        <span className="block w-20 shrink-0 overflow-hidden rounded-plate border border-rule bg-raised">
           <PlatePicture alt={photo.alt} sources={{ src: photo.src, largest: photo.src }} size={{ width: photo.width, height: photo.height }} className="aspect-square w-full object-contain" />
         </span>
       ) : null}
