@@ -17,7 +17,7 @@ function estimated(heightCm: number, rangeCm: readonly [number, number], compara
 export const SCAN_SIZES: Record<string, ScanSize> = {
   "miniature-pottery": estimated(30, [28, 32], [COMPARABLE.potteryFrame], "The frame is square, five pots each way, and framed miniature pottery is sold about 12 inches across."),
   "black-elephant": estimated(17, [15, 20], [COMPARABLE.ceramicElephant, COMPARABLE.terracottaHorse], "Tabletop animals of fired clay and ceramic stand 15 to 20 cm."),
-  "black-ganesha-statue": estimated(18, [15, 20], [COMPARABLE.woodenGanesha6, COMPARABLE.woodenGanesha8], "A rounded tabletop Ganesha is commonly 6 to 8 inches."),
+  "black-ganesha-statue": estimated(18, [15, 20], [COMPARABLE.woodenGanesha6, COMPARABLE.woodenGanesha8], "A tabletop Ganesha of this squat shape is commonly 6 to 8 inches."),
   "hand-of-blue-blossoms": estimated(20, [15, 25], [COMPARABLE.tileSizes, COMPARABLE.blueWallPiece], "A wall hand is taller than a 6 inch tile and shorter than a 10 inch wall piece."),
   "blue-floral-tile": estimated(15, [10, 15], [COMPARABLE.tileSizes], "The painted spray and double border fill the larger of the two usual tiles, 6 inches."),
   "blossom-bowl": estimated(23, [15, 25], [COMPARABLE.blueWallPiece, COMPARABLE.tileSizes], "A painted oval dish stands a little under a 10 inch wall piece."),
