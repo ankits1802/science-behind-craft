@@ -143,7 +143,7 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
   const changes = changeViews(idea.changes, crafts, sentences);
   if (changes.length === 0) return null;
   const strip = idea.strip ? stripView(idea.strip, crafts, sentences) : null;
-  const depth = idea.depth ? depthView(idea.depth, { sentences, crafts, titles }) : null;
+  const depth = idea.depth ? depthView(idea.depth, { sentences, crafts: [...known.values()], titles }) : null;
   const cited = citedSourceIdsOf([
     lede,
     ...(depth ? depthSentences(depth) : []),

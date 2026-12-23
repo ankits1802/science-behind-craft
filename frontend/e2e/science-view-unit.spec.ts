@@ -269,13 +269,14 @@ test("an idea of many facts is read in batches the server answers", () => {
 });
 
 test("every deeper line rests on held facts, and its numbers and colours are theirs", () => {
-  const { facts } = scienceFixture();
+  const { facts, sources } = scienceFixture();
+  const titleOf = new Map(sources.map((source) => [source.id, source.title]));
   const said = new Set<string>();
   for (const { slug, depth } of SCIENCE_IDEAS) {
     if (!depth) continue;
     for (const line of depthLines(depth)) {
       expect(line.claims.filter((claim) => !facts[claim]), `${slug}: ${line.text}`).toEqual([]);
-      const stated = line.claims.flatMap((claim) => [facts[claim].text, ...facts[claim].citations.map((citation) => citation.quote ?? "")]).join(" ").normalize("NFKC").toLowerCase();
+      const stated = line.claims.flatMap((claim) => [facts[claim].text, ...facts[claim].citations.map(({ quote, sourceId }) => `${quote ?? ""} ${titleOf.get(sourceId)}`)]).join(" ").normalize("NFKC").toLowerCase();
       for (const word of (line.text ?? "").normalize("NFKC").toLowerCase().match(LABELLED) ?? []) expect(stated, `${slug}: ${line.text}`).toContain(word);
       if (line.text) expect(said.has(line.text), `said twice: ${line.text}`).toBe(false);
       if (line.text) said.add(line.text);

@@ -128,7 +128,7 @@ function Steps({ steps }: { steps: DepthView["steps"] }) {
         ))}
       </div>
       {steps.plates.length > 0 ? (
-        <div className="kv-step-crafts" style={{ "--crafts": Math.min(steps.plates.length, 3) } as CSSProperties}>
+        <div className="kv-step-crafts" style={{ "--crafts": Math.max(2, Math.min(steps.plates.length, 3)) } as CSSProperties}>
           {steps.plates.map(({ picture, sentence }) => (
             <figure key={picture.src} className="m-0 min-w-0" data-testid="science-plate">
               <PlatePicture alt={picture.alt} sources={pictureSources(picture.src, "plate", picture.width)} size={{ width: picture.width, height: picture.height }} ratio="3 / 2" />

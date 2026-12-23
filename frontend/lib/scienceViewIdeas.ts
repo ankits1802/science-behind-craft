@@ -1,6 +1,9 @@
 import type { IdeaChange, QuotedWords } from "@/lib/scienceChange";
 import type { IdeaDepth } from "@/lib/scienceDepth";
+import { AIR_DEPTH } from "@/lib/scienceDepths/air";
 import { HEAT_DEPTH } from "@/lib/scienceDepths/heat";
+import { IRON_DEPTH } from "@/lib/scienceDepths/iron";
+import { MORDANT_DEPTH } from "@/lib/scienceDepths/mordant";
 import { AIR, CASTING, HEAT, IRON, MORDANT, RESIST, RUBBING } from "@/lib/scienceChangeStates";
 
 export type IdeaRow = "in" | "done" | "out" | "differs";
@@ -52,6 +55,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "Why does cloth come out of an indigo vat green?",
     lede: "8b628467-f530-5780-a7f3-c1661ca25abc",
     changes: AIR,
+    depth: AIR_DEPTH,
     crafts: [
       { slug: "Kutch-Ajrakh", states: "out", cells: { out: ["8b628467-f530-5780-a7f3-c1661ca25abc"], differs: ["1a394c87-e900-5dd9-bef6-f6eac89dddc8"] } },
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { done: ["03e5459b-9432-59b3-88c1-e581710c7900"], out: ["07d5f632-a10c-5b24-9104-be86f63d0b98"] } },
@@ -66,6 +70,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "How can one dye bath give both red and black?",
     lede: "eccaa4c2-afd6-5b72-a70f-5f86ae230f81",
     changes: MORDANT,
+    depth: MORDANT_DEPTH,
     crafts: [
       { slug: "Bagru-Hand-Block-Print", states: "done", cells: { in: ["a8df033b-2141-5320-9f74-bde6c83c680d"], done: ["eccaa4c2-afd6-5b72-a70f-5f86ae230f81"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { in: ["aec30ec0-95ca-597b-8d8e-63cc2584a861"], done: ["0b36a8d4-5545-537c-9ca1-dd48cd01266e"] } },
@@ -79,6 +84,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     question: "Why does iron print black on one cloth and not on another?",
     lede: "76c28e36-98a9-52a3-b09f-80250bab237c",
     changes: IRON,
+    depth: IRON_DEPTH,
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { in: ["c8153b0c-45e7-57ce-b149-0990640dacaf"], done: ["76c28e36-98a9-52a3-b09f-80250bab237c"], differs: ["f6c7ddb3-483f-5014-bf9f-46c0ccf456d1"] } },
       { slug: "Bagru-Hand-Block-Print", states: "out", cells: { in: ["a2e81cf7-d679-5c4a-ac29-e1b4858e1d15"], done: ["b135b1a6-fa18-5f34-b5ab-1863721c079b"], out: ["5ea651be-c85b-5599-9538-6fd3d5846cba"] } },

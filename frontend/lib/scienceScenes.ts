@@ -14,6 +14,16 @@ const YELLOW_IRON = "var(--dye-turmeric)";
 const RED_IRON = "var(--dye-red-ochre)";
 const SOOT = "var(--dye-lamp-black)";
 const COBALT = "var(--dye-cobalt)";
+const COTTON = "var(--dye-cotton-bare)";
+const VAT = "color-mix(in srgb, var(--dye-vat-liquor) 45%, var(--dye-cloth))";
+const LEUCO = "var(--dye-leuco)";
+const INDIGO = "var(--dye-indigo)";
+const AIR = "var(--raised)";
+const TANNIN = "var(--dye-harda)";
+const ALUMINIUM = "var(--atom-al)";
+const IRON = "var(--atom-fe)";
+const RED = "var(--dye-madder)";
+const BLACK = "var(--dye-kut)";
 const GRAIN = "var(--dye-quartz-white)";
 
 export const SCENES = {
@@ -44,6 +54,67 @@ export const SCENES = {
     { kind: "path", d: "M50 4 L92 60", stroke: YELLOW_IRON, width: 4 },
     { kind: "path", d: "M66 4 L108 60 L150 4", stroke: COBALT, width: 4 },
     { kind: "arrows", lines: [[136, 22, 150, 4]] }
+  ],
+  "air-in-the-vat": [
+    { kind: "fill", fill: VAT },
+    { kind: "fibres", fill: COTTON, rows: 3, box: [0, 40, 240, 84] },
+    { kind: "specks", mark: "dot", count: 34, size: 4, fill: LEUCO },
+    { kind: "arrows", lines: [[60, 14, 60, 44], [180, 14, 180, 44], [120, 148, 120, 118]] }
+  ],
+  "air-meets-the-thread": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: COTTON, rows: 3, box: [0, 60, 240, 84] },
+    { kind: "specks", mark: "grain", count: 14, size: 5, fill: INDIGO, box: [4, 66, 232, 34] },
+    { kind: "specks", mark: "dot", count: 14, size: 4, fill: LEUCO, box: [4, 104, 232, 34] },
+    { kind: "specks", mark: "ring", count: 14, size: 3.5, fill: WATER, box: [4, 4, 232, 30] },
+    { kind: "arrows", lines: [[50, 38, 50, 62], [120, 38, 120, 62], [190, 38, 190, 62]] }
+  ],
+  "mordant-tannin-and-metal": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: COTTON, rows: 3, box: [0, 38, 240, 84] },
+    { kind: "specks", mark: "needle", count: 26, size: 4, fill: TANNIN, box: [4, 44, 232, 72] },
+    { kind: "specks", mark: "dot", count: 13, size: 4.5, fill: ALUMINIUM, box: [6, 44, 108, 72], seed: 2 },
+    { kind: "specks", mark: "dot", count: 13, size: 4.5, fill: IRON, box: [126, 44, 108, 72], seed: 2 },
+    { kind: "path", d: "M120 6 V154", dash: "4 4" }
+  ],
+  "mordant-two-colours": [
+    { kind: "fill", fill: "color-mix(in srgb, var(--dye-madder-bright) 22%, var(--dye-cloth))" },
+    { kind: "fibres", fill: "color-mix(in srgb, var(--dye-madder) 45%, var(--dye-cotton-bare))", rows: 3, box: [0, 38, 120, 84] },
+    { kind: "fibres", fill: "color-mix(in srgb, var(--dye-kut) 60%, var(--dye-cotton-bare))", rows: 3, box: [120, 38, 120, 84] },
+    { kind: "specks", mark: "grain", count: 16, size: 5, fill: RED, box: [4, 44, 110, 72] },
+    { kind: "specks", mark: "grain", count: 16, size: 5, fill: BLACK, box: [126, 44, 110, 72] },
+    { kind: "arrows", lines: [[60, 12, 60, 40], [180, 12, 180, 40], [60, 150, 60, 122], [180, 150, 180, 122]] }
+  ],
+  "mordant-ring": [
+    { kind: "fill", fill: AIR },
+    { kind: "path", d: "M20 80 L43 40 H89 L112 80 L89 120 H43 Z", fill: "color-mix(in srgb, var(--dye-madder) 25%, var(--raised))", width: 2 },
+    { kind: "path", d: "M89 40 L128 30 L168 80 L132 118 L112 80", width: 2 },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: WATER, box: [128, 30, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 8, fill: WATER, box: [132, 118, 0, 0] },
+    { kind: "specks", mark: "dot", count: 1, size: 14, fill: ALUMINIUM, box: [168, 80, 0, 0] },
+    { kind: "path", d: "M182 80 H214 M178 70 L200 44 M178 90 L200 116", dash: "3 4" }
+  ],
+  "iron-tannin-waits": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: "color-mix(in srgb, var(--dye-harda-dry) 45%, var(--dye-cotton-bare))", rows: 3, box: [0, 38, 240, 84] },
+    { kind: "specks", mark: "needle", count: 34, size: 4, fill: TANNIN, box: [4, 44, 232, 72] }
+  ],
+  "iron-meets-tannin": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: "color-mix(in srgb, var(--dye-kut) 55%, var(--dye-harda-dry))", rows: 3, box: [0, 56, 240, 84] },
+    { kind: "specks", mark: "dot", count: 14, size: 4.5, fill: IRON, box: [4, 4, 232, 24] },
+    { kind: "specks", mark: "grain", count: 28, size: 5, fill: BLACK, box: [4, 62, 232, 72] },
+    { kind: "arrows", lines: [[50, 32, 50, 58], [120, 32, 120, 58], [190, 32, 190, 58]] }
+  ],
+  "iron-no-tannin": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: COTTON, rows: 3, box: [0, 56, 240, 84] },
+    { kind: "specks", mark: "dot", count: 18, size: 4.5, fill: IRON, box: [4, 8, 232, 46] }
+  ],
+  "air-dye-held": [
+    { kind: "fill", fill: AIR },
+    { kind: "fibres", fill: "color-mix(in srgb, var(--dye-indigo) 40%, var(--dye-cotton-bare))", rows: 3, box: [0, 38, 240, 84] },
+    { kind: "specks", mark: "grain", count: 30, size: 5, fill: INDIGO, box: [4, 44, 232, 72] }
   ]
 } as const satisfies Record<string, readonly SceneLayer[]>;
 
