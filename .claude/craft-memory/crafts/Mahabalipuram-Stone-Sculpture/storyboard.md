@@ -654,6 +654,59 @@ Works in the chapters repeat from one to another, so the column does not add up 
 
 **What this asks of research.** A cited sentence rests on one to three facts and each fact has one home, so 844 sentences (80 of them translations, and about 110 in chapters 15, 17 and 18 that reuse facts told above) need about **590 published facts**. The page holds 150. Lanes A, B and C are asked for **140, 150 and 150**: 440. Works: 20 held, 125 to find, to pass 140 with at least 120 of its own.
 
+<!-- settle:start -->
+
+## The settle: published facts beside each target
+
+Read from the site on 2026-12-23, by script, over every lane. **405 facts are published, from 71 works** (each Art of Making record counted as one work together). "Wanted" is the storyboard's count of facts at home plus facts to find; the target's sentences include translations and sentences that reuse a fact told elsewhere, and one fact often carries more than one sentence. Facts that wait are in `waiting.md` and are counted nowhere here. Each fact stands once, in its first chapter.
+
+| # | Chapter | Target, sentences / works | Facts wanted | Published | Works | Waiting |
+|---|---|---|---|---|---|---|
+| 0 | Opening | 6 / 8 | 3 | 3 | 2 | 0 |
+| 1 | One stone, two colours | 6 / 10 | 9 | 4 | 3 | 0 |
+| 2 | The work | 33 / 16 | 33 | 23 | 9 | 1 |
+| 3 | Three rocks, one word | 58 / 20 | 51 | 24 | 10 | 0 |
+| 4 | A grain at a time | 40 / 14 | 34 | 20 | 11 | 1 |
+| 5 | The stone that rings | 24 / 12 | 18 | 12 | 7 | 6 |
+| 6 | The hill that stopped halfway | 34 / 17 | 40 | 41 | 14 | 1 |
+| 7 | The measure | 20 / 9 | 21 | 15 | 6 | 4 |
+| 8 | From block to god | 66 / 14 | 70 | 46 | 13 | 12 |
+| 9 | Steel, fire and diamond | 30 / 15 | 32 | 18 | 7 | 3 |
+| 10 | Salt | 60 / 20 | 47 | 37 | 7 | 2 |
+| 11 | Hill, pit and shore | 62 / 27 | 53 | 41 | 22 | 2 |
+| 12 | A trade that began again | 80 / 26 | 74 | 50 | 23 | 4 |
+| 13 | Selling a god | 50 / 20 | 48 | 41 | 20 | 4 |
+| 14 | The carvers | 51 / 18 | 34 | 25 | 10 | 12 |
+| 15 | What if | 15 / 17 | links | 0 | 0 | 0 |
+| 16 | Kin | 35 / 31 | 20 | 2 | 2 | 0 |
+| 17 | Reading in Tamil | 130 / 30 | links | 0 | 0 | 0 |
+| 18 | Where the sources differ | 44 / 45 | 3 | 3 | 2 | 0 |
+| | **The page** | **844 / 140** | **590** | **405** | **71** | **52** |
+
+Published facts by chapter and home figure (first eight characters; `get_facts` gives each whole). "S" is a sentence with no figure.
+
+| # | Figure: facts |
+|---|---|
+| 0 | S: bae53dcb, 869698c2, 5923f09d |
+| 1 | Fig. 1: 4d876a1d, be40f88d, b7cb8105, 7ceec269 |
+| 2 | S: 50fa4ede, 6d59789b. Fig. 2: 24127781, ae527b72, 2f7b9bb5, 2b901ba2, a778e271, 5854ab19, 6a5671ad, 0c3b9152. Fig. 3: 3b0f7f53, 5b90eafc. Fig. 4: 7d53aba3, 9cfef500. Fig. 5: 0eece63d, 6ad3dc28, 86d6cd27, 40fb5f97, 288befba, 9f310cd5, 2759bcd6, d5cb9936, d3ae5070 |
+| 3 | Fig. 6: e06cdc5c, 46baa74b, acac2862, 36cf169e, e1c999b2, 8137c2c4, 64e133f9, 2c2706a4, 43c525f2, 77a8ad7b, 2980d8a3. Fig. 7: 9e01c314, 6545a201, 387e99c4, 9938fb64, bd710994, a6aa1f09, 94e77c34. Fig. 8: 1bb3695e, 850ce881, 59eddc64, 83e30122. Fig. 9: 6c581827, e3637e4b |
+| 4 | Fig. 2: ecfcfb65, 6730d4a2, 415ee23c. Fig. 10: 8136df4d, b0ec6ed8, f0e37a54, 05f08791, 22236266, 28545bdc, cbb30e59, 7945b5f2. Fig. 11: 3263ddd2, 07484711, c949dd64, 0f97c13a, 7c45b431, 21e91d71, 17353567. Fig. 12: b51b8493, 4c633f28 |
+| 5 | Fig. 13: 24825751, 64ad6c33, 87ce999f, 04f15397, 95932bcb, ff7f19ff, ffc0a95f. Fig. 14: 591845f1, ae54621b, b2d88e65, c1424752, 1e2dae5f |
+| 6 | S: d5393009, 3d92bce2, a5ff8ea2. Fig. 15: 1f315c4e, 66d8825c, 457095bb, 09c40d12, 29d3b73f, 706cb1c0, 74f499d3, 96aef93b, 5c251aa3. Fig. 16: ee4a4830, e9e779b2, 582eb198, 46ad9ef8, 4bc1a533, b9ee2d98, 8766d457, 6c456ec1, 1f4d2ea2, da0b042a, d0a4270d. Fig. 17: dd13b88f, f46e17ad, 0357978c, 9ff13d20, 12dcd6d3. Fig. 18: 47c6f7f3, 2a3670aa, 3b79d315, d05a2e02, 434da8e7, 88cbb63f, 84a78366. Fig. 19: efd5192e, 76122597, 4c86057d, 5d11fd9a, 7a48950e, 0f8d5088 |
+| 7 | S: 657af996, d9ccd6ac. Fig. 20: 73cd5e72, 72aee127, 96785f0c, e478a1f9, fc64c4ee, 4495f7ac. Fig. 21: 0ecefea4, 7cbf4c7f, 7c2f8bc9, e8092751, e234b1e8. Fig. 22: 5c3a063a, 281fbe26 |
+| 8 | S: f49dc7f0, 4f7534fa, 56562b5e. Fig. 23: f5b80239, 26cb85da, ab0c2736, f15613d4, 9637b76f, 5e4af7d5, 6fe6f922, 60cb9beb, 7d73e37a, cebda25c, cf2f96d2. Fig. 24: 7f1640d6, d9b4c72b, e5c077de. Fig. 25: db60eee1, aa96236f, 0a98e822. Fig. 26: 772488c8, d3de5cd8, fa731f92, 2332f7fe, f5c303af, 2d26e441. Fig. 27: b9bcfee7, 7bf24ce6, d440d706, 4336e103, 1ee6c46e, 47541e62, 716d165d, 15ad711c. Fig. 28: 0db717f2, f892a5ff, 4b152b6d, 53ce0114, 7edf9d48, 9448b48f, 8e6ed6f2, 12e287a4, 73be5f66, df60618d. Fig. 42: 286c832c, 63e7b172 |
+| 9 | Fig. 29: e231384e, f42d9bae, 427af560. Fig. 30: dfd191df, 080deb4e, a6443d98, fbe7aae9, 58109469, 7f9a95f5. Fig. 31: 6b305304, 2725452d, ca94cdb8, 7a741090, 96001f07. Fig. 32: 7db143e9. Fig. 33: d82e7789, ca117fe1, 5606feab |
+| 10 | Fig. 34: d2651c4d, c87d9365, 7b88b182, 92640e59, d8c015d7, f476d513, 5a9f3b05, d5754d77, 8a5ffb77, 218339f4, 2d12d9b4, f81c781f, 64ae01a0. Fig. 35: 014a8d1c, 248ab381, 1b5a5280. Fig. 36: 2d52bdc6, 96f2e669, 55bc216a, 8d5c3a08, 762c7f53. Fig. 37: ae7483cb, 14af5687, e18db11c, 480f9f21, c4ff54bc, f84d330b, a6f8fff1, 4735602f. Fig. 38: 8a1552d2, 74eed7d0, c30f0a75, 19f3998a, 84fa5b10, a956d255, be8a9afc, b0055da6 |
+| 11 | Fig. 39: 5b7effff, 113c0b24, 11aaf789, 11682de0, fcbd5a38, 6228301f, c10a4cb8, fc1d7986, 16905a27, 53502b6a, adaf0fe9, b672c8de, 770f38dc, 4e1bceef, 57012d06, 10ac6367, 283437e6, fc9af002, 0b3d5050. Fig. 40: 7f685cf3, 0d0beb64. Fig. 41: 262bdb01, 09b3a20e, c6b9d269. Fig. 42: aa3ae43f, 20547e3b, c0bbd9b8, ff3b32a6, fc9dd78e, 43c0ffa8, 3fe3c76a, 0010022d, 4c729ea5, 1e23ba03, 8112925a, 485c0e3f, 658eb821, 73afbc73, fafd5b1a, 40d10c8e, 3342f9b9 |
+| 12 | S: 0e57b6a7, ecde170f, a7c80b93, 51509760, 1ae7834b, 98129338, fabe70e7, e88e2ef7, 11328cfd, abefaacc, 2db448d2, 8064fb02, f4006fa8. Fig. 39: 487f32ef. Fig. 43: 0f491286, 0b181c85, b926fed5, 57cf46f1, 9190c831, 010a9acc, ea8ab132, 57a44ceb, 0028c0bb, 7cd16ce1, 8bb9642f, f6b8dec9, 042783cd. Fig. 44: 2881207d, 20dfbac2, 49fe5ef2. Fig. 45: aedaf4f6, fc782db2, 394e74db, 6ce93965, 63bd25df, d3c3f188, 8e750d1a, df2473f8. Fig. 46: 2307c5e8, e95d30fc, 52de1b72, f41d1df0, 23a09a5f, 816db974, eac7625b, f03a88eb. Fig. 51: afb6d3d0, a34cd532. Fig. 56: 28e3fdb6, c6aadaf1 |
+| 13 | S: 8ef73249, 0aaa9c10, 344dbb69. Fig. 47: 6c81a64c, f7bcc1a3, 53827d3e, 736b0e75, be2e0a64, dcdd8387, 9ea6e010, 3d019b1e, 0403cf64, 6ea529cc, 75ac9009, d57e226f, 48e3cb67. Fig. 48: a804b003, e15bb8fe, 661bf91c, ae400711, 8dac6860, 492807db, 3259295a. Fig. 49: 04720c4c, e8278918, 13b40963, 7a7f238c, ef687af0, a2484437, a6f88da4, 93b5a2a3, 682fa7ad, 62b10216, 3da599f1, 386becbe, 9c41c1fb. Fig. 50: b83a15f1, 014fe518, 0962ee90, 008f33c9, 75bcd1b2 |
+| 14 | Fig. 46: 432ebf90, ccf32f43, 2ba4e48d. Fig. 50: adceb27b, 30b01f3d, e59654e1, 19b31580, 02c2b1bd, ff024fc1. Fig. 51: d5cf4afd, f71d6ad4, 3a44caf0, 1fd8d388, 322f7a72, 2fbbe595, 9291c894. Fig. 52: 00b8c02f, 7efcbf40, dbde595c, c3995695, 90c61d7d, cbd5365d, 89ed00bb, 27928159, c8f58398 |
+| 16 | Fig. 55: 992933bd, bc07e62f |
+| 18 | Fig. 56: 0c832b2e, 597fe5e7, c49a26fc |
+
+<!-- settle:end -->
+
 ## Pictures, by slot
 
 Candidates, addresses, authors, licences and sizes are in `pictures.md`. No picture fills two slots; a second crop of one file is marked b or c and named as the same photograph.
