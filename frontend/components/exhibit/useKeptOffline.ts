@@ -38,7 +38,11 @@ async function forget(): Promise<void> {
   navigator.serviceWorker.controller?.postMessage({ type: "stop" });
   await unregister(OFFLINE_SCOPES);
   await caches.delete(OFFLINE_CACHE);
-  if (!navigator.serviceWorker.controller || window.sessionStorage.getItem(FORGOTTEN)) return;
+  if (!navigator.serviceWorker.controller) {
+    window.sessionStorage.removeItem(FORGOTTEN);
+    return;
+  }
+  if (window.sessionStorage.getItem(FORGOTTEN)) return;
   window.sessionStorage.setItem(FORGOTTEN, "true");
   window.location.reload();
 }

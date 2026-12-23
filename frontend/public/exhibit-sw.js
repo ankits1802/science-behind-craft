@@ -92,7 +92,10 @@ async function keep({ release, urls }) {
 }
 
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (event) => {
+  const ours = new URL(self.registration.scope).pathname === "/exhibit/";
+  event.waitUntil(ours ? self.clients.claim() : self.registration.unregister());
+});
 self.addEventListener("fetch", (event) => {
   if (answers(event.request)) event.respondWith(answer(event));
 });
