@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { IndiaLocator, locatorLabel } from "@/components/map/IndiaLocator";
 import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
@@ -12,6 +12,8 @@ import { useTrailStop } from "@/components/trails/useTrailStop";
 import { useTween } from "@/components/trails/useTween";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
+import { GROUND_ATTRIBUTION } from "@/lib/trailsGround";
+import { NARROWEST_PX } from "@/lib/trailsLabels";
 import type { TrailLand } from "@/lib/trailsLandView";
 import { walkFrame } from "@/lib/trailsMap";
 import { kmText, type TrailStopView, type TrailView } from "@/lib/trailsView";
@@ -68,7 +70,21 @@ function StopStep({ stop, index, stops }: { stop: TrailStopView; index: number; 
   );
 }
 
-export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) {
+function useWidth() {
+  const box = useRef<HTMLDivElement | null>(null);
+  const [width, setWidth] = useState(NARROWEST_PX);
+  useEffect(() => {
+    const node = box.current;
+    if (!node) return;
+    const watch = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width) || NARROWEST_PX));
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
+  return { box, width };
+}
+
+export function TrailWalk({ view, land, lead }: { view: TrailView; land: TrailLand; lead: ReactNode }) {
+  const drawn = useWidth();
   const map = useRef<HTMLDivElement | null>(null);
   const { hold, current } = useTrailStop(map);
   const moving = useMotionAllowed();
@@ -81,9 +97,13 @@ export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) 
 
   return (
     <section className="kv-trail-walk" aria-label="The trail, stop by stop">
+      <div className="kv-trail-lead">{lead}</div>
       <div ref={map} className="kv-trail-map" data-testid="trail-map" data-current={shown}>
         <div className="kv-trail-map-inner">
-          <TrailMap stops={mapStops} frame={frame} current={shown} named land={land} names={names} />
+          <div ref={drawn.box} className="min-w-0">
+            <TrailMap stops={mapStops} frame={frame} settled={target} current={shown} widthPx={drawn.width} named land={land} names={names} />
+            {land.ground ? <p className="mt-1 font-ui text-caption text-ink-3" data-testid="trail-ground-credit">{GROUND_ATTRIBUTION}</p> : null}
+          </div>
           <div className="flex items-center justify-between gap-3">
             <nav aria-label="Stops" className="flex flex-wrap items-center gap-2 print:hidden">
               {view.stops.map((stop, index) => (

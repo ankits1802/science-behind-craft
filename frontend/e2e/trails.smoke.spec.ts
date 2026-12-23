@@ -9,7 +9,7 @@ import { smokeApiAddress } from "./smokeApi";
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 20_000;
 const WALKED = TRAILS[0];
-const DARK = TRAILS.filter((trail) => trail === WALKED || trail.slug === "printing-and-the-rains");
+const DARK = TRAILS.filter((trail) => trail.kind === "local" || trail.slug === "printing-and-the-rains");
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const SETTLE_MS = 1_200;
 
@@ -52,6 +52,22 @@ async function noSidewaysScroll(page: Page): Promise<void> {
   expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "sideways scroll").toBeLessThanOrEqual(0);
 }
 
+async function labelsClear(page: Page, at: string): Promise<void> {
+  const faults = await page.getByTestId("trail-map").locator('[data-testid="map-label-layer"]').evaluate((layer) => {
+    const map = layer.getBoundingClientRect();
+    const labels = [...layer.querySelectorAll("[data-map-label]")].map((node) => ({ text: node.textContent ?? "", box: node.getBoundingClientRect() })).filter(({ box }) => box.width > 0);
+    const cut = labels.filter(({ box }) => box.left < map.left - 1 || box.right > map.right + 1 || box.top < map.top - 1 || box.bottom > map.bottom + 1).map(({ text }) => `${text} is cut`);
+    const touching = labels.flatMap((one, index) =>
+      labels
+        .slice(index + 1)
+        .filter((two) => Math.min(one.box.right, two.box.right) - Math.max(one.box.left, two.box.left) > 1 && Math.min(one.box.bottom, two.box.bottom) - Math.max(one.box.top, two.box.top) > 2)
+        .map((two) => `${one.text} touches ${two.text}`)
+    );
+    return [...cut, ...touching];
+  });
+  expect.soft(faults, `map labels at ${at}`).toEqual([]);
+}
+
 async function toStop(page: Page, index: number): Promise<void> {
   await page.evaluate((at) => {
     const step = document.querySelectorAll('[data-testid="trail-stop"]')[at] as HTMLElement;
@@ -69,9 +85,11 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
   const name = `trail-${trail.slug}-${width.key}-${scheme}`;
   await page.waitForTimeout(SETTLE_MS);
   await noSidewaysScroll(page);
+  await labelsClear(page, `${name} top`);
   await shot(page, `${name}-0-top`);
   for (let index = 0; index < trail.stops.length; index += 1) {
     await toStop(page, index);
+    await labelsClear(page, `${name} stop ${index + 1}`);
     await shot(page, `${name}-${index + 1}-stop`);
     if (trail === WALKED && index === 1) {
       await page.evaluate(() => window.scrollBy({ top: window.innerHeight * 0.3, behavior: "instant" }));
@@ -163,7 +181,7 @@ test("a trail is complete and still with reduced motion, without script and in p
     await expect(page.getByTestId("trail-stop")).toHaveCount(WALKED.stops.length);
     await expect(page.getByTestId("trail-map")).toHaveCSS("position", name === "print" ? "sticky" : "static");
     await picturesDrawn(page);
-    if (name === "no-script") await expect(page.getByTestId("trail-map").getByTestId("still-relief")).toBeAttached();
+    if (name === "no-script") await expect(page.getByTestId("trail-map").getByTestId("trail-ground")).toBeAttached();
     if (name === "print") {
       await page.emulateMedia({ media: "print" });
       await expect(page.getByTestId("trail-map")).toHaveCSS("position", "static");

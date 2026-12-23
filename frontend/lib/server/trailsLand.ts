@@ -5,6 +5,7 @@ import { project } from "@/components/map/projection";
 import { RANN_RINGS } from "@/components/map/rannGeometry";
 import { decodeRing } from "@/components/map/shapeGeometry";
 import { heldLayers } from "@/lib/server/mapStills";
+import { groundFor } from "@/lib/trailsGround";
 import { cameraBox, coverFrame } from "@/lib/trailsMap";
 import type { CoverLand, TrailLand } from "@/lib/trailsLandView";
 import type { TrailView } from "@/lib/trailsView";
@@ -31,9 +32,11 @@ export const trailLand = (view: TrailView): Promise<TrailLand> => keptLand(landK
 
 async function cutTrailLand(view: TrailView): Promise<TrailLand> {
   const box = cameraBox(view.stops, view.kind);
-  const geometry = cutStill(await heldLayers(), box, { physical: ["relief", "rivers"], base: true, district: null, home: [] }, NO_WATERS, LAND_GRID);
+  const ground = groundFor(view.slug);
+  const geometry = cutStill(await heldLayers(), box, { physical: ground ? ["rivers"] : ["relief", "rivers"], base: true, district: null, home: [] }, NO_WATERS, LAND_GRID);
   const districts = new Set(view.stops.map((stop) => stop.district));
   return {
+    ground,
     still: { ...geometry, valued: null, district: null },
     labels: [...rangeLabels(relief, box), ...riverLabels(rivers, box, [])],
     salt: decodeRings(RANN_RINGS).some((ring) => ring.some(([longitude, latitude]) => inFrame(box, project(longitude, latitude)))),

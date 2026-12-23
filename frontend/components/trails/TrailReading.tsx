@@ -16,27 +16,32 @@ export function TrailReading({ view, land }: { view: TrailView; land: TrailLand 
   return (
     <div className="grid min-w-0 gap-10 pb-section">
       <CitedReading sources={view.sources} numbers={numbers}>
-        <header className="grid gap-3 pt-6">
-          <div className="justify-self-start">
-            <TextLink href={TRAILS_PATH} standalone>
-              All craft trails
-            </TextLink>
-          </div>
-          <p className="kicker">
-            {view.stops.length} stops · {kmText(view.totalKm)} in straight lines
-          </p>
-          <h1 className="max-w-[18ch] font-headline text-h1 text-ink-1">{view.title}</h1>
-          <p className="max-w-[54ch] font-reading text-lede text-ink-2">{view.idea}</p>
-          <p className="flex flex-wrap gap-x-6 gap-y-1 font-ui text-ui print:hidden">
-            <a href={`#${stopAnchor(0)}`} className="kv-link pointer-coarse:min-h-11">
-              Start in {view.stops[0].town}
-            </a>
-            <a href="#trail-year" className="kv-link pointer-coarse:min-h-11">
-              See the year
-            </a>
-          </p>
-        </header>
-        <TrailWalk view={view} land={land} />
+        <TrailWalk
+          view={view}
+          land={land}
+          lead={
+            <header className="grid gap-3 pt-6">
+              <div className="justify-self-start">
+                <TextLink href={TRAILS_PATH} standalone>
+                  All craft trails
+                </TextLink>
+              </div>
+              <p className="kicker">
+                {view.stops.length} stops · {kmText(view.totalKm)} in straight lines
+              </p>
+              <h1 className="max-w-[18ch] font-headline text-h1 text-ink-1">{view.title}</h1>
+              <p className="max-w-[54ch] font-reading text-lede text-ink-2">{view.idea}</p>
+              <p className="flex flex-wrap gap-x-6 gap-y-1 font-ui text-ui print:hidden">
+                <a href={`#${stopAnchor(0)}`} className="kv-link pointer-coarse:min-h-11">
+                  Start in {view.stops[0].town}
+                </a>
+                <a href="#trail-year" className="kv-link pointer-coarse:min-h-11">
+                  See the year
+                </a>
+              </p>
+            </header>
+          }
+        />
         <TrailYear view={view} land={land} />
         <ListedSources sources={view.sources} idPrefix="trail-source" />
         {rights.length > 0 ? (

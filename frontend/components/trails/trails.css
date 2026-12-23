@@ -18,6 +18,10 @@
     padding-block: 0.5rem;
   }
 
+  .kv-trail-lead {
+    min-width: 0;
+  }
+
   .kv-trail-steps {
     display: grid;
     gap: 3rem;
@@ -176,16 +180,30 @@
   }
 
   @media screen and (min-width: 1024px) {
-    .kv-trail-map-inner {
-      width: 100%;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    .kv-trail-walk {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
-      align-items: start;
-      column-gap: 2rem;
+      column-gap: 2.5rem;
     }
 
-    .kv-trail-map-inner > :first-child {
-      grid-row: span 2;
+    .kv-trail-lead {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .kv-trail-map {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    .kv-trail-steps {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .kv-trail-map-inner {
+      width: min(100%, calc((100svh - 14rem) / 0.9));
     }
 
     .kv-trail-key-beside {
@@ -198,11 +216,6 @@
   }
 
   @media (min-width: 1024px) {
-    .kv-trail-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 2rem;
-    }
-
     .kv-trail-photo {
       aspect-ratio: 3 / 2;
     }
@@ -229,10 +242,6 @@
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: none;
       gap: 0.25rem;
-    }
-
-    html:not([data-reduced-motion="true"]) .kv-trail-map-inner > :first-child {
-      grid-row: auto;
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-steps {
@@ -269,12 +278,11 @@
 
   @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     html:not([data-reduced-motion="true"]) .kv-trail-walk {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
       column-gap: 2.5rem;
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-map {
-      align-self: start;
       top: 1rem;
       background-color: transparent;
       border-block-end: 0;
@@ -287,6 +295,10 @@
     html:not([data-reduced-motion="true"]) .kv-trail-step {
       min-height: 100svh;
       scroll-margin-top: 0;
+    }
+
+    html:not([data-reduced-motion="true"]) .kv-trail-step:first-child {
+      min-height: 70svh;
     }
   }
 }

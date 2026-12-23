@@ -32,7 +32,7 @@ export const TRAILS: readonly Trail[] = [
         town: "sanganer",
         see: ["631e3ec3-08a1-4925-a715-d039f502a585", "edfd7fe9-6ab9-53b6-9b02-358eec8c3424"],
         season: { claim: "391cd3bc-8866-4e8f-af68-12146be85994", tag: "Summer suits printing; the monsoon does not" },
-        photo: { id: "FIELD_REPOSITORY:cmqlwol7s0065ejb8gppy1gz4", caption: "Dye materials for Sanganeri printing, in lumps, pods and pale crystals." }
+        photo: { id: "monograph:two-printers-one-motif", caption: "Two printers work one length of cloth in Sanganer, filling a row of red flowers." }
       },
       {
         craft: "Bagru-Hand-Block-Print",
@@ -55,7 +55,7 @@ export const TRAILS: readonly Trail[] = [
         town: "dhamadka",
         see: ["f2e2e3e9-4136-5d5e-ad9f-02b8a405f8cf", "efaa0585-7a92-59fe-b6fa-fc7f8969d520"],
         season: { claim: "e591c33b-cb97-521e-887f-a480fd9d826a", tag: "Block printing stops with the monsoon" },
-        photo: { id: "892f4273-0d5c-5219-ade6-ed9128835fe3", caption: "Alum, lime and other printing materials laid out on an ajrakh cloth." }
+        photo: { id: "fd16ac24-a80e-57dc-8651-0a693d781ce8", caption: "Indigo ajrakh, with white flowers and dark stars printed across the blue." }
       },
       {
         craft: "Mud-Mirror-Work-Lippon-Painting",

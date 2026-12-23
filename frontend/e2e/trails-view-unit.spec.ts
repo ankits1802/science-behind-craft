@@ -2,8 +2,13 @@ import { expect, test } from "@playwright/test";
 
 import { decodeRing } from "@/components/map/shapeGeometry";
 import { WHOLE_MAP } from "@/components/map/layout";
+import { project } from "@/components/map/projection";
+import { trailLand } from "@/lib/server/trailsLand";
 import { listedTrails, readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
-import { cameraBox, frameFor, labelSides, legPoints, spreadBoxes, spreadSpots, walkFrame, within } from "@/lib/trailsMap";
+import { GROUND_DATASETS, groundBox, groundFor, groundSteps } from "@/lib/trailsGround";
+import { crosses, overlap, placeLabels, type Rect } from "@/lib/trailsLabels";
+import { stopKey, trailScene } from "@/lib/trailsScene";
+import { cameraBox, frameFor, legPoints, spreadBoxes, spreadSpots, walkFrame, within } from "@/lib/trailsMap";
 import { TOWNS } from "@/lib/trailPlaces";
 import { TRAILS, type Trail } from "@/lib/trails";
 import { MIN_STOPS, kmText, shownKm, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
@@ -202,16 +207,73 @@ test("the camera holds the leg being walked and marks never sit on one another",
   expect(Math.hypot(second.x - first.x, second.y - first.y)).toBeCloseTo(30, 1);
 });
 
-test("a stop's name is written away from its nearest neighbour and inside the frame", () => {
-  const frame = { x: 0, y: 0, width: 100, height: 90 };
-  expect(labelSides([{ x: 45, y: 40 }, { x: 55, y: 40 }], frame)).toEqual(["end", "start"]);
-  expect(labelSides([{ x: 90, y: 10 }, { x: 10, y: 10 }], frame)).toEqual(["end", "start"]);
-});
-
 test("a mark outside the frame is not drawn and two gauges never share a column of the map", () => {
   const frame = { x: 0, y: 0, width: 320, height: 320 };
   expect([{ x: 10, y: 10 }, { x: -1, y: 10 }, { x: 10, y: 321 }].map((spot) => within(spot, frame))).toEqual([true, false, false]);
   const [upper, lower, far] = spreadBoxes([{ x: 100, y: 100 }, { x: 104, y: 160 }, { x: 104, y: 300 }], frame, { width: 40, height: 90 }, 320);
   expect(lower.x - upper.x).toBeCloseTo(40, 1);
   expect([upper.y, lower.y, far.x]).toEqual([100, 160, 104]);
+});
+
+const UNITS_PER_KM = 1 / 3.2;
+
+test("each local trail's ground lies where the map puts the land it shows", () => {
+  for (const trail of TRAILS.filter((one) => one.kind === "local")) {
+    const picture = groundFor(trail.slug)!;
+    const box = groundBox(picture);
+    const { check } = picture;
+    const drawn = { x: box.x + ((check.column + 0.5) / check.columns) * box.width, y: box.y + ((check.row + 0.5) / check.rows) * box.height };
+    const known = project(check.longitude, check.latitude);
+    expect(Math.hypot(drawn.x - known.x, drawn.y - known.y), check.name).toBeLessThan(2.5 * UNITS_PER_KM);
+    const camera = cameraBox(trail.stops.map((stop) => TOWNS[stop.town]), "local");
+    expect(camera.x).toBeGreaterThanOrEqual(box.x);
+    expect(camera.y).toBeGreaterThanOrEqual(box.y);
+    expect(camera.x + camera.width).toBeLessThanOrEqual(box.x + box.width);
+    expect(camera.y + camera.height).toBeLessThanOrEqual(box.y + box.height);
+    expect(groundSteps(picture)).toHaveLength(picture.classes.length);
+    expect(picture.classes.length).toBeGreaterThan(1);
+  }
+  expect(GROUND_DATASETS.map((dataset) => dataset.redistributable)).toEqual([true]);
+});
+
+const MAP_WIDTHS = [300, 320, 390, 560, 620];
+
+test("no label on a walking map touches another, a mark or the edge at any stop", async () => {
+  const fixture = trailsFixture();
+  const faults: string[] = [];
+  for (const trail of TRAILS) {
+    const view = trailView(trail, reads(fixture))!;
+    const land = await trailLand(view);
+    const stops = view.stops.map((stop) => ({ key: stop.craft.slug, name: stop.town, latitude: stop.latitude, longitude: stop.longitude }));
+    const names = { states: view.states, cities: view.cities };
+    for (const widthPx of MAP_WIDTHS) {
+      for (let current = -1; current < stops.length; current += 1) {
+        const frame = walkFrame(stops, current, view.kind);
+        const { placements, spots } = trailScene({ stops, frame, widthPx, current, gapPx: 26, named: true, names, labels: land.labels });
+        const boxes = [...placements].map(([key, placement]) => ({ key, box: placement.box }));
+        const height = widthPx * (frame.height / frame.width);
+        const at = (label: string) => `${trail.slug} ${widthPx}px stop ${current + 1}: ${label}`;
+        for (const [index, stop] of stops.entries()) {
+          if (within(spots[index], frame) && !placements.has(stopKey(stop.key))) faults.push(at(`${stop.name} has no place`));
+        }
+        for (const [index, one] of boxes.entries()) {
+          const box: Rect = one.box;
+          if (box.left < 0 || box.top < 0 || box.right > widthPx || box.bottom > height) faults.push(at(`${one.key} is cut`));
+          for (const two of boxes.slice(index + 1)) if (overlap(box, two.box) > 0) faults.push(at(`${one.key} touches ${two.key}`));
+        }
+      }
+    }
+  }
+  expect(faults).toEqual([]);
+});
+
+test("a name is moved to the free side and dropped when there is none", () => {
+  const frame = { x: 0, y: 0, width: 300, height: 270 };
+  const scene = { frame, widthPx: 300, pins: [], routes: [], areas: [] };
+  const right = placeLabels({ ...scene, stops: [{ key: "a", text: "Bagru", at: { x: 280, y: 100 }, pin: 11, current: false }], points: [] });
+  expect(right.get("a")!.anchor).toBe("end");
+  const crowded = placeLabels({ ...scene, stops: [], points: [{ key: "b", text: "Bhuj", at: { x: 150, y: 135 } }], pins: [{ at: { x: 150, y: 135 }, width: 200, height: 200 }] });
+  expect(crowded.has("b")).toBe(false);
+  expect(crosses([{ x: 0, y: 0 }, { x: 10, y: 10 }], { left: 4, top: 4, right: 6, bottom: 6 })).toBe(true);
+  expect(crosses([{ x: 0, y: 0 }, { x: 10, y: 0 }], { left: 4, top: 4, right: 6, bottom: 6 })).toBe(false);
 });

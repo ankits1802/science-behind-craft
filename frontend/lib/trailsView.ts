@@ -5,6 +5,7 @@ import { rightsLine } from "@/lib/fieldVoicesView";
 import { mediaRefShape, type MediaRef } from "@/lib/explainerBlockBase";
 import { commonsSrcSet, commonsThumb, isCommonsFile } from "@/lib/commonsPicture";
 import { photoCredit } from "@/lib/editorialText";
+import sanganeri from "@/public/monographs/sanganeri-hand-block-printing/img/credits.json";
 import { listedSourceNumbers } from "@/lib/citations";
 import { boolean, list, nullable, number, object, text, type Shape } from "@/lib/shape";
 import { CITIES, TOWNS, type Place } from "@/lib/trailPlaces";
@@ -160,7 +161,29 @@ export function commonsPicture(media: MediaRef, caption: string): TrailPicture |
   };
 }
 
+const MONOGRAPH_PHOTO = "monograph:";
+const MONOGRAPH_PICTURES = {
+  "two-printers-one-motif": { record: sanganeri.pictures["two-printers-one-motif"], folder: "/monographs/sanganeri-hand-block-printing/img", width: 667, height: 1000, narrow: 500 }
+};
+
+export function monographPicture(name: keyof typeof MONOGRAPH_PICTURES, caption: string): TrailPicture {
+  const { record, folder, width, height, narrow } = MONOGRAPH_PICTURES[name];
+  const [small, large] = record.files.map((file) => `${folder}/${file}`);
+  return {
+    src: large,
+    srcSet: `${small} ${narrow}w, ${large} ${width}w`,
+    width,
+    height,
+    alt: caption,
+    caption,
+    credit: `Photo: ${record.author}, ${record.licence}, via ${record.via}`,
+    creditHref: record.source,
+    rights: null
+  };
+}
+
 function stopPicture(page: TrailPageRead, photo: TrailStop["photo"]): TrailPicture | null {
+  if (photo.id.startsWith(MONOGRAPH_PHOTO)) return monographPicture(photo.id.slice(MONOGRAPH_PHOTO.length) as keyof typeof MONOGRAPH_PICTURES, photo.caption);
   const taken = page.fieldPhotos.find((one) => one.itemId === photo.id);
   if (taken) return fieldPicture(taken, photo.caption);
   const found = page.pictures.find((one) => one.media.id === photo.id);

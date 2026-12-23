@@ -4,62 +4,63 @@ import { viewBoxOf, type MapBox } from "@/components/map/basemap";
 import { IndiaMapBase } from "@/components/map/IndiaMap";
 import { LABEL_FONT, LABEL_HALO, LabelScale, MapAt, MapLabelLayer, PlacedLabels } from "@/components/map/MapLabelLayer";
 import { StillLines, StillNeighbours, StillRelief, StillRivers, StillStates } from "@/components/map/MapStillLayers";
-import { inFrame, mapLabel } from "@/components/map/placesMapLabels";
-import { project, type Projected } from "@/components/map/projection";
+import type { MapLabel } from "@/components/map/placesMapLabels";
+import { TrailGround } from "@/components/trails/TrailGround";
+import { CURRENT_PIN_PX, CURRENT_RING_PX, NARROWEST_PX, PIN_PX, type Placement } from "@/lib/trailsLabels";
 import type { CoverLand, TrailLand } from "@/lib/trailsLandView";
-import { crowded, labelSides, spreadBoxes, spreadSpots, within, type Ground, type LabelSide } from "@/lib/trailsMap";
+import { within } from "@/lib/trailsMap";
+import { cityKey, stopKey, trailScene, type TrailMapNames, type TrailMapStop, type TrailScene } from "@/lib/trailsScene";
 import { cn } from "@/lib/utils";
 
-export type TrailMapStop = Ground & { key: string; name: string };
-
-const STATE_MARGIN = 0.15;
-const CITY_EDGE = 0.75;
-
 export type TrailMarkProps = { index: number; stop: TrailMapStop };
-export type TrailMapNames = { states: readonly (Ground & { name: string })[]; cities: readonly (Ground & { name: string })[] };
+export type { TrailMapNames, TrailMapStop };
 
 function Land({ land }: { land: CoverLand | TrailLand }) {
   const { still } = land;
+  const ground = "ground" in land ? land.ground : null;
   return (
     <>
       {still.neighbours ? <StillNeighbours still={still} d={still.neighbours} /> : null}
-      {still.relief ? <StillRelief still={still} bands={still.relief} /> : null}
+      {ground ? <TrailGround picture={ground} /> : still.relief ? <StillRelief still={still} bands={still.relief} /> : null}
       {still.lines ? <StillLines still={still} d={still.lines} /> : null}
       {still.rivers ? <StillRivers still={still} rivers={still.rivers} lakes={still.lakes} /> : null}
     </>
   );
 }
 
-function Named({ frame, land, names, stops }: { frame: MapBox; land: TrailLand; names: TrailMapNames; stops: readonly Projected[] }) {
-  const at = (place: Ground) => project(place.longitude, place.latitude);
-  const clear = { ...frame, x: frame.x + frame.width * STATE_MARGIN, width: frame.width * (1 - 2 * STATE_MARGIN) };
-  const covered = (spot: Projected) => stops.some((stop) => Math.abs(stop.x - spot.x) < frame.width * 0.3 && Math.abs(stop.y - spot.y) < frame.width * 0.07);
-  const states = names.states.filter((state) => inFrame(clear, at(state)) && !covered(at(state)) && !names.cities.some((city) => city.name === state.name)).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
-  const cities = names.cities.filter((city) => inFrame(frame, at(city)));
+function Named({ frame, scene }: { frame: MapBox; scene: TrailScene }) {
+  const kept = (label: MapLabel) => scene.placements.has(label.key);
   return (
     <>
-      <PlacedLabels frame={frame} labels={land.labels.filter((label) => inFrame(frame, label.at))} testId="trail-land-labels" />
-      <PlacedLabels frame={frame} labels={states} testId="trail-state-labels" />
-      {cities.map((city) => {
-        const spot = at(city);
-        const before = spot.x > frame.x + frame.width * CITY_EDGE || crowded(spot, stops, frame, "start");
-        return (
-          <MapAt key={city.name} frame={frame} at={spot} testId="trail-city">
+      <PlacedLabels frame={frame} labels={scene.areas.filter(kept)} testId="trail-land-labels" />
+      <PlacedLabels frame={frame} labels={scene.states.filter(kept)} testId="trail-state-labels" />
+      {scene.cities.map((city) => {
+        const placement = scene.placements.get(cityKey(city.name));
+        return placement ? (
+          <MapAt key={city.name} frame={frame} at={city.spot} testId="trail-city">
             <rect x={-3} y={-3} width={6} height={6} fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={1.5} />
-            <text x={before ? -8 : 8} textAnchor={before ? "end" : "start"} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className="font-ui" style={{ fontSize: LABEL_FONT }} data-map-label="">
-              {city.name}
-            </text>
+            <PlacedText placement={placement} text={city.name} />
           </MapAt>
-        );
+        ) : null;
       })}
     </>
   );
 }
 
-export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, markBox, named = false, land, names, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; markBox?: { width: number; height: number }; named?: boolean; land?: CoverLand | TrailLand; names?: TrailMapNames; className?: string }) {
-  const truth: Projected[] = stops.map((stop) => project(stop.longitude, stop.latitude));
-  const spots = markBox && widthPx ? spreadBoxes(truth, frame, markBox, widthPx) : spreadSpots(truth, frame, gapPx, widthPx);
-  const sides = labelSides(spots, frame);
+function PlacedText({ placement, text, strong = false }: { placement: Placement; text: string; strong?: boolean }) {
+  return (
+    <text x={placement.dx} y={placement.dy} textAnchor={placement.anchor} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className={cn("font-ui", strong && "font-semibold")} style={{ fontSize: LABEL_FONT }} data-map-label="">
+      {text}
+    </text>
+  );
+}
+
+export function TrailMap({ stops, frame, settled = frame, current = -1, gapPx = 26, widthPx = NARROWEST_PX, mark, markBox, named = false, land, names, className }: { stops: readonly TrailMapStop[]; frame: MapBox; settled?: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; markBox?: { width: number; height: number }; named?: boolean; land?: CoverLand | TrailLand; names?: TrailMapNames; className?: string }) {
+  const lettered = land && "labels" in land ? names : undefined;
+  const request = { stops, widthPx, current, gapPx, named, markBox, names: lettered, labels: land && "labels" in land ? land.labels : undefined };
+  const placing = trailScene({ ...request, frame: settled });
+  const scene = frame === settled ? placing : { ...trailScene({ ...request, frame }), placements: placing.placements };
+  const { truth, spots } = scene;
   const unit = frame.width / 420;
   return (
     <div className={cn("relative", className)}>
@@ -87,16 +88,16 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
         ))}
       </svg>
       <MapLabelLayer>
-        {land && names && "labels" in land ? (
+        {lettered ? (
           <>
-            <Named frame={frame} land={land} names={names} stops={spots} />
+            <Named frame={frame} scene={scene} />
             <LabelScale frame={frame} />
           </>
         ) : null}
         {spots.map((spot, index) =>
           within(truth[index], frame) ? (
             <MapAt key={stops[index].key} frame={frame} at={spot}>
-              {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={named ? stops[index].name : null} side={sides[index]} />}
+              {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={named ? stops[index].name : null} placement={scene.placements.get(stopKey(stops[index].key))} />}
             </MapAt>
           ) : null
         )}
@@ -105,20 +106,15 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
   );
 }
 
-export function TrailPin({ number, current = false, name = null, side = "start" }: { number: number; current?: boolean; name?: string | null; side?: LabelSide }) {
-  const radius = current ? 14 : 11;
+export function TrailPin({ number, current = false, name = null, placement }: { number: number; current?: boolean; name?: string | null; placement?: Placement }) {
   return (
     <g data-testid="trail-pin" data-current={current ? "" : undefined}>
-      {current ? <circle r={19} fill="none" stroke="var(--map-selection)" strokeWidth={2} /> : null}
-      <circle r={radius} fill={current ? "var(--map-label)" : "var(--map-marker)"} stroke="var(--map-marker-ring)" strokeWidth={1.5} />
+      {current ? <circle r={CURRENT_RING_PX} fill="none" stroke="var(--map-selection)" strokeWidth={2} /> : null}
+      <circle r={current ? CURRENT_PIN_PX : PIN_PX} fill={current ? "var(--map-label)" : "var(--map-marker)"} stroke="var(--map-marker-ring)" strokeWidth={1.5} />
       <text textAnchor="middle" dominantBaseline="central" fill={current ? "var(--map-label-halo)" : "var(--map-label)"} className="font-ui font-semibold [font-variant-numeric:lining-nums_tabular-nums]" style={{ fontSize: LABEL_FONT }} data-map-label="">
         {number}
       </text>
-      {name ? (
-        <text x={(side === "start" ? 1 : -1) * (radius + (current ? 9 : 5))} textAnchor={side} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className={cn("font-ui", current && "font-semibold")} style={{ fontSize: LABEL_FONT }} data-map-label="">
-          {name}
-        </text>
-      ) : null}
+      {name && placement ? <PlacedText placement={placement} text={name} strong={current} /> : null}
     </g>
   );
 }
