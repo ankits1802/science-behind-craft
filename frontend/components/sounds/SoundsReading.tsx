@@ -15,10 +15,10 @@ export function SoundsReading({ view }: { view: SoundsView }) {
   return (
     <CitedReading sources={view.sources} numbers={numbers}>
       <SoundPlayerProvider first={view.places[0]?.sounds[0]?.id ?? ""}>
-        <div className="grid min-w-0 gap-8 pb-section">
+        <div className="grid min-w-0 gap-3 pb-section sm:gap-8">
           <SoundsHeader view={view} />
           <div className="grid min-w-0 gap-3 lg:grid-cols-2 lg:items-start lg:gap-8">
-            <figure className="mx-auto grid w-full max-w-[18rem] gap-1 sm:max-w-[24rem] lg:max-w-[min(100%,calc((100dvh-17rem)*0.9))]">
+            <figure className="mx-auto grid w-full max-w-[17rem] gap-1 sm:max-w-[24rem] lg:max-w-[min(100%,calc((100dvh-19rem)*0.9))]">
               <SoundMap places={view.places} />
               <figcaption className="font-ui text-caption text-ink-3">{view.outlineCaption}</figcaption>
             </figure>

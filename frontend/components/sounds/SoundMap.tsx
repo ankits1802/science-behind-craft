@@ -8,7 +8,7 @@ import { useSoundPlayer } from "@/components/sounds/useSoundPlayer";
 import { placeAnchor, spreadPins, type SoundPlace } from "@/lib/soundsView";
 import { cn } from "@/lib/utils";
 
-const NARROWEST_MAP_PX = 288;
+const NARROWEST_MAP_PX = 272;
 const PIN_PX = 44;
 
 function pinName(place: SoundPlace, heard: boolean): string {

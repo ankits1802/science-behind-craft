@@ -35,6 +35,7 @@ for (const [name, viewport] of [["360", SMALL_PHONE], ["1440", DESKTOP]] as cons
       await noSidewaysScroll(page);
       await expect(page.getByTestId("sound-map")).toBeInViewport();
       await expect(page.getByTestId("stage-play")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole("button", { name: "Next sound" })).toBeInViewport({ ratio: 1 });
       await capture(page, info, `sounds-${name}-${scheme}`, true);
       await capture(page, info, `sounds-${name}-${scheme}-first`, false);
       await page.getByRole("link", { name: /^Play Bhubaneswar, 3 sounds/ }).click();
@@ -60,16 +61,16 @@ test("nothing loads until a press, then the player walks round with one clip and
   await play.click();
   await page.getByRole("button", { name: "Next sound" }).click();
   await page.getByRole("button", { name: "Next sound" }).click();
-  await expect(playing(page)).toContainText("Trimming side roots");
+  await expect(playing(page)).toContainText("Polishing on the wheel");
   await expect(playing(page)).toContainText(GENERATED_LABEL);
-  await expect.poll(() => asked.some((url) => url.endsWith("bamboo-dao.mp3"))).toBe(true);
+  await expect.poll(() => asked.some((url) => url.endsWith("nizamabad-wheel-polish.mp3"))).toBe(true);
   await expect(page.locator('[data-playing][data-testid="stage-play"]')).toHaveCount(1);
   await play.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("[data-playing]")).toHaveCount(0);
   await expect(play).toBeFocused();
   await page.getByRole("button", { name: "Previous sound" }).click();
-  await expect(playing(page)).toContainText("Roughing out a root");
+  await expect(playing(page)).toContainText("Pounding dry clay");
 });
 
 test("a map pin plays in place by keyboard and stops on a second press, the recording first", async ({ page }) => {
