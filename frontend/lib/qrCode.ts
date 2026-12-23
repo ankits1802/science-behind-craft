@@ -45,7 +45,7 @@ function multiply(a: number, b: number): number {
   return product;
 }
 
-function errorWords(data: readonly number[], degree: number): number[] {
+export function errorWords(data: readonly number[], degree: number): number[] {
   const divisor = new Array<number>(degree).fill(0);
   divisor[degree - 1] = 1;
   for (let i = 0, root = 1; i < degree; i += 1, root = multiply(root, 2)) {
@@ -104,8 +104,12 @@ function checked(value: number, checkBits: number, generator: number): number {
   return (value << checkBits) | remainder;
 }
 
+export const formatBits = (mask: number): number => checked(mask, 10, 0x537) ^ 0x5412;
+
+export const versionBits = (version: number): number => checked(version, 12, 0x1f25);
+
 function drawFormat(grid: Grid, mask: number): void {
-  const bits = checked(mask, 10, 0x537) ^ 0x5412;
+  const bits = formatBits(mask);
   const bit = (i: number) => ((bits >>> i) & 1) === 1;
   const last = grid.size - 1;
   const near = [0, 1, 2, 3, 4, 5, 7, 8];
@@ -118,7 +122,7 @@ function drawFormat(grid: Grid, mask: number): void {
 
 function drawVersion(grid: Grid, version: number): void {
   if (version < 7) return;
-  const bits = checked(version, 12, 0x1f25);
+  const bits = versionBits(version);
   for (let i = 0; i < 18; i += 1) {
     const dark = ((bits >>> i) & 1) === 1;
     const along = grid.size - 11 + (i % 3);
