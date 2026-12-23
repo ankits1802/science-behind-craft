@@ -1,6 +1,6 @@
 # Agates of Cambay (Khambhat, Gujarat): state
 
-**Phase:** INTEGRATED (2026-12-23), waiting for its independent review. 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
+**Phase:** REVIEW 1 MENDED (2026-12-23), waiting for its second review. 392 facts published against 770 wanted, 64 works against 140, 36 waiting. Every shortfall is named in `research-gaps.md`. Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
 
 ## Held at start
 
@@ -55,6 +55,8 @@ Even by work, not by count: lane 2 has the most new drawings and the fewest sent
 - **Two accounts of the red (D2).** Fig. 13 sets lost water and joined oxygen side by side, each with its own source.
 - **Citations (D3).** The reviewer's six and the rest of the page swept: cited, marked "by our sum" or as our reading, or cut.
 - **Kin (D11).** Chanhu-daro is out; Bagh's block maker, who drills wood with a bow, is in. No other living craft that drills stone beads or fires agate was found in the published facts.
+- **Runs.** Page 0b4129141eb5f5a5: 51343069534, quick, with 1440 dark and Figs. 13, 15, 17, 50, 57, 60 and 62 pressed at 1440 and 360, light and dark, every table opened (throwaway branch, since deleted); hard gates pass. Page 02df99ae8896c009, before the last labels were moved: 51341669558, quick.
+- **Not seen in a render.** The Listen player saying that the voice is the device's own (D14): it opens only on a press.
 - **Left (D16).** The panorama in Fig. 33 stays a short strip: its four columns join as one picture.
 
 ## Integration, 2026-12-23
