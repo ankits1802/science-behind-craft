@@ -14,7 +14,7 @@ export function MarkedPhoto({ view }: { view: RealView }) {
   return (
     <div className="kv-real-marked">
       <figure className="kv-real-figure" data-testid="real-figure">
-        <div className="kv-real-stage" dir="ltr" style={{ "--real-ratio": ratio } as CSSProperties} data-testid="real-stage">
+        <div className="kv-real-stage" dir="ltr" style={{ "--real-ratio": ratio, "--real-above": view.note ? "24rem" : "21rem" } as CSSProperties} data-testid="real-stage">
           <RealWindow picture={picture} shown={view.window} sizes="(min-width: 1024px) 60vw, 100vw" priority />
           <svg className="kv-real-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {marks.map((mark, index) => {
