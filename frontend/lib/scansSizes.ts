@@ -156,6 +156,11 @@ export const SCAN_SIZES: Record<string, ScanSize> = {
 
 export type MeasuredSide = "tall" | "long" | "across";
 
+export function shortSize(size: ScanSize, side: MeasuredSide): string {
+  const about = size.basis === "MEASURED" ? "" : "about ";
+  return `${about}${size.cm} cm ${side}`;
+}
+
 export function sizeSentence(size: ScanSize | undefined, side: MeasuredSide): string {
   if (!size) return "Size not known";
   if (size.basis === "MEASURED") return `${size.cm} cm ${side}, measured`;

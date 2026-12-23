@@ -5,6 +5,7 @@ import { useRef, type RefObject } from "react";
 import { PhoneCode } from "@/components/scans/PhoneCode";
 import { useCameraSession } from "@/components/scans/useCameraSession";
 import { useHandoff } from "@/components/scans/useHandoff";
+import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button, buttonLook } from "@/components/ui/button";
 import { colourNote, posterUrl, usdzUrl, type SizedScan } from "@/lib/scans";
 import { sizeSentence } from "@/lib/scansSizes";
@@ -38,11 +39,11 @@ function Overlay(props: { scan: SizedScan; session: Session; root: RefObject<HTM
         {guidance(session)}
         {colourNote(scan) ? <span className="block">{colourNote(scan)}</span> : null}
       </p>
-      <div ref={keepTap}>
+      <ActionGroup ref={keepTap}>
         <Button variant="primary" onClick={session.close}>
           Close the camera
         </Button>
-      </div>
+      </ActionGroup>
     </div>
   );
 }
@@ -66,9 +67,11 @@ function CameraButton({ scan, ready }: { scan: SizedScan; ready: boolean }) {
   const session = { start, close, open, loading, placed, trouble };
   return (
     <>
-      <Button variant="primary" busy={!ready} busyLabel="Getting it ready" onClick={start}>
-        Put it on your table
-      </Button>
+      <ActionGroup fill>
+        <Button variant="primary" busy={!ready} busyLabel="Getting it ready" onClick={start}>
+          Put it on your table
+        </Button>
+      </ActionGroup>
       {trouble ? (
         <p role="alert" className="m-0 font-ui text-ui text-error">
           {trouble}
@@ -91,7 +94,13 @@ export function ScanHandoff({ scan }: { scan: SizedScan }) {
         <p className={NOTE}>The drawing to scale shows its size beside an everyday object.</p>
       ) : (
         <>
-          {camera === "quicklook" ? <QuickLook scan={scan} /> : <CameraButton scan={scan} ready={ready} />}
+          {camera === "quicklook" ? (
+            <ActionGroup fill>
+              <QuickLook scan={scan} />
+            </ActionGroup>
+          ) : (
+            <CameraButton scan={scan} ready={ready} />
+          )}
           <p className={NOTE}>{PRIVACY}</p>
         </>
       )}

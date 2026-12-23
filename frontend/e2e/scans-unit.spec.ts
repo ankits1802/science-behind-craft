@@ -161,6 +161,8 @@ test("the line-up holds every sized piece once, and the cards every piece once",
   const { standing, flat } = lineUp(SCANS);
   expect(standing.length + flat.length).toBe(SCANS.filter(isSized).length);
   expect(flat.length).toBe(7);
+  expect(standing.slice(0, 3).map((scan) => scan.finish)).not.toContain("plain");
+  expect(standing.at(-1)?.piece).toBe("bamboo-sentinel");
   expect(byCraft(SCANS).flatMap(([, scans]) => scans)).toHaveLength(SCANS.length);
 });
 

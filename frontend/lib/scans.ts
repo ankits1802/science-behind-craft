@@ -73,8 +73,12 @@ export function isUnnamed(scan: ScanPiece): boolean {
   return !scan.craft && !scan.source;
 }
 
+function paintedThenSmallest(a: SizedScan, b: SizedScan): number {
+  return Number(a.finish === "plain") - Number(b.finish === "plain") || a.size.cm - b.size.cm;
+}
+
 export function lineUp(scans: readonly Scan[]): { standing: SizedScan[]; flat: SizedScan[] } {
-  const sized = scans.filter(isSized).sort((a, b) => b.size.cm - a.size.cm);
+  const sized = scans.filter(isSized).sort(paintedThenSmallest);
   return {
     standing: sized.filter((scan) => scan.rests === "stands"),
     flat: sized.filter((scan) => scan.rests !== "stands")
