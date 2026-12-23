@@ -22,7 +22,7 @@ const SITE = "https://kalavigyan.vercel.app";
 const USAGE = "usage: node .claude/craft-memory/crafts/<Slug>/stitch.mjs [--fetch] [--with <Slug>]... [--strict] [--site <origin>]";
 
 const CHAPTER_FILE = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/;
-const SLOTS = ["masthead-picture", "masthead-lede", "data-credits"];
+const SLOTS = ["masthead-picture", "masthead-lede", "masthead-parts", "data-credits"];
 const GROUPS = ["Government records", "Courts and law", "Scholarship", "Museums and references", "Community and press", "Compound records"];
 const RECORDS = { COMPOUND_RECORD: "Compound records", GI_JOURNAL: "Government records", GOVERNMENT_REPORT: "Government records" };
 const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Scholarship", DATASET: "Scholarship", ENCYCLOPEDIA: "Museums and references" };
