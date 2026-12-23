@@ -1,0 +1,963 @@
+{
+  "schemaVersion": 1,
+  "pictures": {
+    "hookah-bowl-roses-cleveland": {
+      "files": [
+        "hookah-bowl-roses-cleveland-500.jpg",
+        "hookah-bowl-roses-cleveland-960.jpg",
+        "hookah-bowl-roses-cleveland-1600.jpg"
+      ],
+      "shows": "Hookah bowl with roses, bidri: black ground, silver roses with brass centres and stems, 2020.207",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.207",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "pandan-chevrons-cleveland": {
+      "files": [
+        "pandan-chevrons-cleveland-500.jpg",
+        "pandan-chevrons-cleveland-960.jpg",
+        "pandan-chevrons-cleveland-1600.jpg"
+      ],
+      "shows": "Pandan with chevrons, bidri, seen from the side: silver zigzags and black leaf bands, 2020.206",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.206",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "pandan-base-cleveland": {
+      "files": [
+        "pandan-base-cleveland-500.jpg",
+        "pandan-base-cleveland-960.jpg"
+      ],
+      "shows": "The pandan’s base without its lid, its unpolished inside brown, 2020.206.a",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.206.a",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "pandan-lid-cleveland": {
+      "files": [
+        "pandan-lid-cleveland-500.jpg",
+        "pandan-lid-cleveland-960.jpg"
+      ],
+      "shows": "The pandan’s lid from above: an eight-sided star of chevrons, 2020.206.b",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.206.b",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "basin-cleveland": {
+      "files": [
+        "basin-cleveland-500.jpg",
+        "basin-cleveland-960.jpg"
+      ],
+      "shows": "Wide-rimmed bidri basin inlaid with silver and brass, 2020.205",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2020.205",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "huqqa-base-poppies-lacma": {
+      "files": [
+        "huqqa-base-poppies-lacma-500.jpg",
+        "huqqa-base-poppies-lacma-960.jpg",
+        "huqqa-base-poppies-lacma-1600.jpg"
+      ],
+      "shows": "Flat-bottomed base for a water pipe with poppies in sheet silver and bands of wire, M.89.131.4",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Base_for_a_Water_Pipe_(huqqa)_LACMA_M.89.131.4.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "huqqa-base-vine-tray-lacma": {
+      "files": [
+        "huqqa-base-vine-tray-lacma-500.jpg",
+        "huqqa-base-vine-tray-lacma-960.jpg"
+      ],
+      "shows": "Water-pipe base on its own wide tray, vine leaves in sheet silver, M.2001.101",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Water-Pipe_Base_LACMA_M.2001.101.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "huqqa-base-black-on-silver-lacma": {
+      "files": [
+        "huqqa-base-black-on-silver-lacma-500.jpg",
+        "huqqa-base-black-on-silver-lacma-960.jpg"
+      ],
+      "shows": "Pointed water-pipe base with a black design left standing on a silver ground, M.81.181",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Water-Pipe_Base_LACMA_M.81.181.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "fish-plate-lucknow-lacma": {
+      "files": [
+        "fish-plate-lucknow-lacma-500.jpg",
+        "fish-plate-lucknow-lacma-960.jpg",
+        "fish-plate-lucknow-lacma-1600.jpg"
+      ],
+      "shows": "Plate with emblematic pairs of fish in raised silver, Lucknow, about 1880, M.2001.100",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Plate_with_Emblematic_Pairs_of_Fish_(mahi-ye_maratib)_LACMA_M.2001.100_(1_of_3).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "fish-plate-above-lucknow-lacma": {
+      "files": [
+        "fish-plate-above-lucknow-lacma-500.jpg",
+        "fish-plate-above-lucknow-lacma-960.jpg",
+        "fish-plate-above-lucknow-lacma-1600.jpg"
+      ],
+      "shows": "The fish plate from straight above, its relief and chased scales plain, M.2001.100",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Plate_with_Emblematic_Pairs_of_Fish_(mahi-ye_maratib)_LACMA_M.2001.100_(2_of_3).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "salver-worn-lacma": {
+      "files": [
+        "salver-worn-lacma-500.jpg",
+        "salver-worn-lacma-960.jpg",
+        "salver-worn-lacma-1600.jpg"
+      ],
+      "shows": "Bidri salver of about 1675 to 1700 with dark patches where silver is gone, M.89.19",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Salver_LACMA_M.89.19.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "salver-chevrons-lacma": {
+      "files": [
+        "salver-chevrons-lacma-500.jpg",
+        "salver-chevrons-lacma-960.jpg"
+      ],
+      "shows": "Bidri salver of about 1650 to 1700, two colours of metal in its chevrons, M.73.5.160",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Salver_LACMA_M.73.5.160.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "betel-box-above-lacma": {
+      "files": [
+        "betel-box-above-lacma-500.jpg",
+        "betel-box-above-lacma-960.jpg"
+      ],
+      "shows": "Round betel box of about 1800 seen from above, flowers in wire, M.81.278.4a-b",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Betel_Box_LACMA_M.81.278.4a-b.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "spittoon-lacma": {
+      "files": [
+        "spittoon-lacma-500.jpg",
+        "spittoon-lacma-960.jpg"
+      ],
+      "shows": "Double-bell spittoon of about 1850, M.81.278.3",
+      "author": "Los Angeles County Museum of Art",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Spittoon_(ugaldan)_LACMA_M.81.278.3_(1_of_2).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "pan-box-domed-met": {
+      "files": [
+        "pan-box-domed-met-500.jpg",
+        "pan-box-domed-met-960.jpg"
+      ],
+      "shows": "Domed bidri box for holding pan, brass vines and silver flowers, early to mid 17th century",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_Box_for_Holding_Pan_MET_DT3961.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "betel-box-louvre": {
+      "files": [
+        "betel-box-louvre-500.jpg",
+        "betel-box-louvre-960.jpg"
+      ],
+      "shows": "Betel box in silver and brass, 17th century; its record puts a question mark after Bidar, Louvre MAO 2254",
+      "author": "Faqscl",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Betel_box_(pandan)_-_Bo%C3%AEte_%C3%A0_b%C3%A9tel_-_Inde,_Deccan,_Bidar_(%3F)_-_17th_century_-_Louvre_-_MAO_2254_a_and_b.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "hookah-base-ribbed-louvre": {
+      "files": [
+        "hookah-base-ribbed-louvre-500.jpg",
+        "hookah-base-ribbed-louvre-960.jpg"
+      ],
+      "shows": "Ribbed round hookah base with silver flowers, Deccan, 1700 to 1750, Louvre MAO 719",
+      "author": "Marie-Lan Nguyen",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Hookah_base_-_Deccan_-_1700_-1750_-_Louvre_-_MAO_719.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "huqqa-base-brass-plants-honolulu": {
+      "files": [
+        "huqqa-base-brass-plants-honolulu-500.jpg",
+        "huqqa-base-brass-plants-honolulu-960.jpg"
+      ],
+      "shows": "Round water-pipe base, brass plants and silver blossoms, about 1650 to 1700, Honolulu Academy of Arts",
+      "author": "Haa900",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Base_of_water_pipe,_India,_Deccan_region,_Bidar,_c._1650-1700,_zinc_alloy,_copper_alloy_and_silver,_Honolulu_Academy_of_Arts.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "plate-eight-plants-honolulu": {
+      "files": [
+        "plate-eight-plants-honolulu-500.jpg",
+        "plate-eight-plants-honolulu-960.jpg"
+      ],
+      "shows": "Plate with eight flowering plants, 17th century, Honolulu Academy of Arts",
+      "author": "Hiart",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Plate_from_India,_Bidar,_17th_century,_zinc_alloy_with_silver_inlay,_HAA.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "tray-fish-boxes-mumbai": {
+      "files": [
+        "tray-fish-boxes-mumbai-500.jpg",
+        "tray-fish-boxes-mumbai-960.jpg",
+        "tray-fish-boxes-mumbai-1600.jpg"
+      ],
+      "shows": "Tray with fish-shaped and mango-shaped betel boxes, Bidar, about 1890 to 1920, Dr. Bhau Daji Lad Museum",
+      "author": "Sailko",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:India,_vassorio_e_scatole_per_betel_con_decorazione_ageminata_bidri,_da_bidar,_1890-1920_ca.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "flask-british-museum": {
+      "files": [
+        "flask-british-museum-500.jpg",
+        "flask-british-museum-960.jpg"
+      ],
+      "shows": "Long-necked bidri flask in good state, British Museum 1878,1230.759",
+      "author": "Marie-Lan Nguyen",
+      "licence": "CC BY 2.5",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Flask_BM_1878_12-30_759.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "hookah-base-lost-inlay-british-museum": {
+      "files": [
+        "hookah-base-lost-inlay-british-museum-500.jpg",
+        "hookah-base-lost-inlay-british-museum-960.jpg",
+        "hookah-base-lost-inlay-british-museum-1600.jpg"
+      ],
+      "shows": "Hookah base with brass inlay and empty grooves where inlay has gone, British Museum OA 1934,0514.7",
+      "author": "Marie-Lan Nguyen",
+      "licence": "CC BY 2.5",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Hookah_BM_OA_1934_5-14_7.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "covered-bowl-auckland": {
+      "files": [
+        "covered-bowl-auckland-500.jpg",
+        "covered-bowl-auckland-960.jpg"
+      ],
+      "shows": "Covered bidri bowl, dull black, AM 565528",
+      "author": "Auckland Museum",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-1).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "covered-bowl-underside-auckland": {
+      "files": [
+        "covered-bowl-underside-auckland-500.jpg",
+        "covered-bowl-underside-auckland-960.jpg"
+      ],
+      "shows": "The bowl’s underside: bare grey metal, a written number and INDIA, AM 565528",
+      "author": "Auckland Museum",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-4).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "covered-bowl-whole-auckland": {
+      "files": [
+        "covered-bowl-whole-auckland-500.jpg",
+        "covered-bowl-whole-auckland-960.jpg"
+      ],
+      "shows": "The covered bowl whole, AM 565528",
+      "author": "Auckland Museum",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_(AM_565528-2).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "bidriware-stamp-1967": {
+      "files": [
+        "bidriware-stamp-1967-500.jpg"
+      ],
+      "shows": "Indian stamp of 2 paise showing a long-necked vessel, lettered Bidriware",
+      "author": "Post of India",
+      "licence": "GODL-India",
+      "licenceUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+      "source": "https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_1967_-_Colnect_238968_-_1_-_Bidriware.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "hands-setting-wire-hyderabad": {
+      "files": [
+        "hands-setting-wire-hyderabad-500.jpg",
+        "hands-setting-wire-hyderabad-960.jpg",
+        "hands-setting-wire-hyderabad-1600.jpg"
+      ],
+      "shows": "Hands set silver wire with a chisel into a tile held in black wax, a coil of wire and a hammer in reach, Hyderabad",
+      "author": "TWAS",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_craft,_Hyderabad,_India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "engraving-disc-in-wax": {
+      "files": [
+        "engraving-disc-in-wax-500.jpg",
+        "engraving-disc-in-wax-960.jpg",
+        "engraving-disc-in-wax-1600.jpg"
+      ],
+      "shows": "A maker engraves a darkened disc set in wax",
+      "author": "Footlooseinme",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Making_Bidriware.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "maker-at-bench-bidar": {
+      "files": [
+        "maker-at-bench-bidar-500.jpg",
+        "maker-at-bench-bidar-896.jpg"
+      ],
+      "shows": "A maker at a bench with a clamp and a wooden block, Bidar",
+      "author": "Abhinaba Basu",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_craft,_craftmen_at_work.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "maker-with-hammer": {
+      "files": [
+        "maker-with-hammer-500.jpg",
+        "maker-with-hammer-960.jpg"
+      ],
+      "shows": "An older maker with a hammer and an engraved ewer",
+      "author": "Shivapriya Sulgante",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Craftsman.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidri-shops-bidar": {
+      "files": [
+        "bidri-shops-bidar-500.jpg",
+        "bidri-shops-bidar-960.jpg"
+      ],
+      "shows": "Shop fronts of Gawan Bidri Handi Crafts and Central Bidri Works, Bidar",
+      "author": "Abhinaba Basu",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidar_-_Bidri_(4279024589).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidri-stall-2021": {
+      "files": [
+        "bidri-stall-2021-500.jpg",
+        "bidri-stall-2021-960.jpg",
+        "bidri-stall-2021-1600.jpg"
+      ],
+      "shows": "A stall table of bidri boxes, bowls and leaf-shaped trays, 2021",
+      "author": "Sumita Roy Dutta",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidri_work_originated_in_the_town_of_Bidar_in_Karnataka_in_the_14th_century_DSCN1337.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vase-silver-net": {
+      "files": [
+        "vase-silver-net-500.jpg",
+        "vase-silver-net-960.jpg"
+      ],
+      "shows": "Long-necked bidri vase covered in a fine silver net",
+      "author": "Sankoswal",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidriware.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vases-on-shelf": {
+      "files": [
+        "vases-on-shelf-500.jpg",
+        "vases-on-shelf-960.jpg"
+      ],
+      "shows": "Five bidri vases in net patterns on a shelf",
+      "author": "Randhirreddy",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidriware_vases.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "wine-decanter": {
+      "files": [
+        "wine-decanter-500.jpg",
+        "wine-decanter-960.jpg"
+      ],
+      "shows": "Tall modern bidri ewer",
+      "author": "Randhirreddy",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidriware_wine_decanter.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-outside": {
+      "files": [
+        "bidar-fort-outside-500.jpg",
+        "bidar-fort-outside-960.jpg",
+        "bidar-fort-outside-1600.jpg"
+      ],
+      "shows": "Bidar fort from outside its walls",
+      "author": "Santosh3397",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidar_Fort_(outside_view).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-wall": {
+      "files": [
+        "bidar-fort-wall-500.jpg",
+        "bidar-fort-wall-960.jpg",
+        "bidar-fort-wall-1600.jpg"
+      ],
+      "shows": "Bidar fort: a battlemented wall, a domed gate and grass",
+      "author": "Y Sai Kumar",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BIDAR_FORT_(2).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-red-ground": {
+      "files": [
+        "bidar-fort-red-ground-500.jpg",
+        "bidar-fort-red-ground-960.jpg",
+        "bidar-fort-red-ground-1600.jpg"
+      ],
+      "shows": "A pit cut in red ground, red earth and rubble, and a long bastioned wall inside Bidar fort",
+      "author": "Vu2sga",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barood-Khana_(Gunpowder_Room)_inside_Bidar_Fort.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-battlements": {
+      "files": [
+        "bidar-fort-battlements-500.jpg",
+        "bidar-fort-battlements-960.jpg",
+        "bidar-fort-battlements-1600.jpg"
+      ],
+      "shows": "Steps and battlements of Bidar fort: brown blocks with pale mortar lines",
+      "author": "Tarunsamanta",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidar_fort_150.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-window": {
+      "files": [
+        "bidar-fort-window-500.jpg",
+        "bidar-fort-window-960.jpg"
+      ],
+      "shows": "An arched window in Bidar fort, small dark stones and plaster falling off",
+      "author": "Satheesh N",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:View_to_new_construction_from_old_window-Bidar_fort.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bidar-fort-ditch": {
+      "files": [
+        "bidar-fort-ditch-500.jpg",
+        "bidar-fort-ditch-960.jpg"
+      ],
+      "shows": "The long wall and ditch of Bidar fort",
+      "author": "Tarunsamanta",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bidar_fort_160.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "madrasa-minaret-tiles": {
+      "files": [
+        "madrasa-minaret-tiles-500.jpg",
+        "madrasa-minaret-tiles-960.jpg",
+        "madrasa-minaret-tiles-1600.jpg"
+      ],
+      "shows": "The minaret of Mahmud Gawan’s madrasa at Bidar with its zigzag tiles",
+      "author": "Sngmsh8666",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Madarsa_Mahmud_Gawan-Bidar-Karnataka-PhotoFour.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "madrasa-wall-minaret": {
+      "files": [
+        "madrasa-wall-minaret-500.jpg",
+        "madrasa-wall-minaret-960.jpg",
+        "madrasa-wall-minaret-1600.jpg"
+      ],
+      "shows": "Wall and minaret of Mahmud Gawan’s madrasa, Bidar",
+      "author": "Sharvarism",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colourful_wall_and_minaret_of_Mahmud_Gawan_Madrasa.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "madrasa-deen-dayal-cleveland": {
+      "files": [
+        "madrasa-deen-dayal-cleveland-500.jpg",
+        "madrasa-deen-dayal-cleveland-960.jpg",
+        "madrasa-deen-dayal-cleveland-1600.jpg"
+      ],
+      "shows": "Mahmud Gawan’s madrasa, Bidar, photographed by Raja Deen Dayal about 1890, 2024.81",
+      "author": "Cleveland Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2024.81",
+      "via": "Cleveland Museum of Art Open Access",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "tsuba-shakudo-fitzwilliam": {
+      "files": [
+        "tsuba-shakudo-fitzwilliam-500.jpg"
+      ],
+      "shows": "Black sword guard of shakudo with gold inlay, 1751 to 1764, Fitzwilliam Museum",
+      "author": "SpeakingArch",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tsuba_with_serpent_winding_through_tree_holes,_1751%E2%80%931764_CE,_Fitzwilliam_Museum,_Cambridge_Shakud%C5%8D_(gold-copper_alloy),_with_gold_inlay.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "betel-box-marwar": {
+      "files": [
+        "betel-box-marwar-500.jpg",
+        "betel-box-marwar-960.jpg"
+      ],
+      "shows": "Gold-patterned dark betel box from Marwar, 19th century",
+      "author": "Wolfgang Sauber",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MFM_-_Betelb%C3%BCchse.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vase-one-line-vam": {
+      "files": [
+        "vase-one-line-vam-500.jpg",
+        "vase-one-line-vam-576.jpg"
+      ],
+      "shows": "Black bidri vase with one jagged silver line, 2022, IS.8-2023",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O1743503/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vase-trickling-lines-vam": {
+      "files": [
+        "vase-trickling-lines-vam-500.jpg",
+        "vase-trickling-lines-vam-768.jpg"
+      ],
+      "shows": "Black bidri vase with broken silver lines running down, 2022, IS.9-2023",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O1743504/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vase-dots-vam": {
+      "files": [
+        "vase-dots-vam-500.jpg",
+        "vase-dots-vam-576.jpg"
+      ],
+      "shows": "Black bidri vase with a drift of small silver dots, 2022, IS.10-2023",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O1743505/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "huqqa-base-1852-vam": {
+      "files": [
+        "huqqa-base-1852-vam-500.jpg",
+        "huqqa-base-1852-vam-563.jpg"
+      ],
+      "shows": "Bell-shaped bidri huqqa base with poppies, Bidar, about 1850, 136-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O16017/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "vessel-lid-1851-vam": {
+      "files": [
+        "vessel-lid-1851-vam-500.jpg",
+        "vessel-lid-1851-vam-607.jpg"
+      ],
+      "shows": "Bidri vessel with a lid, probably Bidar, about 1850, 151&A-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O77425/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "engraver-kipling-1870-vam": {
+      "files": [
+        "engraver-kipling-1870-vam-500.jpg",
+        "engraver-kipling-1870-vam-589.jpg"
+      ],
+      "shows": "A Bidri engraver at Lucknow, pen and wash by John Lockwood Kipling, 1870, 0929:55/(IS)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O69191/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "cropped to the subject; resized"
+    },
+    "bowl-early-17th-century-vam": {
+      "files": [
+        "bowl-early-17th-century-vam-500.jpg",
+        "bowl-early-17th-century-vam-768.jpg"
+      ],
+      "shows": "Bidri bowl of the early 17th century, brass and silver flowers, IS.10-1973",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O16058/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "huqqa-base-leaf-net-vam": {
+      "files": [
+        "huqqa-base-leaf-net-vam-500.jpg",
+        "huqqa-base-leaf-net-vam-768.jpg"
+      ],
+      "shows": "Bell-shaped huqqa base covered in a net of leaves, Purnea, about 1850, 135-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O84940/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "bottle-lucknow-1886-vam": {
+      "files": [
+        "bottle-lucknow-1886-vam-500.jpg",
+        "bottle-lucknow-1886-vam-768.jpg"
+      ],
+      "shows": "Tall bidri bottle with sheet flowers in a net, Lucknow, about 1885, IS.120&A-1886",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O129757/",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "resized"
+    },
+    "fort-gate-rolla": {
+      "files": [
+        "fort-gate-rolla-539.jpg"
+      ],
+      "shows": "Inside Bidar fort, from the paper’s Fig. 1",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "fort-core-clay-rolla": {
+      "files": [
+        "fort-core-clay-rolla-438.jpg"
+      ],
+      "shows": "The core premises of Bidar fort, where the paper’s Fig. 1 says clay is quarried",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "piece-before-bath-rolla": {
+      "files": [
+        "piece-before-bath-rolla-310.jpg"
+      ],
+      "shows": "A bidri piece bright and pale before its bath, the paper’s Fig. 2a",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "piece-after-bath-rolla": {
+      "files": [
+        "piece-after-bath-rolla-316.jpg"
+      ],
+      "shows": "The same piece black after its bath, its silver flower bright, the paper’s Fig. 2b",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "water-on-clay-rolla": {
+      "files": [
+        "water-on-clay-rolla-239.jpg"
+      ],
+      "shows": "Water poured on fort clay and sal ammoniac, the paper’s Fig. 3a",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "slurry-boiling-rolla": {
+      "files": [
+        "slurry-boiling-rolla-314.jpg"
+      ],
+      "shows": "The slurry steaming in its vessel, the paper’s Fig. 3b",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "piece-in-slurry-rolla": {
+      "files": [
+        "piece-in-slurry-rolla-302.jpg"
+      ],
+      "shows": "A piece rolled in the slurry, the paper’s Fig. 3c",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "test-disc-silver-wave-rolla": {
+      "files": [
+        "test-disc-silver-wave-rolla-466.jpg"
+      ],
+      "shows": "A black bidri test disc with one wave of silver, the paper’s Fig. 4",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": null
+    },
+    "skin-micrograph-rolla": {
+      "files": [
+        "skin-micrograph-rolla-482.jpg"
+      ],
+      "shows": "Electron micrograph of a bidri surface, scale bar 100 micrometres, the paper’s Fig. 5a",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": "one view cut from the figure"
+    },
+    "fort-clay-micrograph-rolla": {
+      "files": [
+        "fort-clay-micrograph-rolla-684.jpg"
+      ],
+      "shows": "Electron micrograph of unused fort clay, scale bar 20 micrometres, the paper’s Fig. 7",
+      "author": "Krishna Priya Rolla, Abhijeet Shelke, Bhaskar Sathe and others, 2023, International Journal of Conservation Science 14(3)",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://ijcs.ro/public/IJCS-23-95_Rolla.pdf",
+      "via": null,
+      "retrieved": "2026-12-23",
+      "changes": null
+    },
+    "bidri-huqqa-base-met": {
+      "files": [
+        "bidri-huqqa-base-met-500.jpg",
+        "bidri-huqqa-base-met-960.jpg"
+      ],
+      "shows": "Base for a water pipe (huqqa) with poetry and flowers: zinc alloy, cast, engraved and inlaid with silver and brass (bidri ware), India, early 18th century, Metropolitan Museum of Art 2003.271",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://www.metmuseum.org/art/collection/search/454601",
+      "via": "The Met Open Access",
+      "retrieved": "2026-12-09",
+      "changes": "resized"
+    },
+    "workshop-decorative-pot-vase": {
+      "files": [
+        "workshop-decorative-pot-vase-500.jpg",
+        "workshop-decorative-pot-vase-960.jpg"
+      ],
+      "shows": "A black pot with a band of silver flowers, leaves and zigzag borders around its shoulder, 17 September 2026",
+      "author": "the Centre, IIT Kharagpur, 2026; piece by a Nizamabad potter",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1EdvNd3FgJS94gwli9eheVcp0I0HIsR9C/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-10",
+      "changes": "cropped from the full-size original to the pot; resized"
+    },
+    "nizamabad-black-clay-pottery-commons": {
+      "files": [
+        "nizamabad-black-clay-pottery-commons-500.jpg",
+        "nizamabad-black-clay-pottery-commons-960.jpg"
+      ],
+      "shows": "Black lidded pots and jars with silver patterns, set among plants; the Commons file describes them as Nizamabad black clay pottery, 2020",
+      "author": "Aishik Rehman",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Nizamabad_black_clay_pottery.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-09",
+      "changes": "converted from PNG to JPEG; resized"
+    }
+  }
+}
