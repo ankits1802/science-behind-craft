@@ -14,17 +14,23 @@ export type ShelfKit = {
   onMotion: (changed: () => void) => void;
 };
 
-export type ArPiece = { url: string; finish: string; heightM: number };
+export type ArPiece = { url: string; finish: string; sizeM: number; rests: "stands" | "lies" | "hangs" };
 
 export type ArSession = { end: () => void };
+
+export type ArPlacing = ArPiece & {
+  overlay: HTMLElement;
+  onReady: () => void;
+  onPlaced: () => void;
+  onFailed: () => void;
+  onEnd: () => void;
+};
 
 declare global {
   interface Window {
     KVScan?: { shelf: (figure: HTMLElement, kit: ShelfKit) => { dispose: () => void } | undefined };
     KVScanAR?: {
-      place: (
-        piece: ArPiece & { overlay: HTMLElement; onPlaced: () => void; onEnd: () => void }
-      ) => Promise<ArSession>;
+      place: (piece: ArPlacing) => Promise<ArSession>;
       meshes: (piece: ArPiece) => Promise<UsdMesh[]>;
     };
   }

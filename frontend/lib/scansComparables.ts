@@ -53,11 +53,6 @@ export const COMPARABLE = {
     size: "12 × 12 × 1 in",
     url: "https://www.indiamart.com/proddetail/round-12-inch-traditional-kutch-handicraft-mud-mirror-art-lippan-kam-traditional-sku-0257-2851780318173.html"
   },
-  assamStool: {
-    what: "Handmade bamboo stool of Assam design, Amazon listing title",
-    size: "18 × 11 in",
-    url: "https://www.amazon.in/AURALEAF-Handmade-Traditional-Natural-Handicraft/dp/B0H7TBPQ5S"
-  },
   bambooLamp: {
     what: "Bamboo and cane table lamp, India Handmade",
     size: "55.9 cm high",
@@ -70,20 +65,20 @@ export const COMPARABLE = {
   },
   pearSpoon: vam("O472720", "spoon-unknown", "Carved pear wood spoon", "31.2 cm long"),
   servingSpoon: {
-    what: "Udayagiri wooden serving spoon, iTokri",
+    what: "Wooden serving spoon, iTokri",
     size: "38 cm long",
     url: "https://itokri.com/products/557316-46-handmade-udayagiri-wooden-serving-cooking-spoon"
   },
   dollStanding: vam(
     "O129627",
     "model-figure-unknown",
-    "Clay woman playing cymbals, possibly Krishnagar, 19th century",
+    "Clay figure of a woman with cymbals, 19th century",
     "15.8 cm high"
   ),
   dollBreadSeller: vam(
     "O129643",
     "model-figure-unknown",
-    "Clay bread seller, possibly Krishnagar, 19th century",
+    "Clay figure of a bread seller, 19th century",
     "17 cm high"
   ),
   dollSet: {
@@ -94,7 +89,7 @@ export const COMPARABLE = {
   dollSmall: vam(
     "O129629",
     "model-figure-unknown",
-    "Clay man in a red turban, possibly Krishnagar, 19th century",
+    "Clay figure of a man in a turban, 19th century",
     "13.2 cm high"
   ),
   kothokoliHorses: {

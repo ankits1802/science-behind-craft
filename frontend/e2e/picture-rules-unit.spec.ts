@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 
-import nextConfig, { APPROVED_MONOGRAPHS, CONTENT_SECURITY_POLICY, MEDIA_BUCKET_ORIGIN, SCAN_ROUTES, WEB_PICTURE_SOURCE } from "../next.config";
+import nextConfig, { APPROVED_MONOGRAPHS, CONTENT_SECURITY_POLICY, MEDIA_BUCKET_ORIGIN, SCAN_ROUTES, USDZ_FILES, WEB_PICTURE_SOURCE } from "../next.config";
 
 const COMPONENTS = join(__dirname, "..", "components");
 
@@ -32,7 +32,7 @@ test("every page lets pictures load from https sites, so a move to the ask page 
   expect(CONTENT_SECURITY_POLICY).not.toMatch(/img-src[^;]*(\*|http:)/);
   for (const path of ["/", "/ask", "/settings", "/crafts/Kutch-Ajrakh", "/map", "/monographs/kutch-ajrakh/index.html"]) expect(await policyFor(path), path).toBe(CONTENT_SECURITY_POLICY);
   const rules = await nextConfig.headers!();
-  expect(rules.map((rule) => rule.source)).toEqual(["/:path*", SCAN_ROUTES, APPROVED_MONOGRAPHS]);
+  expect(rules.map((rule) => rule.source)).toEqual(["/:path*", SCAN_ROUTES, USDZ_FILES, APPROVED_MONOGRAPHS]);
 });
 
 function pictureTags(text: string): string[] {

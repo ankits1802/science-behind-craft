@@ -5,12 +5,12 @@ import { useEffect, useRef } from "react";
 import { motionAllowedNow, useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button } from "@/components/ui/button";
-import { modelUrl, posterUrl } from "@/lib/scans";
+import { colourNote, modelUrl, posterUrl } from "@/lib/scans";
 import type { ScanPiece } from "@/lib/scansPieces";
 import { loadScanKit, type ShelfKit } from "@/lib/scansKit";
 
 const STAGE =
-  "relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-plate bg-rule [&_canvas]:invisible [&_canvas]:absolute [&_canvas]:inset-0 [&_canvas]:size-full data-[live]:[&_canvas]:visible data-[live]:[&_img]:invisible";
+  "relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-plate bg-sunk [&_canvas]:invisible [&_canvas]:absolute [&_canvas]:inset-0 [&_canvas]:size-full data-[live]:[&_canvas]:visible data-[live]:[&_img]:invisible";
 
 function useShelf(piece: ScanPiece) {
   const figure = useRef<HTMLElement>(null);
@@ -83,6 +83,7 @@ export function ScanViewer({ piece }: { piece: ScanPiece }) {
           </Button>
         </ActionGroup>
       </div>
+      {colourNote(piece) ? <p className="m-0 font-ui text-ui text-ink-2">{colourNote(piece)}</p> : null}
       <figcaption data-credit className="font-ui text-caption text-ink-3">
         {piece.source && piece.licence ? <Credit piece={piece} /> : piece.credit}
       </figcaption>

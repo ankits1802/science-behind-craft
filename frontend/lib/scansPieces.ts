@@ -7,6 +7,9 @@ export type ScanPiece = {
   finish: "texture" | "plain";
   alt: string;
   credit: string;
+  rests: "stands" | "lies" | "hangs";
+  side: "tall" | "long" | "across";
+  note?: string;
   craft?: { slug: string; name: string };
   licence?: string;
   source?: string;

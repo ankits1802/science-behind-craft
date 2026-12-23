@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { ScanLineUp } from "@/components/scans/ScanLineUp";
 import { ScanShelf } from "@/components/scans/ScanShelf";
 import { SCANS } from "@/lib/scans";
 
@@ -13,17 +14,15 @@ export const metadata: Metadata = {
 export default function ScansPage() {
   return (
     <div className="grid min-w-0 gap-8 pb-section">
-      <header className="grid gap-3 pt-6">
+      <header className="grid gap-2 pt-4">
         <p className="kicker">{SCANS.length} pieces in 3D</p>
-        <h1 className="m-0 font-headline text-h1 text-ink-1">Hold it in your room</h1>
-        <p className="m-0 max-w-measure font-reading text-lede text-ink-2">
-          Pick a piece and put it on your own table through your phone’s camera. On any screen, turn it in 3D.
-        </p>
-        <p className="m-0 max-w-measure font-ui text-ui text-ink-3">
-          All are drawn to one scale, beside a bank card. A scan keeps a piece’s proportions, not its size, so
-          each says where its figure comes from.
+        <h1 className="m-0 font-headline text-h2 text-ink-1">Hold it in your room</h1>
+        <p className="m-0 max-w-measure font-ui text-ui text-ink-2">
+          Pick a piece and put it on your table through your phone’s camera, or turn it in 3D. Sizes are our
+          estimates, drawn to one scale.
         </p>
       </header>
+      <ScanLineUp />
       <ScanShelf />
     </div>
   );

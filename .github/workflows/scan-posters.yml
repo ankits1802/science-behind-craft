@@ -6,6 +6,9 @@ on:
       - ".claude/craft-memory/scans.json"
       - ".claude/craft-memory/tools/scan-poster*"
       - "frontend/public/monographs/kit/scan.js"
+      - "frontend/public/monographs/kit/scan-ar.js"
+      - "frontend/lib/scans*"
+      - "frontend/e2e/usdz/**"
       - ".github/workflows/scan-posters.yml"
   workflow_dispatch:
     inputs:
@@ -57,6 +60,21 @@ jobs:
           all=()
           if [ "$ALL" = "true" ] || [ "$EVENT" = "pull_request" ]; then all=(--all); fi
           node .claude/craft-memory/tools/scan-posters.mjs --out "$RUNNER_TEMP/posters" "${all[@]}"
+
+      - name: Write each sized scan's USDZ for Quick Look
+        working-directory: frontend
+        env:
+          USDZ_OUT: ${{ runner.temp }}/usdz
+        run: npx playwright test -c playwright.usdz.config.ts
+
+      - name: Keep the USDZ files
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scan-usdz
+          path: ${{ runner.temp }}/usdz
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Keep the posters
         if: always()

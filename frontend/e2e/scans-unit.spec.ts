@@ -4,15 +4,32 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 
+import { troubleOf } from "@/components/scans/useCameraSession";
 import { cameraOf } from "@/components/scans/useHandoff";
 import { opensAsDocument } from "@/lib/builtMonographs";
 import { isReadingRoute } from "@/lib/readingRoutes";
-import { A4_SHEET, BANK_CARD, SCANS, everydayObject, neighbours } from "@/lib/scans";
+import {
+  A4_SHEET,
+  BANK_CARD,
+  SCANS,
+  byCraft,
+  colourNote,
+  everydayObject,
+  isSized,
+  isUnnamed,
+  lineUp,
+  neighbours,
+  poseNote,
+  scanByPiece,
+  usdzUrl
+} from "@/lib/scans";
 import { SCAN_PIECES } from "@/lib/scansPieces";
 import { SCAN_SIZES, sizeSentence } from "@/lib/scansSizes";
-import { crc32, writeUsdz, type UsdMesh } from "@/lib/scansUsdz";
+import { leavingAddress } from "@/lib/scansLeaving";
+import { crc32, usdaText, writeUsdz, type UsdMesh } from "@/lib/scansUsdz";
 
 import nextConfig, { CONTENT_SECURITY_POLICY } from "../next.config";
+import { extentsOf } from "./usdzExtents";
 
 type Listed = {
   piece: string;
@@ -34,14 +51,25 @@ const LISTED: Listed[] = JSON.parse(
 const SHUT = [
   "/",
   "/ask",
-  "/crafts/Kutch-Ajrakh",
+  "/scans",
+  "/scans/open/sf-longpi-teapot.glb",
   "/scansx",
+  "/crafts/Kutch-Ajrakh",
   "/crafts/scans",
   "/monographs/kit/scan.js",
   "/api/scans",
   "/map"
 ];
-const OPEN = ["/scans", "/scans/blossom-bowl", "/scans/open/sf-longpi-teapot.glb"];
+const OPEN = ["/scans/blossom-bowl", "/scans/bankura-horse"];
+const PLACES = /udayagiri|assam|krishnagar|bankura|jaipur|nizamabad|kutch|ghurni/i;
+
+function catalogueName(slug: string): string | undefined {
+  return ["craft_wikidata.json", "portal_craft_register.json"]
+    .flatMap(
+      (file) => JSON.parse(readFileSync(join(ROOT, "..", "backend", "app", "data", file), "utf8")).crafts
+    )
+    .find((craft: { slug: string }) => craft.slug === slug)?.name;
+}
 
 async function headerFor(path: string, key: string): Promise<string | undefined> {
   const rules = await nextConfig.headers!();
@@ -54,9 +82,11 @@ async function headerFor(path: string, key: string): Promise<string | undefined>
 const features = (policy: string) =>
   new Map(policy.split(", ").map((entry) => entry.split("=") as [string, string]));
 
-test("every listed scan has one page entry and one size, and no other piece is shown", () => {
+test("every listed scan has one page entry, only listed scans have sizes", () => {
   expect(SCAN_PIECES.map((piece) => piece.piece)).toEqual(LISTED.map((listed) => listed.piece));
-  expect(Object.keys(SCAN_SIZES).sort()).toEqual(LISTED.map((listed) => listed.piece).sort());
+  const unsized = SCANS.filter((scan) => !isSized(scan)).map((scan) => scan.piece);
+  expect(unsized).toEqual(["bamboo-frame-on-table"]);
+  expect(Object.keys(SCAN_SIZES).filter((piece) => !scanByPiece(piece))).toEqual([]);
   for (const [at, listed] of LISTED.entries()) {
     const piece = SCAN_PIECES[at];
     expect(piece, listed.piece).toMatchObject({
@@ -79,22 +109,70 @@ test("a craft is named only on the workshop's word, never where the list asks fo
   }
 });
 
-test("every estimate carries its range, its comparables with addresses and its reasoning", () => {
+test("every estimate carries its comparables with addresses and its reasoning", () => {
   for (const [piece, size] of Object.entries(SCAN_SIZES)) {
     if (size.basis === "MEASURED") continue;
-    expect(size.rangeCm[0], piece).toBeLessThanOrEqual(size.heightCm);
-    expect(size.rangeCm[1], piece).toBeGreaterThanOrEqual(size.heightCm);
-    expect(Math.abs(size.heightCm - (size.rangeCm[0] + size.rangeCm[1]) / 2), piece).toBeLessThanOrEqual(0.5);
     expect(size.comparables.length, piece).toBeGreaterThan(0);
     for (const comparable of size.comparables) expect(comparable.url, piece).toMatch(/^https:\/\//);
     expect(size.reasoning, piece).not.toBe("");
   }
 });
 
-test("an estimate says it is one, and a measured size says it was measured", () => {
+test("a range is given only where the sources give two figures, and the size is its middle", () => {
+  for (const [piece, size] of Object.entries(SCAN_SIZES)) {
+    const figures = size.comparables.length > 1 || size.comparables[0].size.includes(" and ");
+    expect(size.rangeCm !== null, piece).toBe(figures);
+    if (!size.rangeCm) continue;
+    expect(size.rangeCm[0], piece).toBeLessThan(size.rangeCm[1]);
+    expect(Math.abs(size.cm - (size.rangeCm[0] + size.rangeCm[1]) / 2), piece).toBeLessThanOrEqual(0.5);
+  }
+});
+
+const said = (piece: string) => {
+  const scan = scanByPiece(piece)!;
+  return sizeSentence(scan.size, scan.side);
+};
+
+test("each pose takes its own word, and a size says whether it is estimated, measured or unknown", () => {
+  expect(said("black-elephant")).toBe("About 18 cm tall (15 to 20), our estimate");
+  expect(said("blossom-bowl")).toBe("About 20 cm long (15 to 25), our estimate");
+  expect(said("blue-floral-tile")).toBe("About 13 cm across (10 to 15), our estimate");
+  expect(said("sunset-shores")).toBe("About 30 cm across, our estimate");
+  expect(said("bamboo-frame-on-table")).toBe("Size not known");
   const size = SCAN_SIZES["black-elephant"];
-  expect(sizeSentence(size)).toBe("About 18 cm tall, our estimate");
-  expect(sizeSentence({ ...size, basis: "MEASURED", heightCm: 16 })).toBe("16 cm tall, measured");
+  expect(sizeSentence({ ...size, basis: "MEASURED", cm: 16 }, "long")).toBe("16 cm long, measured");
+  expect(poseNote(scanByPiece("sunset-shores")!)).toContain("Made to hang");
+  expect(poseNote(scanByPiece("black-elephant")!)).toBeNull();
+});
+
+test("an unnamed piece borrows no craft or place, and a plain scan says its colour is not the piece’s", () => {
+  for (const scan of SCANS.filter(isUnnamed))
+    for (const comparable of scan.size?.comparables ?? [])
+      expect(comparable.what, scan.piece).not.toMatch(PLACES);
+  for (const scan of SCANS) expect(colourNote(scan) !== null, scan.piece).toBe(scan.finish === "plain");
+});
+
+test("a craft’s name is the catalogue’s own", () => {
+  for (const scan of SCANS)
+    if (scan.craft) expect(scan.craft.name, scan.piece).toBe(catalogueName(scan.craft.slug));
+});
+
+test("the line-up holds every sized piece once, and the cards every piece once", () => {
+  const { standing, flat } = lineUp(SCANS);
+  expect(standing.length + flat.length).toBe(SCANS.filter(isSized).length);
+  expect(flat.length).toBe(7);
+  expect(byCraft(SCANS).flatMap(([, scans]) => scans)).toHaveLength(SCANS.length);
+});
+
+test("each USDZ on disk stands or lies at its recorded size", () => {
+  for (const scan of SCANS) {
+    const file = join(ROOT, "public", usdzUrl(scan));
+    expect(existsSync(file), scan.piece).toBe(isSized(scan));
+    if (!isSized(scan)) continue;
+    const [width, height, depth] = extentsOf(readFileSync(file));
+    expect(scan.rests === "stands" ? height : depth, scan.piece).toBeCloseTo(scan.size.cm / 100, 3);
+    if (scan.rests !== "stands") expect(height, scan.piece).toBeLessThan(Math.min(width, depth));
+  }
 });
 
 test("no screen of the feature claims a size it did not measure", () => {
@@ -115,7 +193,7 @@ test("no screen of the feature claims a size it did not measure", () => {
     expect(readFileSync(file, "utf8"), file).not.toMatch(/\b(real|actual|true|life)[- ]size/i);
 });
 
-test("the scan pages alone may open the camera, and every other policy stays as it was", async () => {
+test("a scan page alone may track its surroundings, and no page may open the camera itself", async () => {
   const shut = features((await headerFor("/", "Permissions-Policy"))!);
   for (const path of SHUT) {
     const policy = features((await headerFor(path, "Permissions-Policy"))!);
@@ -123,16 +201,35 @@ test("the scan pages alone may open the camera, and every other policy stays as 
   }
   for (const path of OPEN) {
     const policy = features((await headerFor(path, "Permissions-Policy"))!);
-    expect([policy.get("camera"), policy.get("xr-spatial-tracking")], path).toEqual(["(self)", "(self)"]);
-    const changed = [...policy]
-      .filter(([feature, allowed]) => shut.get(feature) !== allowed)
-      .map(([feature]) => feature);
-    expect(changed, path).toEqual(["camera", "xr-spatial-tracking"]);
+    const changed = [...policy].filter(([feature, allowed]) => shut.get(feature) !== allowed);
+    expect(changed, path).toEqual([["xr-spatial-tracking", "(self)"]]);
     expect(await headerFor(path, "Content-Security-Policy"), path).toBe(CONTENT_SECURITY_POLICY);
   }
+  expect(await headerFor("/scans/open/sf-longpi-teapot.usdz", "Content-Type")).toBe("model/vnd.usdz+zip");
 });
 
-test("a link into the scans loads a document with its camera policy, and anyone may read it", () => {
+const clicked = (anchor: Record<string, unknown> | null, held = false) => {
+  const target = { closest: () => anchor && { rel: "", target: "", hasAttribute: () => false, ...anchor } };
+  const click = { button: 0, metaKey: held, ctrlKey: false, shiftKey: false, altKey: false, target };
+  const here = { origin: "https://site.test", pathname: "/scans/blossom-bowl" };
+  return leavingAddress(click as unknown as MouseEvent, here);
+};
+
+test("a link that leaves a scan page loads a document, and other clicks are left alone", () => {
+  expect(clicked({ href: "https://site.test/map" })).toBe("https://site.test/map");
+  expect(clicked({ href: "https://site.test/map" }, true)).toBeNull();
+  expect(clicked({ href: "https://site.test/scans/blossom-bowl#top" })).toBeNull();
+  expect(clicked({ href: "https://elsewhere.test/" })).toBeNull();
+  expect(clicked({ href: "https://site.test/a.usdz", rel: "ar" })).toBeNull();
+  expect(clicked(null)).toBeNull();
+});
+
+test("only a refusal blames the camera", () => {
+  expect(troubleOf(new DOMException("no", "NotAllowedError"))).toContain("Allow the camera");
+  expect(troubleOf(new DOMException("no", "NotSupportedError"))).not.toContain("Allow");
+});
+
+test("a link into the scans loads a document with its own policy, and anyone may read it", () => {
   for (const href of ["/scans", "/scans/blossom-bowl", "/scans/"])
     expect(opensAsDocument(href, ""), href).toBe(true);
   for (const href of ["/scansx", "/ask", "//scans", "https://example.org/scans"])
@@ -183,4 +280,20 @@ test("the USDZ is a stored zip with aligned files, in metres, with the mesh and 
   const text = new TextDecoder().decode(zip);
   expect(text).toContain("metersPerUnit = 1");
   expect(text).toContain("point3f[] points = [(0,0,0),(0.1,0,0),(0,0.2,0)]");
+});
+
+test("a USDZ texture repeats, and an unlit scan glows with its own colours", () => {
+  const mesh: UsdMesh = {
+    positions: [0, 0, 0],
+    normals: null,
+    uvs: [0, 0],
+    indices: [0, 0, 0],
+    color: [1, 1, 1],
+    image: new Uint8Array([1]),
+    unlit: true
+  };
+  const text = usdaText([mesh]);
+  expect(text).toContain('token inputs:wrapS = "repeat"');
+  expect(text).toContain("inputs:emissiveColor.connect");
+  expect(text).toContain("inputs:diffuseColor = (0,0,0)");
 });

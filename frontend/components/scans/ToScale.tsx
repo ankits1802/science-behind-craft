@@ -1,13 +1,14 @@
 import { PieceCrop } from "@/components/scans/PieceCrop";
-import { everydayObject, widthCm, type Scan } from "@/lib/scans";
+import { everydayObject, widthCm, type SizedScan } from "@/lib/scans";
 import { sizeSentence } from "@/lib/scansSizes";
 
 const GAP_CM = 4;
 const LEAST_FRAME_CM = 40;
 const MOST_PX_PER_CM = 14;
 
-export function ToScale({ scan }: { scan: Scan }) {
-  const object = everydayObject(scan.size.heightCm);
+export function ToScale({ scan }: { scan: SizedScan }) {
+  const object = everydayObject(scan.size.cm);
+  const view = scan.rests === "stands" ? "To scale." : "Seen from above, lying flat, to scale.";
   const pieceWidth = widthCm(scan);
   const frame = Math.max(LEAST_FRAME_CM, pieceWidth + object.widthCm + GAP_CM);
   const share = (cm: number) => `${(cm / frame) * 100}%`;
@@ -15,8 +16,8 @@ export function ToScale({ scan }: { scan: Scan }) {
     <figure className="m-0 grid gap-2" data-testid="to-scale">
       <div
         role="img"
-        aria-label={`${scan.name}. ${sizeSentence(scan.size)}. Beside this: ${object.name}`}
-        className="rounded-plate bg-rule p-4"
+        aria-label={`${scan.name}. ${sizeSentence(scan.size, scan.side)}. Beside this: ${object.name}`}
+        className="rounded-plate bg-sunk p-4"
       >
         <div
           className="mx-auto flex items-end justify-center border-b border-ink-3"
@@ -33,7 +34,9 @@ export function ToScale({ scan }: { scan: Scan }) {
           </div>
         </div>
       </div>
-      <figcaption className="font-ui text-caption text-ink-3">To scale. {object.name}.</figcaption>
+      <figcaption className="font-ui text-caption text-ink-3">
+        {view} {object.name}.
+      </figcaption>
     </figure>
   );
 }

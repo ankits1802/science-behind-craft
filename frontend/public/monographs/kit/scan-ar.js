@@ -3,17 +3,35 @@
 
   var TEXTURE_SIDE = 2048;
 
-  function sized(piece) {
+  var held = {};
+
+  function posed(piece) {
     var T = window.THREE;
     return window.KVScan.load(piece.url, piece.finish).then(function (loaded) {
       var holder = new T.Group();
       holder.add(loaded.root);
-      holder.scale.setScalar(piece.heightM / loaded.size.extent.y);
+      holder.scale.setScalar(piece.sizeM / loaded.size.extent.y);
+      if (piece.rests !== "stands") holder.rotation.x = -Math.PI / 2;
       var outer = new T.Group();
       outer.add(holder);
       outer.updateMatrixWorld(true);
+      var box = new T.Box3().setFromObject(holder, true);
+      var centre = box.getCenter(new T.Vector3());
+      holder.position.set(-centre.x, -box.min.y, -centre.z);
+      outer.updateMatrixWorld(true);
       return outer;
     });
+  }
+
+  function sized(piece) {
+    var key = piece.url + "|" + piece.sizeM + "|" + piece.rests;
+    if (!held[key]) {
+      held[key] = posed(piece);
+      held[key].catch(function () {
+        delete held[key];
+      });
+    }
+    return held[key];
   }
 
   function jpeg(image) {
@@ -87,7 +105,8 @@
       uvs: coordinates(geometry.attributes.uv, material.map),
       indices: order(geometry),
       color: [material.color.r, material.color.g, material.color.b],
-      image: null
+      image: null,
+      unlit: !!material.isMeshBasicMaterial
     };
     if (!material.map || !material.map.image) return Promise.resolve(out);
     return jpeg(material.map.image).then(function (bytes) {
@@ -150,6 +169,21 @@
       );
   }
 
+  function bring(view, set, session, piece) {
+    sized(piece).then(
+      function (model) {
+        view.model = model;
+        model.visible = false;
+        set.scene.add(model);
+        piece.onReady();
+      },
+      function () {
+        piece.onFailed();
+        session.end();
+      }
+    );
+  }
+
   function run(session, piece) {
     var T = window.THREE;
     var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -158,16 +192,7 @@
     set.scene.add(view.ring);
     renderer.xr.enabled = true;
     renderer.xr.setReferenceSpaceType("local");
-    sized(piece).then(
-      function (model) {
-        view.model = model;
-        model.visible = false;
-        set.scene.add(model);
-      },
-      function () {
-        session.end();
-      }
-    );
+    bring(view, set, session, piece);
     session.addEventListener("select", function () {
       setDown(view);
     });
@@ -201,5 +226,5 @@
     });
   }
 
-  window.KVScanAR = { place: place, meshes: meshes };
+  window.KVScanAR = { place: place, meshes: meshes, posed: posed };
 })();

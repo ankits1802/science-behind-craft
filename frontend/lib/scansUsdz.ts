@@ -5,6 +5,7 @@ export type UsdMesh = {
   indices: ArrayLike<number>;
   color: readonly [number, number, number];
   image: Uint8Array | null;
+  unlit?: boolean;
 };
 
 type Entry = { name: string; data: Uint8Array };
@@ -60,6 +61,8 @@ function textureShaders(at: number): string[] {
     `def Shader "map" {`,
     `uniform token info:id = "UsdUVTexture"`,
     `asset inputs:file = @textures/t${at}.jpg@`,
+    `token inputs:wrapS = "repeat"`,
+    `token inputs:wrapT = "repeat"`,
     `float2 inputs:st.connect = </Root/M${at}/st.outputs:result>`,
     `token inputs:sourceColorSpace = "sRGB"`,
     `float3 outputs:rgb`,
@@ -67,18 +70,23 @@ function textureShaders(at: number): string[] {
   ];
 }
 
+function colourLines(mesh: UsdMesh, at: number, textured: boolean): string[] {
+  const shown = mesh.unlit ? "emissiveColor" : "diffuseColor";
+  const colour = textured
+    ? `color3f inputs:${shown}.connect = </Root/M${at}/map.outputs:rgb>`
+    : `color3f inputs:${shown} = (${mesh.color.join(",")})`;
+  return mesh.unlit ? [colour, `color3f inputs:diffuseColor = (0,0,0)`] : [colour];
+}
+
 function materialPrim(mesh: UsdMesh, at: number): string {
   const textured = mesh.image !== null && mesh.uvs !== null;
-  const colour = textured
-    ? `color3f inputs:diffuseColor.connect = </Root/M${at}/map.outputs:rgb>`
-    : `color3f inputs:diffuseColor = (${mesh.color.join(",")})`;
   return [
     `def Material "M${at}" {`,
     `token outputs:surface.connect = </Root/M${at}/surface.outputs:surface>`,
     `def Shader "surface" {`,
     `uniform token info:id = "UsdPreviewSurface"`,
-    colour,
-    `float inputs:roughness = 0.6`,
+    ...colourLines(mesh, at, textured),
+    `float inputs:roughness = ${mesh.unlit ? 1 : 0.6}`,
     `float inputs:metallic = 0`,
     `token outputs:surface`,
     `}`,

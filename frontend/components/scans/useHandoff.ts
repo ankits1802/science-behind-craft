@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-import { modelUrl, type Scan } from "@/lib/scans";
+import { modelUrl, type SizedScan } from "@/lib/scans";
 import { loadScanKit, type ArPiece } from "@/lib/scansKit";
-import { writeUsdz } from "@/lib/scansUsdz";
 
-export type Camera = "webxr" | "quicklook" | "none";
+export type Camera = "checking" | "webxr" | "quicklook" | "none";
 
-export type Handoff = { camera: Camera; ready: boolean; usdz: string | null };
+export type Handoff = { camera: Camera; ready: boolean; failed: boolean };
 
 type XrNavigator = Navigator & { xr?: { isSessionSupported: (mode: string) => Promise<boolean> } };
 
@@ -18,37 +17,28 @@ export async function cameraOf(browser: XrNavigator, anchor: HTMLAnchorElement):
   return anchor.relList?.supports?.("ar") ? "quicklook" : "none";
 }
 
-export function arPiece(scan: Scan): ArPiece {
-  return { url: modelUrl(scan), finish: scan.finish, heightM: scan.size.heightCm / 100 };
+export function arPiece(scan: SizedScan): ArPiece {
+  return { url: modelUrl(scan), finish: scan.finish, sizeM: scan.size.cm / 100, rests: scan.rests };
 }
 
-async function usdzAddress(scan: Scan): Promise<string> {
-  const meshes = await window.KVScanAR!.meshes(arPiece(scan));
-  return URL.createObjectURL(new Blob([writeUsdz(meshes)], { type: "model/vnd.usdz+zip" }));
-}
-
-export function useHandoff(scan: Scan): Handoff & { failed: boolean } {
-  const [state, setState] = useState<Handoff>({ camera: "none", ready: false, usdz: null });
-  const [failed, setFailed] = useState(false);
+export function useHandoff(): Handoff {
+  const [state, setState] = useState<Handoff>({ camera: "checking", ready: false, failed: false });
   useEffect(() => {
     let gone = false;
-    let address: string | null = null;
+    const show = (next: Handoff) => {
+      if (!gone) setState(next);
+    };
     async function prepare() {
       const camera = await cameraOf(navigator, document.createElement("a"));
-      if (gone || camera === "none") return;
-      setState({ camera, ready: false, usdz: null });
+      show({ camera, ready: camera !== "webxr", failed: false });
+      if (camera !== "webxr") return;
       await loadScanKit();
-      if (camera === "quicklook") address = await usdzAddress(scan);
-      if (gone && address) URL.revokeObjectURL(address);
-      else if (!gone) setState({ camera, ready: true, usdz: address });
+      show({ camera, ready: true, failed: false });
     }
-    prepare().catch(() => {
-      if (!gone) setFailed(true);
-    });
+    prepare().catch(() => show({ camera: "none", ready: false, failed: true }));
     return () => {
       gone = true;
-      if (address) URL.revokeObjectURL(address);
     };
-  }, [scan]);
-  return { ...state, failed };
+  }, []);
+  return state;
 }

@@ -66,8 +66,9 @@ export const CONTENT_SECURITY_POLICY = [
   `media-src 'self' ${MEDIA_BUCKET_ORIGIN}`
 ].join("; ");
 
-export const SCAN_ROUTES = "/scans/:path*";
-export const CAMERA_FEATURES = ["camera", "xr-spatial-tracking"];
+export const SCAN_ROUTES = "/scans/:piece";
+export const CAMERA_FEATURES = ["xr-spatial-tracking"];
+export const USDZ_FILES = "/scans/:folder/:file(.+\\.usdz)";
 
 export function permissionsPolicy(ownOrigin: readonly string[] = []): string {
   const features: [string, string][] = [
@@ -134,6 +135,7 @@ const nextConfig: NextConfig = {
         ]
       },
       { source: SCAN_ROUTES, headers: [{ key: "Permissions-Policy", value: permissionsPolicy(CAMERA_FEATURES) }] },
+      { source: USDZ_FILES, headers: [{ key: "Content-Type", value: "model/vnd.usdz+zip" }] },
       { source: APPROVED_MONOGRAPHS, headers: [{ key: "X-Robots-Tag", value: "noindex" }] }
     ];
   }
