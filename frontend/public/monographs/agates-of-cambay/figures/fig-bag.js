@@ -46,6 +46,10 @@ BP.figure('fig-bag', function (fig, kit) {
     tell();
     if (days.bag >= 15) end();
   }
+  function more() {
+    add(1, 1);
+    if (days.bag < 15) kit.say('One more day in the bag: ' + Math.floor(days.bag) + ' of 15.');
+  }
   function step(time) {
     if (!running) return;
     var gone = before ? Math.min(0.1, (time - before) / 1000) : 0;
@@ -58,7 +62,7 @@ BP.figure('fig-bag', function (fig, kit) {
   }
   function start() {
     if (days.bag >= 15) { days.bag = 0; days.drum = 0; }
-    if (kit.reduced()) { add(1, 1); return; }
+    if (kit.reduced()) { more(); return; }
     holding = true;
     kit.say('Rolling.');
     if (!running) { running = true; before = 0; frame = requestAnimationFrame(step); }
@@ -88,6 +92,6 @@ BP.figure('fig-bag', function (fig, kit) {
   button.addEventListener('click', function () {
     if (pressed) { pressed = false; return; }
     if (days.bag >= 15) { days.bag = 0; days.drum = 0; }
-    add(1, 1);
+    more();
   });
 });
