@@ -18,6 +18,7 @@ BP.figure('fig-signs-on-a-face', function (fig, kit) {
   }
   var buttons = rove(fig.querySelector('.sf-keys'));
   var marks = all('.mk[data-k]');
+  var pins = all('#pic-goddess-face .pin');
   var rows = all('.sf-list li');
   var shown = '';
   buttons.forEach(function (button) {
@@ -25,10 +26,11 @@ BP.figure('fig-signs-on-a-face', function (fig, kit) {
       var key = button.getAttribute('data-k');
       shown = shown === key ? '' : key;
       buttons.forEach(function (other) { other.setAttribute('aria-pressed', String(other.getAttribute('data-k') === shown)); });
-      marks.forEach(function (mark) { mark.classList.toggle('quiet', Boolean(shown) && mark.getAttribute('data-k') !== shown); });
+      marks.forEach(function (mark) { mark.classList.toggle('quiet', mark.getAttribute('data-k') !== shown); });
+      pins.forEach(function (pin) { pin.classList.toggle('quiet', Boolean(shown)); });
       rows.forEach(function (row) { row.classList.toggle('on', row.getAttribute('data-k') === shown); });
       var row = rows.filter(function (item) { return item.getAttribute('data-k') === shown; })[0];
-      kit.say(row ? row.querySelector('span').textContent : 'All six signs are ringed.');
+      kit.say(row ? row.querySelector('span').textContent : 'All six signs are numbered.');
     });
   });
 });

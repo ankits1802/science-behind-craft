@@ -32,7 +32,7 @@ BP.figure('fig-what-if', function (fig, kit) {
       live.innerHTML = row ? row.querySelector('.wi-s').outerHTML : first;
       title.textContent = row ? button.textContent : 'The slab as it should be';
       note.textContent = row ? row.querySelector('p').textContent : plain;
-      kit.say(row ? button.textContent + '. ' + row.querySelector('p').textContent : 'Dark skin, pale necklace: nothing went wrong.');
+      kit.say(row ? button.textContent + '. ' + row.querySelector('p').textContent : 'Drawn with a dark skin and a pale necklace.');
     });
   });
 });

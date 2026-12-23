@@ -19,7 +19,7 @@ BP.figure('fig-deeper-pit', function (fig, kit) {
     return set;
   }
   var drawing = fig.querySelector('svg[role="img"]');
-  var SAID = ['One bench down, and the block is close to the crane.', 'Two benches down: more hands, a machine, a longer rope.', 'Used up: a deep pit, and some stone now comes by another road.'];
+  var SAID = ['One bench down: a short lift.', 'Two benches down: more people and more machines.', 'Used up: a deep pit, a dearer block, and some stone now comes by another road.'];
   pick(Array.prototype.slice.call(fig.querySelectorAll('.kv-pick button')), function (value) {
     drawing.setAttribute('data-v', value);
     kit.say(SAID[Number(value)]);
