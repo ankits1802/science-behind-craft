@@ -9,7 +9,7 @@ function Cell({ scan }: { scan: Scan }) {
   return (
     <li className="min-w-0">
       <SiteLink href={scanHref(scan.piece)} className="group grid gap-2">
-        <span className="relative flex items-end justify-center rounded-plate bg-sunk" style={{ aspectRatio: `${SHELF_CELL_CM.width} / ${SHELF_CELL_CM.height}` }}>
+        <span className="relative flex items-end justify-center rounded-plate bg-rule" style={{ aspectRatio: `${SHELF_CELL_CM.width} / ${SHELF_CELL_CM.height}` }}>
           <span className="block" style={{ width: share(Math.min(widthCm(scan), SHELF_CELL_CM.width), SHELF_CELL_CM.width) }}>
             <PieceCrop piece={scan} />
           </span>

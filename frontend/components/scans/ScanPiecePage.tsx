@@ -60,13 +60,17 @@ export function ScanPiecePage({ scan }: { scan: Scan }) {
         <h1 className="m-0 font-headline text-h2 text-ink-1">{scan.name}</h1>
         <Origin scan={scan} />
       </header>
-      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <ScanViewer key={scan.piece} piece={scan} />
-        <div className="grid min-w-0 gap-4">
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6">
+        <div className="grid min-w-0 gap-3 lg:col-start-2 lg:row-start-1">
           <p className="m-0 font-headline text-h3 text-ink-1" data-testid="scan-size">
             {sizeSentence(scan.size)}
           </p>
           <ScanHandoff key={scan.piece} scan={scan} />
+        </div>
+        <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <ScanViewer key={scan.piece} piece={scan} />
+        </div>
+        <div className="grid min-w-0 gap-4 lg:col-start-2 lg:row-start-2">
           <ToScale scan={scan} />
           <Estimate size={scan.size} />
         </div>

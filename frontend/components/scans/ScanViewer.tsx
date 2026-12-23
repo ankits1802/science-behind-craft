@@ -10,7 +10,7 @@ import type { ScanPiece } from "@/lib/scansPieces";
 import { loadScanKit, type ShelfKit } from "@/lib/scansKit";
 
 const STAGE =
-  "relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-plate bg-sunk [&_canvas]:invisible [&_canvas]:absolute [&_canvas]:inset-0 [&_canvas]:size-full data-[live]:[&_canvas]:visible data-[live]:[&_img]:invisible";
+  "relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-plate bg-rule [&_canvas]:invisible [&_canvas]:absolute [&_canvas]:inset-0 [&_canvas]:size-full data-[live]:[&_canvas]:visible data-[live]:[&_img]:invisible";
 
 function useShelf(piece: ScanPiece) {
   const figure = useRef<HTMLElement>(null);
@@ -65,10 +65,10 @@ export function ScanViewer({ piece }: { piece: ScanPiece }) {
       </div>
       <div data-scan-controls hidden>
         <ActionGroup>
-          <Button data-reset="" size="sm">
+          <Button data-reset="" variant="quiet" size="sm">
             Face front
           </Button>
-          <Button data-play="" size="sm" aria-pressed="false">
+          <Button data-play="" variant="quiet" size="sm" aria-pressed="false">
             Turn it
           </Button>
         </ActionGroup>

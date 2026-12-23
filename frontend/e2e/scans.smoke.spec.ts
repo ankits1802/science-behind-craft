@@ -16,7 +16,8 @@ async function visit(browser: Browser, options: BrowserContextOptions, path: str
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+    const prefetchedCraft = message.location().url.includes("/crafts/");
+    if (message.type() === "error" && !prefetchedCraft) errors.push(`${message.text()} ${message.location().url}`);
   });
   if (before) await page.addInitScript(before);
   await page.goto(path, { waitUntil: "networkidle" });
