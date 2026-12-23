@@ -18,7 +18,7 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 | 2026-12-23 | SETTLE | not counted | not counted | Every outcome of the three lanes read. 60 facts sent: 43 published, 3 waiting, 14 refused. 430 facts on the page, enough for about 561 of 903 sentences. 63 figures stand, 15 in part, 4 fall back. 5 chapters at target. 64 usable pictures. Census tables read from the page images. Log: `research-settle.md` |
 | 2026-12-23 | THIRD WAVE | not counted | not counted | 100 facts sent: 57 published, 12 waiting, 31 refused (29 by NOVELTY, 2 by an archive time-out). 487 facts on the page from 91 sources, enough for about 637 of 903 sentences. 64 figures stand, 14 in part, 4 fall back. 15 of 15 web searches used. Logs: `research-third.md`, `repairs.md`, `waiting.md` |
 | 2026-12-23 | INTEGRATION | not counted | not counted | Three lanes merged; 591 cited sentences, 107 sources (18 of them the kin pages'), 79 numbered figures, 41 scripts. Commit 2da2d879, run 51271517304: every hard gate passes |
-| 2026-12-23 | FIX ROUND 1 | not counted | not counted | The review's 6 must, 14 should and the small defects worked through. 20 chapters (chapter 10 folded into 9), 75 numbered figures, 591 cited sentences. Dark at 1440: run 51286056459. Final runs are named in the section below. |
+| 2026-12-23 | FIX ROUND 1 | not counted | not counted | The review's 6 must, 14 should and the small defects worked through. 20 chapters (chapter 10 folded into 9), 75 numbered figures, 591 cited sentences. Dark at 1440: run 51286056459. Final page commit b2f4febe: full run 51291424668, pressed run 51291460674. |
 
 ## Fix round 1, 2026-12-23
 
@@ -44,7 +44,7 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 
 **"Boiling" in the bath (Fig. 19).** One account says boiling and gives no figure. Its ring at 100 °C is placed by us and the caption says so.
 
-**Runs.** Named in the row above.
+**Runs.** On page commit b2f4febe: full 51291424668 (all gates pass), pressed 51291460674. Dark at 1440 was seen one state earlier, at a0a388e7, run 51286056459; nothing after it changes a colour.
 
 **Not checked.** A real phone and a screen reader. In the pressed run the console gate fails because the presser logs there; its own list of errors is empty. The blank it counts in Fig. 1 is only in the presser's copies, which drop the credits.
 
