@@ -23,7 +23,7 @@ function Origin({ scan }: { scan: Scan }) {
   return (
     <p className="m-0 font-ui text-ui text-ink-2">
       {scan.source
-        ? "An openly licensed 3D scan; its maker is credited below."
+        ? "An openly licensed 3D scan; who scanned it is credited below."
         : "From the Centre’s workshops."}
     </p>
   );
