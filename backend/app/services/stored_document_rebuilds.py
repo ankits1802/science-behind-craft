@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -38,6 +39,7 @@ logger = logging.getLogger(__name__)
 
 DOCUMENT_CODE_SETTING = "pages.documentCode"
 REBUILD_LOCK = "stored-documents:rebuild"
+BUSY_WAITS_SECONDS = (2, 5, 10, 20, 40, 60, 60)
 PUBLISHED = "PUBLISHED"
 
 
@@ -97,20 +99,31 @@ async def rebuild_stale_documents(
 
 async def rebuild_wanted(kind: str, slug: str) -> None:
     try:
-        async with session_scope() as session:
-            if not await rebuilds_here(session) or not await _rebuild_lock(session):
-                return
-            rebuilt = await rebuild_document(
-                session, await subject_by_key(session, kind, slug), now=utc_now()
-            )
+        rebuilt = await _rebuilt_when_free(kind, slug)
     except (AppError, ValidationError) as error:
         logger.error("the document of %s:%s could not be rebuilt after a read: %s", kind, slug, error)
+        return
+    if rebuilt is None:
         return
     if not rebuilt.moved:
         return
     sent = utc_now()
     if await refresh_pages(subject_owners(kind, slug)):
         await _drop_refreshed(kind, slug, before=sent)
+
+
+async def _rebuilt_when_free(kind: str, slug: str) -> Rebuilt | None:
+    for wait in (*BUSY_WAITS_SECONDS, None):
+        async with session_scope() as session:
+            if not await rebuilds_here(session):
+                return None
+            if await _rebuild_lock(session):
+                subject = await subject_by_key(session, kind, slug)
+                return await rebuild_document(session, subject, now=utc_now())
+        if wait is not None:
+            await asyncio.sleep(wait)
+    logger.warning("the document of %s:%s waits for a later read: other rebuilds held the lock", kind, slug)
+    return None
 
 
 async def _drop_refreshed(kind: str, slug: str, *, before: datetime) -> None:
