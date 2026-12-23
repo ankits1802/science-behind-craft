@@ -12,7 +12,7 @@ Branch `craft-bdr-lane-1`. Scaffold commit `bd55f930`.
 | 51212678609 | adds 7 | contrast failed on the earth-coloured tiles, fixed |
 | 51213583038 | adds 2 and 4 | citations and dark contrast failed (a class name `s` on a mark, pale cards), fixed |
 | 51214277026 | 1 to 7 | **every hard gate passes; every check is clear but `toldTwice`** |
-| RUNFINAL |
+| 51214932337 | 1 to 7, last wording | the same: gates pass, only `toldTwice` left |
 
 ## Not cleared, and why
 
@@ -42,7 +42,7 @@ Branch `craft-bdr-lane-1`. Scaffold commit `bd55f930`.
 
 - **Lane 2 and 3:** picture homes are in `frontend/public/monographs/bidriware/pictures.md`. The stitch refuses a picture shown twice. Taken by chapters 1 to 7 beyond the obvious: `basin-cleveland`, `salver-chevrons-lacma`, `betel-box-louvre`, `tray-fish-boxes-mumbai`, `bidri-huqqa-base-met`, `wine-decanter`, `hookah-base-ribbed-louvre`, `vases-on-shelf`, the pandan's three views. `vase-silver-net` whole is not used, only its detail.
 - **Class names to avoid in a chapter:** `s` (the gate counts it as a sentence) and `nw` (the citation's no-wrap span).
-- **Lane 2:** the tools chapter is its own file (`11`), though the storyboard folds tools into the bench. Fact `c5a838de` still says 1817 where the book says 1813.
+- **Lane 2:** the tools chapter is its own file (`10-tools.html`), though the storyboard folds tools into the bench. Fact `c5a838de` still says 1817 where the book says 1813.
 - **Lane 3:** `fig-towns` is linked from `fig-pad`; the tin, lead and zinc by town in 1903 (`22b37f60`) is told in `fig-ruler`, and Loodoo Lall's basin and Kelso's huqqa base in `fig-table`. Point to them, do not tell them again.
 - **`data-credits.html`** holds the page's data credits. Add yours to the same list.
 - **Integration:** links to figures not yet built resolve to the stubs and are numbered by the stitch. `citations.json` was built from the site's public page record; a fact published later needs adding.
