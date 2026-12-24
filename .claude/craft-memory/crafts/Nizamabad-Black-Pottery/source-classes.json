@@ -1779,5 +1779,13 @@
   "apart": false,
   "byline": "The Metropolitan Museum of Art",
   "year": 2026
+ },
+ "https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf": {
+  "kind": "journal article",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "La Niece's chapter in the volume Metals and Civilizations, National Institute of Advanced Studies",
+  "apart": true,
+  "byline": "Susan La Niece"
  }
 }
