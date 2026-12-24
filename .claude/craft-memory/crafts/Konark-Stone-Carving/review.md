@@ -270,3 +270,11 @@ Verdict: PASS
 After this round the lead deleted one unused image, `workshop-film-two-carvers-hands-pale-block` (both files and its credit), which round 5's D1 found shows a woman's wrist, sari and lap; no chapter used it, so the page as read is unchanged. Round 5's other minor defects (notes split across columns at 1440, Fig. 45's "belt" at 2.5:1 in dark mode, two probable duplicate source pairs, one repeated year in a chapter 6 note, the Varanasi kin block) are listed in `state.md` as follow-ups. The digest below is the page as released.
 
 Page: 79460c1168dcb0b4
+
+## The last corrections, 2026-12-24
+
+A fresh reviewer who built none of it compared every changed line of the page with its fact, its quotes and its source number. It found nothing that must be mended; its smaller points are in the lead's notes. The earlier verdict stands for everything else on the page.
+
+Verdict: PASS
+
+Page: a5401f7f686f6b24

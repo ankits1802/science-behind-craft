@@ -47,3 +47,15 @@ The five build lanes are merged and the integration lane made them one page (`bu
 
 **Checks left, with the reason** (the skill's review step: a check left is named here):
 - **Facts told in two chapters: 9, all the masthead's.** `a3d4627c`, `17301c64`, `7687427a`, `662d1930`, `5183470f`, `bfb7d580`, `571bdc8d`, `81a14b29` and `bf67e5a1` are told in the masthead's six sentences and in their home figures (Figs. 7, 1, 34, 69, 11, 23, 62, 46). The build brief makes the masthead the one sanctioned retelling of its homes' facts, and the check counts the masthead (`#opening`) as a chapter. Every body chapter's fact has one home.
+
+## Last corrections, 2026-12-24
+
+The citation data follows the release of merge f328b192 and the quote re-check that followed it. No sentence changed. A fresh reviewer checks this and writes the verdict and the `Page:` line.
+
+- `978f7fba` gains the carver's two quotes on the rains (5:02–5:40 and 21:38–22:04), under source 10.
+- Four of the five Varanasi facts that were hidden show again: `341fd3a7`, `cd623aba`, `ccc8e61f`, `4c8dcb82`.
+- **One cited fact is still hidden:** `0b8657a3` (`fig-five-stones`). Its only quote is "Making the Jali within Jali in a single piece of stone is a unique feature with exclusiv e way of working with the su pport of small tools is much popular across the world." (`d17b1eef`, Geographical Indications Journal No. 101, Application 556, process, p. 87). The stitch refuses a whole `--fetch` until it shows.
+- `--fetch` was taken, except for that fact and `4eb7ab32`, both left as they were. `4eb7ab32` is shown, but without "Soft Stone is an auspicious craft of Vara nasi and is famous for the creating designs with the natural veins of the stone." (`d17b1eef`, p. 85).
+- The quotes of the merged duplicate records moved to the records that are left, word for word.
+- `source-titles.json` keeps the title and the year 2007 of source 87, the Form GI-1; the record that is left names no year. Source 145 follows its record's title. The page still has 167 sources, with the same numbers.
+- The three unused colours from `frontend/app/tokens.css` were again left out of `index.html`.
